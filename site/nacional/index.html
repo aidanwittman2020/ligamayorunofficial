@@ -793,7 +793,8 @@ function nacPlays(g){const P=ANOTN[g.r+'-'+g.a+'-'+g.h]||[];let h='';const T=k=>
 function nStats(g){const st=Object.assign({},g.st||{},{tot:[g.ya,g.yh]});const L=[['tierra','Yardas por tierra'],['aire','Yardas por aire'],['tot','Yardas totales'],['cast','Castigos'],['ycast','Yardas por castigo'],['bp','Balones perdidos']];
   const R=L.filter(([k])=>st[k]&&st[k][0]!=null&&st[k][1]!=null);if(!R.length)return'';const nb_=k=>!['cast','ycast','bp'].includes(k);
   return`<h3>Estadísticas del partido</h3><table class="gst"><thead><tr><th class="a" style="background:${COL[g.a]||'#333'}">${g.a}</th><th class="m">Estadísticas</th><th class="h" style="background:${COL[g.h]||'#333'}">${g.h}</th></tr></thead><tbody>${R.map(([k,l])=>{const[a,h]=st[k];return`<tr><td class="a${nb_(k)&&a>h?' w':''}">${a}</td><td class="m">${l}</td><td class="h${nb_(k)&&h>a?' w':''}">${h}</td></tr>`}).join('')}</tbody></table><p class="sub" style="margin-top:6px">Fuente: Uriel González (FBA Stats).</p>`}
-function openGame(id,keep){const g=GAMES.find(x=>gId(x)===id);if(!g)return;CURG=id;
+const NPATHS={};
+function openGame(id,keep){const g=GAMES.find(x=>gId(x)===id);if(!g)return;const np=typeof NPATHS!=='undefined'&&NPATHS[g.r+'-'+g.a+'-'+g.h];if(!keep&&np){location.href=np;return}CURG=id;
   const fin=gFin(g),lv=gLive(g),pl=fin||lv,A=g.a,Hk=g.h;
   const tr=(k,sc,lose,lbl)=>{const t=tk(k);return`<div class="gh-row${lose?' lose':''}" data-team="${k}">${nb(k)}<div class="nm">${esc(t.n)}<small>${lbl} · ${t.w}-${t.l} · ${grpPos(k)}º grupo ${esc(t.g)}</small></div>${pl?`<div class="sc num">${sc===null?0:sc}</div>`:''}</div>`};
   const S=STAFF[Hk],est=S?S[1].replace(/,[^,]*$/,''):'',SA=STAFF[A];

@@ -26,6 +26,7 @@ NFULL = {'PAC': 'Pumas Acatlán', 'PSA': 'Potros Salvajes UAEMéx', 'FRA': 'Frai
          'UIW': 'Cardinals UIW', 'ASU': 'Red Wolves ASU', 'UAT': 'Correcaminos UAT', 'UCH': 'Águilas UACH', 'ITS': 'Potros ITSON', 'UAC': 'Lobos UAdeC',
          'UCJ': 'Indios UACJ', 'UBC': 'Cimarrones UABC'}
 TEAMS = {k: {'n': n, 'f': f, 'g': g} for k, n, f, g in re.findall(r"(\w{3}):\{n:'([^']*)',f:'([^']*)',g:'([^']*)'\}", MAIN)}
+NCOL = json.loads(re.search(r'const COL=(\{.*?\});', open(os.path.join(SITE, 'nacional', 'index.html'), encoding='utf-8').read()).group(1))
 TCOL = json.loads(re.search(r'const TCOL=(\{.*?\});', MAIN).group(1))
 SHORT = dict(re.findall(r"(\w{3}):'([^']*)'", re.search(r'const SHORT=\{(.*?)\};', MAIN).group(1)))
 SLUG = json.loads(re.search(r'const SLUG=(\{.*?\});', MAIN).group(1))
@@ -294,7 +295,9 @@ def play_text(p):
     return e(p['k']), J
 
 
-def detail_html(g, P):
+def detail_html(g, P, bfn=None, nm=None):
+    bfn = bfn or badge
+    nm = nm or (lambda k: SHORT.get(k, k))
     if not P:
         return ''
     nQ = max(4, max([p['q'] for p in P if p['q'] <= 5] or [4]))
@@ -304,7 +307,7 @@ def detail_html(g, P):
             Q[p['t']][p['q']] += p['pts']
     tot = {k: (g['as'] if k == g['a'] else g['hs']) if g['fin'] else sum(Q[k]) for k in Q}
     cols = range(1, nQ + 1)
-    row = lambda k: f'<tr><td>{e(SHORT.get(k, k))}</td>' + ''.join(f'<td>{Q[k][q]}</td>' for q in cols) + f'<td class="tot">{tot[k]}</td></tr>'
+    row = lambda k: f'<tr><td>{e(nm(k))}</td>' + ''.join(f'<td>{Q[k][q]}</td>' for q in cols) + f'<td class="tot">{tot[k]}</td></tr>'
     h = '<h2 style="font-size:26px;margin-top:22px">Marcador por cuarto</h2><table class="qs"><thead><tr><th>Equipo</th>' + ''.join(f'<th>{"TE" if q == 5 else str(q) + "º"}</th>' for q in cols) + f'<th>Total</th></tr></thead><tbody>{row(g["a"])}{row(g["h"])}</tbody></table>'
     if any(p['q'] == 9 for p in P):
         h += '<p class="sub" style="margin-top:6px">Algunas anotaciones no tienen cuarto confirmado en las crónicas, así que los cuartos no suman el marcador final.</p>'
@@ -323,7 +326,7 @@ def detail_html(g, P):
             rh += p['pts']
         tt, tx = play_text(p)
         xs = f' · {ex[p["x"]]}' if p['x'] in ex else ''
-        h += f'<div class="pl">{badge(p["t"], 26)}<div><b>{e(SHORT.get(p["t"], p["t"]))} · {tt}</b>{tx}{xs}</div><div class="rs">{ra}-{rh}</div></div>'
+        h += f'<div class="pl">{bfn(p["t"], 26)}<div><b>{e(nm(p["t"]))} · {tt}</b>{tx}{xs}</div><div class="rs">{ra}-{rh}</div></div>'
     return h + '</div>'
 
 
@@ -536,14 +539,7 @@ def game_page(g, G, PL, S):
         body += f'<!--KP:{g["a"]}:{g["h"]}--><!--/KP-->'
         body += (f'<h2 style="font-size:26px;margin-top:22px">¿Quién gana?</h2><div class="card"><div class="poll" data-poll="G-{g["w"]}-{g["a"]}-{g["h"]}" data-a="{g["a"]}" data-h="{g["h"]}" data-open="1"'
                  f' data-na="{e(A["n"])}" data-nh="{e(H["n"])}"></div></div>' + POLL_JS)
-    gs = game_stats(g) if g['fin'] else []
-    if gs:
-        nb = lambda l: 'astigo' not in l and 'perdidos' not in l
-        body += ('<h2 style="font-size:26px;margin-top:22px">Estadísticas del partido</h2><table class="gst"><thead><tr>'
-                 f'<th class="a" style="background:{TCOL.get(g["a"], "#333")}">{e(SHORT.get(g["a"], g["a"]))}</th><th class="m">Estadísticas</th>'
-                 f'<th class="h" style="background:{TCOL.get(g["h"], "#333")}">{e(SHORT.get(g["h"], g["h"]))}</th></tr></thead><tbody>'
-                 + ''.join(f'<tr><td class="a{" w" if nb(l) and va > vh else ""}">{va:g}</td><td class="m">{l}</td><td class="h{" w" if nb(l) and vh > va else ""}">{vh:g}</td></tr>' for l, va, vh in gs)
-                 + '</tbody></table><p class="note">Fuente: boletín de prensa ONEFA y FBA Stats.</p>')
+    body += gstats_html(g, SHORT.get(g['a'], g['a']), SHORT.get(g['h'], g['h']), TCOL.get(g['a'], '#333'), TCOL.get(g['h'], '#333'))
     body += detail_html(g, PL.get((g['w'], g['a'], g['h']), []))
     if g['fin']:
         body += f'<p class="sub" style="margin-top:14px">{e(A["n"])} ({rec(g["a"])}) y {e(H["n"])} ({rec(g["h"])}) en la temporada {YEAR} de la Conferencia de los 14 Grandes. <a href="/#tabla">Ver la tabla de posiciones</a> y <a href="/#playoffs">la carrera por los playoffs</a>.</p>'
@@ -733,6 +729,17 @@ def game_stats(g):
     st = dict(g.get('st') or {})
     st['tot'] = (g.get('ya'), g.get('yh'))
     return [(lbl, *st[k]) for k, lbl in GSTAT_ROWS if k in st and None not in st[k]]
+
+
+def gstats_html(g, na, nh, ca, ch, src='Fuente: boletín de prensa ONEFA y FBA Stats.'):
+    gs = game_stats(g) if g['fin'] else []
+    if not gs:
+        return ''
+    nb = lambda l: 'astigo' not in l and 'perdidos' not in l
+    return ('<h2 style="font-size:26px;margin-top:22px">Estadísticas del partido</h2><table class="gst"><thead><tr>'
+            f'<th class="a" style="background:{ca}">{e(na)}</th><th class="m">Estadísticas</th><th class="h" style="background:{ch}">{e(nh)}</th></tr></thead><tbody>'
+            + ''.join(f'<tr><td class="a{" w" if nb(l) and va > vh else ""}">{va:g}</td><td class="m">{l}</td><td class="h{" w" if nb(l) and vh > va else ""}">{vh:g}</td></tr>' for l, va, vh in gs)
+            + f'</tbody></table><p class="note">{src}</p>')
 
 
 def refresh_raw(G):
@@ -997,6 +1004,139 @@ def pre_nac(local):
     return ''.join(h)
 
 
+NWK = {'CF': 'cuartos-de-final', 'SF': 'semifinales', 'F': 'final'}
+NRN = {'CF': 'Cuartos de final', 'SF': 'Semifinal', 'F': 'Final'}
+
+
+def nslug(x):
+    x = unicodedata.normalize('NFD', x)
+    x = ''.join(c for c in x if unicodedata.category(c) != 'Mn').lower()
+    return re.sub(r'[^a-z0-9]+', '-', x).strip('-')
+
+
+def nac_path(w, a, h):
+    return f"/nacional/juegos/{YEAR}/{NWK.get(w, 'semana-' + w)}/{nslug(NFULL.get(a, a))}-vs-{nslug(NFULL.get(h, h))}/"
+
+
+def nbadge(k, size=64):
+    return f'<img src="/img/N_{k}.png" alt="Escudo de {e(NFULL.get(k, k))}" width="{size}" height="{size}">'
+
+
+def nac_pages(local):
+    """Páginas fijas de los partidos de la Conferencia Nacional, con el mismo formato que las de los 14 Grandes."""
+    tr, tc = rows_of(fetch('ntabla', local))
+    jr, jc = rows_of(fetch('njuegos', local))
+    if not jr:
+        return []
+    v = lambda r, c, n: (r[c[n]] if n in c and c[n] < len(r) else '').strip()
+    rec = {}
+    for r in tr:
+        k = v(r, tc, 'clave').upper()
+        if k:
+            rec[k] = (v(r, tc, 'g'), v(r, tc, 'p'))
+    M = open(os.path.join(SITE, 'nacional', 'index.html'), encoding='utf-8').read()
+    m = re.search(r'const STAFF=\{(.*?)\};', M, re.S)
+    STAFF = {k: (a, b) for k, a, b in re.findall(r"(\w{3}):\['([^']*)','([^']*)'\]", m.group(1))} if m else {}
+    rd = lambda x: re.sub(r'^S(EMANA)?\s*(?=\d)', '', x.upper())
+    PL = {}
+    try:
+        ar, ac = rows_of(fetch('anotaciones', local))
+        av = lambda r, n: (r[ac[n]] if n in ac and ac[n] < len(r) else '').strip()
+        for r in ar:
+            t, k = av(r, 'equipo').upper(), norm(av(r, 'tipo'))
+            if t not in NFULL or not k:
+                continue
+            qs = av(r, 'cuarto').upper()
+            q = 9 if qs in ('', '?') else 5 if qs in ('TE', 'OT') else num(qs)
+            if not q or not (1 <= q <= 5 or q == 9):
+                continue
+            x = norm(av(r, 'extra'))
+            pts = 6 if k.startswith('td') else 3 if k == 'fg' else 2 if k == 'safety' else 0
+            pts += (1 if x == 'pat bueno' else 2 if x == '2 pts bueno' else 0) if k.startswith('td') else 0
+            key = (rd(av(r, 'semana')), av(r, 'visitante').upper(), av(r, 'local').upper())
+            PL.setdefault(key, []).append({'q': q, 't': t, 'k': k, 'j': ' '.join(av(r, 'jugador').split()) or 'Sin nombre en la crónica',
+                                           'p': ' '.join(av(r, 'pase de').split()), 'y': av(r, 'yardas'), 'x': x, 'pts': pts})
+    except Exception:
+        pass
+    out, paths = [], {}
+    for r in jr:
+        w, a, h = rd(v(r, jc, 'ronda')), v(r, jc, 'visitante').upper(), v(r, jc, 'local').upper()
+        if a not in NFULL or h not in NFULL or not (w.isdigit() or w in NWK):
+            continue
+        A, H = num(v(r, jc, 'pts visitante')), num(v(r, jc, 'pts local'))
+        st = norm(v(r, jc, 'estado'))
+        fin = st == 'final' and A is not None and H is not None
+        g = {'w': w, 'a': a, 'h': h, 'as': A if fin else None, 'hs': H if fin else None, 'fin': fin, 'live': st == 'en vivo',
+             'd': v(r, jc, 'fecha'), 't': re.sub(r'\s*hrs?\.?$', '', v(r, jc, 'hora')), 'det': v(r, jc, 'detalle'),
+             'ya': num(v(r, jc, 'yds visitante')), 'yh': num(v(r, jc, 'yds local')),
+             'st': {k: (num(v(r, jc, c + ' visitante')), num(v(r, jc, c + ' local'))) for k, c in GSTAT_COLS}}
+        p = nac_path(w, a, h)
+        paths[f'{w}-{a}-{h}'] = p
+        out.append((p, write(p, nac_game_page(g, PL.get((w, a, h), []), rec, STAFF, p))))
+    js = 'const NPATHS=' + json.dumps(paths, separators=(',', ':')) + ';'
+    M2 = re.sub(r'const NPATHS=\{.*?\};', lambda _: js, M, count=1) if 'const NPATHS=' in M else M.replace('function openGame(', js + '\nfunction openGame(', 1)
+    if M2 != M:
+        open(os.path.join(SITE, 'nacional', 'index.html'), 'w', encoding='utf-8').write(M2)
+    return out
+
+
+def nac_game_page(g, P, rec, STAFF, path):
+    A, H = NFULL[g['a']], NFULL[g['h']]
+    wl = NRN.get(g['w'], f"Semana {g['w']}")
+    rc = lambda k: '-'.join(rec[k]) if k in rec and all(rec[k]) else ''
+    stadium = (STAFF.get(g['h']) or ('', ''))[1]
+    if g['fin']:
+        win = A if g['as'] > g['hs'] else H
+        title = f"{A} {g['as']}-{g['hs']} {H}: resultado {wl} · Conferencia Nacional ONEFA {YEAR}"
+        desc = f"Resultado final: {A} {g['as']}, {H} {g['hs']}. Ganó {win}. {wl} de la Conferencia Nacional de la Liga Mayor ONEFA {YEAR}."
+        if g['w'] == 'F':
+            title = f"{win} campeón de la Conferencia Nacional {YEAR}: {A} {g['as']}-{g['hs']} {H}"
+            desc = f"{win} es campeón de la Conferencia Nacional ONEFA {YEAR}. Final: {A} {g['as']}, {H} {g['hs']}" + (f" ({g['det']})" if g['det'] else '') + '.'
+        status = 'Final'
+    else:
+        title = f"{A} vs {H}: horario · {wl} Conferencia Nacional ONEFA {YEAR}"
+        desc = f"{A} visita a {H}{' el ' + long_date(g['d']).lower() if g['d'] else ''}{' a las ' + g['t'] + ' h' if g['t'] else ''}. {wl} de la Conferencia Nacional, Liga Mayor ONEFA {YEAR}."
+        status = '● En vivo' if g['live'] else (f"{long_date(g['d'])}{' · ' + g['t'] + ' h' if g['t'] else ''}" if g['d'] else 'Por definir')
+    aL, hL = g['fin'] and g['as'] < g['hs'], g['fin'] and g['hs'] < g['as']
+    team = lambda k, n, lose, lbl: f'<div class="gm-t{" lose" if lose else ""}">{nbadge(k)}<b>{e(n)}</b><small>{lbl}{" · " + rc(k) if rc(k) else ""}</small></div>'
+    sc = f'<div class="gm-sc">{g["as"]}<span class="d">-</span>{g["hs"]}</div>' if g['fin'] else '<div class="gm-sc"><span class="d">VS</span></div>'
+    nav, bld = crumbs([('Inicio', '/'), ('Nacional', '/nacional/'), (wl, '/nacional/'), (f"{g['a']} vs {g['h']}", path)])
+    body = nav
+    if g['w'] == 'F' and g['fin']:
+        body += f'<div class="champb"><span>Campeón {YEAR} · Conferencia Nacional</span><b>{e(A if g["as"] > g["hs"] else H)}</b></div>'
+    body += f'<h1 class="gm-h1">{e(A)} vs {e(H)}</h1>'
+    body += f'<p class="gm-meta">Liga Mayor ONEFA {YEAR} · Conferencia Nacional · {e(wl)}{(" · " + e(g["det"])) if g["det"] and not g["live"] else ""}</p>'
+    ns = lambda k: (NFULL[k] if len(NFULL[k]) <= 14 else NFULL[k].split()[0] + ' ' + k)
+    body += f'<div class="gm-top">{team(g["a"], ns(g["a"]), aL, "Visitante")}{sc}{team(g["h"], ns(g["h"]), hL, "Local")}<div class="gm-st{" live" if g["live"] else ""}">{e(status)}</div></div>'
+    facts = f'<div><dt>Fecha</dt><dd>{e(long_date(g["d"])) if g["d"] else "Por definir"}{" · " + e(g["t"]) + " h" if g["t"] else ""}</dd></div>'
+    if stadium:
+        facts += f'<div><dt>Estadio</dt><dd>{e(stadium)}</dd></div>'
+    for k, lbl in ((g['a'], 'Head coach visita'), (g['h'], 'Head coach local')):
+        if STAFF.get(k):
+            facts += f'<div><dt>{lbl}</dt><dd>{e(STAFF[k][0])}</dd></div>'
+    body += f'<h2 style="font-size:26px;margin-top:22px">El partido</h2><div class="card"><dl class="facts">{facts}</dl></div>'
+    if not g['fin']:
+        body += (f'<h2 style="font-size:26px;margin-top:22px">¿Quién gana?</h2><div class="card"><div class="poll" data-poll="N-{g["w"]}-{g["a"]}-{g["h"]}" data-a="{g["a"]}" data-h="{g["h"]}"'
+                 f' data-na="{e(A)}" data-nh="{e(H)}"></div></div>' + POLL_JS)
+    body += gstats_html(g, g['a'], g['h'], NCOL.get(g['a'], '#333'), NCOL.get(g['h'], '#333'), 'Fuente: Uriel González (FBA Stats).')
+    body += detail_html(g, P, nbadge, lambda k: NFULL.get(k, k))
+    body += (f'<h2 style="font-size:26px;margin-top:22px">Más</h2><div class="more"><a href="/nacional/">Conferencia Nacional →</a>'
+             f'<a href="/nacional/tabla/">Tabla de posiciones de la Nacional →</a><a href="/">Conferencia de los 14 Grandes →</a></div>')
+    ev = {'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': f"{A} vs {H} · Conferencia Nacional ONEFA {YEAR}", 'sport': 'Fútbol americano',
+          'description': desc, 'url': URL + path, 'eventStatus': 'https://schema.org/EventScheduled',
+          'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+          'homeTeam': {'@type': 'SportsTeam', 'name': H}, 'awayTeam': {'@type': 'SportsTeam', 'name': A},
+          'competitor': [{'@type': 'SportsTeam', 'name': A}, {'@type': 'SportsTeam', 'name': H}],
+          'performer': [{'@type': 'SportsTeam', 'name': A}, {'@type': 'SportsTeam', 'name': H}],
+          'organizer': {'@type': 'SportsOrganization', 'name': 'ONEFA', 'url': 'https://onefa.org'}, 'image': [f"{URL}/og.png"],
+          'location': {'@type': 'Place', 'name': stadium or f'Casa de {H}', 'address': {'@type': 'PostalAddress', 'addressLocality': H, 'addressCountry': 'MX'}}}
+    ld_date = parse_date(g['d'], g['t'], g['h']) if g['d'] else None
+    if ld_date:
+        ev['startDate'] = ld_date
+        ev['endDate'] = (datetime.datetime.fromisoformat(ld_date) + datetime.timedelta(hours=3)).isoformat()
+    return page(title, desc, path, body, [ev, bld], 'article')
+
+
 def main():
     local = sys.argv[sys.argv.index('--local') + 1] if '--local' in sys.argv else None
     G, PL = load(local)
@@ -1024,6 +1164,10 @@ def main():
         out.append((p, write(p, html_)))
     p, html_ = season_page(weeks, byw)
     out.append((p, write(p, html_)))
+    try:
+        out += nac_pages(local)
+    except Exception as ex:
+        print('aviso: páginas de la Nacional:', ex)
     sitemap(out)
     try:
         print('equipos (récord en HTML):', patch_team_facts(G), '· calendarios:', patch_team_calendars(G))
