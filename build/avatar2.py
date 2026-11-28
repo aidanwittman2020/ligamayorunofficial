@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-VERSION = 1
+VERSION = 3
 HERE = os.path.dirname(os.path.abspath(__file__))
 POSE_OF = {}
 for k in ('OL', 'DL', 'OT', 'OG', 'C', 'DT', 'DE', 'NT', 'G', 'T'): POSE_OF[k] = 'line'
@@ -44,10 +44,7 @@ def analyze(pose):
     bg = np.median(np.concatenate([g[0], g[-1], g[:, 0], g[:, -1]]), axis=0)
     r, gg, b = g[..., 0], g[..., 1], g[..., 2]
     L = 0.3 * r + 0.59 * gg + 0.11 * b
-    isbg = (np.abs(g - bg).sum(2) < 40) & (gg - r > 5)
-    lab, _ = ndimage.label(isbg)
-    edge_lbl = set(lab[0]) | set(lab[-1]) | set(lab[:, 0]) | set(lab[:, -1])
-    isbg = np.isin(lab, [x for x in edge_lbl if x])
+    isbg = (np.abs(g - bg).sum(2) < 45) & (gg - r > 5)
     blue = (b > r + 50) & (b > gg + 20)
     white = (np.min(g, 2) > 190) & ~isbg
     grey = (np.abs(r - gg) < 22) & (np.abs(gg - b) < 22) & (L > 110) & ~white & ~isbg
@@ -60,8 +57,20 @@ def analyze(pose):
     top = np.argmax(~isbg.all(1))
     neck = next(y for y in range(top + 8, H) if rows_blue[y] > W * 0.45)
     # cara: piel por encima del cuello
-    fy, fx = np.where(skin[:neck])
-    face = (fy.min(), fy.max(), fx.min(), fx.max()) if len(fy) else (0, 0, 0, 0)
+    # cara: el grupo de piel por encima del cuello más cercano al centro del casco (no el brazo levantado)
+    ty = top + 3
+    hx_ = np.where(~isbg[ty])[0]
+    hcx = (hx_.min() + hx_.max()) / 2 if len(hx_) else W / 2
+    sl, ns = ndimage.label(skin[:neck])
+    best = None
+    for i in range(1, ns + 1):
+        ys, xs = np.where(sl == i)
+        if len(ys) < 6:
+            continue
+        d = abs(xs.mean() - hcx)
+        if best is None or d < best[0]:
+            best = (d, ys, xs)
+    face = (best[1].min(), best[1].max(), best[2].min(), best[2].max()) if best else (0, 0, 0, 0)
     # cinturón: fila oscura ancha por debajo del pecho
     c0, c1 = W // 4, 3 * W // 4
     belt = next((y for y in range(neck + 6, H) if dark[y, c0:c1].sum() > (c1 - c0) * 0.5), H)
@@ -74,14 +83,14 @@ def analyze(pose):
             if ball[y, x]:
                 Z[y, x] = 'ball'
             elif y < neck:
-                if blue[y, x]:
-                    Z[y, x] = 'mask' if infc else 'stripe'
-                elif (white[y, x] or grey[y, x]) and not (infc and y > face[0] + 1):
-                    Z[y, x] = 'shell'
-                elif skin[y, x]:
-                    Z[y, x] = 'skin'
+                if infc and not blue[y, x]:
+                    Z[y, x] = 'skin' if skin[y, x] else 'keep'
+                elif blue[y, x]:
+                    Z[y, x] = 'mask' if (infc or (face[0] - 1 <= y and face[2] - 3 <= x <= face[3] + 3)) else 'stripe'
+                elif dark[y, x] or skin[y, x]:
+                    Z[y, x] = 'keep' if dark[y, x] else 'skin'
                 else:
-                    Z[y, x] = 'keep'
+                    Z[y, x] = 'shell'
             elif y >= belt:
                 Z[y, x] = 'pants' if blue[y, x] else 'keep'
             elif blue[y, x]:
@@ -99,6 +108,13 @@ def analyze(pose):
             Z[wl == i] = 'num'
             bx = (ys.min(), ys.max(), xs.min(), xs.max())
             numbox = bx if numbox is None else (min(numbox[0], bx[0]), max(numbox[1], bx[1]), min(numbox[2], bx[2]), max(numbox[3], bx[3]))
+    # brillos del jersey: manchas claras chicas que no tocan piel ni guantes (las que sí, son muñequeras)
+    hands = ndimage.binary_dilation(skin | dark & (np.arange(H)[:, None] > neck))
+    ll, n = ndimage.label((white | grey | (blue & (L > 150))) & (np.arange(H)[:, None] > neck) & (np.arange(H)[:, None] < belt) & (Z != 'num'))
+    for i in range(1, n + 1):
+        m = ll == i
+        if not (m & hands).any():
+            Z[m] = 'hl'
     if numbox:
         y0, y1, x0, x1 = numbox
         light = (L > 150) & ~isbg & ~skin & ~ball
@@ -142,6 +158,8 @@ def render(pose, u, num, skin='#E3B08A'):
                 out[y, x] = shade(hm, lum(c) / lum(bref))
             elif z in ('jersey', 'num'):
                 out[y, x] = shade(j if z == 'jersey' else j, min(1.2, lum(c) / lum(bref)) if z == 'jersey' else 1.0)
+            elif z == 'hl':
+                out[y, x] = shade(j, 1.25)
             elif z == 'pants':
                 out[y, x] = shade(p, min(1.05, lum(c) / lum(bref)))
             elif z == 'skin':
