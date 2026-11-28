@@ -3,7 +3,7 @@
 Busto de frente: casco con careta, cara genérica, hombreras y jersey con el número.
 svg(numero, uniforme, size, title, seed) -> <svg> en línea (no necesita archivos de imagen).
 """
-import zlib
+import os, zlib
 
 # Uniforme por equipo.
 #   h=casco, hd=detalle del casco (franja/cuerno), hm=careta, j=jersey, s=hombros/mangas, ss=franja de la manga,
@@ -80,7 +80,9 @@ def shade(c, f):
     return '#%02X%02X%02X' % (r, g, b)
 
 
-def svg(num, u, size=132, title='', seed='', pose=None, skin=None, build='mid'):
+def svg(num, u, size=132, title='', seed='', pose=None, skin=None, build='mid', pos=None):
+    if pos is not None:
+        return new_avatar(num, u, size, title, seed, pos, skin)
     G = [[None] * W for _ in range(H)]
 
     def px(x, y, c):
@@ -297,3 +299,18 @@ def svg(num, u, size=132, title='', seed='', pose=None, skin=None, build='mid'):
     t = f'<title>{title}</title>' if title else ''
     return (f'<svg class="pxp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{size}" height="{round(size * H / W)}" '
             f'shape-rendering="crispEdges" role="img" aria-label="{title}">{t}{"".join(rects)}</svg>')
+
+
+# ---------------------------------------------------------------- avatares nuevos (plantillas, nov 2026)
+def new_avatar(num, u, size, title, seed, pos, skin):
+    import hashlib, avatar2 as A2
+    hsh = zlib.crc32(seed.encode('utf-8'))
+    skin = skin or SKIN[hsh % len(SKIN)]
+    pose = A2.POSE_OF.get((pos or '').upper(), 'def')
+    key = hashlib.md5(repr((A2.VERSION, pose, sorted(u.items()), num, skin)).encode()).hexdigest()[:12]
+    rel = f'/img/av/{key}.png'
+    fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site', 'img', 'av', key + '.png')
+    if not os.path.exists(fp):
+        os.makedirs(os.path.dirname(fp), exist_ok=True)
+        A2.png(pose, u, num, skin).save(fp, optimize=True)
+    return f'<img class="pxp" src="{rel}" width="{size}" height="{size}" alt="{title}" loading="lazy" style="image-rendering:pixelated">'

@@ -213,7 +213,7 @@ def avatar(p, J, size=84):
     ops = POSES.get(p['pos'])
     pose = ops[zlib.crc32(p['name'].encode('utf-8')) % len(ops)] if ops else None
     return AV.svg(p['n'], AV.uniform(p['liga'], p['team']), size, seed=p['name'], pose=pose, build=build,
-                  skin=AV.SKIN_DARK if (p['team'], p['n']) in J.SKIN_FIX else None, title=f'Muñequito de {e(p["name"])}')
+                  skin=AV.SKIN_DARK if (p['team'], p['n']) in J.SKIN_FIX else None, title=f'Muñequito de {e(p["name"])}', pos=p['pos'] or '')
 
 
 def val(p, cat, col):
