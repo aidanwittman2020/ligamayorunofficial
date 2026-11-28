@@ -271,6 +271,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .wb.on{border-color:var(--bad)}
 .gmeta{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-top:4px}
 .qs{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+.hero-b .gst{table-layout:fixed}.hero-b .gst th,.hero-b .gst td{padding:7px 6px;font-size:13px;overflow:hidden;text-overflow:ellipsis}.hero-b .gst th.m{width:40%}
 .gst{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 4px}.gst th{padding:10px 12px;color:#fff;font-weight:700;font-size:14px}.gst th.a{text-align:right}.gst th.m{text-align:center;background:#6b6f72;width:36%}.gst th.h{text-align:left}.gst td{padding:9px 12px;border:0}.gst td.a{text-align:right;width:32%;font-variant-numeric:tabular-nums}.gst td.m{text-align:center}.gst td.h{text-align:left;width:32%;font-variant-numeric:tabular-nums}.gst tbody tr:nth-child(odd){background:var(--surface)}.gst tbody tr:nth-child(even){background:rgba(127,127,127,.12)}.gst td.w{font-weight:700}
 .qs th,.qs td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);font-size:14px}
 .qs th{font-family:var(--pixel);font-size:9px;text-transform:uppercase;color:var(--muted);font-weight:400}
@@ -659,7 +660,7 @@ function nacInicio(){
     const path=k=>GAMES.filter(x=>x!==g&&RN[x.r]&&gFin(x)&&(x.a===k||x.h===k)).map(x=>{const me=x.a===k?x.as:x.hs,op=x.a===k?x.hs:x.as,o=x.a===k?x.h:x.a;return`${RN[x.r]}: ${me>op?'G':'P'} ${me}-${op} a ${esc(tk(o).n)}`});
     h+=`<section class="hero"><div class="hero-h"><b>${RN[g.r]||'Semana '+g.r} · Conferencia Nacional 2026</b><span>${esc([g.d,g.t].filter(Boolean).join(' · '))}</span></div>
     <div class="hero-m">${side(A,false,false,fin&&!aw)}<div class="hero-c">${mid}<button class="h-tv" data-game="${gId(g)}" style="border:0;cursor:pointer">Ver el partido</button></div>${side(H,true,true,fin&&!hw)}</div>
-    <div class="hero-b"><section><h4>Camino ${g.r==='F'?'a la final':'hasta aquí'}</h4><p class="road"><b>${esc(A.n)}:</b> ${path(g.a).join(' · ')||'—'}</p><p class="road"><b>${esc(H.n)}:</b> ${path(g.h).join(' · ')||'—'}</p></section>
+    <div class="hero-b">${fin&&nStats(g)?`<section><h4>Estadísticas del partido</h4>${nStats(g).replace(/<h3>[^<]*<\/h3>/,'').replace(/<p class="sub"[^]*$/,'')}</section>`:''}<section><h4>Camino ${g.r==='F'?'a la final':'hasta aquí'}</h4><p class="road"><b>${esc(A.n)}:</b> ${path(g.a).join(' · ')||'—'}</p><p class="road"><b>${esc(H.n)}:</b> ${path(g.h).join(' · ')||'—'}</p></section>
     <section><h4>Temporada regular</h4><div class="cmp">${[['Récord',t=>t.w+'-'+t.l],['Pts a favor',t=>t.pf],['Pts en contra',t=>t.pa]].map(([l,f])=>`<div class="cmp-r"><b>${f(A)}</b><span>${l}</span><b>${f(H)}</b></div>`).join('')}</div></section>
     <section><h4>Más</h4><div class="mas" style="margin:0"><a href="#playoffs"><b>Llave de playoffs</b><span>Todos los resultados</span></a><a href="#tabla"><b>Tabla final</b><span>Grupos Centro, Bajío y Norte</span></a></div></section></div></section>`}
   const po=GAMES.filter(x=>RN[x.r]&&gFin(x)&&x!==g);const lr=['SF','CF'].find(r=>po.some(x=>x.r===r));
