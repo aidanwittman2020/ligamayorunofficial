@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-VERSION = 3
+VERSION = 4
 HERE = os.path.dirname(os.path.abspath(__file__))
 POSE_OF = {}
 for k in ('OL', 'DL', 'OT', 'OG', 'C', 'DT', 'DE', 'NT', 'G', 'T'): POSE_OF[k] = 'line'
@@ -131,12 +131,12 @@ def analyze(pose):
             inner = m & ~ndimage.binary_dilation(isbg)
             Z[inner] = 'glove'
     bref = np.median(g[(Z == 'jersey')], axis=0)
-    _CACHE[pose] = (g, Z, bref, numbox, neck)
+    _CACHE[pose] = (g, Z, bref, numbox, neck, face, dark)
     return _CACHE[pose]
 
 
 def render(pose, u, num, skin='#E3B08A'):
-    g, Z, bref, nb, neck = analyze(pose)
+    g, Z, bref, nb, neck, face, dark = analyze(pose)
     out = g.copy()
     a = np.where(Z == 'bg', 0, 255).astype(np.uint8)
     h, hd, hm, j, s, n = (hx(u[k]) for k in ('h', 'hd', 'hm', 'j', 's', 'n'))
@@ -168,6 +168,29 @@ def render(pose, u, num, skin='#E3B08A'):
                 out[y, x] = shade(arm, 1.0) if arm is not None else shade(sk, lum(c) / lum(skref))
             elif z == 'glove':
                 out[y, x] = gl if lum(gl) < 60 else shade(gl, lum(c) / 60 * 0.5 + 0.5)
+    # mangas (hombreras) y su franja: jersey fuera del torso, en las filas de los hombros
+    ss = hx(u.get('ss') or u['s'])
+    if nb:
+        tx0, tx1 = nb[2] - 3, nb[3] + 3
+        sl = np.zeros(Z.shape, bool)
+        for y in range(neck, min(H, neck + 12)):
+            for x in range(W):
+                if Z[y, x] in ('jersey', 'hl') and (x < tx0 or x > tx1):
+                    sl[y, x] = True
+                    out[y, x] = shade(s, lum(g[y, x]) / lum(bref)) if Z[y, x] == 'jersey' else shade(s, 1.25)
+        if lum(ss) != lum(s) or (ss != s).any():
+            for x in range(W):
+                ys = np.where(sl[:, x])[0]
+                if len(ys) >= 4:
+                    for yy in (ys.max() - 2, ys.max() - 1):
+                        if sl[yy, x]: out[yy, x] = ss
+    # visera polarizada
+    if u.get('visor'):
+        rows = [y for y in range(face[0], face[1] + 1) if dark[y, face[2]:face[3] + 1].any()][:3]
+        for y in rows:
+            for x in range(face[2], face[3] + 1):
+                if Z[y, x] in ('skin', 'keep'):
+                    out[y, x] = np.clip(out[y, x] * 0.25 + np.array([20, 22, 30]) * 0.75, 0, 255)
     # adornos del casco
     sy = np.where((Z == 'shell').any(1))[0]
     sx = np.where((Z == 'shell').any(0))[0]
