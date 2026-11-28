@@ -26,6 +26,7 @@ NFULL = {'PAC': 'Pumas Acatlán', 'PSA': 'Potros Salvajes UAEMéx', 'FRA': 'Frai
          'UIW': 'Cardinals UIW', 'ASU': 'Red Wolves ASU', 'UAT': 'Correcaminos UAT', 'UCH': 'Águilas UACH', 'ITS': 'Potros ITSON', 'UAC': 'Lobos UAdeC',
          'UCJ': 'Indios UACJ', 'UBC': 'Cimarrones UABC'}
 TEAMS = {k: {'n': n, 'f': f, 'g': g} for k, n, f, g in re.findall(r"(\w{3}):\{n:'([^']*)',f:'([^']*)',g:'([^']*)'\}", MAIN)}
+TCOL = json.loads(re.search(r'const TCOL=(\{.*?\});', MAIN).group(1))
 SHORT = dict(re.findall(r"(\w{3}):'([^']*)'", re.search(r'const SHORT=\{(.*?)\};', MAIN).group(1)))
 SLUG = json.loads(re.search(r'const SLUG=(\{.*?\});', MAIN).group(1))
 INFO = json.loads(re.search(r'const INFO=(\{.*?\});\n', MAIN, re.S).group(1))
@@ -537,10 +538,12 @@ def game_page(g, G, PL, S):
                  f' data-na="{e(A["n"])}" data-nh="{e(H["n"])}"></div></div>' + POLL_JS)
     gs = game_stats(g) if g['fin'] else []
     if gs:
-        body += ('<h2 style="font-size:26px;margin-top:22px">Estadísticas del partido</h2><div class="tbl-box"><table class="roster gstats"><thead><tr><th style="text-align:left">Estadística</th>'
-                 f'<th style="text-align:center;width:28%">{e(SHORT.get(g["a"], g["a"]))}</th><th style="text-align:center;width:28%">{e(SHORT.get(g["h"], g["h"]))}</th></tr></thead><tbody>'
-                 + ''.join(f'<tr><td style="text-align:left">{l}</td><td style="text-align:center;width:28%">{va:g}</td><td style="text-align:center;width:28%">{vh:g}</td></tr>' for l, va, vh in gs)
-                 + '</tbody></table></div><p class="note">Fuente: boletín de prensa ONEFA y FBA Stats.</p>')
+        nb = lambda l: 'astigo' not in l and 'perdidos' not in l
+        body += ('<h2 style="font-size:26px;margin-top:22px">Estadísticas del partido</h2><table class="gst"><thead><tr>'
+                 f'<th class="a" style="background:{TCOL.get(g["a"], "#333")}">{e(SHORT.get(g["a"], g["a"]))}</th><th class="m">Estadísticas</th>'
+                 f'<th class="h" style="background:{TCOL.get(g["h"], "#333")}">{e(SHORT.get(g["h"], g["h"]))}</th></tr></thead><tbody>'
+                 + ''.join(f'<tr><td class="a{" w" if nb(l) and va > vh else ""}">{va:g}</td><td class="m">{l}</td><td class="h{" w" if nb(l) and vh > va else ""}">{vh:g}</td></tr>' for l, va, vh in gs)
+                 + '</tbody></table><p class="note">Fuente: boletín de prensa ONEFA y FBA Stats.</p>')
     body += detail_html(g, PL.get((g['w'], g['a'], g['h']), []))
     if g['fin']:
         body += f'<p class="sub" style="margin-top:14px">{e(A["n"])} ({rec(g["a"])}) y {e(H["n"])} ({rec(g["h"])}) en la temporada {YEAR} de la Conferencia de los 14 Grandes. <a href="/#tabla">Ver la tabla de posiciones</a> y <a href="/#playoffs">la carrera por los playoffs</a>.</p>'

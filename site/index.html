@@ -292,6 +292,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .wb.on{border-color:var(--bad)}
 .gmeta{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-top:4px}
 .qs{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+.gst{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 4px}.gst th{padding:10px 12px;color:#fff;font-weight:700;font-size:14px}.gst th.a{text-align:right}.gst th.m{text-align:center;background:#6b6f72;width:36%}.gst th.h{text-align:left}.gst td{padding:9px 12px;border:0}.gst td.a{text-align:right;width:32%;font-variant-numeric:tabular-nums}.gst td.m{text-align:center}.gst td.h{text-align:left;width:32%;font-variant-numeric:tabular-nums}.gst tbody tr:nth-child(odd){background:var(--surface)}.gst tbody tr:nth-child(even){background:rgba(127,127,127,.12)}.gst td.w{font-weight:700}
+.hero-b .gst{table-layout:fixed}.hero-b .gst th,.hero-b .gst td{padding:7px 6px;font-size:13px;overflow:hidden;text-overflow:ellipsis}.hero-b .gst th.m{width:40%}
 .qs th,.qs td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);font-size:14px}
 .qs th{font-family:var(--pixel);font-size:9px;text-transform:uppercase;color:var(--muted);font-weight:400}
 .qs td:first-child,.qs th:first-child{text-align:left;padding-left:12px}
@@ -608,7 +610,7 @@ nav.tabs .in{grid-template-columns:repeat(6,1fr)}
   .ml-c{grid-template-columns:1fr}
   .home{padding-top:8px}
 }
-</style><link rel="stylesheet" href="/layout.css?v=11" id="lay"></head>
+</style><link rel="stylesheet" href="/layout.css?v=12" id="lay"></head>
 <body>
 
 <header class="top"><div class="in">
@@ -1075,7 +1077,8 @@ function gameDetail(g){
   return h+`</div>`;
 }
 function statsRows(g){const st=Object.assign({},g.st||{},{tot:[g.ya,g.yh]});return GSL.filter(([k])=>st[k]&&st[k][0]!=null&&st[k][1]!=null).map(([k,l])=>[l,st[k][0],st[k][1]])}
-function statsTable(g){const R=statsRows(g);if(!R.length)return'';return`<table class="qs"><thead><tr><th>Estadística</th><th>${SHORT[g.a]||g.a}</th><th>${SHORT[g.h]||g.h}</th></tr></thead><tbody>${R.map(([l,a,h])=>`<tr><td>${l}</td><td${a>h&&!/astigo|perdidos/i.test(l)?' class="tot"':''}>${a}</td><td${h>a&&!/astigo|perdidos/i.test(l)?' class="tot"':''}>${h}</td></tr>`).join('')}</tbody></table>`}
+function statsTable(g,ab){const R=statsRows(g);if(!R.length)return'';const nb=l=>!/astigo|perdidos/i.test(l);
+  return`<table class="gst"><thead><tr><th class="a" style="background:${TCOL[g.a]||'#333'}">${ab?g.a:SHORT[g.a]||g.a}</th><th class="m">${ab?'Stats':'Estadísticas'}</th><th class="h" style="background:${TCOL[g.h]||'#333'}">${ab?g.h:SHORT[g.h]||g.h}</th></tr></thead><tbody>${R.map(([l,a,h])=>`<tr><td class="a${nb(l)&&a>h?' w':''}">${a}</td><td class="m">${l}</td><td class="h${nb(l)&&h>a?' w':''}">${h}</td></tr>`).join('')}</tbody></table>`}
 function statsBlock(g){const t=isPlayed(g)?statsTable(g):'';return t?`<h3>Estadísticas del partido</h3>${t}`:''}
 function watchBlock(g){
   const W=watch(g),lv=!!g.live,fin=isPlayed(g);if(!W.tv)return'';
@@ -1361,7 +1364,7 @@ function heroHTML(g,rk,R){
   const id='G-'+g.w+'-'+g.a+'-'+g.h;
   return`<section class="hero" aria-label="Partido principal"><div class="hero-h"><b>${wkLong(g.w)} · Liga Mayor 2026</b><span>${meta}</span></div>
   <div class="hero-m" style="--ca:${TCOL[g.a]||'#333'};--ch:${TCOL[g.h]||'#333'}">${side(g.a,false,false)}<div class="hero-c">${fin&&g.w==='F'?`<div class="h-champ">${TEAMS[g.as>g.hs?g.a:g.h].n}<small>Campeón 2026</small></div>`:''}${cdHTML(g)}${btn}${cal}</div>${side(g.h,true,true)}</div>
-  <div class="hero-b">${fin&&statsTable(g)?`<section><h4>Estadísticas del partido</h4>${statsTable(g)}</section>`:`<section><h4>Cara a cara</h4><div class="cmp">${cmp}</div><p class="hnote">Temporada regular</p></section>`}
+  <div class="hero-b">${fin&&statsTable(g)?`<section><h4>Estadísticas del partido</h4>${statsTable(g,1)}</section>`:`<section><h4>Cara a cara</h4><div class="cmp">${cmp}</div><p class="hnote">Temporada regular</p></section>`}
   <section class="hk"><h4>Jugadores clave</h4><div class="kp">${kp}</div>${road}</section>
   <section><h4>¿Quién gana?</h4>${pollHTML(id,g.a,g.h,!fin)||''}<a class="hlink2" href="${gamePath(g)}">${fin?'Ver el partido completo':'Ver previa completa del partido'} →</a></section></div></section>`;
 }
