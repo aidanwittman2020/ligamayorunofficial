@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Instalar Pillow (imágenes para compartir)
-        run: pip install --quiet pillow
+        run: pip install --quiet pillow numpy scipy
       - name: Revisar la hoja (reporte, no detiene nada)
         run: python3 build/validar.py || true
       - name: Generar páginas de partidos
