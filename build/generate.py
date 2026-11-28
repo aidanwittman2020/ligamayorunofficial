@@ -537,9 +537,9 @@ def game_page(g, G, PL, S):
                  f' data-na="{e(A["n"])}" data-nh="{e(H["n"])}"></div></div>' + POLL_JS)
     gs = game_stats(g) if g['fin'] else []
     if gs:
-        body += ('<h2 style="font-size:26px;margin-top:22px">Estadísticas del partido</h2><div class="tbl-box"><table class="roster"><thead><tr><th>Estadística</th>'
-                 f'<th>{e(SHORT.get(g["a"], g["a"]))}</th><th>{e(SHORT.get(g["h"], g["h"]))}</th></tr></thead><tbody>'
-                 + ''.join(f'<tr><td>{l}</td><td class="num">{va:g}</td><td class="num">{vh:g}</td></tr>' for l, va, vh in gs)
+        body += ('<h2 style="font-size:26px;margin-top:22px">Estadísticas del partido</h2><div class="tbl-box"><table class="roster gstats"><thead><tr><th style="text-align:left">Estadística</th>'
+                 f'<th style="text-align:center;width:28%">{e(SHORT.get(g["a"], g["a"]))}</th><th style="text-align:center;width:28%">{e(SHORT.get(g["h"], g["h"]))}</th></tr></thead><tbody>'
+                 + ''.join(f'<tr><td style="text-align:left">{l}</td><td style="text-align:center;width:28%">{va:g}</td><td style="text-align:center;width:28%">{vh:g}</td></tr>' for l, va, vh in gs)
                  + '</tbody></table></div><p class="note">Fuente: boletín de prensa ONEFA y FBA Stats.</p>')
     body += detail_html(g, PL.get((g['w'], g['a'], g['h']), []))
     if g['fin']:
