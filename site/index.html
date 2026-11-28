@@ -1075,7 +1075,7 @@ function gameDetail(g){
   return h+`</div>`;
 }
 function statsRows(g){const st=Object.assign({},g.st||{},{tot:[g.ya,g.yh]});return GSL.filter(([k])=>st[k]&&st[k][0]!=null&&st[k][1]!=null).map(([k,l])=>[l,st[k][0],st[k][1]])}
-function statsTable(g){const R=statsRows(g);if(!R.length)return'';return`<table class="qs"><thead><tr><th>Estadística</th><th>${SHORT[g.a]||g.a}</th><th>${SHORT[g.h]||g.h}</th></tr></thead><tbody>${R.map(([l,a,h])=>`<tr><td>${l}</td><td${a>h&&!/Castigo|perdidos/.test(l)?' class="tot"':''}>${a}</td><td${h>a&&!/Castigo|perdidos/.test(l)?' class="tot"':''}>${h}</td></tr>`).join('')}</tbody></table>`}
+function statsTable(g){const R=statsRows(g);if(!R.length)return'';return`<table class="qs"><thead><tr><th>Estadística</th><th>${SHORT[g.a]||g.a}</th><th>${SHORT[g.h]||g.h}</th></tr></thead><tbody>${R.map(([l,a,h])=>`<tr><td>${l}</td><td${a>h&&!/astigo|perdidos/i.test(l)?' class="tot"':''}>${a}</td><td${h>a&&!/astigo|perdidos/i.test(l)?' class="tot"':''}>${h}</td></tr>`).join('')}</tbody></table>`}
 function statsBlock(g){const t=isPlayed(g)?statsTable(g):'';return t?`<h3>Estadísticas del partido</h3>${t}`:''}
 function watchBlock(g){
   const W=watch(g),lv=!!g.live,fin=isPlayed(g);if(!W.tv)return'';
