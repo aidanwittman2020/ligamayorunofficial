@@ -1093,6 +1093,7 @@ function gamePreview(g){
 const gamePath=g=>`/juegos/2026/${({P:'pendientes',CF:'cuartos-de-final',SF:'semifinales',F:'final'})[g.w]||'semana-'+g.w}/${SLUG[g.a]}-vs-${SLUG[g.h]}/`;
 function openGame(id,keep){
   const g=ALLG().find(x=>String(x.id)===String(id));if(!g)return;
+  if(!keep){location.href=gamePath(g);return}   // un solo formato: la página del partido
   currentGame=g.id;
   const lv=!!g.live,fin=isPlayed(g),played=fin||lv;
   const sa=fin?g.as:lv?g.las:null,shs=fin?g.hs:lv?g.lhs:null;
