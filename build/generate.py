@@ -223,7 +223,8 @@ def load(local):
         fin = st == 'final' and A is not None and H is not None
         G.append({'w': v(r, 'semana').upper(), 'd': v(r, 'fecha'), 't': v(r, 'hora')[:5], 'a': a, 'h': h,
                   'as': A if fin else None, 'hs': H if fin else None, 'fin': fin, 'live': st == 'en vivo',
-                  'det': v(r, 'detalle'), 'tv': v(r, 'transmision'), 'lk': v(r, 'link'), 'ya': num(v(r, 'yds visitante')), 'yh': num(v(r, 'yds local'))})
+                  'det': v(r, 'detalle'), 'tv': v(r, 'transmision'), 'lk': v(r, 'link'), 'ya': num(v(r, 'yds visitante')), 'yh': num(v(r, 'yds local')),
+                  'st': {k: (num(v(r, c + ' visitante')), num(v(r, c + ' local'))) for k, c in GSTAT_COLS}})
     try:
         cr, cc = rows_of(fetch('canales', local))
         for r in cr:
@@ -534,10 +535,13 @@ def game_page(g, G, PL, S):
         body += f'<!--KP:{g["a"]}:{g["h"]}--><!--/KP-->'
         body += (f'<h2 style="font-size:26px;margin-top:22px">¿Quién gana?</h2><div class="card"><div class="poll" data-poll="G-{g["w"]}-{g["a"]}-{g["h"]}" data-a="{g["a"]}" data-h="{g["h"]}" data-open="1"'
                  f' data-na="{e(A["n"])}" data-nh="{e(H["n"])}"></div></div>' + POLL_JS)
+    gs = game_stats(g) if g['fin'] else []
+    if gs:
+        body += ('<h2 style="font-size:26px;margin-top:22px">Estadísticas del partido</h2><div class="tbl-box"><table class="roster"><thead><tr><th>Estadística</th>'
+                 f'<th>{e(SHORT.get(g["a"], g["a"]))}</th><th>{e(SHORT.get(g["h"], g["h"]))}</th></tr></thead><tbody>'
+                 + ''.join(f'<tr><td>{l}</td><td class="num">{va:g}</td><td class="num">{vh:g}</td></tr>' for l, va, vh in gs)
+                 + '</tbody></table></div><p class="note">Fuente: boletín de prensa ONEFA y FBA Stats.</p>')
     body += detail_html(g, PL.get((g['w'], g['a'], g['h']), []))
-    if g['fin'] and g.get('ya') is not None and g.get('yh') is not None:
-        body += (f'<h2 style="font-size:26px;margin-top:22px">Yardas totales</h2><div class="card"><dl class="facts"><div><dt>{e(A["n"])}</dt><dd>{g["ya"]} yardas</dd></div>'
-                 f'<div><dt>{e(H["n"])}</dt><dd>{g["yh"]} yardas</dd></div></dl><p class="sub" style="margin:8px 0 0">Fuente: boletín de prensa ONEFA.</p></div>')
     if g['fin']:
         body += f'<p class="sub" style="margin-top:14px">{e(A["n"])} ({rec(g["a"])}) y {e(H["n"])} ({rec(g["h"])}) en la temporada {YEAR} de la Conferencia de los 14 Grandes. <a href="/#tabla">Ver la tabla de posiciones</a> y <a href="/#playoffs">la carrera por los playoffs</a>.</p>'
     body += f'<h2 style="font-size:26px;margin-top:22px">Más</h2><div class="more"><a href="/juegos/{YEAR}/{wk_slug(g["w"])}/">{e(more_wl(g['w']))} →</a><a href="/equipos/{SLUG[g["a"]]}/">Calendario de {e(A["n"])} →</a><a href="/equipos/{SLUG[g["h"]]}/">Calendario de {e(H["n"])} →</a><a href="/#tabla">Tabla de posiciones de la Liga Mayor {YEAR} →</a></div>'
@@ -718,12 +722,23 @@ def _fnum(x):
         return None
 
 
+GSTAT_COLS = [('tierra', 'tierra'), ('aire', 'aire'), ('cast', 'castigos'), ('ycast', 'yds castigo'), ('bp', 'perdidos')]
+GSTAT_ROWS = [('tierra', 'Yardas por tierra'), ('aire', 'Yardas por aire'), ('tot', 'Yardas totales'), ('cast', 'Castigos'), ('ycast', 'Yardas por castigo'), ('bp', 'Balones perdidos')]
+
+
+def game_stats(g):
+    st = dict(g.get('st') or {})
+    st['tot'] = (g.get('ya'), g.get('yh'))
+    return [(lbl, *st[k]) for k, lbl in GSTAT_ROWS if k in st and None not in st[k]]
+
+
 def refresh_raw(G):
     """Copia de los partidos (incluye playoffs) dentro de la portada, para dibujarla al instante sin esperar a la hoja."""
     fp = os.path.join(SITE, 'index.html')
     M = open(fp, encoding='utf-8').read()
     cl = lambda x: str(x if x is not None else '').replace("'", "").replace('|', ' ').replace('\\', '')
-    raw = ','.join("'" + '|'.join(cl(x) for x in (g['w'], g['d'], g['t'], g['a'], g['as'] if g['fin'] else '', g['hs'] if g['fin'] else '', g['h'])) + "'" for g in G)
+    raw = ','.join("'" + '|'.join(cl(x) for x in (g['w'], g['d'], g['t'], g['a'], g['as'] if g['fin'] else '', g['hs'] if g['fin'] else '', g['h'], g.get('ya'), g.get('yh'),
+        *[x for k, _ in GSTAT_COLS for x in (g.get('st') or {}).get(k, (None, None))])) + "'" for g in G)
     M2 = re.sub(r"const RAW=\[.*?\];", lambda _: f"const RAW=[\n{raw}];", M, count=1, flags=re.S)
     if M2 != M:
         open(fp, 'w', encoding='utf-8').write(M2)
