@@ -1,63 +1,793 @@
 {
  "_nota": "Head coaches de los 14 Grandes (temporada 2026). La bio sale de las fuentes listadas; los coordinadores salen del staff de cada equipo (INFO de la portada). La Conferencia Nacional usa el STAFF de /nacional/.",
- "AGU": {"nombre": "Raúl Mateos San Román", "corto": "Raúl Mateos", "desde": "diciembre de 2023",
-  "bio": ["Tomó las riendas de las Águilas Blancas del IPN en diciembre de 2023; el programa lleva más de tres décadas sin ser campeón de la Liga Mayor.",
-          "Basa su trabajo en tres pilares: mentalidad, trabajo en equipo y preparación física. Además de head coach, en 2026 fue coordinador defensivo del equipo."],
-  "src": [["La Prensa", "https://www.la-prensa.com.mx/deportes/aguilas-blancas-ya-tiene-head-coach-se-trata-de-raul-mateos-11089263.html"],
-          ["Infobae", "https://www.infobae.com/mexico/deportes/2025/02/02/la-formula-infalible-del-coach-de-las-aguilas-blancas-del-ipn-para-lograr-el-exito-de-su-equipo/"]]},
- "TIG": {"nombre": "Juan Antonio Zamora Montemayor", "corto": "Antonio Zamora", "desde": "2016", "nac": "14 de junio de 1982, Monterrey, N.L.",
-  "bio": ["Fue quarterback de los Auténticos Tigres de 2001 a 2005: Novato del Año de la ONEFA en 2001, tres finales nacionales y 64 pases de touchdown, cuarto lugar histórico de la liga al retirarse. Con la Selección Mexicana jugó la final del Mundial de 2003 ante Japón.",
-          "Como coach fue entrenador de quarterbacks de Tigres en 2007 y head coach de la categoría Intermedia de 2008 a 2015, con cuatro títulos (2011, 2013, 2014 y 2015).",
-          "Es head coach de la Liga Mayor desde 2016. Ganó el campeonato nacional en 2025 y en 2026 llegó a su quinta final seguida, que perdió 14-27 ante Borregos Monterrey."],
-  "src": [["Wikipedia", "https://en.wikipedia.org/wiki/Antonio_Zamora"], ["Mediotiempo", "https://www.mediotiempo.com/futbol-americano/ya-es-zamora-el-jefe-de-autenticos"]]},
- "UDL": {"nombre": "Luis Alberto Monroy Flores", "corto": "Luis Alberto Monroy", "desde": "octubre de 2026 (interino)",
-  "bio": ["Asumió como head coach interino de los Aztecas en octubre de 2026, tras la salida de Raúl Rivera.",
-          "Es egresado de la UDLAP (Administración de Hoteles y Restaurantes) y tiene una maestría en Psicología Organizacional. Antes era coordinador de reclutamiento del programa y coach de línea defensiva de la Liga Mayor."],
-  "src": [["Prensa Mercosur", "https://prensamercosur.org/2026/10/08/raul-rivera-queda-fuera-de-los-aztecas-de-la-udlap/"]]},
- "CCM": {"nombre": "Hugo Israel Lira Hernández", "corto": "Hugo Lira", "desde": "2022", "nac": "11 de enero de 1978, Querétaro, Qro.",
-  "bio": ["Jugó como corredor con los Aztecas UDLAP (1998–2002) y como receptor en la NFL Europa con Frankfurt Galaxy, con quien ganó el World Bowl XI en 2003, y con Berlin Thunder. En 2005 estuvo en el campamento de los Carolina Panthers.",
-          "Fue head coach de UVM Querétaro (2005–2006), coach de receptores de Borregos CEM (2007–2011) y head coach de Borregos Puebla (2012–2021). Dirige a Borregos CCM desde 2022.",
-          "Fue coach de receptores de la Selección Mexicana en los Mundiales Universitarios de 2014, 2016 y 2018; México ganó el oro en los tres."],
-  "src": [["Wikipedia", "https://en.wikipedia.org/wiki/Hugo_Lira"]]},
- "CEM": {"nombre": "Héctor Palacios", "corto": "Héctor Palacios", "desde": "marzo de 2026",
-  "bio": ["Fue presentado como head coach de Borregos CEM el 13 de marzo de 2026.",
-          "Llegó de Borregos CCM, donde era coordinador defensivo y ayudó a Hugo Lira a levantar un programa que en 2024 peleaba el descenso y en 2025 llegó a semifinales. En su primer año en Atizapán terminó 5-4 y llevó al equipo a cuartos de final."],
-  "src": [["Quadratín Edomex", "https://edomex.quadratin.com.mx/presentan-a-hector-palacios-como-head-coach-de-borregos-edomex/"]]},
- "GDL": {"nombre": "Ernesto Alfaro del Villar", "corto": "Ernesto Alfaro", "desde": "",
-  "bio": ["Llegó a Borregos Guadalajara con 28 años de experiencia como entrenador y un staff de 10 coaches; además de head coach es el coordinador ofensivo.",
-          "Antes dirigió a los Burros Blancos del IPN y fue el primer head coach de los Reyes de Jalisco de la LFA, en 2022."],
-  "src": [["Tec de Monterrey", "https://conectastg.tec.mx/es/pdf-generator/7386"], ["Wikipedia (Reyes de Jalisco 2022)", "https://en.wikipedia.org/wiki/2022_Reyes_de_Jalisco_season"]]},
- "MTY": {"nombre": "Carlos Altamirano Chávez", "corto": "Carlos Altamirano", "desde": "",
-  "bio": ["Jugó con los Borregos Salvajes Monterrey y hoy es su head coach y coordinador ofensivo.",
-          "Con él, Borregos ganó la Conferencia Premier de la CONADEIP en 2019 y los campeonatos de los 14 Grandes de 2022, 2023, 2024 y 2026.",
-          "También ha buscado talento mexicano para el Programa Internacional de la NFL."],
-  "src": [["Wikipedia", "https://en.wikipedia.org/wiki/Borregos_Salvajes_Monterrey"], ["ESPN", "https://espndeportes.espn.com/futbol-americano/nota/_/id/6898781/isaac-alarcon-como-llego-a-cowboys-nfl-carlos-altamirano-seleccion"]]},
- "PUE": {"nombre": "Eric Fisher", "corto": "Eric Fisher", "desde": "2022",
-  "bio": ["Fue head coach de los Aztecas UDLAP de 2009 a 2021 y los hizo campeones de la Conferencia Premier de la CONADEIP en 2010, 2013, 2014 y 2016.",
-          "Dirige a Borregos Puebla desde 2022. En 2026 los llevó a su tercera semifinal seguida."],
-  "src": [["Wikipedia (Aztecas UDLAP)", "https://en.wikipedia.org/wiki/Aztecas_UDLAP"], ["Claro Sports", "https://www.clarosports.com/futbol-americano/borregos-puebla-elimina-a-leones-anahuac-y-firma-su-tercera-semifinal-consecutiva/"]]},
- "BUR": {"nombre": "Fernando Rojas Sánchez", "corto": "Fernando Rojas", "desde": "2024",
-  "bio": ["Es head coach de los Burros Blancos del IPN desde 2024. Al tomar el cargo llevaba 22 años dentro del equipo politécnico.",
-          "Su idea de trabajo: «la repetición es la madre del aprendizaje»."],
-  "src": [["Gaceta Politécnica", "https://www.ipn.mx/gacetapolitecnica/ver-detalle.html?g=37"], ["ESTO", "https://esto.com.mx/842131-burros-blancos-del-ipn-presentan-roster-oficial-para-la-temporada-2024-de-la-onefa-cuando-debutan/"]]},
- "LAC": {"nombre": "Jorge Jiménez Aréchiga", "corto": "Jorge Aréchiga", "desde": "mayo de 2019",
-  "bio": ["Era coordinador ofensivo de los Leones Anáhuac Cancún y en mayo de 2019 fue ascendido a head coach en lugar de Marco Martos. En su primer año fueron campeones invictos de la Conferencia Nacional (10-0).",
-          "También es el coordinador ofensivo del equipo. En noviembre de 2026 fue anunciado como head coach de los Makos de Cancún, equipo de expansión de la LFA para 2027."],
-  "src": [["Wikipedia", "https://en.wikipedia.org/wiki/Leones_An%C3%A1huac_Canc%C3%BAn"], ["Por Esto", "https://www.poresto.com/deportes/2026/11/27/presentan-makos-cancun-nuevo-equipo-liga-futbol-americano-profesional-mexico.html"]]},
- "LAN": {"nombre": "Jair Berny Buendía", "corto": "Jair Berny", "desde": "",
-  "bio": ["Ha sido coach de flag y de equipados en todas las categorías: infantiles, juveniles, intermedia, Liga Mayor, máster, veteranos y profesional.",
-          "Como head coach de los Leones Anáhuac México llevó al equipo a los cuartos de final de 2026, donde cayeron 21-38 ante Borregos Puebla."],
-  "src": [["Universidad Anáhuac", "https://www.anahuac.mx/mexico/formacion-integral/deportes/campus-norte"], ["Quadratín Edomex", "https://edomex.quadratin.com.mx/elimina-borregos-puebla-a-leones-anahuac-en-cuartos-de-final-de-onefa/"]]},
- "UVM": {"nombre": "Rodrigo Pérez Ojeda", "corto": "Rodrigo Pérez", "desde": "",
-  "bio": ["Fue quarterback de los Aztecas UDLAP (2002–2006): dos veces Jugador Más Valioso de la ONEFA (2005 y 2006) y MVP del Aztec Bowl 2003. Después jugó con los Jets de Balbuena y con los Valencia Firebats de España.",
-          "Como coach fue entrenador de quarterbacks y coordinador ofensivo en la UDLAP y en Pumas CU, donde ganó los campeonatos de 2013 y 2014. Hoy es head coach de los Linces UVM."],
-  "src": [["Wikipedia", "https://en.wikipedia.org/wiki/Rodrigo_P%C3%A9rez_(American_football)"]]},
- "PUM": {"nombre": "César Belmonte Ríos", "corto": "César Belmonte", "desde": "diciembre de 2025",
-  "bio": ["Fue nombrado head coach de Pumas CU en diciembre de 2025, tras la salida de Julio Nava, para encabezar una reestructuración del programa.",
-          "En septiembre de 2026 ganó su primer Clásico Estudiantil ante Burros Blancos."],
-  "src": [["Claro Sports", "https://www.clarosports.com/futbol-americano/pumas-cu-anuncia-a-su-nuevo-entrenador-en-jefe/"], ["Récord", "https://www.record.com.mx/historia/cesar-belmonte-feliz-de-ganar-su-primer-clasico-al-frente-de-pumas-cu-2026091223004864490"]]},
- "CET": {"nombre": "Luis Cervantes", "corto": "Luis Cervantes", "desde": "2019",
-  "bio": ["Dirige a los Zorros CETYS desde 2019. En 2024 fueron campeones invictos de la Conferencia Nacional (10-0) y él recibió el Casco de Oro al Entrenador del Año de la ONEFA.",
-          "Con ese título los Zorros subieron a los 14 Grandes en 2025. Además de head coach es el coordinador defensivo."],
-  "src": [["Beyond Borders News", "https://beyondbordersnews.com/?p=28989"], ["La Voz de la Frontera", "https://oem.com.mx/lavozdelafrontera/deportes/cetys-se-prepara-para-su-incursion-a-los-14-grandes-22541313"]]}
+ "AGU": {
+  "nombre": "Raúl Mateos San Román",
+  "corto": "Raúl Mateos",
+  "desde": "diciembre de 2023",
+  "bio": [
+   "Uno de los jugadores más emblemáticos de las Águilas Blancas; fue nombrado head coach el 1 de diciembre de 2023, en lugar de Enrique Zárate."
+  ],
+  "src": [
+   [
+    "La Prensa",
+    "https://www.la-prensa.com.mx/deportes/aguilas-blancas-ya-tiene-head-coach-se-trata-de-raul-mateos-11089263.html"
+   ],
+   [
+    "Infobae",
+    "https://www.infobae.com/mexico/deportes/2025/02/02/la-formula-infalible-del-coach-de-las-aguilas-blancas-del-ipn-para-lograr-el-exito-de-su-equipo/"
+   ],
+   [
+    "Máximo Avance",
+    "https://www.maximoavance.com/2023/12/raul-mateos-10-cosas-sobresalientes-del-guerrero-del-emparrillado/"
+   ],
+   [
+    "Excélsior (2017)",
+    "https://www.excelsior.com.mx/adrenalina/2017/03/08/1150953"
+   ],
+   [
+    "La Jornada Morelos",
+    "https://www.lajornadamorelos.mx/opinion/raul-mateos-debuto-como-coach-de-aguilas-blancas-con-valioso-triunfo/"
+   ]
+  ],
+  "carrera": [
+   [
+    "c. 2018",
+    "Águilas Blancas IPN",
+    "Coach de quarterbacks (Intermedia y Liga Mayor)"
+   ],
+   [
+    "—",
+    "Búhos IPN",
+    "Head coach de Intermedia"
+   ],
+   [
+    "—",
+    "Borregos Santa Fe (flag femenil)",
+    "Head coach"
+   ],
+   [
+    "2023",
+    "Burros Blancos IPN",
+    "Coordinador ofensivo"
+   ],
+   [
+    "2024–hoy",
+    "Águilas Blancas IPN",
+    "Head coach (y coordinador defensivo)"
+   ]
+  ],
+  "palmares": [
+   "Debutó como head coach con triunfo 27-18 sobre Pumas Acatlán (2024)"
+  ],
+  "jugador": [
+   "Quarterback y jugador versátil de las Águilas Blancas: Novato del Año 2006 y finalista nacional ante Tigres en su último año",
+   "Selección Mexicana en el Mundial 2011 de Austria (cuarto lugar), jugando como back defensivo",
+   "Jugó en España con los Osos Rivas y fue capitán de la primera generación de Eagles en la LFA (hoy Mexicas)",
+   "Ingeniero aeronáutico del IPN"
+  ]
+ },
+ "TIG": {
+  "nombre": "Juan Antonio Zamora Montemayor",
+  "corto": "Antonio Zamora",
+  "desde": "2016",
+  "nac": "el 14 de junio de 1982 en Monterrey, N.L.",
+  "bio": [
+   "Exquarterback de Tigres que ha hecho toda su carrera de coach en la UANL."
+  ],
+  "src": [
+   [
+    "Wikipedia",
+    "https://en.wikipedia.org/wiki/Antonio_Zamora"
+   ],
+   [
+    "Mediotiempo",
+    "https://www.mediotiempo.com/futbol-americano/ya-es-zamora-el-jefe-de-autenticos"
+   ],
+   [
+    "Receptor (final 2018)",
+    "https://receptor.com.mx/2019/12/23/2019-el-regreso-del-ipn-a-lo-mas-alto-del-futbol-americano/"
+   ],
+   [
+    "Historia de la Liga Mayor (este sitio)",
+    "https://ligamayorunofficial.com/historia/"
+   ]
+  ],
+  "carrera": [
+   [
+    "2006–2015",
+    "Osos de FIME (liga interna UANL)",
+    "Head coach"
+   ],
+   [
+    "2007",
+    "Auténticos Tigres (Liga Mayor)",
+    "Coach de quarterbacks"
+   ],
+   [
+    "2008–2015",
+    "Tigres Intermedia (sub-20)",
+    "Head coach"
+   ],
+   [
+    "2016–hoy",
+    "Auténticos Tigres (Liga Mayor)",
+    "Head coach"
+   ]
+  ],
+  "palmares": [
+   "Campeón de la Liga Mayor con Auténticos Tigres: 2016, 2018 y 2025",
+   "Finalista con Tigres en 2022, 2023, 2024 y 2026",
+   "Campeón nacional de Intermedia con Tigres: 2011, 2013, 2014 y 2015",
+   "Campeón con Osos de FIME: 2007 y 2008"
+  ],
+  "jugador": [
+   "Quarterback de Auténticos Tigres (2001–2005): Novato del Año de la ONEFA 2001 y tres finales nacionales",
+   "64 pases de touchdown, cuarto lugar histórico de la ONEFA al retirarse",
+   "Selección Mexicana: subcampeón del Mundial IFAF 2003 en Alemania"
+  ]
+ },
+ "UDL": {
+  "nombre": "Luis Alberto Monroy Flores",
+  "corto": "Luis Alberto Monroy",
+  "desde": "octubre de 2026 (interino)",
+  "bio": [
+   "Asumió como head coach interino de los Aztecas en octubre de 2026, tras la salida de Raúl Rivera.",
+   "Es egresado de la UDLAP (Administración de Hoteles y Restaurantes) y tiene una maestría en Psicología Organizacional. Antes era coordinador de reclutamiento del programa y coach de línea defensiva de la Liga Mayor."
+  ],
+  "src": [
+   [
+    "Prensa Mercosur",
+    "https://prensamercosur.org/2026/10/08/raul-rivera-queda-fuera-de-los-aztecas-de-la-udlap/"
+   ]
+  ],
+  "carrera": [
+   [
+    "—",
+    "Aztecas UDLAP",
+    "Coordinador de reclutamiento y coach de línea defensiva (Liga Mayor)"
+   ],
+   [
+    "oct. 2026–hoy",
+    "Aztecas UDLAP",
+    "Head coach interino"
+   ]
+  ],
+  "palmares": [],
+  "jugador": []
+ },
+ "CCM": {
+  "nombre": "Hugo Israel Lira Hernández",
+  "corto": "Hugo Lira",
+  "desde": "2022",
+  "nac": "el 11 de enero de 1978 en Querétaro, Qro.",
+  "bio": [
+   "Exreceptor de la NFL Europa que lleva más de 20 años como coach en el sistema Tec."
+  ],
+  "src": [
+   [
+    "Wikipedia",
+    "https://en.wikipedia.org/wiki/Hugo_Lira"
+   ],
+   [
+    "Quadratín Edomex",
+    "https://edomex.quadratin.com.mx/presentan-a-hector-palacios-como-head-coach-de-borregos-edomex/"
+   ]
+  ],
+  "carrera": [
+   [
+    "1995",
+    "Zorros de Querétaro (infantiles)",
+    "Coach"
+   ],
+   [
+    "2005–2006",
+    "UVM Querétaro",
+    "Head coach"
+   ],
+   [
+    "2007–2011",
+    "Borregos CEM",
+    "Coach de receptores"
+   ],
+   [
+    "2012–2021",
+    "Borregos Puebla",
+    "Head coach"
+   ],
+   [
+    "2022–hoy",
+    "Borregos CCM",
+    "Head coach"
+   ],
+   [
+    "2014, 2016, 2018",
+    "Selección Mexicana (Mundial Universitario)",
+    "Coach de receptores"
+   ]
+  ],
+  "palmares": [
+   "Tres medallas de oro en el Mundial Universitario como coach de receptores de México (2014, 2016 y 2018)",
+   "Con Borregos Puebla: ascenso al Grupo Independencia de la CONADEIP y semifinal en 2015",
+   "Con Borregos CCM: semifinal de los 14 Grandes en 2025"
+  ],
+  "jugador": [
+   "Corredor de los Aztecas UDLAP (1998–2002), finalista de la ONEFA en 1998 y 1999",
+   "Receptor en la NFL Europa: campeón del World Bowl XI con Frankfurt Galaxy (2003) y Berlin Thunder (2005)",
+   "Campamento de los Carolina Panthers (2005)"
+  ]
+ },
+ "CEM": {
+  "nombre": "Héctor Palacios",
+  "corto": "Héctor Palacios",
+  "desde": "marzo de 2026",
+  "bio": [
+   "Lleva 16 años como coach; en 2026 tomó su primer puesto de head coach en Liga Mayor."
+  ],
+  "src": [
+   [
+    "Quadratín Edomex",
+    "https://edomex.quadratin.com.mx/presentan-a-hector-palacios-como-head-coach-de-borregos-edomex/"
+   ]
+  ],
+  "carrera": [
+   [
+    "—",
+    "Borregos Toluca",
+    "Coach de backs defensivos (su debut)"
+   ],
+   [
+    "hasta 2025",
+    "Borregos CCM",
+    "Coordinador defensivo"
+   ],
+   [
+    "2026–hoy",
+    "Borregos CEM",
+    "Head coach"
+   ]
+  ],
+  "palmares": [
+   "Coordinador defensivo de Borregos CCM, semifinalista de los 14 Grandes en 2025",
+   "Primer año con CEM: 5-4 y cuartos de final (2026)"
+  ],
+  "jugador": [
+   "Cowboys de Lomas Verdes; Bucaneros de Satélite (infantiles y juveniles); Redskins del Estado de México (intermedia)",
+   "Becado por Borregos Toluca, donde se graduó como psicólogo organizacional"
+  ]
+ },
+ "GDL": {
+  "nombre": "Ernesto Alfaro del Villar",
+  "corto": "Ernesto Alfaro",
+  "desde": "marzo de 2018",
+  "bio": [
+   "Coach del IPN de toda la vida, ganó los dos primeros Tazones México de la LFA y dirige a Borregos Guadalajara desde 2018. Es licenciado en Derecho y maestro en Educación."
+  ],
+  "src": [
+   [
+    "ONEFA",
+    "http://onefaoficial.org/noticia/62875328-4c00-4df2-862f-9f11be7547bc"
+   ],
+   [
+    "Tec de Monterrey",
+    "https://conecta.tec.mx/es/noticias/guadalajara/deportes/es-ernesto-alfaro-nuevo-coach-de-americano-para-borregos-guadalajara"
+   ],
+   [
+    "Wikipedia (Reyes de Jalisco)",
+    "https://en.wikipedia.org/wiki/Reyes_de_Jalisco"
+   ]
+  ],
+  "carrera": [
+   [
+    "1989–2001",
+    "Categorías infantiles y juveniles",
+    "Coach"
+   ],
+   [
+    "2002",
+    "Liga Mayor (por invitación de Marco Antonio Rueda)",
+    "Coach"
+   ],
+   [
+    "c. 2005–2013",
+    "Burros Blancos IPN",
+    "Head coach"
+   ],
+   [
+    "2013",
+    "American School Foundation (Fighting Bears)",
+    "Head coach"
+   ],
+   [
+    "2016–2017",
+    "Mayas (LFA)",
+    "Head coach"
+   ],
+   [
+    "2016–2017",
+    "Burros Blancos IPN",
+    "Head coach"
+   ],
+   [
+    "2018–hoy",
+    "Borregos Guadalajara",
+    "Head coach (y coordinador ofensivo)"
+   ],
+   [
+    "2022–2025",
+    "Reyes de Jalisco (LFA)",
+    "Head coach"
+   ],
+   [
+    "2014 y 2016",
+    "Selección Mexicana Sub-19 (Mundial IFAF)",
+    "Head coach"
+   ]
+  ],
+  "palmares": [
+   "Bicampeón de la LFA con Mayas: Tazón México I (2016) y II (2017)",
+   "Campeón de la Conferencia Nacional con Burros Blancos (2007, 34-19 a Pumas Acatlán) y ascenso a los 12 Grandes",
+   "Medalla de bronce en los Mundiales Sub-19 de la IFAF 2014 y 2016 con México",
+   "Con Reyes de Jalisco: 7-3 y playoffs en 2023"
+  ],
+  "jugador": [
+   "Guardia ofensivo de los Pieles Rojas del IPN desde 1991; campeón de la Conferencia Nacional en 1993"
+  ]
+ },
+ "MTY": {
+  "nombre": "Carlos Altamirano Chávez",
+  "corto": "Carlos Altamirano",
+  "desde": "2016",
+  "bio": [
+   "Chihuahuense, exquarterback de Borregos. Dirigió diez años a las Águilas de la UACH antes de volver a su casa en 2016, a mitad de temporada."
+  ],
+  "src": [
+   [
+    "ABC Noticias (2016)",
+    "https://abcnoticias.mx/deportes/2016/9/27/borregos-presenta-nuevo-coach-52340.html"
+   ],
+   [
+    "CONADEIP (Águilas UACH)",
+    "https://www.conadeipfba.org.mx/equipos/aguilas-uach-0"
+   ],
+   [
+    "CONADEIP (Borregos)",
+    "https://conadeipfba.org.mx/equipos/borregos-prepatec-0"
+   ],
+   [
+    "El Heraldo de Chihuahua",
+    "https://www.elheraldodechihuahua.com.mx/deportes/trabajo-en-equipo-y-formacion-integral-en-borregos-monterrey-la-formula-de-carlos-altamirano-12950973.html"
+   ],
+   [
+    "Wikipedia (2023)",
+    "https://en.wikipedia.org/wiki/2023_Borregos_Salvajes_Monterrey_football_team"
+   ],
+   [
+    "Borregos Monterrey en X",
+    "https://x.com/BorregosMty/status/1961883304631865352"
+   ]
+  ],
+  "carrera": [
+   [
+    "2000–2001",
+    "Prepa Tec (ITESM Monterrey)",
+    "Coach"
+   ],
+   [
+    "2002–2003",
+    "Borregos Chihuahua (ITESM)",
+    "Coordinador ofensivo, Liga Mayor"
+   ],
+   [
+    "2006",
+    "Borregos CCM",
+    "Coordinador ofensivo"
+   ],
+   [
+    "2006–2016",
+    "Águilas UACH",
+    "Head coach"
+   ],
+   [
+    "2016–hoy",
+    "Borregos Salvajes Monterrey",
+    "Head coach (y coordinador ofensivo)"
+   ],
+   [
+    "2014, 2016, 2018",
+    "Selección Mexicana (Mundial Universitario)",
+    "Coordinador ofensivo"
+   ]
+  ],
+  "palmares": [
+   "Campeón de la Liga Mayor con Borregos Monterrey: 2022, 2023, 2024 y 2026",
+   "Campeón de la Conferencia Premier de la CONADEIP con Borregos Monterrey: 2019",
+   "Campeón con Águilas UACH: 2008 (Liga Nacional) y 2010 (Conferencia Norte)",
+   "Tres veces campeón mundial universitario como coordinador ofensivo de México (el tercero en Harbin, China, 2018)",
+   "Head Coach del Año de los 14 Grandes (más de una vez, según Borregos Monterrey)",
+   "Salón de la Fama del Tec de Monterrey y Salón de la Fama Nacional (2015)"
+  ],
+  "jugador": [
+   "Quarterback titular de Borregos Monterrey (1996–2000); Novato del Año 1996 y seleccionado nacional",
+   "Con 84 pases de touchdown, el líder histórico de la ONEFA cuando se retiró"
+  ],
+  "origen": "Chihuahua"
+ },
+ "PUE": {
+  "nombre": "Eric Fisher",
+  "corto": "Eric Fisher",
+  "desde": "2022",
+  "bio": [
+   "Estadounidense que llegó a México en 2009 para dirigir a los Aztecas; con él ganaron cuatro títulos de la CONADEIP."
+  ],
+  "src": [
+   [
+    "Wikipedia (Aztecas UDLAP)",
+    "https://en.wikipedia.org/wiki/Aztecas_UDLAP"
+   ],
+   [
+    "Claro Sports",
+    "https://www.clarosports.com/futbol-americano/borregos-puebla-elimina-a-leones-anahuac-y-firma-su-tercera-semifinal-consecutiva/"
+   ],
+   [
+    "Mediotiempo (2009)",
+    "https://www.mediotiempo.com/futbol-americano/presentan-eric-fisher-head-coach-aztecas-udla"
+   ],
+   [
+    "CONADEIP (Aztecas)",
+    "https://conadeipfba.org.mx/equipos/aztecas-udlap-6"
+   ],
+   [
+    "Receptor",
+    "https://receptor.com.mx/2022/02/17/sale-fisher-de-udlap-no-habra-aztecas-en-2022/"
+   ]
+  ],
+  "nac": "en 1970 en Kansas, Estados Unidos",
+  "carrera": [
+   [
+    "antes de 2009",
+    "NFL Europa",
+    "Staff"
+   ],
+   [
+    "antes de 2009",
+    "Sunnyslope High School (Phoenix, Arizona)",
+    "Coordinador defensivo (31-7 en tres años)"
+   ],
+   [
+    "2009–2021",
+    "Aztecas UDLAP",
+    "Head coach (y director de deportes en 2009)"
+   ],
+   [
+    "2022–hoy",
+    "Borregos Puebla",
+    "Head coach"
+   ]
+  ],
+  "palmares": [
+   "Campeón de la Conferencia Premier de la CONADEIP con Aztecas UDLAP: 2010, 2013, 2014 y 2016",
+   "Entrenador del Año de la Conferencia Premier (2014) y de los Premios Touchdown (2015)",
+   "Con su staff de Aztecas dirigió a la selección mexicana que venció 31-17 a Estados Unidos",
+   "Con Borregos Puebla: tres semifinales seguidas de los 14 Grandes (2024, 2025 y 2026)"
+  ],
+  "jugador": []
+ },
+ "BUR": {
+  "nombre": "Fernando Rojas Sánchez",
+  "corto": "Fernando Rojas",
+  "desde": "2024",
+  "bio": [
+   "Hizo toda su carrera en el staff de los Burros Blancos antes de ser nombrado head coach en 2024."
+  ],
+  "src": [
+   [
+    "Gaceta Politécnica",
+    "https://www.ipn.mx/gacetapolitecnica/ver-detalle.html?g=37"
+   ],
+   [
+    "ESTO",
+    "https://esto.com.mx/842131-burros-blancos-del-ipn-presentan-roster-oficial-para-la-temporada-2024-de-la-onefa-cuando-debutan/"
+   ]
+  ],
+  "carrera": [
+   [
+    "c. 2002–2023",
+    "Burros Blancos IPN",
+    "Staff de coaches (22 años)"
+   ],
+   [
+    "2024–hoy",
+    "Burros Blancos IPN",
+    "Head coach"
+   ]
+  ],
+  "palmares": [
+   "Formó parte del staff en los dos títulos del programa",
+   "Como head coach: playoffs en 2026 (5-4, cuartos de final)"
+  ],
+  "jugador": []
+ },
+ "LAC": {
+  "nombre": "Jorge Jiménez Aréchiga",
+  "corto": "Jorge Aréchiga",
+  "desde": "mayo de 2019",
+  "bio": [
+   "Ha estado en el staff de Leones Anáhuac Cancún desde 2006 y es head coach desde 2019; en 2027 dirigirá también a los Makos de la LFA."
+  ],
+  "src": [
+   [
+    "Wikipedia",
+    "https://en.wikipedia.org/wiki/Leones_An%C3%A1huac_Canc%C3%BAn"
+   ],
+   [
+    "Por Esto",
+    "https://www.poresto.com/deportes/2026/11/27/presentan-makos-cancun-nuevo-equipo-liga-futbol-americano-profesional-mexico.html"
+   ],
+   [
+    "Anáhuac Cancún",
+    "https://cancun.anahuac.mx/blog/leones-an%C3%A1huac-canc%C3%BAn-recibe-nuevo-head-coach-del-equipo-de-f%C3%BAtbol-americano"
+   ],
+   [
+    "Programas (este sitio)",
+    "https://ligamayorunofficial.com/equipos/leones-anahuac-cancun/"
+   ]
+  ],
+  "carrera": [
+   [
+    "—",
+    "Pumas UNAM",
+    "Coach asistente de corredores"
+   ],
+   [
+    "2006–2019",
+    "Leones Anáhuac Cancún",
+    "Coordinador ofensivo"
+   ],
+   [
+    "2019–hoy",
+    "Leones Anáhuac Cancún",
+    "Head coach (y coordinador ofensivo)"
+   ],
+   [
+    "2027",
+    "Makos de Cancún (LFA)",
+    "Head coach"
+   ]
+  ],
+  "palmares": [
+   "Campeón invicto de la Conferencia Nacional (2019, 10-0)",
+   "Subcampeón de la Nacional (2024) y campeón en 2025, con ascenso a los 14 Grandes"
+  ],
+  "jugador": [
+   "Club Gamos (infancia y adolescencia) y quarterback de Pumas UNAM en Liga Mayor",
+   "Arquitecto egresado de la UNAM"
+  ]
+ },
+ "LAN": {
+  "nombre": "Jair Berny Buendía",
+  "corto": "Jair Berny",
+  "desde": "",
+  "bio": [
+   "Coach con experiencia en todas las categorías del americano y del flag."
+  ],
+  "src": [
+   [
+    "Universidad Anáhuac",
+    "https://www.anahuac.mx/mexico/formacion-integral/deportes/campus-norte"
+   ],
+   [
+    "Quadratín Edomex",
+    "https://edomex.quadratin.com.mx/elimina-borregos-puebla-a-leones-anahuac-en-cuartos-de-final-de-onefa/"
+   ]
+  ],
+  "carrera": [
+   [
+    "—",
+    "Flag y equipados: infantiles, juveniles, intermedia, máster, veteranos y profesional",
+    "Coach"
+   ],
+   [
+    "—",
+    "Leones Anáhuac México",
+    "Head coach"
+   ]
+  ],
+  "palmares": [
+   "Con Leones Anáhuac México: 6-3, quinto lugar y cuartos de final (2026)"
+  ],
+  "jugador": []
+ },
+ "UVM": {
+  "nombre": "Rodrigo Pérez Ojeda",
+  "corto": "Rodrigo Pérez",
+  "desde": "marzo de 2018",
+  "bio": [
+   "Uno de los mejores quarterbacks en la historia de la ONEFA; su primer puesto de head coach en México es Linces UVM, desde 2018."
+  ],
+  "src": [
+   [
+    "Wikipedia",
+    "https://en.wikipedia.org/wiki/Rodrigo_P%C3%A9rez_(American_football)"
+   ]
+  ],
+  "carrera": [
+   [
+    "2007",
+    "Aztecas UDLAP",
+    "Coach de quarterbacks"
+   ],
+   [
+    "2008",
+    "Aztecas UDLAP",
+    "Co-coordinador ofensivo y quarterbacks"
+   ],
+   [
+    "2009",
+    "Aztecas UDLAP",
+    "Coach de backs defensivos"
+   ],
+   [
+    "2010",
+    "Aztecas UDLAP",
+    "Coach de quarterbacks"
+   ],
+   [
+    "2011",
+    "Valencia Firebats (España)",
+    "Head coach y quarterback titular"
+   ],
+   [
+    "2012",
+    "Pumas CU",
+    "Coach de quarterbacks"
+   ],
+   [
+    "2013–2015",
+    "Pumas CU",
+    "Coordinador ofensivo"
+   ],
+   [
+    "2016",
+    "Condors (LFA) / Águilas Blancas",
+    "Coordinador ofensivo / coach de quarterbacks"
+   ],
+   [
+    "2017",
+    "Borregos México",
+    "Coordinador ofensivo"
+   ],
+   [
+    "2018–hoy",
+    "Linces UVM",
+    "Head coach"
+   ]
+  ],
+  "palmares": [
+   "Bicampeón de la Liga Mayor como coordinador ofensivo de Pumas CU (2013 y 2014)",
+   "Semifinal de la liga española con Valencia Firebats (2011)"
+  ],
+  "jugador": [
+   "Quarterback de los Aztecas UDLAP (2002–2006): dos veces MVP de la ONEFA (2005 y 2006) y MVP del Tazón Azteca 2003",
+   "Al retirarse era el líder histórico de la ONEFA en intentos, pases completos, yardas y touchdowns por pase",
+   "Selección Mexicana en el Mundial IFAF 2011 (cuarto lugar)"
+  ]
+ },
+ "PUM": {
+  "nombre": "César Belmonte Ríos",
+  "corto": "César Belmonte",
+  "desde": "diciembre de 2025",
+  "bio": [
+   "Exlinebacker de la UNAM, psicólogo del deporte y académico de la universidad; fue nombrado head coach de Pumas CU el 11 de diciembre de 2025."
+  ],
+  "src": [
+   [
+    "Claro Sports",
+    "https://www.clarosports.com/futbol-americano/pumas-cu-anuncia-a-su-nuevo-entrenador-en-jefe/"
+   ],
+   [
+    "Récord",
+    "https://www.record.com.mx/historia/cesar-belmonte-feliz-de-ganar-su-primer-clasico-al-frente-de-pumas-cu-2026091223004864490"
+   ],
+   [
+    "Quadratín Edomex",
+    "https://edomex.quadratin.com.mx/es-exjugador-de-osos-acatlan-cesar-belmonte-head-coach-de-pumas-cu/"
+   ]
+  ],
+  "carrera": [
+   [
+    "—",
+    "Pumas CU",
+    "Coach de linebackers"
+   ],
+   [
+    "—",
+    "Borregos CCM",
+    "Coach"
+   ],
+   [
+    "—",
+    "Condors (LFA)",
+    "Coordinador defensivo"
+   ],
+   [
+    "hasta 2025",
+    "Pumas CU",
+    "Psicólogo del equipo"
+   ],
+   [
+    "2026–hoy",
+    "Pumas CU",
+    "Head coach"
+   ]
+  ],
+  "palmares": [
+   "Primer año como head coach: 8-1, tercer lugar y semifinal de los 14 Grandes (2026)",
+   "Ganó su primer Clásico Estudiantil ante Burros Blancos (2026)"
+  ],
+  "jugador": [
+   "Linebacker en la ONEFA (1995–1999) con Pumas Acatlán y Pumas CU; Novato del Año y MVP de la liga, apodado «Mudo»"
+  ]
+ },
+ "CET": {
+  "nombre": "Luis Cervantes",
+  "corto": "Luis Cervantes",
+  "desde": "febrero de 2019",
+  "bio": [
+   "Coach chihuahuense con más de 30 años de experiencia; llevó a CETYS por primera vez a los 14 Grandes."
+  ],
+  "src": [
+   [
+    "CETYS (2019)",
+    "https://www.cetys.mx/noticias/cetys-elige-a-luis-cervantes-como-nuevo-entrenador-de-futbol-americano-colegial/"
+   ],
+   [
+    "CETYS Deportes",
+    "https://www.cetys.mx/gozorros/staff/luis-antonio-cervantes-ramirez-2/"
+   ],
+   [
+    "Beyond Borders News",
+    "https://beyondbordersnews.com/?p=28989"
+   ],
+   [
+    "La Voz de la Frontera",
+    "https://oem.com.mx/lavozdelafrontera/deportes/cetys-se-prepara-para-su-incursion-a-los-14-grandes-22541313"
+   ]
+  ],
+  "carrera": [
+   [
+    "c. 1989–1990",
+    "Borregos Chihuahua (ITESM)",
+    "Coordinador defensivo"
+   ],
+   [
+    "1991–2006",
+    "Borregos Chihuahua (ITESM)",
+    "Head coach"
+   ],
+   [
+    "2006–2018",
+    "ITESM Campus Chihuahua",
+    "Director atlético"
+   ],
+   [
+    "—",
+    "Águilas UACH y Linces FCA (UACH)",
+    "Coordinador defensivo"
+   ],
+   [
+    "2019–hoy",
+    "Zorros CETYS",
+    "Head coach (y coordinador defensivo)"
+   ]
+  ],
+  "palmares": [
+   "Subcampeón nacional de la Liga Mayor con Borregos Chihuahua (2000) y semifinales de 2001 a 2003",
+   "Campeón invicto de la Conferencia Nacional con CETYS (2024, 10-0) y ascenso a los 14 Grandes",
+   "Casco de Oro al Entrenador del Año de la ONEFA (2024)"
+  ],
+  "jugador": [
+   "Campeón como jugador con la UACH (1991–1992)"
+  ],
+  "origen": "Chihuahua"
+ }
 }

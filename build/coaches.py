@@ -30,6 +30,10 @@ CSS = '''<style>
 .bio p{margin:0 0 10px;line-height:1.55}
 .src{font-size:12px;color:var(--muted)}
 .cnote{font-size:12px;color:var(--muted);margin-top:10px}
+.ct{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);font-size:14px}
+.ct th,.ct td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ct th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.ct td{white-space:normal!important}.ct .cr{display:block;color:var(--muted);font-size:13px;margin-top:2px}.ct td:first-child{width:1%}
+.pal{margin:6px 0 0;padding-left:20px;line-height:1.55}.pal li{margin:3px 0}
 </style>'''
 
 
@@ -88,11 +92,22 @@ def coach_page(c, C):
             f'<span>{e(c["role"])} · {T["conf"]}</span></div></div></div>')
     tiles = [(e(role_short(c['role'])), 'Cargo 2026')] + ([(e(B['desde']), 'En el puesto desde')] if B.get('desde') else []) + [(e(T['conf']), 'Conferencia')]
     body = nav + head + '<div class="pf">' + ''.join(f'<div><b style="font-size:17px">{v}</b><span>{l}</span></div>' for v, l in tiles) + '</div>'
-    if B.get('nac'):
-        body += f'<p class="gm-meta" style="margin-top:10px">Nació el {e(B["nac"])}.</p>'
+    if B.get('nac') or B.get('origen'):
+        body += f'<p class="gm-meta" style="margin-top:10px">{"Nació " + e(B["nac"]) if B.get("nac") else "Originario de " + e(B["origen"])}.</p>'
     if B.get('bio'):
-        body += '<h2 style="font-size:26px;margin-top:20px">Trayectoria</h2><div class="bio">' + ''.join(f'<p>{e(x)}</p>' for x in B['bio']) + '</div>'
+        body += '<div class="bio" style="margin-top:14px">' + ''.join(f'<p>{e(x)}</p>' for x in B['bio']) + '</div>'
+    if B.get('carrera'):
+        rows = ''.join(f'<tr><td style="white-space:nowrap">{e(a)}</td><td class="tm"><b>{e(t)}</b><span class="cr">{e(r)}</span></td></tr>' for a, t, r in B['carrera'])
+        body += ('<h2 style="font-size:26px;margin-top:20px">Como coach</h2><div class="tbl-box"><table class="ct"><thead><tr><th>Años</th><th class="tm">Equipo y cargo</th></tr></thead>'
+                 f'<tbody>{rows}</tbody></table></div><p class="src">«—» = año sin confirmar en las fuentes.</p>')
+    if B.get('palmares'):
+        body += '<h2 style="font-size:26px;margin-top:20px">Palmarés</h2><ul class="pal">' + ''.join(f'<li>{e(x)}</li>' for x in B['palmares']) + '</ul>'
+    if B.get('jugador'):
+        body += '<h2 style="font-size:22px;margin-top:20px">Como jugador</h2><ul class="pal">' + ''.join(f'<li>{e(x)}</li>' for x in B['jugador']) + '</ul>'
+    if B.get('src'):
         body += '<p class="src">Fuentes: ' + ', '.join(f'<a href="{e(u)}" rel="noopener">{e(t)}</a>' for t, u in B.get('src', [])) + '.</p>'
+    if B.get('bio'):
+        pass
     elif c['hc'] and c['liga'] == 'NAC':
         body += f'<p class="gm-meta" style="margin-top:14px">Head coach de {e(T["n"])} en la Conferencia Nacional {G.YEAR}. Su trayectoria se agrega aquí en cuanto la tengamos.</p>'
     else:
