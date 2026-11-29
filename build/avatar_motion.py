@@ -9,7 +9,9 @@ from avatar2 import hx, lum
 HERE = os.path.dirname(os.path.abspath(__file__))
 # helmet: (y0, y1, x0, x1); face: caja de la cara; num: caja del número; belt: primera fila del pantalón
 CFG = {
-    'qb': dict(helmet=(1, 13, 12, 28), face=(9, 13, 15, 25), num=(19, 24, 15, 23), belt=25, hands=[(19, 24, 22, 32), (12, 16, 3, 10)]),
+    'qb': dict(helmet=(1, 13, 12, 28), face=(9, 13, 15, 25), num=(19, 24, 15, 23), belt=25, hands=[(19, 24, 22, 32), (10, 16, 3, 10)],
+               paint=[(10, 7, 'a'), (10, 8, 'a'), (11, 6, 'a'), (11, 7, 'a'), (11, 8, 'a'), (12, 4, 'a'), (12, 5, 'a'), (12, 6, 'a'), (12, 7, 'a'), (13, 5, 'a'), (13, 6, 'a'), (13, 7, 'a'),
+                     (14, 4, 'K'), (14, 5, 'x'), (14, 6, 'x'), (14, 7, 'x'), (14, 8, 'K')]),
     'rb': dict(helmet=(1, 13, 6, 22), face=(10, 17, 9, 19), num=(20, 24, 11, 19), belt=25, hands=[(18, 25, 0, 10)]),
     'line': dict(helmet=(1, 14, 10, 25), face=(9, 15, 14, 22), num=(18, 23, 13, 22), belt=24),
     'def': dict(helmet=(1, 14, 10, 25), face=(9, 15, 13, 23), num=(20, 24, 13, 23), belt=25, mirror=(1, 13, 35)),
@@ -101,6 +103,9 @@ def classify(pose):
         big = max(range(1, n + 1), key=lambda i: (lab == i).sum())
         for y, x in zip(*np.where((lab > 0) & (lab != big))):
             Z[y, x] = 'a' if L[y, x] > 70 else 'K'
+    for y, x, z in c.get('paint', []):                  # retoques a mano (p. ej. la mano del QB que agarra el balón)
+        Z[y, x] = z
+        if z == 'a': L[y, x] = np.median(L[Z == 'a']) if (Z == 'a').any() else 160
     # barra de la careta sobre la frente (no es adorno del casco)
     for y in range(fy0 - 1, fy0 + 1):
         for x in range(fx0 - 1, fx1 + 2):
@@ -150,7 +155,7 @@ def render(pose, u, num, skin='#E3B08A'):
             z = Z[y, x]
             if z == '.': continue
             k = L[y, x] / ref[z] if ref.get(z) else 1.0
-            if z == 'K': c = g[y, x] if L[y, x] < 70 else np.array([28, 28, 32])
+            if z == 'K': c = g[y, x] if L[y, x] < 70 and g[y, x][1] <= g[y, x][0] + 8 else np.array([28, 28, 32])
             elif z in ('S', 'H'):
                 isd = (z == 'H' and deco in ('horn', 'horn_only')) or (deco == 'logo' and logo[y, x]) or \
                       (deco in ('stripe', 'horn') and x in scol and y < fy0 and z in ('S', 'H'))
@@ -264,7 +269,7 @@ def scene(pa, pb, scale=4):
     return img.resize((w * scale, h * scale), Image.NEAREST)
 
 
-MV_VERSION = 2
+MV_VERSION = 3
 POSE_MV = {}
 for k in ('OL', 'OT', 'OG', 'C', 'G', 'T'): POSE_MV[k] = 'line'
 for k in ('RB', 'FB', 'HB', 'PB', 'WR', 'TE', 'K', 'P', 'LS', 'KR'): POSE_MV[k] = 'rb'
