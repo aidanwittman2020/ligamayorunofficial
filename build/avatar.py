@@ -307,6 +307,8 @@ def new_avatar(num, u, size, title, seed, pos, skin):
     hsh = zlib.crc32(seed.encode('utf-8'))
     skin = skin or SKIN[hsh % len(SKIN)]
     pose = A2.POSE_OF.get((pos or '').upper(), 'def')
+    if u.get('visor'):                          # visera sólo en algunos jugadores (1 de cada 3, fijo por jugador)
+        u = dict(u, visor=(hsh // 7) % 3 == 0)
     key = hashlib.md5(repr((A2.VERSION, pose, sorted(u.items()), num, skin)).encode()).hexdigest()[:12]
     rel = f'/img/av/{key}.png'
     fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site', 'img', 'av', key + '.png')
