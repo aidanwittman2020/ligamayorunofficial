@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-VERSION = 13
+VERSION = 14
 HERE = os.path.dirname(os.path.abspath(__file__))
 POSE_OF = {}
 for k in ('OL', 'DL', 'OT', 'OG', 'C', 'DT', 'DE', 'NT', 'G', 'T'): POSE_OF[k] = 'line'
@@ -165,7 +165,7 @@ def render(pose, u, num, skin='#E3B08A'):
     if deco == 'logo':
         pts |= deco_px(meta, OLD_LOGO, Z)
     c2 = meta['c2']
-    scols = (c2 // 2 - 1, c2 // 2, c2 // 2 + 1) if c2 % 2 == 0 else (c2 // 2, c2 // 2 + 1)
+    scols = (c2 // 2,) if c2 % 2 == 0 else (c2 // 2, c2 // 2 + 1)
     if deco in ('stripe', 'horn'):
         for y in range(meta['top'] + 1, meta['brow'] - (1 if deco == 'horn' else 0)):
             for x in scols: pts.add((y, x))
