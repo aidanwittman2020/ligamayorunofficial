@@ -5,95 +5,529 @@
       "El fútbol americano llegó a la Universidad de Nuevo León en 1943 y el equipo jugó su primera temporada en 1944. El «Auténticos» se lo puso el coach Cayetano Garza, que dirigió al equipo de 1970 a 1984, para distinguir a los estudiantes que jugaban americano del club profesional de fútbol Tigres. Según la UANL, en 1974 fueron campeones nacionales.",
       "Su gran rival es Borregos Monterrey: el Clásico Regio se jugó por primera vez el 14 de octubre de 1950 en el Estadio Tecnológico (15-13 para Borregos). Después de perder tres finales seguidas contra el Tec (2022–2024), en 2025 le cortaron la racha con un 33-30 en Monterrey."
     ],
-    "src": [["Memoria UANL", "https://memoria.uanl.mx/index.php/mu/article/download/123/122"], ["Memoria UANL: el clásico", "https://memoria.uanl.mx/index.php/mu/article/download/228/228"], ["Wikipedia", "https://en.wikipedia.org/wiki/Aut%C3%A9nticos_Tigres_UANL_football"], ["ESPN", "https://espndeportes.espn.com/futbol-americano/nota/_/id/16020068/autenticos-tigres-vs-borregos-monterrey-onefa-nuevo-campeon"]]
+    "src": [
+      [
+        "Memoria UANL",
+        "https://memoria.uanl.mx/index.php/mu/article/download/123/122"
+      ],
+      [
+        "Memoria UANL: el clásico",
+        "https://memoria.uanl.mx/index.php/mu/article/download/228/228"
+      ],
+      [
+        "Wikipedia",
+        "https://en.wikipedia.org/wiki/Aut%C3%A9nticos_Tigres_UANL_football"
+      ],
+      [
+        "ESPN",
+        "https://espndeportes.espn.com/futbol-americano/nota/_/id/16020068/autenticos-tigres-vs-borregos-monterrey-onefa-nuevo-campeon"
+      ]
+    ]
   },
   "borregos-monterrey": {
     "txt": [
       "El equipo nació en 1945, dos años después que el Tec, y el americano es desde entonces el deporte más representativo de la institución. En 1971 al equipo de Monterrey se le agregó el «Salvajes». En los setenta ganó cuatro campeonatos nacionales.",
       "La gran era empezó con Frank González, head coach desde diciembre de 1985: tricampeón de la Conferencia Nacional (1986–1988), regresó a la máxima categoría y formó una dinastía que sumó 14 títulos hasta 2012. Con Carlos Altamirano volvió a ganar tres seguidos (2022–2024) y en 2026 recuperó la corona."
     ],
-    "src": [["Tec: el deporte en el Tec", "https://conectastg.tec.mx/es/pdf-generator/44761"], ["Tec: los tricampeones", "https://conectastg.tec.mx/es/pdf-generator/47276"], ["Tec: campeonatos de Borregos", "https://conectastg.tec.mx/es/pdf-generator/90506"], ["Mediotiempo", "https://www.mediotiempo.com/futbol-americano/borregos-salvajes-70-anos-dando-topes"]]
+    "src": [
+      [
+        "Tec: el deporte en el Tec",
+        "https://conectastg.tec.mx/es/pdf-generator/44761"
+      ],
+      [
+        "Tec: los tricampeones",
+        "https://conectastg.tec.mx/es/pdf-generator/47276"
+      ],
+      [
+        "Tec: campeonatos de Borregos",
+        "https://conectastg.tec.mx/es/pdf-generator/90506"
+      ],
+      [
+        "Mediotiempo",
+        "https://www.mediotiempo.com/futbol-americano/borregos-salvajes-70-anos-dando-topes"
+      ]
+    ]
   },
   "pumas-cu": {
     "txt": [
       "El americano de la UNAM se juega desde 1927 y es el programa con más campeonatos nacionales del país. En 1936 nació el Politécnico junto con Burros Blancos y con ellos el clásico Universidad contra Politécnico.",
-      "En 1970 el programa se dividió y Cóndores fue el equipo más exitoso de Ciudad Universitaria: 10 títulos en 14 finales. El Pumas CU de hoy juega en el Estadio Olímpico Universitario y en 2026 les rindió homenaje en un partido contra Águilas Blancas."
+      "En 1970 el programa se dividió y Cóndores fue el equipo más exitoso de Ciudad Universitaria: 10 títulos en 14 finales. El Pumas CU de hoy juega en el Estadio Olímpico Universitario y en 2026 les rindió homenaje en un partido contra Águilas Blancas.",
+      "Entre 1970 y 1997 la UNAM jugó con tres equipos en lugar de uno (Águilas Reales, Cóndores y Guerreros Aztecas); en 1998 volvió a juntarlos en un solo equipo de Pumas."
     ],
-    "src": [["Gaceta UNAM: 95 años", "https://www.gaceta.unam.mx/una-historia-de-fuerza-agresividad-valentia-rapidez-e-inteligencia/"], ["Récord", "https://www.record.com.mx/historia/pumas-cu-domina-a-aguilas-blancas-y-cumple-con-homenaje-a-los-miticos-condores-2026101722124909194"], ["Wikipedia", "https://en.wikipedia.org/wiki/Pumas_CU_football"]]
+    "src": [
+      [
+        "Gaceta UNAM: 95 años",
+        "https://www.gaceta.unam.mx/una-historia-de-fuerza-agresividad-valentia-rapidez-e-inteligencia/"
+      ],
+      [
+        "Récord",
+        "https://www.record.com.mx/historia/pumas-cu-domina-a-aguilas-blancas-y-cumple-con-homenaje-a-los-miticos-condores-2026101722124909194"
+      ],
+      [
+        "Wikipedia",
+        "https://en.wikipedia.org/wiki/Pumas_CU_football"
+      ],
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ]
+    ]
   },
   "burros-blancos": {
     "txt": [
       "Burros Blancos nació en 1936 junto con el Instituto Politécnico Nacional, y con él empezó la rivalidad contra la UNAM. Su casa es el Estadio Wilfrido Massieu, en Zacatenco, que volvió a abrirse para el americano en 2015 después de 15 años cerrado.",
-      "En 2019 le dio al IPN su primer campeonato nacional en 27 años, en una final entre equipos hermanos: 24-17 a Águilas Blancas."
+      "En 2019 le dio al IPN su primer campeonato nacional en 27 años, en una final entre equipos hermanos: 24-17 a Águilas Blancas.",
+      "El Burros Blancos original desapareció en los años sesenta; el equipo actual regresó en 2006, ya representando al campus Zacatenco."
     ],
-    "src": [["Gaceta UNAM", "https://www.gaceta.unam.mx/una-historia-de-fuerza-agresividad-valentia-rapidez-e-inteligencia/"], ["IPN, comunicado 177", "https://www.ipn.mx/assets/files/ccs/docs/comunicados/2020/10/c-177.pdf"], ["Excélsior", "https://www.excelsior.com.mx/adrenalina/2015/09/12/1045326"]]
+    "src": [
+      [
+        "Gaceta UNAM",
+        "https://www.gaceta.unam.mx/una-historia-de-fuerza-agresividad-valentia-rapidez-e-inteligencia/"
+      ],
+      [
+        "IPN, comunicado 177",
+        "https://www.ipn.mx/assets/files/ccs/docs/comunicados/2020/10/c-177.pdf"
+      ],
+      [
+        "Excélsior",
+        "https://www.excelsior.com.mx/adrenalina/2015/09/12/1045326"
+      ],
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ]
+    ]
   },
   "aguilas-blancas": {
     "txt": [
       "Águilas Blancas, el equipo politécnico de Santo Tomás, jugó su primera temporada en 1969. Jacinto Licea lo dirigió desde su fundación hasta 2011; la conferencia de los 14 Grandes llegó a llevar su nombre. Con René Gutiérrez como quarterback fue campeón en 1988 y en 1992.",
       "En 2014 tomó el mando Enrique Zárate, que había jugado en el equipo, y en 2019 las Águilas volvieron a una final después de 26 años."
     ],
-    "src": [["Wikipedia", "https://en.wikipedia.org/wiki/%C3%81guilas_Blancas_IPN_football"], ["ESPN", "https://espndeportes.espn.com/futbol-americano/nfl/nota/_/id/11212203/raul-gutierrez-jose-angel-gutierrez-dos-generaciones-mistica-aguilas-blancas"]]
+    "src": [
+      [
+        "Wikipedia",
+        "https://en.wikipedia.org/wiki/%C3%81guilas_Blancas_IPN_football"
+      ],
+      [
+        "ESPN",
+        "https://espndeportes.espn.com/futbol-americano/nfl/nota/_/id/11212203/raul-gutierrez-jose-angel-gutierrez-dos-generaciones-mistica-aguilas-blancas"
+      ]
+    ]
   },
   "aztecas-udlap": {
     "txt": [
+      "Su origen está en 1947, cuando el Mexico City College formó a los Aztecas y entró a la Liga Mayor; en 1949 ganaron su primer campeonato. El equipo desapareció varios años y volvió en 1979.",
       "Los Aztecas, la «Tribu Verde» de la Universidad de las Américas Puebla, juegan desde 1990 en el Estadio Templo del Dolor, en San Andrés Cholula. En los noventa se repartieron los títulos con Borregos Monterrey: tres campeonatos seguidos (1995–1997) y varias finales contra el Tec.",
       "Durante los años en que la Liga Mayor estuvo partida en dos, jugaron en la CONADEIP, donde fueron campeones y bicampeones."
     ],
-    "src": [["Wikipedia: Templo del Dolor", "https://en.wikipedia.org/wiki/Estadio_Templo_del_Dolor"], ["ESPN / Notimex", "https://espndeportes.espn.com/mexico/noticias/campeonesligamayor1111.html"], ["Mediotiempo", "https://www.mediotiempo.com/futbol-americano/aztecas-udlap-bicampeon-de-conadeip"]]
+    "src": [
+      [
+        "Wikipedia: Templo del Dolor",
+        "https://en.wikipedia.org/wiki/Estadio_Templo_del_Dolor"
+      ],
+      [
+        "ESPN / Notimex",
+        "https://espndeportes.espn.com/mexico/noticias/campeonesligamayor1111.html"
+      ],
+      [
+        "Mediotiempo",
+        "https://www.mediotiempo.com/futbol-americano/aztecas-udlap-bicampeon-de-conadeip"
+      ],
+      [
+        "Wikipedia: Aztecas UDLAP",
+        "https://Www.Wikipedia.org/wiki/Aztecas"
+      ]
+    ]
   },
   "linces-uvm": {
     "txt": [
       "Linces es el equipo de la Universidad del Valle de México, campus Lomas Verdes, en Naucalpan. Su programa de Liga Mayor arrancó en 2005 y ese mismo año ganó la Conferencia Nacional con Rafael Duk como head coach; para 2007 ya jugaba en la máxima categoría.",
-      "Juega de local en el estadio José Ortega Martínez, el «JOM»."
+      "Juega de local en el estadio José Ortega Martínez, el «JOM».",
+      "Durante la separación de 2009, los Linces se quedaron en la ONEFA."
     ],
-    "src": [["El Siglo de Torreón", "https://www.elsiglodetorreon.com.mx/noticia/2007/habra-try-out-de-linces-en-el-futbol-americano.html"], ["Wikipedia", "https://www.wikipedia.com/wiki/List_of_Mexican_collegiate_American_football_programs"], ["Notimex", "https://vlex.com.mx/vid/autenticos-tigres-suman-victoria-742877701"]]
+    "src": [
+      [
+        "El Siglo de Torreón",
+        "https://www.elsiglodetorreon.com.mx/noticia/2007/habra-try-out-de-linces-en-el-futbol-americano.html"
+      ],
+      [
+        "Wikipedia",
+        "https://www.wikipedia.com/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ],
+      [
+        "Notimex",
+        "https://vlex.com.mx/vid/autenticos-tigres-suman-victoria-742877701"
+      ],
+      [
+        "Milenio: Jacinto Licea",
+        "https://www.milenio.com/deportes/el-poder-lo-tiene-la-onefa-jacinto-licea"
+      ]
+    ]
   },
   "borregos-cem": {
     "txt": [
       "El antecedente del equipo nació a finales de los setenta, con el campus Estado de México en Atizapán. Debutó en la Liga Mayor en 1994, en la Conferencia Nacional, y la ganó en 1996.",
       "En 2000 fue campeón de la máxima categoría por primera vez y de forma invicta: remontó un 7-28 al medio tiempo para vencer 38-28 a Borregos Monterrey en su propio estadio, el «Corral de Plástico», con Rafael Duk como head coach. Volvió a ganar en 2003. En 2016 el Tec juntó a sus equipos del Valle de México en Borregos México. Desde 2022 compite otra vez como Borregos CEM."
     ],
-    "src": [["Tec: a 20 años del título", "https://conectastg.tec.mx/es/pdf-generator/92996"], ["ESPN", "https://espndeportes.espn.com/mexico/noticias/onefa1111.html"], ["Wikipedia", "https://en.wikipedia.org/wiki/Borregos_Salvajes_CEM_football"]]
+    "src": [
+      [
+        "Tec: a 20 años del título",
+        "https://conectastg.tec.mx/es/pdf-generator/92996"
+      ],
+      [
+        "ESPN",
+        "https://espndeportes.espn.com/mexico/noticias/onefa1111.html"
+      ],
+      [
+        "Wikipedia",
+        "https://en.wikipedia.org/wiki/Borregos_Salvajes_CEM_football"
+      ]
+    ]
   },
   "borregos-ccm": {
     "txt": [
+      "El equipo del campus Ciudad de México empezó en 1992 y en 1994 abrió sus pruebas a jugadores de fuera del Tec. Jugó en los 10 Grandes de la ONEFA y, durante la separación, en la Conferencia Premier de la CONADEIP.",
       "El americano del campus Ciudad de México tiene más de 25 años de tradición. En 2016 el Tec juntó a sus equipos del Valle de México en Borregos México y el CCM dejó de competir con su nombre.",
       "Regresó a la Liga Mayor en 2022 con Hugo Lira como head coach. Ese año cerró la temporada con su primer partido en el campus en siete años, y lo ganó 35-0 a Potros Salvajes."
     ],
-    "src": [["Tec: trayectoria de Borregos CCM", "https://conectastg.tec.mx/es/pdf-generator/132976"], ["Tec: regreso a la ONEFA", "https://conectastg.tec.mx/es/pdf-generator/133011"], ["Tec: cierre 2022", "https://conectastg.tec.mx/es/pdf-generator/135286"]]
+    "src": [
+      [
+        "Tec: trayectoria de Borregos CCM",
+        "https://conectastg.tec.mx/es/pdf-generator/132976"
+      ],
+      [
+        "Tec: regreso a la ONEFA",
+        "https://conectastg.tec.mx/es/pdf-generator/133011"
+      ],
+      [
+        "Tec: cierre 2022",
+        "https://conectastg.tec.mx/es/pdf-generator/135286"
+      ],
+      [
+        "Wikipedia: Borregos Salvajes",
+        "https://en.wikipedia.org/wiki/Borregos_Salvajes"
+      ],
+      [
+        "Mediotiempo",
+        "https://www.mediotiempo.com/futbol-americano/aztecas-se-impuso-y-es-el-unico-invicto"
+      ]
+    ]
   },
   "borregos-guadalajara": {
     "txt": [
-      "Borregos Guadalajara jugó su primera temporada en la Liga Mayor de la ONEFA en 2021, cuando el Tec regresó a la organización después de casi diez años en la CONADEIP, y desde entonces compite en los 14 Grandes. Ernesto Alfaro fue su head coach en esas primeras temporadas."
+      "El programa de Liga Mayor del campus Guadalajara jugó su primera temporada en 2012. Antes de llegar a la ONEFA compitió en la Conferencia Premier de la CONADEIP, la liga de las universidades privadas.",
+      "En 2021 jugó por primera vez la Liga Mayor de la ONEFA, cuando el Tec regresó a la organización después de casi diez años en la CONADEIP, y desde entonces compite en los 14 Grandes. Ernesto Alfaro fue su head coach en esas primeras temporadas."
     ],
-    "src": [["Tec: primera temporada", "https://conectastg.tec.mx/es/pdf-generator/100871"], ["Tec: regreso a la ONEFA", "https://conectastg.tec.mx/es/pdf-generator/105641"], ["Tec: temporada 2022", "https://conectastg.tec.mx/es/pdf-generator/133276"]]
+    "src": [
+      [
+        "Tec: primera temporada",
+        "https://conectastg.tec.mx/es/pdf-generator/100871"
+      ],
+      [
+        "Tec: regreso a la ONEFA",
+        "https://conectastg.tec.mx/es/pdf-generator/105641"
+      ],
+      [
+        "Tec: temporada 2022",
+        "https://conectastg.tec.mx/es/pdf-generator/133276"
+      ],
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ],
+      [
+        "Tec: temporada 2019 en la CONADEIP",
+        "https://conectastg.tec.mx/es/pdf-generator/63796"
+      ]
+    ]
   },
   "borregos-puebla": {
     "txt": [
+      "El programa de Liga Mayor del campus Puebla jugó su primera temporada en 2011 y creció en la Conferencia Premier de la CONADEIP, donde llegó a jugar semifinales contra Borregos Monterrey, antes de pasar a la ONEFA.",
       "Borregos Puebla llegó a los 14 Grandes con el regreso del Tec a la ONEFA y se volvió protagonista con el head coach Eric Fisher. En 2023 su corredor Fernando Mayén fue el Jugador Más Valioso de la ONEFA, el primero en la historia del campus, después de haber sido Novato del Año.",
       "En 2026 llegó a su tercera semifinal consecutiva."
     ],
-    "src": [["Tec: Mayén, MVP", "https://conectastg.tec.mx/es/pdf-generator/151696"], ["Tec: temporada 2024", "https://conectastg.tec.mx/es/pdf-generator/151581"], ["Claro Sports", "https://www.clarosports.com/futbol-americano/borregos-puebla-elimina-a-leones-anahuac-y-firma-su-tercera-semifinal-consecutiva/"]]
+    "src": [
+      [
+        "Tec: Mayén, MVP",
+        "https://conectastg.tec.mx/es/pdf-generator/151696"
+      ],
+      [
+        "Tec: temporada 2024",
+        "https://conectastg.tec.mx/es/pdf-generator/151581"
+      ],
+      [
+        "Claro Sports",
+        "https://www.clarosports.com/futbol-americano/borregos-puebla-elimina-a-leones-anahuac-y-firma-su-tercera-semifinal-consecutiva/"
+      ],
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ],
+      [
+        "Mediotiempo",
+        "https://www.mediotiempo.com/futbol-americano/dio-borregos-tope-de-finalista"
+      ],
+      [
+        "Tec: Borregos Puebla en la Premier",
+        "https://conectastg.tec.mx/es/pdf-generator/44926"
+      ]
+    ]
   },
   "leones-anahuac-norte": {
     "txt": [
-      "Los Leones de la Universidad Anáhuac México, en Huixquilucan, empezaron su programa de Liga Mayor en 2011. Durante la separación jugaron en la CONADEIP y regresaron a la ONEFA con la reunificación; hoy son uno de los equipos fijos de los 14 Grandes."
+      "La Universidad Anáhuac ya había tenido un equipo de Liga Mayor, los Halcones, que jugó en 1987 y después desapareció. El programa renació en 2011 como los Leones, con casa en el estadio La Cueva del León, en Huixquilucan. Durante la separación jugaron en la CONADEIP y regresaron a la ONEFA con la reunificación; hoy son uno de los equipos fijos de los 14 Grandes."
     ],
-    "src": [["Wikipedia", "https://www.wikipedia.com/wiki/List_of_Mexican_collegiate_American_football_programs"], ["Anáhuac: memoria de deportes", "https://www.anahuac.mx/mexico/VidaUniversitaria/sites/default/files/gbb-uploads/Memoria-2021-2022-Direccion-de-Deportes.pdf"]]
+    "src": [
+      [
+        "Wikipedia",
+        "https://www.wikipedia.com/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ],
+      [
+        "Anáhuac: memoria de deportes",
+        "https://www.anahuac.mx/mexico/VidaUniversitaria/sites/default/files/gbb-uploads/Memoria-2021-2022-Direccion-de-Deportes.pdf"
+      ],
+      [
+        "Wikipedia: La Cueva del León",
+        "https://www.wikipedia.com/wiki/Estadio_La_Cueva_del_Le%C3%B3n"
+      ]
+    ]
   },
   "leones-anahuac-cancun": {
     "txt": [
-      "Los Leones de la Universidad Anáhuac Cancún juegan en el Coliseo Maya. Fueron campeones de la Conferencia Sur en 2009 y de la Conferencia Nacional en 2019, invictos. Entre sus entrenadores estuvo Jacinto Licea, la leyenda de Águilas Blancas.",
+      "El programa de la Universidad Anáhuac Cancún jugó su primera temporada en 2008 y juega en el Coliseo Maya. Fueron campeones de la Conferencia Sur en 2009 y de la Conferencia Nacional en 2019, invictos. Entre sus entrenadores estuvo Jacinto Licea, la leyenda de Águilas Blancas.",
       "Fueron subcampeones de la Nacional en 2024 y la ganaron en 2025, lo que les dio el ascenso a los 14 Grandes para 2026."
     ],
-    "src": [["Wikipedia", "https://en.wikipedia.org/wiki/Leones_An%C3%A1huac_Canc%C3%BAn_football"], ["Milenio: Jacinto Licea", "https://www.milenio.com/deportes/el-poder-lo-tiene-la-onefa-jacinto-licea"], ["Anáhuac", "https://www.anahuac.mx/blog/en/anahuac-university-cancun-lions-obtain-onefa-2024-national-conference-runner"], ["Por Esto!", "https://www.poresto.com/deportes/2025/8/12/-regresa-el-futbol-americano-universitario-a-cancun-con-los-leones-anahuac-.html"]]
+    "src": [
+      [
+        "Wikipedia",
+        "https://en.wikipedia.org/wiki/Leones_An%C3%A1huac_Canc%C3%BAn_football"
+      ],
+      [
+        "Milenio: Jacinto Licea",
+        "https://www.milenio.com/deportes/el-poder-lo-tiene-la-onefa-jacinto-licea"
+      ],
+      [
+        "Anáhuac",
+        "https://www.anahuac.mx/blog/en/anahuac-university-cancun-lions-obtain-onefa-2024-national-conference-runner"
+      ],
+      [
+        "Por Esto!",
+        "https://www.poresto.com/deportes/2025/8/12/-regresa-el-futbol-americano-universitario-a-cancun-con-los-leones-anahuac-.html"
+      ],
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ]
+    ]
   },
   "zorros-cetys": {
     "txt": [
-      "Los Zorros del CETYS Universidad, campus Mexicali, tienen más de 60 años de historia en el americano y juegan en La Madriguera. En 2024, con Luis Cervantes como head coach, ganaron la Conferencia Nacional con marca perfecta de 10-0 (24-20 a Leones Anáhuac Cancún en la final), la victoria más importante de su historia.",
+      "Los Zorros del CETYS Universidad, campus Mexicali, juegan americano desde 1964 y juegan en La Madriguera. En 2024, con Luis Cervantes como head coach, ganaron la Conferencia Nacional con marca perfecta de 10-0 (24-20 a Leones Anáhuac Cancún en la final), la victoria más importante de su historia.",
       "Debutaron en los 14 Grandes en 2025. En 2026 terminaron 0-9 y regresan a la Conferencia Nacional para 2027."
     ],
-    "src": [["Wikipedia", "https://en.wikipedia.org/wiki/2024_Zorros_CETYS_Mexicali_football_team"], ["Deportes Quintana Roo", "https://deportesquintanaroo.com/?p=13958"], ["El Imparcial", "https://www.elimparcial.com/mxl/mexicali/2025/11/22/temporada-de-aprendizajes-para-zorros-en-onefa/"]]
+    "src": [
+      [
+        "Wikipedia",
+        "https://en.wikipedia.org/wiki/2024_Zorros_CETYS_Mexicali_football_team"
+      ],
+      [
+        "Deportes Quintana Roo",
+        "https://deportesquintanaroo.com/?p=13958"
+      ],
+      [
+        "El Imparcial",
+        "https://www.elimparcial.com/mxl/mexicali/2025/11/22/temporada-de-aprendizajes-para-zorros-en-onefa/"
+      ],
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ]
+    ]
+  },
+  "pumas-acatlan": {
+    "txt": [
+      "El segundo equipo de la UNAM nació en 1978 en la entonces ENEP Acatlán, en Naucalpan, como Osos; en 1998 cambió su nombre a Pumas Acatlán. Ganó la Conferencia Nacional en 1999, 2003 y 2013, y jugó en los 14 Grandes hasta 2025, cuando bajó y su lugar lo tomó Leones Anáhuac Cancún."
+    ],
+    "src": [
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ],
+      [
+        "Gaceta UNAM",
+        "https://www.gaceta.unam.mx/una-historia-de-fuerza-agresividad-valentia-rapidez-e-inteligencia/"
+      ]
+    ]
+  },
+  "potros-salvajes": {
+    "txt": [
+      "El equipo de la Universidad Autónoma del Estado de México, en Toluca, jugó su primera temporada en 1958. Ganó la Conferencia Nacional en 2012, la Conferencia del Sur en 2010 y la Conferencia Blanca en 2017, y llegó a jugar en los 14 Grandes."
+    ],
+    "src": [
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ]
+    ]
+  },
+  "frailes-ut": {
+    "txt": [
+      "Los Frailes de la Universidad del Tepeyac, en la alcaldía Gustavo A. Madero, juegan Liga Mayor desde 1993. Fueron campeones de la Conferencia Nacional en 2002."
+    ],
+    "src": [
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ]
+    ]
+  },
+  "halcones-uv": {
+    "txt": [
+      "Los Halcones representan a la Universidad Veracruzana, en Xalapa. Su programa de americano cumplió 15 años en 2015 y su primera temporada de Liga Mayor registrada es de 2003."
+    ],
+    "src": [
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ],
+      [
+        "Universo UV",
+        "https://uv.mx/universo/?p=5769"
+      ]
+    ]
+  },
+  "buhos-guinda": {
+    "txt": [
+      "Los Búhos son el tercer equipo del Politécnico en la Liga Mayor, junto con Burros Blancos y Águilas Blancas; jugaron por primera vez en 1969. En 2022 ganaron el grupo Centro de la Conferencia Nacional."
+    ],
+    "src": [
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ],
+      [
+        "IPN, comunicado 217",
+        "https://ipn.mx/assets/files/imageninstitucional/docs/comunicados/2021/11/c-217-2021.pdf"
+      ]
+    ]
+  },
+  "toros-salvajes": {
+    "txt": [
+      "El equipo de la Universidad Autónoma Chapingo, en Chapingo, Estado de México, es de los más antiguos del país: jugó su primera temporada en 1937."
+    ],
+    "src": [
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ]
+    ]
+  },
+  "leones-queretaro": {
+    "txt": [
+      "El programa de la Universidad Anáhuac Querétaro jugó su primera temporada en 2017. En 2026 ganó la Conferencia Nacional invicto y subió a los 14 Grandes para 2027."
+    ],
+    "src": [
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ],
+      [
+        "Publimetro",
+        "https://www.publimetro.com.mx/queretaro/2026/09/01/leones-anahuac-queretaro-apunta-al-campeonato-de-la-conferencia-nacional-de-onefa/"
+      ]
+    ]
+  },
+  "tecos-uag": {
+    "txt": [
+      "Los Tecos de la Universidad Autónoma de Guadalajara dejaron de jugar Liga Mayor en 2006 y regresaron en 2014. En 2015 ganaron la Conferencia Roja."
+    ],
+    "src": [
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ]
+    ]
+  },
+  "lobos-ulm": {
+    "txt": [
+      "Los Lobos de la Universidad Latina de México, en Celaya, son de los programas más nuevos: jugaron su primera temporada en 2021."
+    ],
+    "src": [
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ],
+      [
+        "Lobos ULM",
+        "https://vlex.com.mx/vid/lobos-ulm-gran-historia-864314498"
+      ]
+    ]
+  },
+  "correcaminos-uat": {
+    "txt": [
+      "El americano de la Universidad Autónoma de Tamaulipas juega Liga Mayor desde 1996, con sede en Ciudad Victoria. En 2019 la universidad juntó a sus equipos de Victoria y Reynosa en uno solo. Ganó la Conferencia Roja en 2016, 2017 y 2018."
+    ],
+    "src": [
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ]
+    ]
+  },
+  "aguilas-uach": {
+    "txt": [
+      "Las Águilas de la Universidad Autónoma de Chihuahua juegan desde 1958. Son de los equipos más ganadores de la Nacional, con cuatro títulos (2004, 2008, 2022 y 2023), y ganaron la Conferencia del Norte en 2010. En 2026 perdieron la final en tiempo extra."
+    ],
+    "src": [
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ]
+    ]
+  },
+  "potros-itson": {
+    "txt": [
+      "Los Potros del Instituto Tecnológico de Sonora, en Ciudad Obregón, juegan desde 1967. Fueron campeones de la Conferencia del Pacífico en 2001 y, durante la separación, ganaron la Conferencia Libertad de la CONADEIP en 2014 y 2019."
+    ],
+    "src": [
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ]
+    ]
+  },
+  "lobos-uadec": {
+    "txt": [
+      "Los Lobos de la Universidad Autónoma de Coahuila, en Saltillo, juegan desde 1989. Comparten con Águilas UACH el récord de títulos de la Conferencia Nacional: cuatro (1998, 2001, 2014 y 2021); también ganaron la Conferencia del Norte en 2009 y la Blanca en 2018."
+    ],
+    "src": [
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ]
+    ]
+  },
+  "indios-uacj": {
+    "txt": [
+      "Los Indios de la Universidad Autónoma de Ciudad Juárez llegaron a la Liga Mayor en 2021."
+    ],
+    "src": [
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ]
+    ]
+  },
+  "cimarrones-uabc": {
+    "txt": [
+      "Los Cimarrones de la Universidad Autónoma de Baja California, campus Tijuana, jugaron su primera temporada en 2011."
+    ],
+    "src": [
+      [
+        "Wikipedia: programas de americano en México",
+        "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ]
+    ]
   }
 }

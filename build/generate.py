@@ -1115,6 +1115,19 @@ def nac_pages(local):
     return out
 
 
+
+def prog_html(slug_):
+    """Sección 'El programa' (fundación, ligas anteriores y momentos clave) desde build/data/programas.json."""
+    try:
+        P = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'programas.json'), encoding='utf-8'))
+    except Exception:
+        return ''
+    pg = P.get(slug_)
+    if not pg:
+        return ''
+    return ('<h3 style="margin:16px 0 6px;font-size:20px">El programa</h3>' + ''.join(f'<p>{e(t)}</p>' for t in pg['txt'])
+            + '<p class="sub" style="font-size:12px;margin-top:4px">Fuentes: ' + ' · '.join(f'<a href="{e(u)}" rel="noopener">{e(n)}</a>' for n, u in pg['src']) + '</p>')
+
 NHIST_ALIAS = {'Búhos IPN': 'BUH', 'Frailes UT': 'FRA', 'Potros Salvajes UAEMéx': 'PSA', 'Águilas UACH': 'UCH', 'Lobos UAdeC': 'UAC',
                'Pumas Acatlán': 'PAC', 'Leones Anáhuac Querétaro': 'LQR'}
 
@@ -1245,6 +1258,7 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
             tl = [(c, ', '.join(sorted(set(re.findall(r'\d{4}[^,]*', y)) | {str(x) for x in ys if str(x) not in y}, key=lambda z: z[:4])) if c == 'Conferencia Nacional' else y) for c, y in tl]
         body += ('<h2 style="font-size:28px;margin-top:22px">Historia</h2><div class="card">'
                  + (''.join(f'<p><b>{e(c)}:</b> {e(y)}</p>' for c, y in tl) if tl else '<p>Todavía no gana un campeonato de conferencia.</p>')
+                 + prog_html(NSLUG[k])
                  + '<p><a href="/historia/#nacional">Todos los campeones de la Nacional →</a></p></div>')
         body += ('<h2 style="font-size:28px;margin-top:22px">Otros equipos de la Nacional</h2><div class="more">'
                  + ''.join(f'<a href="{nteam_path(o)}"><img src="/img/N_{o}.png" alt="" width="24" height="24" style="image-rendering:pixelated;vertical-align:middle;margin-right:6px">{e(NFULL[o])}</a>' for o in keys if o != k and o in T) + '</div>')
