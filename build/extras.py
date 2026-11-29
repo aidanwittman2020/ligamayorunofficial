@@ -17,10 +17,15 @@ ROLES = [('pase', 'passing', 'YDS'), ('tierra', 'rushing', 'YDS'), ('aire', 'rec
 
 
 def scrim(p):
+    """Yardas totales: tierra + recepción + regresos (tabla 'allpurpose' de FBA; si no está, tierra + recepción)."""
     m = p.get('xs') or {}
+    a = m.get('allpurpose')
     r = (m.get('rushing') or {}).get('YDS') or 0
     c = (m.get('receiving') or {}).get('YDS') or 0
-    return r + c, r, c
+    if a and a.get('TOTAL') is not None:
+        ret = (a.get('KR') or 0) + (a.get('PR') or 0) + (a.get('INT RET') or 0)
+        return a['TOTAL'], a.get('RUSH') or r, a.get('REC') or c, ret
+    return r + c, r, c, 0
 
 
 def nf(x):
@@ -78,8 +83,9 @@ def build_xs(P):
 def line(p, role):
     m = p['xs']
     if role == 'total':
-        t, r, c = scrim(p)
-        return f"{n0(t)} yds totales ({n0(r)} por tierra · {n0(c)} por recepción)"
+        t, r, c, ret = scrim(p)
+        parts = [f"{n0(r)} por tierra" if r else '', f"{n0(c)} por recepción" if c else '', f"{n0(ret)} en regresos" if ret else '']
+        return f"{n0(t)} yds totales (" + ' · '.join(x for x in parts if x) + ')'
     if role == 'sacks':
         v = m['tackles']
         return f"{nf(v.get('SACKS'))} sack" + ("" if v.get('SACKS') == 1 else "s") + (f" · {n0(v.get('TAC'))} tackles" if v.get('TAC') else '')
@@ -470,7 +476,7 @@ def y2027_page(J):
 
 
 SKEYS = {'passing': ['JJ', 'COMP', 'INT', 'PCT', 'YDS', 'TD', 'INTC'], 'rushing': ['JJ', 'ACA', 'YDS', 'PROM', 'TD'], 'receiving': ['JJ', 'REC', 'YDS', 'PROM', 'TD'],
-         'tackles': ['JJ', 'TAC', 'SACKS', 'FR'], 'ints': ['INT', 'YDS'], 'kickers': ['PAT', 'PTS', 'FG'], 'tdt': ['TD']}
+         'tackles': ['JJ', 'TAC', 'SACKS', 'FR'], 'ints': ['INT', 'YDS'], 'kickers': ['PAT', 'PTS', 'FG'], 'tdt': ['TD'], 'allpurpose': ['KR', 'PR', 'TOTAL']}
 
 
 def stats_json(P, J):
@@ -500,8 +506,6 @@ def stats_json(P, J):
         tot = xt['TD'] if xt else ((tr or 0) + (tc or 0) if (tr is not None or tc is not None) else None)
         if tot is not None:
             mb['tdt'] = [tot]
-        if not (mb or age or h or w):
-            continue
         sk = J.skin_of(p) or AV.SKIN[zlib.crc32(p['name'].encode('utf-8')) % len(AV.SKIN)]
         mv = AM.sprite_file(AV.uniform(p['liga'], p['team']), p['n'], sk, p['pos'], SITE)
         out.append([p['name'], p['team'], p['T']['n'], p['pos'], p['n'] if p['n'] is not None else '', int(age) if age else None, float(h) if h else None, int(w) if w else None, p['url'], mb, p['liga'], mv])
@@ -519,6 +523,7 @@ const ROWS=[['Físico',[['Edad',p=>p[5],0],['Estatura (m)',p=>p[6]==null?null:Nu
 ['Tierra',[['Yardas','rushing',2],['Acarreos','rushing',1],['Promedio','rushing',3,v=>v.toFixed(1)],['TD','rushing',4]]],
 ['Recepción',[['Yardas','receiving',2],['Recepciones','receiving',1],['Promedio','receiving',3,v=>v.toFixed(1)],['TD','receiving',4]]],
 ['Defensa',[['Tackles','tackles',1],['Sacks','tackles',2],['Balones recuperados','tackles',3],['Intercepciones','ints',0]]],
+['Yardas totales',[['Total (tierra + recepción + regresos)','allpurpose',2],['Regreso de patadas','allpurpose',0],['Regreso de despejes','allpurpose',1]]],
 ['Touchdowns',[['TD anotados (tierra + recepción)','tdt',0]]],
 ['Pateo',[['Puntos','kickers',1],['PAT','kickers',0],['Goles de campo','kickers',2]]]];
 let D=null;const sel=[null,null];
@@ -532,12 +537,22 @@ function draw(){const A=sel[0],B=sel[1],o=document.getElementById('cmp');if(!A&&
   if(lines)h+=`<tr class="g"><td colspan="3">${g}</td></tr>`+lines}
  o.innerHTML=h+'</tbody></table><p class="note">Temporada regular · FBA Stats; lo que FBA no publica viene de Cover Cero. En verde, el mejor número de los dos. Si FBA no separa los TD por tierra y por recepción, solo aparece el total.</p>';
  try{history.replaceState(null,'','?a='+encodeURIComponent(A?A[8]:'')+'&b='+encodeURIComponent(B?B[8]:''))}catch(e){}}
+// búsqueda tolerante a acentos y faltas de ortografía (v/b, s/z/c, ll/y, h muda, una o dos letras de más o de menos)
+const ph=s=>nz(s).replace(/ll/g,'y').replace(/h/g,'').replace(/c([ei])/g,'s$1').replace(/z/g,'s').replace(/qu/g,'k').replace(/c/g,'k').replace(/v/g,'b').replace(/(.)\1/g,'$1');
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+const KEYS=new Map();
+function score(p,ws){let k=KEYS.get(p);if(!k){const raw=nz(p[0]+' '+p[2]+' '+p[1]+' '+p[3]+' #'+p[4]+(p[10]==='NAC'?' nacional':' 14 grandes'));k={raw,w:raw.split(/\s+/),f:raw.split(/\s+/).map(ph)};KEYS.set(p,k)}
+ let tot=0;for(const w of ws){if(k.raw.includes(w)){tot+=k.w.some(x=>x.startsWith(w))?0:1;continue}
+  const f=ph(w),tol=f.length>=7?2:f.length>=4?1:0;let best=9;
+  for(const x of k.f){if(x.startsWith(f)){best=Math.min(best,1);continue}if(tol){best=Math.min(best,1+lev(f,x),1+lev(f,x.slice(0,f.length)))}}
+  if(best>1+tol)return 1e9;tot+=best}
+ return tot*10+(p[10]==='NAC'?1:0)}
 function box(i){const q=document.getElementById('q'+i),r=document.getElementById('r'+i);
  q.addEventListener('input',()=>{const t=nz(q.value.trim());if(t.length<2||!D){r.innerHTML='';return}const ws=t.split(/\s+/);
-  const m=D.filter(p=>{const s=nz(p[0]+' '+p[2]+' '+p[3]+' #'+p[4]+(p[10]==='NAC'?' nacional':' 14 grandes'));return ws.every(w=>s.includes(w))}).slice(0,8);
+  const m=D.map(p=>[p,score(p,ws)]).filter(x=>x[1]<1e9).sort((a,b)=>a[1]-b[1]).slice(0,8).map(x=>x[0]);
   r.innerHTML=m.map((p,j)=>`<button type="button" data-j="${D.indexOf(p)}"><b>${E(p[0])}</b><small>${E(p[2])}${p[10]==='NAC'?' (Nacional)':''} · ${E(p[3])} #${p[4]}</small></button>`).join('')||'<p class="gm-meta">Sin resultados.</p>'});
  r.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;sel[i]=D[+b.dataset.j];q.value=sel[i][0];r.innerHTML='';draw()})}
-fetch('/jugadores/stats.json').then(r=>r.json()).then(j=>{D=j.p;const u=new URLSearchParams(location.search);[u.get('a'),u.get('b')].forEach((x,i)=>{const p=x&&D.find(p=>p[8]===x);if(p){sel[i]=p;document.getElementById('q'+i).value=p[0]}});draw()});
+fetch('/jugadores/stats.json').then(r=>r.json()).then(j=>{D=j.p;[0,1].forEach(i=>{const q=document.getElementById('q'+i);if(q.value.trim().length>=2&&!new URLSearchParams(location.search).get(i?'b':'a'))q.dispatchEvent(new Event('input'))});const u=new URLSearchParams(location.search);[u.get('a'),u.get('b')].forEach((x,i)=>{const p=x&&D.find(p=>p[8]===x);if(p){sel[i]=p;document.getElementById('q'+i).value=p[0]}});draw()});
 box(0);box(1);
 </script>'''
 

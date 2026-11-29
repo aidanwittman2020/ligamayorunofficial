@@ -267,7 +267,10 @@ MB_SHOW = {'passing': ('Pase', [('JJ', 'JJ'), ('COMP', 'COMP'), ('INT', 'INTENT.
            'receiving': ('Recepción', [('JJ', 'JJ'), ('REC', 'REC'), ('YDS', 'YDS'), ('PROM', 'PROM'), ('TD', 'TD'), ('1y10', '1y10')]),
            'tackles': ('Defensiva', [('JJ', 'JJ'), ('TAC', 'TACK'), ('SACKS', 'SACK'), ('FR', 'BR')]),
            'ints': ('Intercepciones', [('JJ', 'JJ'), ('INT', 'INT'), ('YDS', 'YDS')]),
-           'kickers': ('Pateo', [('JJ', 'JJ'), ('PAT', 'PAT'), ('FG 10-30', 'GC 10-30'), ('FG 31-45', 'GC 31-45'), ('FG 46+', 'GC 46+'), ('PTS', 'PTS')])}
+           'kickers': ('Pateo', [('JJ', 'JJ'), ('PAT', 'PAT'), ('FG 10-30', 'GC 10-30'), ('FG 31-45', 'GC 31-45'), ('FG 46+', 'GC 46+'), ('PTS', 'PTS')]),
+           'kr': ('Regreso de patada', [('JJ', 'JJ'), ('REG', 'REG'), ('YDS', 'YDS'), ('PROM', 'PROM')]),
+           'pr': ('Regreso de despeje', [('JJ', 'JJ'), ('REG', 'REG'), ('YDS', 'YDS'), ('PROM', 'PROM')]),
+           'allpurpose': ('Yardas totales', [('RUSH', 'TIERRA'), ('REC', 'RECEP.'), ('KR', 'REG. PAT.'), ('PR', 'REG. DESP.'), ('INT RET', 'REG. INT.'), ('TOTAL', 'TOTAL')])}
 
 
 # correcciones confirmadas por el usuario sobre los datos de FBA
