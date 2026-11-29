@@ -48,10 +48,10 @@ FOOT = re.search(r'<footer.*?</footer>', TPL, re.S)
 FOOT = FOOT.group(0) if FOOT else ''
 
 EXTRA_CSS = '''<style>
-.gm-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 12px;margin-top:6px}
+.gm-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 12px;margin-top:6px}
 .gm-t{display:grid;justify-items:center;gap:6px;text-align:center;text-decoration:none;color:inherit}
 .gm-t img{width:64px;height:64px;image-rendering:pixelated}
-.gm-t b{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.05;text-transform:uppercase}
+.gm-t b{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.05;text-transform:uppercase;overflow-wrap:break-word;hyphens:auto;max-width:100%}@media (max-width:400px){.gm-t b{font-size:16px}.gm-sc{font-size:38px!important;gap:6px!important}.gm-top{gap:6px;padding:14px 8px}}
 .gm-t small{font-size:12px;color:var(--muted)}
 .gm-t.lose{opacity:.55}
 .gm-sc{font-family:var(--display);font-weight:800;font-size:46px;line-height:1;display:flex;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
