@@ -799,66 +799,47 @@
   ]
  },
  "CET": {
-  "nombre": "Luis Cervantes",
-  "corto": "Luis Cervantes",
-  "desde": "febrero de 2019",
+  "nombre": "Aalan Morales Cortés",
+  "corto": "Aalan Morales",
+  "desde": "Oct. 2026",
   "bio": [
-   "Coach chihuahuense con más de 30 años de experiencia; llevó a CETYS por primera vez a los 14 Grandes."
-  ],
-  "src": [
-   [
-    "CETYS (2019)",
-    "https://www.cetys.mx/noticias/cetys-elige-a-luis-cervantes-como-nuevo-entrenador-de-futbol-americano-colegial/"
-   ],
-   [
-    "CETYS Deportes",
-    "https://www.cetys.mx/gozorros/staff/luis-antonio-cervantes-ramirez-2/"
-   ],
-   [
-    "Beyond Borders News",
-    "https://beyondbordersnews.com/?p=28989"
-   ],
-   [
-    "La Voz de la Frontera",
-    "https://oem.com.mx/lavozdelafrontera/deportes/cetys-se-prepara-para-su-incursion-a-los-14-grandes-22541313"
-   ]
+   "Exquarterback de Liga Mayor con los Cimarrones UABC. Fue parte del staff de los Galgos de Tijuana en la LFA y en 2026 llegó a los Zorros CETYS como coordinador ofensivo.",
+   "El 23 de octubre de 2026 CETYS anunció la salida de Luis Cervantes, dentro de una reestructuración institucional, y lo nombró head coach interino. Debutó en el cargo con una derrota 58-28 ante Auténticos Tigres en la Semana 8."
   ],
   "carrera": [
    [
-    "c. 1989–1990",
-    "Borregos Chihuahua (ITESM)",
-    "Coordinador defensivo"
-   ],
-   [
-    "1991–2006",
-    "Borregos Chihuahua (ITESM)",
-    "Head coach"
-   ],
-   [
-    "2006–2018",
-    "ITESM Campus Chihuahua",
-    "Director atlético"
-   ],
-   [
     "—",
-    "Águilas UACH y Linces FCA (UACH)",
-    "Coordinador defensivo"
+    "Galgos de Tijuana (LFA)",
+    "Staff"
    ],
    [
-    "2019–hoy",
+    "2026",
     "Zorros CETYS",
-    "Head coach (y coordinador defensivo)"
+    "Coord. ofensivo"
+   ],
+   [
+    "2026–hoy",
+    "Zorros CETYS",
+    "Head coach interino"
    ]
   ],
-  "palmares": [
-   "Subcampeón nacional de la Liga Mayor con Borregos Chihuahua (2000) y semifinales de 2001 a 2003",
-   "Campeón invicto de la Conferencia Nacional con CETYS (2024, 10-0) y ascenso a los 14 Grandes",
-   "Casco de Oro al Entrenador del Año de la ONEFA (2024)"
-  ],
   "jugador": [
-   "Campeón como jugador con la UACH (1991–1992)"
+   "Quarterback de los Cimarrones UABC en Liga Mayor"
   ],
-  "origen": "Chihuahua"
+  "src": [
+   [
+    "HEAD COACH TV (Facebook)",
+    "https://www.facebook.com/search/posts/?q=Aalan%20Morales%20HC%20interino%20Zorros%20CETYS"
+   ],
+   [
+    "Hazclick MX (Facebook)",
+    "https://www.facebook.com/search/posts/?q=AALAN%20MORALES%20TOMA%20EL%20TIM%C3%93N%20DE%20LOS%20ZORROS"
+   ],
+   [
+    "Tercer Cuarto (Facebook)",
+    "https://www.facebook.com/search/posts/?q=COMUNICADO%20ZORROS%20CETYS%20Aalan%20Morales"
+   ]
+  ]
  },
  "_coord": {
   "Jorge Valdez": {
@@ -1191,6 +1172,297 @@
      "https://www.americanfootballinternational.com/juan-pablo-teran-new-head-coach-valencia-firebats-spain/"
     ]
    ]
+  },
+  "Brian Guzmán": {
+   "nombre": "Brian Quirino de Guzmán",
+   "bio": [
+    "Fue coordinador ofensivo de Pumas Acatlán en la Liga Mayor (ya lo era en 2022). Su última temporada ahí fue la de 2024, en la que Acatlán solo ganó un partido.",
+    "En febrero de 2025 fue presentado como coordinador ofensivo de Borregos CCM, en el staff de Hugo Lira."
+   ],
+   "carrera": [
+    [
+     "2022–2024",
+     "Pumas Acatlán",
+     "Coord. ofensivo"
+    ],
+    [
+     "2025–hoy",
+     "Borregos CCM",
+     "Coord. ofensivo"
+    ]
+   ],
+   "src": [
+    [
+     "Tercer Cuarto (Facebook)",
+     "https://www.facebook.com/search/posts/?q=INICIAN%20UNA%20NUEVA%20ERA%20CON%20EL%20TEC%20CIUDAD%20DE%20M%C3%89XICO"
+    ],
+    [
+     "Colosos (Facebook)",
+     "https://www.facebook.com/search/posts/?q=CAMBIAN%20DE%20AIRES%20Brian%20Guzm%C3%A1n"
+    ],
+    [
+     "Pumas Acatlán Football (Facebook)",
+     "https://www.facebook.com/search/posts/?q=Coach%20Brian%20Guzm%C3%A1n%20Coordinador%20Ofensivo%20Pumas"
+    ]
+   ]
+  },
+  "Jesús Tadeo Gómez": {
+   "nombre": "Jesús Humberto Tadeo Gómez",
+   "bio": [
+    "En febrero de 2023 tomó como head coach a los Búhos IPN, que venían de ser campeones. Dejó el cargo en enero de 2025, cuando Gerardo Meza Galván lo relevó.",
+    "Pasó 2025 como asistente en Pumas Acatlán y en febrero de 2026 Raúl Mateos lo nombró coordinador ofensivo de las Águilas Blancas, en lugar de Edgar Zapata."
+   ],
+   "carrera": [
+    [
+     "2023–2024",
+     "Búhos IPN",
+     "Head coach"
+    ],
+    [
+     "2025",
+     "Pumas Acatlán",
+     "Coach asistente"
+    ],
+    [
+     "2026",
+     "Águilas Blancas IPN",
+     "Coord. ofensivo"
+    ]
+   ],
+   "src": [
+    [
+     "Mundo del Ovoide (Facebook)",
+     "https://www.facebook.com/search/posts/?q=Jes%C3%BAs%20Humberto%20Tadeo%20G%C3%B3mez%20Head%20Coach%20B%C3%BAhos"
+    ],
+    [
+     "Aarón Soriano (Facebook)",
+     "https://www.facebook.com/search/posts/?q=Gerardo%20Meza%20Galv%C3%A1n%20Head%20Coach%20B%C3%9AHOS"
+    ],
+    [
+     "Vision Sports (Facebook)",
+     "https://www.facebook.com/search/posts/?q=Tadeo%20G%C3%B3mez%20coordinador%20ofensivo%20%C3%81guilas%20Blancas"
+    ],
+    [
+     "Tercer Cuarto (Facebook)",
+     "https://www.facebook.com/search/posts/?q=DESIGNADO%20PARA%20DIRIGIR%20EL%20ATAQUE%20POLIT%C3%89CNICO"
+    ]
+   ]
+  },
+  "Juan José Ramos": {
+   "nombre": "Juan José Ramos Torres",
+   "bio": [
+    "Coordinador ofensivo de Auténticos Tigres, con quienes ganó el campeonato de la Liga Mayor 2025. En 2025 impartió clínicas en Torreón junto con Alfredo Hernández, coach de línea ofensiva de Tigres."
+   ],
+   "carrera": [
+    [
+     "2025–hoy",
+     "Auténticos Tigres",
+     "Coord. ofensivo"
+    ]
+   ],
+   "palmares": [
+    "Campeón de la Liga Mayor ONEFA 2025 con Auténticos Tigres"
+   ],
+   "src": [
+    [
+     "Tacho.Sport (Facebook)",
+     "https://www.facebook.com/search/posts/?q=Juan%20Jos%C3%A9%20Ramos%20Torres%20Coordinador%20Ofensivo"
+    ],
+    [
+     "Touchdown Extreme (Facebook)",
+     "https://www.facebook.com/search/posts/?q=Mirko%20Martos%20sistema%20ofensivo%20Aut%C3%A9nticos%20Tigres"
+    ]
+   ]
+  },
+  "Miguel Castro": {
+   "bio": [
+    "En febrero de 2026 Ernesto Alfaro confirmó que sería el coordinador defensivo de Borregos Guadalajara."
+   ],
+   "carrera": [
+    [
+     "2026",
+     "Borregos Guadalajara",
+     "Coord. defensivo"
+    ]
+   ],
+   "src": [
+    [
+     "Tercer Cuarto (Facebook)",
+     "https://www.facebook.com/search/posts/?q=LISTO%20PARA%20ENCARGARSE%20DE%20LA%20DEFENSIVA%20TAPAT%C3%8DA"
+    ]
+   ]
+  },
+  "Ángel Carrillo": {
+   "bio": [
+    "Coordinador ofensivo de Borregos Puebla con Eric Fisher; ya tenía el cargo a inicios de 2024, cuando ambos recorrían escuelas en busca de prospectos."
+   ],
+   "carrera": [
+    [
+     "2024–hoy",
+     "Borregos Puebla",
+     "Coord. ofensivo"
+    ]
+   ],
+   "src": [
+    [
+     "Colegio SuBiré Football (Facebook)",
+     "https://www.facebook.com/search/posts/?q=Eric%20Fisher%20%C3%81ngel%20Carrillo%20Borregos%20Puebla"
+    ]
+   ]
+  },
+  "Sergio Lavanderos": {
+   "bio": [
+    "Fue coordinador ofensivo de las Águilas Blancas en 2022, la temporada en la que llegaron a semifinales. En diciembre de 2024 cruzó a Zacatenco como coordinador ofensivo de los Burros Blancos."
+   ],
+   "carrera": [
+    [
+     "2022",
+     "Águilas Blancas IPN",
+     "Coord. ofensivo"
+    ],
+    [
+     "2025–hoy",
+     "Burros Blancos IPN",
+     "Coord. ofensivo"
+    ]
+   ],
+   "src": [
+    [
+     "Aarón Soriano (Facebook)",
+     "https://www.facebook.com/search/posts/?q=Sergio%20Lavanderos%20nuevo%20CO%20de%20Burros%20Blancos"
+    ],
+    [
+     "Así empiezan las leyendas Águilas Blancas (Facebook)",
+     "https://www.facebook.com/search/posts/?q=coach%20Lavanderos%20sistema%20de%20ataque"
+    ]
+   ]
+  },
+  "Arturo Vargas": {
+   "desde": "2026",
+   "bio": [
+    "Llegó al IPN en 2026 como coordinador defensivo de los Burros Blancos; en primavera también trabajó con la categoría juvenil de Zacatenco."
+   ],
+   "carrera": [
+    [
+     "2026",
+     "Burros Blancos IPN",
+     "Coord. defensivo"
+    ]
+   ],
+   "src": [
+    [
+     "Tercer Cuarto (Facebook)",
+     "https://www.facebook.com/search/posts/?q=VEO%20UN%20EQUIPO%20MUY%20BIEN%20TRABAJADO%20Arturo%20Vargas"
+    ]
+   ]
+  },
+  "Agustín Medina": {
+   "nombre": "Agustín Medina Morales",
+   "bio": [
+    "Coach de los Linces UVM desde al menos 2022 y uno de sus coordinadores en 2025, con Rodrigo «Goofy» Pérez como head coach."
+   ],
+   "carrera": [
+    [
+     "2022–hoy",
+     "Linces UVM",
+     "Coach; coordinador desde 2025"
+    ]
+   ],
+   "src": [
+    [
+     "JDN Sports (Facebook)",
+     "https://www.facebook.com/search/posts/?q=Linces%20UVM%20Agust%C3%ADn%20Medina%20Morales"
+    ]
+   ]
+  },
+  "Francisco Ramírez": {
+   "bio": [
+    "Parte del staff de los Linces UVM desde al menos 2024, cuando viajó con Rodrigo Pérez a una clínica con Texas Tech. En febrero de 2026 la UVM lo anunció como su nuevo coordinador defensivo."
+   ],
+   "carrera": [
+    [
+     "2024–2025",
+     "Linces UVM",
+     "Coach"
+    ],
+    [
+     "2026",
+     "Linces UVM",
+     "Coord. defensivo"
+    ]
+   ],
+   "src": [
+    [
+     "Tercer Cuarto (Facebook)",
+     "https://www.facebook.com/search/posts/?q=LO%20DESIGNAN%20L%C3%8DDER%20DE%20LA%20DEFENSIVA%20EN%20LOMAS%20VERDES"
+    ],
+    [
+     "Tercer Cuarto (Facebook)",
+     "https://www.facebook.com/search/posts/?q=EN%20CL%C3%8DNICAS%20DE%20ACTUALIZACI%C3%93N%20Linces%20UVM%20Texas%20Tech"
+    ]
+   ]
   }
+ },
+ "_ex_CET": {
+  "nombre": "Luis Cervantes",
+  "corto": "Luis Cervantes",
+  "desde": "febrero de 2019",
+  "bio": [
+   "Coach chihuahuense con más de 30 años de experiencia; llevó a CETYS por primera vez a los 14 Grandes."
+  ],
+  "src": [
+   [
+    "CETYS (2019)",
+    "https://www.cetys.mx/noticias/cetys-elige-a-luis-cervantes-como-nuevo-entrenador-de-futbol-americano-colegial/"
+   ],
+   [
+    "CETYS Deportes",
+    "https://www.cetys.mx/gozorros/staff/luis-antonio-cervantes-ramirez-2/"
+   ],
+   [
+    "Beyond Borders News",
+    "https://beyondbordersnews.com/?p=28989"
+   ],
+   [
+    "La Voz de la Frontera",
+    "https://oem.com.mx/lavozdelafrontera/deportes/cetys-se-prepara-para-su-incursion-a-los-14-grandes-22541313"
+   ]
+  ],
+  "carrera": [
+   [
+    "c. 1989–1990",
+    "Borregos Chihuahua (ITESM)",
+    "Coordinador defensivo"
+   ],
+   [
+    "1991–2006",
+    "Borregos Chihuahua (ITESM)",
+    "Head coach"
+   ],
+   [
+    "2006–2018",
+    "ITESM Campus Chihuahua",
+    "Director atlético"
+   ],
+   [
+    "—",
+    "Águilas UACH y Linces FCA (UACH)",
+    "Coordinador defensivo"
+   ],
+   [
+    "2019–hoy",
+    "Zorros CETYS",
+    "Head coach (y coordinador defensivo)"
+   ]
+  ],
+  "palmares": [
+   "Subcampeón nacional de la Liga Mayor con Borregos Chihuahua (2000) y semifinales de 2001 a 2003",
+   "Campeón invicto de la Conferencia Nacional con CETYS (2024, 10-0) y ascenso a los 14 Grandes",
+   "Casco de Oro al Entrenador del Año de la ONEFA (2024)"
+  ],
+  "jugador": [
+   "Campeón como jugador con la UACH (1991–1992)"
+  ],
+  "origen": "Chihuahua"
  }
 }
