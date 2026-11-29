@@ -342,7 +342,7 @@ def load_draft(P):
             c = [p for p in P if p['liga'] == x.get('liga') and p['team'] == x['equipo'] and p['n'] == x['numero']]
         return c[0] if len(c) == 1 else None
     for x in D['elegibles']:
-        x['p'] = find(x)
+        x['p'] = find(x, x.get('fuente') == 'Cover Cero') or (find(x) if x.get('fuente') != 'Cover Cero' else None)
         if x['p']:
             x['p']['draft'].append(f'Declarado elegible al {DRAFT}')
     for r in D['rankings']:
@@ -382,41 +382,119 @@ def draft_card(x, J, pos='', rank=None):
             f'<small>{e(tname(x))}{" · " + pos if pos else ""}</small><em>Sin perfil en el sitio</em></div></div>')
 
 
+def pstat(p):
+    """La estadística que corresponde a su posición (QB pase, RB tierra, WR/TE recepción, defensa tackles)."""
+    xs = p.get('xs') or {}
+    pos = (p.get('pos') or '').upper()
+    order = {'QB': ['passing', 'rushing'], 'RB': ['rushing', 'receiving'], 'FB': ['rushing', 'receiving'], 'WR': ['receiving', 'rushing'], 'TE': ['receiving'], 'PB': ['receiving']}
+    for c in order.get(pos, ['tackles', 'ints']):
+        if c in xs:
+            return line(p, {'passing': 'pase', 'rushing': 'tierra', 'receiving': 'aire'}.get(c, 'defensa'))
+    return ''
+
+
+DR_CSS = ('<style>.drnav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}.drnav a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--surface,transparent)}.drnav a b{color:var(--accent)}'
+          '.dr15{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;border-top:2px solid var(--ink)}@media (max-width:760px){.dr15{grid-template-columns:1fr}}'
+          '.dr15 li{display:grid;grid-template-columns:34px 46px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.dr15 .dn{font-family:var(--display);font-size:26px;font-weight:800;text-align:center;color:var(--muted)}.dr15 li:nth-child(-n+3) .dn{color:var(--accent)}'
+          '.dr15 .av{width:46px;height:46px;overflow:hidden;border-radius:4px;background:var(--chip)}.dr15 .av svg,.dr15 .av img{width:46px;height:46px}.dr15 b{display:block;font-size:15px;line-height:1.2}.dr15 a{color:inherit}.dr15 small{display:block;font-size:12.5px;color:var(--muted)}.dr15 em{font-style:normal;font-size:12.5px;color:var(--ink)}'
+          '.dtag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px;background:var(--accent);color:var(--accent-ink,#fff)}.dtag.o{background:transparent;color:var(--muted);border:1px solid var(--line)}'
+          '.dr5g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:8px}.dr5{border:1px solid var(--line);border-radius:6px;background:var(--surface,transparent);padding:10px 12px}.dr5 h3{margin:0 0 6px;font-size:17px}.dr5 ol{margin:0;padding:0;list-style:none}'
+          '.dr5 li{display:grid;grid-template-columns:20px 1fr;gap:6px;padding:4px 0;border-top:1px solid var(--line);font-size:14px}.dr5 li>span{font-weight:800;color:var(--muted)}.dr5 li small{display:block;color:var(--muted);font-size:12px}.dr5 a{color:inherit}'
+          '.drf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.drf button{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface,transparent);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}.drf button[aria-pressed=true]{background:var(--ink);color:var(--bg)}'
+          'table.drt td.team small{display:block;color:var(--muted)}table.drt td.team,table.drt th:first-child{text-align:left}</style>')
+
+
+def _key(x):
+    return ('p', id(x['p'])) if x.get('p') else ('n', x.get('equipo'), G.norm(x['jugador']))
+
+
 def draft_html(D, J):
-    out = ''
+    """Página de prospectos ordenada: Top 15, Top 5 por posición, declarados y lista completa (una sola tabla filtrable)."""
     t15 = D.get('top15_cc') or []
+    el = D.get('elegibles') or []
+    rk = [r for r in D.get('rankings') or [] if r.get('lista')]
+    cc = D.get('elegibles_cc') or []
+    # un registro por jugador con todo lo que se sabe de él
+    R = {}
+    def reg(x, **kw):
+        k = _key(x)
+        r = R.setdefault(k, {'x': x, 'p': x.get('p'), 'decl': False, 't15': None, 't5': [], 'cc': False})
+        for a, v in kw.items():
+            if a == 't5': r['t5'].append(v)
+            elif v: r[a] = v
+        return r
+    for i, x in enumerate(t15): reg(x, t15=i + 1)
+    for x in el: reg(x, decl=True)
+    for r_ in rk:
+        for i, x in enumerate(r_['lista']): reg(x, t5=(r_['titulo'], i + 1))
+    for x in cc: reg(x, cc=True)
+    def tname_(r):
+        return r['p']['T']['n'] if r['p'] else tname(r['x'])
+    def pos_(r):
+        return (r['p'] or {}).get('pos') or r['x'].get('pos', '')
+    def name_(r, link=True):
+        p = r['p']
+        return f'<a href="{p["url"]}">{e(p["name"])}</a>' if p and link else e(p['name'] if p else r['x']['jugador'])
+    def tags(r, skip=()):
+        t = ''
+        if r['t15'] and 't15' not in skip: t += f'<span class="dtag">Top 15 #{r["t15"]}</span>'
+        if r['decl'] and 'decl' not in skip: t += '<span class="dtag o">Declarado</span>'
+        return t
+    n_decl = sum(1 for r in R.values() if r['decl'])
+    out = ('<nav class="drnav" aria-label="Secciones">' + (f'<a href="#top15">Top 15</a>' if t15 else '') + ('<a href="#top5">Top 5 por posición</a>' if rk else '')
+           + f'<a href="#declarados">Declarados <b>{n_decl}</b></a><a href="#elegibles">Todos los elegibles <b>{len(R)}</b></a><a href="#veteranos">Veteranos a seguir</a></nav>')
     if t15:
         fc = D.get('fuente_top15') or ['Cover Cero', '']
-        out += (f'<h2 style="font-size:26px;margin-top:18px">Top 15 rumbo al {DRAFT} <small style="font-size:15px;color:var(--muted);font-weight:600">by Cover Cero</small></h2>'
-                f'<p class="gm-meta">Los 15 mejores prospectos declarados según el staff de <a href="{e(fc[1])}" rel="noopener">{e(fc[0])}</a>.</p><div class="xig">'
-                + ''.join(draft_card(x, J, x.get('pos', ''), f'{i + 1}.º') for i, x in enumerate(t15)) + '</div>')
-    el = D['elegibles']
-    if el:
-        out += (f'<h2 style="font-size:26px;margin-top:18px">Declarados elegibles al {DRAFT}</h2>'
-                f'<p class="gm-meta">Jugadores que ya anunciaron que entran al {DRAFT}.</p><div class="xig">'
-                + ''.join(draft_card(x, J, x.get('pos', '')) for x in el) + '</div>')
-    rk = [(r, list(enumerate(r['lista']))) for r in D['rankings']]
-    rk = [(r, L) for r, L in rk if L]
+        rows = ''
+        for i, x in enumerate(t15):
+            r = R[_key(x)]
+            p = r['p']
+            meta = ' · '.join(z for z in [tname_(r), pos_(r), p and p['n'] is not None and f'#{p["n"]}', p and J.phys(p)[0] and f'{J.phys(p)[0]} años'] if z)
+            st = pstat(p) if p else ''
+            rows += (f'<li><span class="dn">{i + 1}</span><span class="av">{avatar(p, J, 46) if p else ""}</span><div><b>{name_(r)}{tags(r, ("t15",))}</b><small>{e(meta)}</small>'
+                     + (f'<em>{e(st)}</em>' if st else '') + '</div></li>')
+        out += (f'<h2 id="top15" style="font-size:26px;margin-top:18px">Top 15 rumbo al {DRAFT} <small style="font-size:15px;color:var(--muted);font-weight:600">by Cover Cero</small></h2>'
+                f'<p class="gm-meta">Los 15 mejores prospectos según el staff de <a href="{e(fc[1])}" rel="noopener">{e(fc[0])}</a>.</p><ol class="dr15">{rows}</ol>')
     if rk:
-        out += f'<h2 style="font-size:26px;margin-top:22px">Top 5 clase {YEAR} por posición</h2>'
-        for r, L in rk:
-            out += f'<h3 style="font-size:19px;margin:14px 0 6px">{e(r["titulo"])}</h3><div class="xig">' + ''.join(draft_card(x, J, r['pos'], f'{i + 1}.º') for i, x in L) + '</div>'
-    if out:
-        out += f'<p class="note">Declarados: <a href="{e(D["fuente"][1])}" rel="noopener">{e(D["fuente"][0])}</a> y Cover Cero. Top 5 por posición: {e(D["fuente"][0])}. Números: FBA Stats.</p>'
-    shown = {id(x['p']) for x in el + t15 + [y for r in D['rankings'] for y in r['lista']] if x.get('p')}
-    cc = [x for x in D.get('elegibles_cc', []) if not (x.get('p') and id(x['p']) in shown)]
-    if cc:
-        out += (f'<h2 style="font-size:26px;margin-top:22px">Lista de elegibles al {DRAFT}</h2>'
-                f'<p class="gm-meta">{len(cc)} jugadores más de la Liga Mayor en la lista de elegibles.</p>')
-        grp = {}
-        for x in cc:
-            grp.setdefault((x.get('p') or {}).get('pos') or x.get('pos', ''), []).append(x)
-        for ps in sorted(grp, key=lambda k: (POS_ORD.index(k) if k in POS_ORD else 99, k)):
-            L = sorted(grp[ps], key=lambda x: (not x.get('p'), x['liga'] != '14G', G.norm(x['jugador'])))
-            out += f'<h3 style="font-size:19px;margin:14px 0 6px">{e(ps)} <small style="color:var(--muted)">({len(L)})</small></h3><div class="xig">' + ''.join(draft_card(x, J, x.get('pos', '')) for x in L) + '</div>'
-        fc = D.get('fuente_cc') or ['', '']
-        out += f'<p class="note">Lista de elegibles: <a href="{e(fc[1])}" rel="noopener">{e(fc[0])}</a>. Equipo, número y posición: rosters de los equipos.</p>'
-    return out
+        cards = ''
+        for r_ in rk:
+            li = ''
+            for i, x in enumerate(r_['lista']):
+                r = R[_key(x)]
+                li += f'<li><span>{i + 1}</span><div>{name_(r)}{tags(r)}<small>{e(tname_(r))}</small></div></li>'
+            cards += f'<div class="dr5"><h3>{e(r_["titulo"])}</h3><ol>{li}</ol></div>'
+        out += (f'<h2 id="top5" style="font-size:26px;margin-top:24px">Top 5 clase {YEAR} por posición</h2>'
+                f'<p class="gm-meta">Los mejores de la generación en cada posición según <a href="{e(D["fuente"][1])}" rel="noopener">{e(D["fuente"][0])}</a>.</p><div class="dr5g">{cards}</div>')
+    def sortk(r):
+        ps = pos_(r)
+        return (POS_ORD.index(ps) if ps in POS_ORD else 99, not r['p'], r['x'].get('liga') != '14G', G.norm(r['p']['name'] if r['p'] else r['x']['jugador']))
+    def trow(r, status=True):
+        p = r['p']
+        age, h, w = J.phys(p) if p else (None, None, None)
+        st = ''
+        if status:
+            st = '<td>' + ('Declarado' if r['decl'] else 'En la lista') + '</td>'
+        t5 = ''.join(f'<span class="dtag o">Top 5 {e(t)} #{n}</span>' for t, n in r['t5'])
+        return (f'<tr data-pos="{e(pos_(r))}"><td class="team">{name_(r)}{tags(r, ("decl",))}{t5}<small>{e(tname_(r))}{" · #" + str(p["n"]) if p and p["n"] is not None else ""}'
+                f'{"" if p else " · sin perfil en el sitio"}</small></td><td><span class="abbr">{e(pos_(r))}</span></td><td class="num">{age or "—"}</td><td class="num">{h or "—"}</td><td class="num">{w or "—"}</td>{st}</tr>')
+    decl = sorted([r for r in R.values() if r['decl']], key=sortk)
+    out += (f'<h2 id="declarados" style="font-size:26px;margin-top:24px">Declarados elegibles ({len(decl)})</h2>'
+            f'<p class="gm-meta">Jugadores que ya anunciaron oficialmente que entran al {DRAFT}, ordenados por posición.</p>'
+            '<div class="tbl-box"><table class="roster drt"><thead><tr><th>Jugador</th><th>Pos.</th><th>Edad</th><th>Est.</th><th>Peso</th></tr></thead><tbody>'
+            + ''.join(trow(r, False) for r in decl) + '</tbody></table></div>')
+    allr = sorted(R.values(), key=sortk)
+    poss = [ps for ps in POS_ORD if any(pos_(r) == ps for r in allr)] + sorted({pos_(r) for r in allr} - set(POS_ORD) - {''})
+    out += (f'<h2 id="elegibles" style="font-size:26px;margin-top:24px">Todos los elegibles ({len(allr)})</h2>'
+            f'<p class="gm-meta">Declarados más los jugadores de la Liga Mayor en la lista de elegibles. Filtra por posición.</p>'
+            '<div class="drf" id="drf"><button type="button" data-p="" aria-pressed="true">Todos</button>' + ''.join(f'<button type="button" data-p="{e(ps)}" aria-pressed="false">{e(ps)}</button>' for ps in poss) + '</div>'
+            '<div class="tbl-box"><table class="roster drt" id="drt"><thead><tr><th>Jugador</th><th>Pos.</th><th>Edad</th><th>Est.</th><th>Peso</th><th>Estatus</th></tr></thead><tbody>'
+            + ''.join(trow(r) for r in allr) + '</tbody></table></div>'
+            '<script>(function(){const f=document.getElementById("drf");f.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));'
+            'document.querySelectorAll("#drt tbody tr").forEach(tr=>tr.hidden=!!b.dataset.p&&tr.dataset.pos!==b.dataset.p)})})();</script>')
+    fc = D.get('fuente_cc') or ['', '']
+    out += (f'<p class="note">Top 15 y lista de elegibles: <a href="{e(fc[1])}" rel="noopener">Cover Cero</a>. Declarados: {e(D["fuente"][0])} y Cover Cero. '
+            f'Top 5 por posición: {e(D["fuente"][0])}. Edad, estatura (m) y peso (kg): rosters de los equipos. Números: FBA Stats.</p>')
+    return DR_CSS + out
 
 
 def prospects_page(P, J, D=None):
@@ -449,11 +527,11 @@ def prospects_page(P, J, D=None):
     body += '<p class="gm-meta">Los mejores prospectos de la Liga Mayor, de los 14 Grandes y de la Conferencia Nacional. La lista crece conforme más jugadores se declaren elegibles.</p>'
     body += draft_html(D or {'elegibles': [], 'rankings': []}, J)
     if tr:
-        body += f'<h2 style="font-size:26px;margin-top:22px">Otros veteranos a seguir ({AGE_MIN} y {AGE_MAX} años)</h2>'
+        body += f'<details class="fold" id="veteranos" style="margin-top:22px"><summary><h2 style="font-size:22px;margin:0">Otros veteranos a seguir ({AGE_MIN} y {AGE_MAX} años)</h2></summary>'
         body += ('<div class="card" style="margin:8px 0 12px"><b>Ojo:</b> esta parte no es una lista oficial: son jugadores de '
                  f'{AGE_MIN} y {AGE_MAX} años entre los líderes de FBA Stats. A esa edad la mayoría ya agotó su elegibilidad o terminó la maestría. '
                  'La edad sale de los rosters publicados por los equipos.</div>')
-        body += '<div class="tbl-box"><table class="roster"><thead><tr><th>Jugador</th><th>Pos.</th><th>Edad</th><th>Est.</th><th>Peso</th><th>Por qué</th></tr></thead><tbody>' + tr + '</tbody></table></div>'
+        body += '<div class="tbl-box"><table class="roster"><thead><tr><th>Jugador</th><th>Pos.</th><th>Edad</th><th>Est.</th><th>Peso</th><th>Por qué</th></tr></thead><tbody>' + tr + '</tbody></table></div></details>'
     body += '<p class="note">Estadísticas: Uriel González (FBA Stats). Edad, estatura (m) y peso (kg): rosters publicados por los equipos.</p>'
     return path, G.page(f'Prospectos al {DRAFT}: elegibles de la Liga Mayor ONEFA | Liga Mayor Unofficial',
                         f'Prospectos de la Liga Mayor ONEFA rumbo al {DRAFT}: declarados elegibles, top 5 por posición, lista completa de elegibles y veteranos líderes en estadísticas.', path, J.CSS + body, [ld_b])

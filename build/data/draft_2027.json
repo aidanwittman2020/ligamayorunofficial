@@ -85,6 +85,78 @@
    "pos": "LB",
    "numero": 42,
    "fuente": "Cover Cero"
+  },
+  {
+   "liga": "14G",
+   "equipo": "LAN",
+   "jugador": "Leonardo Salinas",
+   "pos": "OL",
+   "numero": 75,
+   "fuente": "Cover Cero"
+  },
+  {
+   "liga": "14G",
+   "equipo": "UVM",
+   "jugador": "Josué González",
+   "pos": "K",
+   "numero": 14,
+   "fuente": "Cover Cero"
+  },
+  {
+   "liga": "14G",
+   "equipo": "PUM",
+   "jugador": "Rafael Saavedra",
+   "pos": "DL",
+   "numero": 90,
+   "fuente": "Cover Cero"
+  },
+  {
+   "liga": "14G",
+   "equipo": "LAN",
+   "jugador": "Eduardo Moreno",
+   "pos": "TE",
+   "numero": 3,
+   "fuente": "Cover Cero"
+  },
+  {
+   "liga": "14G",
+   "equipo": "PUM",
+   "jugador": "Juan Acosta",
+   "pos": "LB",
+   "numero": 22,
+   "fuente": "Cover Cero"
+  },
+  {
+   "liga": "14G",
+   "equipo": "BUR",
+   "jugador": "Maximiliano García",
+   "pos": "DL",
+   "numero": 2,
+   "fuente": "Cover Cero"
+  },
+  {
+   "liga": "14G",
+   "equipo": "CET",
+   "jugador": "Carlos Nieblas",
+   "pos": "DL",
+   "numero": 97,
+   "fuente": "Cover Cero"
+  },
+  {
+   "liga": "14G",
+   "equipo": "MTY",
+   "jugador": "Renzo Bibiano",
+   "pos": "CB",
+   "numero": 27,
+   "fuente": "Cover Cero"
+  },
+  {
+   "liga": "14G",
+   "equipo": "PUM",
+   "jugador": "Manuel Valdez",
+   "pos": "DL",
+   "numero": 99,
+   "fuente": "Cover Cero"
   }
  ],
  "rankings": [
@@ -127,27 +199,32 @@
     {
      "liga": "14G",
      "equipo": "CCM",
-     "jugador": "Carlo Confalonieri"
+     "jugador": "Carlo Confalonieri",
+     "numero": 4
     },
     {
      "liga": "14G",
      "equipo": "MTY",
-     "jugador": "Mauricio Santos"
+     "jugador": "Mauricio Santos",
+     "numero": 82
     },
     {
      "liga": "14G",
      "equipo": "TIG",
-     "jugador": "Aldo Herrera"
+     "jugador": "Aldo Herrera",
+     "numero": 3
     },
     {
      "liga": "14G",
      "equipo": "UDL",
-     "jugador": "Iván Ramírez"
+     "jugador": "Iván Ramírez",
+     "numero": 3
     },
     {
      "liga": "14G",
      "equipo": "UVM",
-     "jugador": "Luis Alemán"
+     "jugador": "Luis Alemán",
+     "numero": 8
     }
    ]
   },
@@ -180,6 +257,41 @@
      "liga": "14G",
      "equipo": "CEM",
      "jugador": "José Díaz"
+    }
+   ]
+  },
+  {
+   "titulo": "Linebackers",
+   "pos": "LB",
+   "lista": [
+    {
+     "liga": "14G",
+     "equipo": "AGU",
+     "jugador": "Joel Ocaña",
+     "numero": 27
+    },
+    {
+     "liga": "14G",
+     "equipo": "TIG",
+     "jugador": "Juan Mandujano",
+     "numero": 35
+    },
+    {
+     "liga": "NAC",
+     "equipo": "TEC",
+     "jugador": "Juan Olloqui"
+    },
+    {
+     "liga": "14G",
+     "equipo": "PUM",
+     "jugador": "Juan Acosta",
+     "numero": 22
+    },
+    {
+     "liga": "14G",
+     "equipo": "MTY",
+     "jugador": "Emilio Carrillo",
+     "numero": 0
     }
    ]
   }
