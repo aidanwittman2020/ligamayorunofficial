@@ -12,7 +12,7 @@ CFG = {
     'qb': dict(helmet=(1, 13, 12, 28), face=(9, 13, 15, 25), num=(19, 24, 15, 23), belt=25),
     'rb': dict(helmet=(1, 13, 6, 22), face=(10, 17, 9, 19), num=(20, 24, 11, 19), belt=25),
     'line': dict(helmet=(1, 14, 10, 25), face=(9, 15, 14, 22), num=(18, 23, 13, 22), belt=24),
-    'def': dict(helmet=(1, 12, 5, 21), face=(8, 14, 9, 18), num=(17, 22, 11, 17), belt=23),
+    'def': dict(helmet=(2, 12, 14, 28), face=(8, 12, 16, 26), num=(17, 21, 17, 25), belt=22),
 }
 FONT6 = {'0': ["0110", "1001", "1001", "1001", "1001", "0110"], '1': ["0010", "0110", "0010", "0010", "0010", "0111"],
          '2': ["0110", "1001", "0001", "0010", "0100", "1111"], '3': ["1110", "0001", "0110", "0001", "0001", "1110"],
@@ -77,8 +77,10 @@ def classify(pose):
     for _ in range(2):
         for y in range(H):
             for x in range(W):
-                if Z[y, x] in ('x', 'w') and any(Z[y + dy, x + dx] == '.' for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)) if 0 <= y + dy < H and 0 <= x + dx < W):
+                if Z[y, x] in ('x', 'w', 'S') and any(Z[y + dy, x + dx] == '.' for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)) if 0 <= y + dy < H and 0 <= x + dx < W):
                     Z[y, x] = '.'
+    if pose == 'def':                                   # el linebacker no trae balón: lo café son guantes
+        Z[Z == 'B'] = 'K'
     # barra de la careta sobre la frente (no es adorno del casco)
     for y in range(fy0 - 1, fy0 + 1):
         for x in range(fx0 - 1, fx1 + 2):
