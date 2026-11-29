@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-VERSION = 8
+VERSION = 11
 HERE = os.path.dirname(os.path.abspath(__file__))
 POSE_OF = {}
 for k in ('OL', 'DL', 'OT', 'OG', 'C', 'DT', 'DE', 'NT', 'G', 'T'): POSE_OF[k] = 'line'
@@ -77,22 +77,38 @@ def analyze(pose):
     belt = next((y for y in range(neck + 6, H) if dark[y, c0:c1].sum() > (c1 - c0) * 0.5), H)
     hy0 = top
     shellish = (white | grey) & ~ball
-    cols = np.where(shellish[hy0:hy0 + 6].any(0))[0]
-    hx0, hx1 = (cols.min() - 1, cols.max() + 1) if len(cols) else (0, W)
+    # ancho del casco: el tramo continuo más largo de pixeles no-fondo en la fila del medio del casco (sin brazo ni balón)
+    def runs(row):
+        out, st = [], None
+        for x in range(W + 1):
+            on = x < W and row[x]
+            if on and st is None: st = x
+            if not on and st is not None: out.append((st, x - 1)); st = None
+        return out
+    best = (0, W - 1)
+    for yy in range(top + 4, top + 8):
+        rr = [r_ for r_ in runs(~isbg[yy] & ~ball[yy]) if r_[1] - r_[0] >= 8]
+        if rr:
+            cand = max(rr, key=lambda t: t[1] - t[0])
+            if best == (0, W - 1) or (cand[1] - cand[0]) > (best[1] - best[0]):
+                best = cand
+    hx0, hx1 = best[0] - 2, best[1] + 1
     Z = np.full((H, W), '', object)
     for y in range(H):
         for x in range(W):
             if isbg[y, x]:
                 Z[y, x] = 'bg'; continue
             infc = face[0] - 1 <= y <= face[1] + 1 and face[2] - 1 <= x <= face[3] + 1
-            if ball[y, x]:
+            if ball[y, x] and not infc:
                 Z[y, x] = 'ball'
             elif y < neck and hx0 <= x <= hx1:
-                if infc and not blue[y, x] and (skin[y, x] or dark[y, x] or (white[y, x] and dark[y, max(0, x - 1):x + 2].any())):
-                    Z[y, x] = 'skin' if skin[y, x] else 'keep'
+                if infc and L[y, x] > 195 and dark[max(0, y - 1):y + 2, max(0, x - 1):x + 2].any():
+                    Z[y, x] = 'eye'
+                elif infc and not blue[y, x] and (skin[y, x] or ball[y, x] or dark[y, x] or (white[y, x] and dark[y, max(0, x - 1):x + 2].any())):
+                    Z[y, x] = 'skin' if (skin[y, x] or ball[y, x]) else 'keep'
                 elif infc and grey[y, x] and not white[y, x]:
                     Z[y, x] = 'keep'
-                elif blue[y, x]:
+                elif blue[y, x] or (b[y, x] - r[y, x] > 25 and not infc):
                     Z[y, x] = 'mask' if (infc or (face[0] - 1 <= y and face[2] - 3 <= x <= face[3] + 3)) else 'stripe'
                 elif dark[y, x] or skin[y, x]:
                     Z[y, x] = 'keep' if dark[y, x] else 'skin'
@@ -147,12 +163,12 @@ def analyze(pose):
             if nearbg[y, x] and Z[y, x] in ('keep', 'hl', 'shell', 'jersey', 'pants') and not dark[y, x] and gg[y, x] >= r[y, x] - 4 and abs(r[y, x] - b[y, x]) < 40 and L[y, x] > 120:
                 Z[y, x] = 'bg'
     bref = np.median(g[(Z == 'jersey')], axis=0)
-    _CACHE[pose] = (g, Z, bref, numbox, neck, face, dark)
+    _CACHE[pose] = (g, Z, bref, numbox, neck, face, dark, (hx0, hx1, top))
     return _CACHE[pose]
 
 
 def render(pose, u, num, skin='#E3B08A'):
-    g, Z, bref, nb, neck, face, dark = analyze(pose)
+    g, Z, bref, nb, neck, face, dark, hb = analyze(pose)
     out = g.copy()
     a = np.where(Z == 'bg', 0, 255).astype(np.uint8)
     h, hd, hm, j, s, n = (hx(u[k]) for k in ('h', 'hd', 'hm', 'j', 's', 'n'))
@@ -173,8 +189,12 @@ def render(pose, u, num, skin='#E3B08A'):
                 out[y, x] = shade(hd, lum(c) / lum(bref)) if deco.startswith('horn') else shade(h, 0.97)
             elif z == 'mask':
                 out[y, x] = shade(hm, lum(c) / lum(bref))
+            elif z in ('jersey', 'num') and lum(j) > 200:
+                out[y, x] = shade(j, 1 - (1 - min(1.2, lum(c) / lum(bref))) * 0.5 if z == 'jersey' else 1.0)
             elif z in ('jersey', 'num'):
                 out[y, x] = shade(j if z == 'jersey' else j, min(1.2, lum(c) / lum(bref)) if z == 'jersey' else 1.0)
+            elif z == 'eye':
+                out[y, x] = (250, 250, 250)
             elif z == 'hl':
                 out[y, x] = shade(j, 1.25)
             elif z == 'pants':
@@ -209,22 +229,21 @@ def render(pose, u, num, skin='#E3B08A'):
         rows = [y for y in range(face[0], face[1] + 1) if dark[y, face[2]:face[3] + 1].any()][:3]
         for y in rows:
             for x in range(face[2], face[3] + 1):
-                if Z[y, x] in ('skin', 'keep'):
+                if Z[y, x] == 'skin':
                     out[y, x] = np.clip(out[y, x] * 0.25 + np.array([20, 22, 30]) * 0.75, 0, 255)
     # adornos del casco
-    sy = np.where((Z == 'shell').any(1))[0]
-    sx = np.where((Z == 'shell').any(0))[0]
-    if len(sy):
-        cx = (sx.min() + sx.max()) // 2
-        if deco == 'stripe':
-            for y in range(sy.min(), sy.min() + 6):
-                for x in (cx - 1, cx):
-                    if Z[y, x] in ('shell', 'stripe'): out[y, x] = hd
-        elif deco == 'logo':
-            lx = sx.min() + 2
-            for (dy, dx) in ((3, 0), (3, 1), (4, 0), (4, 1), (5, 1), (2, 1)):
-                yy, xx = sy.min() + dy + 3, lx + dx
-                if Z[yy, xx] in ('shell', 'stripe'): out[yy, xx] = hd
+    hx0, hx1, htop = hb
+    cx = (hx0 + hx1 + 1) // 2
+    if deco == 'stripe':
+        for y in range(htop, max(htop + 3, face[0] - 2)):
+            for x in (cx - 1, cx):
+                if Z[y, x] in ('shell', 'stripe'): out[y, x] = hd
+    elif deco == 'logo':
+        ly, lx = htop + max(3, (face[0] - htop) // 2), hx0 + 3
+        for dy in range(3):
+            for dx in range(3):
+                if (dy, dx) not in ((0, 0), (2, 2)) and Z[ly + dy, lx + dx] in ('shell', 'stripe'):
+                    out[ly + dy, lx + dx] = hd
     # número real
     if nb and num is not None:
         digs = [FONT[d] for d in str(num) if d in FONT][:2]
