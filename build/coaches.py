@@ -58,7 +58,7 @@ def collect():
             C.append({'liga': '14G', 'team': k, 'name': name, 'role': role, 'hc': role.lower().startswith('head coach'), 'bio': BIO.get(k) if role.lower().startswith('head coach') else BIO.get('_coord', {}).get(name)})
     for k in G.NSLUG:
         if k in NSTAFF and NSTAFF[k][0]:
-            C.append({'liga': 'NAC', 'team': k, 'name': NSTAFF[k][0], 'role': 'Head coach', 'hc': True, 'bio': None})
+            C.append({'liga': 'NAC', 'team': k, 'name': NSTAFF[k][0], 'role': 'Head coach', 'hc': True, 'bio': BIO.get('_nac', {}).get(k)})
     seen = {}
     for c in C:
         s = J.slug(c['name'])
