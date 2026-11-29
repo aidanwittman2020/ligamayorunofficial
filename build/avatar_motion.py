@@ -1,0 +1,240 @@
+"""Jugadores de cuerpo completo en movimiento (comparador), a partir de los bocetos del usuario (build/data/poses/motion/*.png).
+Cada pixel se clasifica en una zona con cajas fijas por pose y se recolorea con el uniforme del equipo."""
+import os
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+from avatar2 import hx, lum
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+# helmet: (y0, y1, x0, x1); face: caja de la cara; num: caja del número; belt: primera fila del pantalón
+CFG = {
+    'qb': dict(helmet=(1, 13, 12, 28), face=(9, 13, 15, 25), num=(19, 24, 15, 23), belt=25),
+    'rb': dict(helmet=(1, 13, 6, 22), face=(10, 17, 9, 19), num=(20, 24, 11, 19), belt=25),
+    'line': dict(helmet=(1, 14, 10, 25), face=(9, 15, 14, 22), num=(18, 23, 13, 22), belt=24),
+    'def': dict(helmet=(1, 12, 5, 21), face=(8, 14, 9, 18), num=(17, 22, 11, 17), belt=23),
+}
+FONT6 = {'0': ["0110", "1001", "1001", "1001", "1001", "0110"], '1': ["0010", "0110", "0010", "0010", "0010", "0111"],
+         '2': ["0110", "1001", "0001", "0010", "0100", "1111"], '3': ["1110", "0001", "0110", "0001", "0001", "1110"],
+         '4': ["0010", "0110", "1010", "1111", "0010", "0010"], '5': ["1111", "1000", "1110", "0001", "0001", "1110"],
+         '6': ["0110", "1000", "1110", "1001", "1001", "0110"], '7': ["1111", "0001", "0010", "0010", "0100", "0100"],
+         '8': ["0110", "1001", "0110", "1001", "1001", "0110"], '9': ["0110", "1001", "1001", "0111", "0001", "0110"]}
+_C = {}
+
+
+def classify(pose):
+    if pose in _C:
+        return _C[pose]
+    g = np.array(Image.open(os.path.join(HERE, 'data', 'poses', 'motion', pose + '.png')).convert('RGB')).astype(float)
+    H, W, _ = g.shape
+    c = CFG[pose]
+    bg = g[0, 0]
+    r, gg, b = g[..., 0], g[..., 1], g[..., 2]
+    L = 0.3 * r + 0.59 * gg + 0.11 * b
+    isbg = (np.abs(g - bg).sum(2) < 60) & (gg > r)
+    dark = (np.max(g, 2) < 85) & ~isbg
+    blue = (b > r + 40) & (b > gg + 10) & ~isbg
+    white = (np.min(g, 2) > 175) & ~isbg
+    greyish = (np.max(g, 2) - np.min(g, 2) < 40) & (L >= 85) & ~isbg & ~white
+    warm = (r > b + 35) & ~isbg & ~blue
+    skin = warm & (L > 120)
+    ball = warm & ~skin
+    y0, y1, x0, x1 = c['helmet']; fy0, fy1, fx0, fx1 = c['face']; ny0, ny1, nx0, nx1 = c['num']
+    Z = np.full((H, W), '.', object)
+    for y in range(H):
+        for x in range(W):
+            if isbg[y, x]: continue
+            inh = y0 <= y <= y1 and x0 <= x <= x1
+            inf = fy0 <= y <= fy1 and fx0 <= x <= fx1
+            if dark[y, x]: z = 'K'
+            elif inh and inf:
+                z = 'f' if skin[y, x] or ball[y, x] else ('M' if blue[y, x] or greyish[y, x] and y >= fy0 + 2 else ('e' if white[y, x] else 'M'))
+            elif inh and y < fy0 + 1 and not skin[y, x]:
+                z = 'H' if blue[y, x] else 'S'
+            elif inh and blue[y, x] and y <= fy1:
+                z = 'M' if (fx0 - 2 <= x <= fx1 + 2) else 'H'
+            elif inh and (white[y, x] or greyish[y, x]) and y <= fy1:
+                z = 'S'
+            elif ball[y, x] and y < c['belt']: z = 'B'
+            elif skin[y, x]: z = 'a'
+            elif y >= c['belt']:
+                z = 'P' if blue[y, x] else ('w' if white[y, x] or greyish[y, x] else 'K')
+            elif ny0 <= y <= ny1 and nx0 <= x <= nx1 and (white[y, x] or greyish[y, x] or L[y, x] > 150): z = 'N'
+            elif blue[y, x]: z = 'J'
+            elif white[y, x] or greyish[y, x]: z = 'x'
+            else: z = 'K'
+            Z[y, x] = z
+    # huecos de fondo encerrados -> zona vecina más común; halos claros pegados al fondo -> fondo
+    bgm = Z == '.'
+    lab, n = ndimage.label(bgm)
+    edge = set(lab[0]) | set(lab[-1]) | set(lab[:, 0]) | set(lab[:, -1])
+    for i in range(1, n + 1):
+        if i in edge: continue
+        ys, xs = np.where(lab == i)
+        for y, x in zip(ys, xs):
+            nb = [Z[y + dy, x + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1) if 0 <= y + dy < H and 0 <= x + dx < W and Z[y + dy, x + dx] not in ('.', 'K')]
+            Z[y, x] = max(set(nb), key=nb.count) if nb else 'K'
+    for _ in range(2):
+        for y in range(H):
+            for x in range(W):
+                if Z[y, x] in ('x', 'w') and any(Z[y + dy, x + dx] == '.' for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)) if 0 <= y + dy < H and 0 <= x + dx < W):
+                    Z[y, x] = '.'
+    # barra de la careta sobre la frente (no es adorno del casco)
+    for y in range(fy0 - 1, fy0 + 1):
+        for x in range(fx0 - 1, fx1 + 2):
+            if Z[y, x] == 'H': Z[y, x] = 'M'
+    # ojos: blanco junto a oscuro dentro de la cara
+    for y in range(fy0, fy1 + 1):
+        for x in range(fx0, fx1 + 1):
+            if Z[y, x] == 'M' and white[y, x]: Z[y, x] = 'e'
+    _C[pose] = (g, Z, L)
+    return _C[pose]
+
+
+def q(k):
+    return min((0.62, 0.8, 1.0, 1.18, 1.32), key=lambda t: abs(t - k))
+
+
+def sh(base, k):
+    k = q(k)
+    return np.clip(base * k, 0, 255) if k <= 1 else np.clip(base + (255 - base) * (k - 1) * 0.8, 0, 255)
+
+
+def render(pose, u, num, skin='#E3B08A'):
+    g, Z, L = classify(pose)
+    H, W = Z.shape
+    out = np.zeros((H, W, 4), np.uint8)
+    col = {k: hx(u[k]) for k in ('h', 'hd', 'hm', 'j', 's', 'ss', 'n')}
+    p = hx(u.get('p') or u['j']); sk = hx(skin); arm = hx(u['arm']) if u.get('arm') else None
+    deco = u.get('deco', 'stripe')
+    ref = {z: np.median(L[Z == z]) for z in set(Z.ravel()) if z != '.'}
+    # adorno del casco
+    Hm = Z == 'H'
+    lab, n = ndimage.label(Hm)
+    logo = np.zeros_like(Hm)
+    for i in range(1, n + 1):
+        ys, xs = np.where(lab == i)
+        if len(ys) < 3: continue
+        out_x = xs.min() if xs.mean() < W / 2 else xs.max()
+        for yy, xx in zip(ys, xs):
+            if yy >= ys.max() - 2 and abs(xx - out_x) <= 1: logo[yy, xx] = True
+    y0, y1, x0, x1 = CFG[pose]['helmet']
+    top = [x for x in range(W) if Z[y0 + 1, x] in ('S', 'H')]
+    cx = (min(top) + max(top)) / 2 if top else W / 2
+    scol = {int(np.floor(cx)), int(np.ceil(cx))} if cx != int(cx) else {int(cx)}
+    fy0 = CFG[pose]['face'][0]
+    for y in range(H):
+        for x in range(W):
+            z = Z[y, x]
+            if z == '.': continue
+            k = L[y, x] / ref[z] if ref.get(z) else 1.0
+            if z == 'K': c = g[y, x] if L[y, x] < 70 else np.array([28, 28, 32])
+            elif z in ('S', 'H'):
+                isd = (z == 'H' and deco in ('horn', 'horn_only')) or (deco == 'logo' and logo[y, x]) or \
+                      (deco in ('stripe', 'horn') and x in scol and y < fy0 and z in ('S', 'H'))
+                c = col['hd'] if isd else sh(col['h'], k if z == 'S' else 1.0)
+            elif z == 'M': c = col['hm']
+            elif z == 'f': c = sh(sk, k)
+            elif z == 'e': c = np.array([245, 245, 245])
+            elif z == 'J': c = sh(col['j'], k)
+            elif z == 'N': c = col['j']
+            elif z == 'x': c = col['ss']
+            elif z == 'a': c = arm if arm is not None else sh(sk, k)
+            elif z == 'B': c = g[y, x]
+            elif z == 'P': c = sh(p, k)
+            elif z == 'w': c = np.array([240, 240, 240]) if L[y, x] > 150 else np.array([150, 150, 156])
+            else: c = g[y, x]
+            out[y, x, :3] = np.clip(c, 0, 255); out[y, x, 3] = 255
+    # número
+    ny0, ny1, nx0, nx1 = CFG[pose]['num']
+    if num is not None:
+        digs = [FONT6[d] for d in str(num) if d in FONT6][:2]
+        wt = sum(len(f[0]) for f in digs) + len(digs) - 1
+        xs = (nx0 + nx1 + 1) // 2 - wt // 2
+        ys = ny0 + max(0, (ny1 - ny0 + 1 - 6) // 2)
+        no = hx(u['no']) if u.get('no') else None
+        cells = []
+        for f in digs:
+            for yy, row in enumerate(f):
+                for xx, v in enumerate(row):
+                    if v == '1': cells.append((ys + yy, xs + xx))
+            xs += len(f[0]) + 1
+        if no is not None:
+            for (yy, xx) in cells:
+                for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    t = (yy + dy, xx + dx)
+                    if t not in cells and Z[t] in ('J', 'N'): out[t][:3] = no
+        for (yy, xx) in cells:
+            if Z[yy, xx] in ('J', 'N', 'K', 'x'): out[yy, xx, :3] = col['n']
+    return out
+
+
+def png(pose, u, num, skin, w=44, h=44):
+    im = render(pose, u, num, skin)
+    H, W, _ = im.shape
+    can = np.zeros((h, w, 4), np.uint8)
+    oy, ox = h - H, (w - W) // 2
+    can[max(0, oy):max(0, oy) + min(H, h), max(0, ox):max(0, ox) + min(W, w)] = im[max(0, -oy):, max(0, -ox):][:h, :w]
+    return Image.fromarray(can, 'RGBA')
+
+
+DIG35 = {'0': ["111", "101", "101", "101", "111"], '1': ["010", "110", "010", "010", "111"], '2': ["111", "001", "111", "100", "111"],
+         '3': ["111", "001", "011", "001", "111"], '4': ["101", "101", "111", "001", "001"], '5': ["111", "100", "111", "001", "111"]}
+
+
+def field(w=104, h=62, yard=40):
+    """Campo pixeleado: franjas de pasto con textura, líneas de yarda (cada 5), marcas y números como en el campo real."""
+    rng = np.random.RandomState(7)
+    a = np.zeros((h, w, 3))
+    G1, G2 = np.array([56, 130, 58]), np.array([66, 144, 64])
+    for x in range(w):
+        base = G1 if ((x - 12) // 20) % 2 == 0 else G2
+        for y in range(h):
+            t = rng.rand()
+            a[y, x] = base * (0.93 if t < 0.12 else (1.05 if t > 0.9 else 1.0))
+    a[:3] = np.array([40, 100, 44]); a[3] = np.array([236, 240, 232])          # banda lateral y su línea
+    WH = np.array([236, 240, 232])
+    lines = list(range(12, w, 40))
+    for i, x in enumerate(lines):
+        a[4:, x] = WH
+        yd = yard - 10 * (len(lines) // 2) + 10 * i
+        yd = 100 - yd if yd > 50 else yd
+        s_ = str(yd)
+        if len(s_) == 2:
+            for k, d in enumerate(s_):
+                for yy, row in enumerate(DIG35.get(d, DIG35['0'])):
+                    for xx, v in enumerate(row):
+                        if v == '1':
+                            px = x - 4 + xx if k == 0 else x + 2 + xx
+                            if 0 <= px < w: a[7 + yy, px] = WH
+    for x in range(12, w, 4):                                               # marcas de cada yarda
+        if (x - 12) % 20 == 0: continue
+        for y in (15, h - 14):
+            a[y, x] = WH
+        if (x - 12) % 20 != 0 and (x - 12) % 4 == 0:
+            a[4, x] = WH
+    for x in range(32, w, 40):                                              # líneas de 5
+        a[4:, x] = WH * 0.97
+    return a
+
+
+def scene(pa, pb, scale=4):
+    """pa, pb = (pose, uniforme, número, piel). Dos jugadores en el campo, con sombra."""
+    f = field()
+    h, w, _ = f.shape
+    img = Image.fromarray(f.astype(np.uint8)).convert('RGBA')
+    for (pose, u, num, sk), cx in ((pa, w // 4 + 1), (pb, 3 * w // 4 - 1)):
+        sp = render(pose, u, num, sk)
+        H, W, _ = sp.shape
+        ys, xs = np.where(sp[..., 3] > 0)
+        bot = ys.max()
+        x0 = cx - W // 2; y0 = h - 4 - bot
+        d = np.array(img).astype(float)
+        for x in range(xs.min() - 1, xs.max() + 2):            # sombra
+            for dy in (0, 1):
+                X, Y = x0 + x, y0 + bot + dy
+                if 0 <= X < w and 0 <= Y < h and (dy == 0 or xs.min() + 1 < x < xs.max() - 1):
+                    d[Y, X, :3] *= 0.72
+        img = Image.fromarray(d.astype(np.uint8))
+        img.alpha_composite(Image.fromarray(sp), (x0, y0))
+    return img.resize((w * scale, h * scale), Image.NEAREST)
