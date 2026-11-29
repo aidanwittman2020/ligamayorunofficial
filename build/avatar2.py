@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-VERSION = 4
+VERSION = 6
 HERE = os.path.dirname(os.path.abspath(__file__))
 POSE_OF = {}
 for k in ('OL', 'DL', 'OT', 'OG', 'C', 'DT', 'DE', 'NT', 'G', 'T'): POSE_OF[k] = 'line'
@@ -29,6 +29,7 @@ lum = lambda c: 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
 
 def shade(base, k):
     k = min(k, 1.3)
+    k = min((0.55, 0.75, 0.9, 1.0, 1.15, 1.3), key=lambda t: abs(t - k))
     return np.clip(base * k, 0, 255) if k <= 1 else np.clip(base + (255 - base) * (k - 1) * 0.7, 0, 255)
 
 
@@ -61,15 +62,15 @@ def analyze(pose):
     ty = top + 3
     hx_ = np.where(~isbg[ty])[0]
     hcx = (hx_.min() + hx_.max()) / 2 if len(hx_) else W / 2
+    hxs = np.where(~isbg[:neck].all(0))[0]
+    hw = (hxs.max() - hxs.min()) if len(hxs) else W
     sl, ns = ndimage.label(skin[:neck])
-    best = None
+    fys, fxs = [], []
     for i in range(1, ns + 1):
         ys, xs = np.where(sl == i)
-        if len(ys) < 6:
-            continue
-        d = abs(xs.mean() - hcx)
-        if best is None or d < best[0]:
-            best = (d, ys, xs)
+        if len(ys) >= 3 and abs(xs.mean() - hcx) < hw * 0.3:
+            fys += list(ys); fxs += list(xs)
+    best = (0, np.array(fys), np.array(fxs)) if fys else None
     face = (best[1].min(), best[1].max(), best[2].min(), best[2].max()) if best else (0, 0, 0, 0)
     # cinturón: fila oscura ancha por debajo del pecho
     c0, c1 = W // 4, 3 * W // 4
@@ -83,8 +84,10 @@ def analyze(pose):
             if ball[y, x]:
                 Z[y, x] = 'ball'
             elif y < neck:
-                if infc and not blue[y, x]:
+                if infc and not blue[y, x] and (skin[y, x] or dark[y, x] or (white[y, x] and dark[y, max(0, x - 1):x + 2].any())):
                     Z[y, x] = 'skin' if skin[y, x] else 'keep'
+                elif infc and grey[y, x] and not white[y, x]:
+                    Z[y, x] = 'keep'
                 elif blue[y, x]:
                     Z[y, x] = 'mask' if (infc or (face[0] - 1 <= y and face[2] - 3 <= x <= face[3] + 3)) else 'stripe'
                 elif dark[y, x] or skin[y, x]:
@@ -130,6 +133,11 @@ def analyze(pose):
         if m.sum() >= 4 and (m & near).any():
             inner = m & ~ndimage.binary_dilation(isbg)
             Z[inner] = 'glove'
+    nearbg = ndimage.binary_dilation(isbg)
+    for y in range(H):
+        for x in range(W):
+            if nearbg[y, x] and Z[y, x] in ('keep', 'hl', 'shell', 'jersey', 'pants') and not dark[y, x] and gg[y, x] >= r[y, x] - 4 and abs(r[y, x] - b[y, x]) < 40 and L[y, x] > 120:
+                Z[y, x] = 'bg'
     bref = np.median(g[(Z == 'jersey')], axis=0)
     _CACHE[pose] = (g, Z, bref, numbox, neck, face, dark)
     return _CACHE[pose]
