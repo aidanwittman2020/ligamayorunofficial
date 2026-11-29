@@ -570,6 +570,19 @@ def y2027_page(J):
              '.t27 .xp{font-size:11px;vertical-align:middle;margin-left:4px}</style>')
     body += ('<h2 style="font-size:26px;margin-top:22px">Los 14 Grandes en 2027</h2><p class="sub" style="margin:-2px 0 6px">Cómo les fue en 2026 y quiénes se declararon al Draft LFA 2027.</p>'
              '<div class="t27g">' + ''.join(c for _, c in cards) + '</div>')
+    try:
+        NEQ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'nacional_equipos.json'), encoding='utf-8'))
+    except Exception:
+        NEQ = {}
+    nc = []
+    for k, n in G.NFULL.items():
+        if k == 'LQR':
+            continue
+        nc.append((n, f'<a class="t27" href="{G.nteam_path(k)}"><img src="/img/N_{k}.png" alt="" width="40" height="40"><div><b>{e(n)}</b><p>{e((NEQ.get(k) or {}).get("txt", ""))}</p></div></a>'))
+    nc.append(('Zorros CETYS', f'<a class="t27 new" href="/equipos/{G.SLUG["CET"]}/"><img src="/img/CET.png" alt="" width="40" height="40"><div><b>Zorros CETYS <span class="xp dn">Baja</span></b><p>{e((G.INFO.get("CET") or [""] * 6)[5])}</p></div></a>'))
+    nc.sort(key=lambda c: G.norm(c[0]))
+    body += ('<h2 style="font-size:26px;margin-top:22px">La Conferencia Nacional en 2027</h2><p class="sub" style="margin:-2px 0 6px">Cómo les fue en 2026. Leones Anáhuac Querétaro sube y Zorros CETYS llega desde los 14 Grandes.</p>'
+             '<div class="t27g">' + ''.join(c for _, c in nc) + '</div>')
     body += ('<p class="sub" style="margin-top:12px">Zorros CETYS había subido para 2025 tras ganar la Conferencia Nacional 2024. '
              'Ver <a href="/nacional/#inicio">la final de la Nacional</a> y <a href="/#tabla">la tabla final de los 14 Grandes</a>.</p>')
     body += ('<p class="note">Fuentes: resultados capturados en este sitio; reglas de ascenso y descenso según '
@@ -797,6 +810,7 @@ def pages(P, J, local=None):
             out.append((path, G.write(path, h)))
         print('estadísticas de equipos: fichas', patch_team_stats(V, R))
         print('botón mi equipo', patch_team_fav())
+        print('imágenes para compartir de equipos', patch_team_og())
     NV, NR = nac_team_stats()
     if NV:
         for path, h in (team_rank_page(NV, NR, confnac()), team_compare_page(NV, NR, confnac())):
@@ -1039,6 +1053,25 @@ def patch_team_fav():
         h2 = h2[:i] + FAV_BLK.replace('{k}', k) + h2[i:]
         if h2 != h:
             open(fp, 'w', encoding='utf-8').write(h2)
+            n += 1
+    return n
+
+
+def patch_team_og():
+    """Imagen para compartir de cada página de equipo de los 14 Grandes (récord, lugar, cómo terminó y head coach)."""
+    n = 0
+    for k, sl in G.SLUG.items():
+        fp = os.path.join(SITE, 'equipos', sl, 'index.html')
+        if not os.path.exists(fp):
+            continue
+        h = open(fp, encoding='utf-8').read()
+        g = lambda pat: (re.search(pat, h, re.S).group(1).strip() if re.search(pat, h, re.S) else '')
+        rec, pos = g(r'<b id="f-rec">([^<]*)'), g(r'<b id="f-pos">([^<]*)')
+        st = re.sub(r'<[^>]+>', '', g(r'id="po-st">(.*?)</p>')).replace('Ver la llave →', '').strip()
+        I = G.INFO.get(k) or []
+        hc = I[3][0][0] if len(I) > 3 and I[3] else ''
+        rel = G.team_og(f'/equipos/{sl}/', f'/img/{k}.png', G.TEAMS[k]['n'], f'14 GRANDES · LIGA MAYOR ONEFA {YEAR}', rec, f'{pos.rstrip("°")}.º lugar' if pos else '', st, hc)
+        if rel and G.patch_og(fp, rel):
             n += 1
     return n
 

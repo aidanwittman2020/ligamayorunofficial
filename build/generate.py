@@ -419,6 +419,84 @@ def og_image(g, A, H, tv, nac=None):
     return rel
 
 
+def team_og(path, badge, name, sub, rec, place, status, hc, color='#3DBE73'):
+    """Imagen para compartir de la página de un equipo (1200x630): escudo, récord, lugar y cómo terminó."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except Exception:
+        return None
+    fp_font = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'Roboto.ttf')
+    def F(sz, wt=800, wd=75):
+        f = ImageFont.truetype(fp_font, sz)
+        try:
+            f.set_variation_by_axes([wt, wd])
+        except Exception:
+            pass
+        return f
+    W, Hh = 1200, 630
+    im = Image.new('RGB', (W, Hh), '#0E1511')
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, Hh - 14, W, Hh], fill='#3DBE73')
+    try:
+        b = Image.open(os.path.join(SITE, badge.lstrip('/'))).convert('RGBA').resize((340, 340), Image.NEAREST)
+        im.paste(b, (70, 130), b)
+    except Exception:
+        pass
+    x = 480
+    d.text((x, 52), 'LIGA MAYOR UNOFFICIAL', font=F(28, 800, 100), fill='#3DBE73')
+    words, lines, cur = name.upper().split(), [], ''
+    for wd in words:
+        t = (cur + ' ' + wd).strip()
+        if d.textlength(t, font=F(70)) > 660 and cur:
+            lines.append(cur); cur = wd
+        else:
+            cur = t
+    lines.append(cur)
+    y = 100
+    for ln in lines[:2]:
+        d.text((x, y), ln, font=F(70), fill='#F1F3F2'); y += 76
+    d.text((x, y + 4), sub, font=F(28, 600), fill='#C9D3CD')
+    y += 64
+    d.text((x, y), rec, font=F(96), fill='#F1F3F2')
+    rw = d.textlength(rec, font=F(96))
+    d.text((x + rw + 28, y + 18), place.upper(), font=F(30, 800, 100), fill='#9FB3A7')
+    y += 120
+    st = re.sub(r'\s*Ver la (previa|llave)\s*→?', '', status).strip()
+    if d.textlength(st, font=F(30, 700)) > 680 and ':' in st:
+        st = st.split(':')[0].strip()
+    status = st
+    while d.textlength(st, font=F(30, 700)) > 680 and ' ' in st:
+        st = st.rsplit(' ', 1)[0]
+    if st != status:
+        st = st.rstrip(',:;·') + '…'
+    if st:
+        d.text((x, y), st, font=F(30, 700), fill=color)
+        y += 48
+    if hc:
+        d.text((x, y), f'HEAD COACH: {hc.upper()}', font=F(24, 700, 100), fill='#9FB3A7')
+    rel = path + 'og.png'
+    out = os.path.join(SITE, rel.strip('/'))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    import io as _io
+    buf = _io.BytesIO()
+    im.convert('P', palette=Image.ADAPTIVE, colors=96).save(buf, 'PNG', optimize=True)
+    data = buf.getvalue()
+    if not os.path.exists(out) or open(out, 'rb').read() != data:
+        open(out, 'wb').write(data)
+    return rel
+
+
+def patch_og(fp, rel):
+    """Cambia la imagen para compartir de una página ya escrita."""
+    h = open(fp, encoding='utf-8').read()
+    h2 = re.sub(r'(<meta property="og:image" content=")[^"]*(")', lambda m: m.group(1) + URL + rel + m.group(2), h, count=1)
+    h2 = re.sub(r'(<meta name="twitter:image" content=")[^"]*(")', lambda m: m.group(1) + URL + rel + m.group(2), h2, count=1)
+    if h2 != h:
+        open(fp, 'w', encoding='utf-8').write(h2)
+        return True
+    return False
+
+
 def cal_links(g, A, H, stadium, city, ld_date):
     """Botones para guardar el partido en el calendario (Google y archivo .ics para iPhone/Outlook)."""
     if not ld_date or not g['t']:
@@ -1281,7 +1359,9 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
                 'memberOf': {'@type': 'SportsOrganization', 'name': 'ONEFA', 'url': 'https://onefa.org'}}
         if S:
             team['coach'] = {'@type': 'Person', 'name': S[0]}
-        out.append((path, write(path, page(title, desc, path, body, [team, ld_b], 'website'))))
+        sub = f'CONFERENCIA NACIONAL {YEAR} · GRUPO {t["g"].upper()}'
+        og = team_og(path, f'/img/N_{k}.png', n, sub, rec, f'{pos}.º del grupo', re.sub(r'<[^>]+>', '', st).replace(' Ver la llave →', '').strip(), S[0] if S else '')
+        out.append((path, write(path, page(title, desc, path, body, [team, ld_b], 'website', og_img=og))))
     return out
 
 

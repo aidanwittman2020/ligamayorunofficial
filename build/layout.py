@@ -72,6 +72,20 @@ def header(path):
             f'<nav class="topnav" id="topnav" aria-label="Secciones">{links}</nav>{confs}</div></header>')
 
 
+SHARE_JS = ('<script id="share-bar">(function(){const m=document.querySelector(\'meta[property="og:image"]\');if(!m)return;const img=m.content;if(new URL(img).pathname==="/og.png")return;'
+            'const anc=document.getElementById("tfav")||document.querySelector(".ph,.gm-top,.hero");if(!anc)return;'
+            'const box=document.createElement("div");box.className="shbar";'
+            'const t=document.title.split(" | ")[0],u=location.href.split("#")[0],f=(new URL(img).pathname.split("/").filter(Boolean).slice(-2,-1)[0]||"liga-mayor")+".png";'
+            'box.innerHTML=\'<button type="button" class="shb" data-s="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button>\'+'
+            '\'<a class="shb" download="\'+f+\'" href="\'+new URL(img).pathname+\'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar imagen</a><span class="shok" hidden>Link copiado</span>\';'
+            'anc.insertAdjacentElement("afterend",box);'
+            'box.querySelector("[data-s]").addEventListener("click",async()=>{try{if(navigator.share){let d={title:t,url:u};'
+            'try{const r=await fetch(new URL(img).pathname);const bl=await r.blob();const fl=new File([bl],f,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[fl]}))d.files=[fl]}catch(e){}'
+            'await navigator.share(d);return}await navigator.clipboard.writeText(u);const ok=box.querySelector(".shok");ok.hidden=false;setTimeout(()=>ok.hidden=true,2000)}catch(e){}})})()</script>'
+            '<style id="share-css">.shbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.shb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-family:var(--display,"Barlow Condensed"),sans-serif;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;'
+            'background:var(--surface,transparent);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 12px;cursor:pointer;text-decoration:none}.shb:hover{border-color:var(--accent)}.shok{font-size:13px;color:var(--accent);font-weight:700}</style>')
+
+
 def main():
     n = 0
     for root, _, files in os.walk(SITE):
@@ -93,6 +107,9 @@ def main():
                 new = re.sub(r'<header class="top".*?</header>', lambda m: header(rel), new, count=1, flags=re.S)
             new = re.sub(r'<script id="fit-nav">.*?</script>', '', new, flags=re.S)
             new = new.replace('</body>', FIT_JS + '</body>', 1)
+            new = re.sub(r'<script id="share-bar">.*?</script><style id="share-css">.*?</style>', '', new, flags=re.S)
+            if rel not in ('index.html', 'nacional/index.html'):
+                new = new.replace('</body>', SHARE_JS + '</body>', 1)
             new = re.sub(r'<nav class="btm".*?</nav>', '', new, flags=re.S)
             if rel not in ('index.html', 'nacional/index.html') and '</body>' in new:
                 new = new.replace('</body>', bottom(rel) + '</body>', 1)
