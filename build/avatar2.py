@@ -5,12 +5,12 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-VERSION = 6
+VERSION = 8
 HERE = os.path.dirname(os.path.abspath(__file__))
 POSE_OF = {}
 for k in ('OL', 'DL', 'OT', 'OG', 'C', 'DT', 'DE', 'NT', 'G', 'T'): POSE_OF[k] = 'line'
 for k in ('RB', 'FB', 'HB', 'PB'): POSE_OF[k] = 'rb'
-for k in ('WR', 'TE', 'K', 'P', 'LS', 'KR'): POSE_OF[k] = 'wr'
+for k in ('WR', 'TE', 'K', 'P', 'LS', 'KR'): POSE_OF[k] = 'rb'
 POSE_OF['QB'] = 'qb'
 FONT = {'0': ["01110", "11011", "11011", "11011", "11011", "11011", "11011", "01110"], '1': ["0110", "1110", "0110", "0110", "0110", "0110", "0110", "1111"],
         '2': ["01110", "11011", "00011", "00110", "01100", "11000", "11000", "11111"], '3': ["11110", "00011", "00011", "01110", "00011", "00011", "00011", "11110"],
@@ -75,6 +75,10 @@ def analyze(pose):
     # cinturón: fila oscura ancha por debajo del pecho
     c0, c1 = W // 4, 3 * W // 4
     belt = next((y for y in range(neck + 6, H) if dark[y, c0:c1].sum() > (c1 - c0) * 0.5), H)
+    hy0 = top
+    shellish = (white | grey) & ~ball
+    cols = np.where(shellish[hy0:hy0 + 6].any(0))[0]
+    hx0, hx1 = (cols.min() - 1, cols.max() + 1) if len(cols) else (0, W)
     Z = np.full((H, W), '', object)
     for y in range(H):
         for x in range(W):
@@ -83,7 +87,7 @@ def analyze(pose):
             infc = face[0] - 1 <= y <= face[1] + 1 and face[2] - 1 <= x <= face[3] + 1
             if ball[y, x]:
                 Z[y, x] = 'ball'
-            elif y < neck:
+            elif y < neck and hx0 <= x <= hx1:
                 if infc and not blue[y, x] and (skin[y, x] or dark[y, x] or (white[y, x] and dark[y, max(0, x - 1):x + 2].any())):
                     Z[y, x] = 'skin' if skin[y, x] else 'keep'
                 elif infc and grey[y, x] and not white[y, x]:
@@ -126,11 +130,15 @@ def analyze(pose):
                 if light[y, x] and Z[y, x] in ('keep', 'jersey') and not blue[y, x] or (Z[y, x] == 'jersey' and L[y, x] > 170):
                     Z[y, x] = 'num'
     # guantes: manchas oscuras pegadas a piel, balón o muñequera, por debajo del cuello
-    dl, n = ndimage.label(dark & (np.arange(H)[:, None] >= neck - 6) & (np.arange(H)[:, None] < belt + 2))
-    near = ndimage.binary_dilation(skin | ball | (white & ~(Z == 'num')))
+    dl, n = ndimage.label(dark & (np.arange(H)[:, None] >= neck) & (np.arange(H)[:, None] < belt + 2))
+    handn = skin | ball | (white & ~(Z == 'num'))
     for i in range(1, n + 1):
         m = dl == i
-        if m.sum() >= 4 and (m & near).any():
+        if m.sum() < 4:
+            continue
+        ring = ndimage.binary_dilation(m) & ~m
+        nh, nj = (ring & handn).sum(), (ring & blue).sum()
+        if nh > 0 and nh >= nj:
             inner = m & ~ndimage.binary_dilation(isbg)
             Z[inner] = 'glove'
     nearbg = ndimage.binary_dilation(isbg)
@@ -153,6 +161,7 @@ def render(pose, u, num, skin='#E3B08A'):
     arm = hx(u['arm']) if u.get('arm') else None
     sk = hx(skin)
     deco = u.get('deco', 'stripe')
+    gref = max(20.0, float(np.median([lum(g[yy, xx]) for yy, xx in zip(*np.where(Z == 'glove'))]))) if (Z == 'glove').any() else 40.0
     skref = np.median(g[(Z == 'skin') | (Z == 'arm')], axis=0) if ((Z == 'skin') | (Z == 'arm')).any() else sk
     H, W = Z.shape
     for y in range(H):
@@ -174,8 +183,8 @@ def render(pose, u, num, skin='#E3B08A'):
                 out[y, x] = shade(sk, lum(c) / lum(skref))
             elif z == 'arm':
                 out[y, x] = shade(arm, 1.0) if arm is not None else shade(sk, lum(c) / lum(skref))
-            elif z == 'glove':
-                out[y, x] = gl if lum(gl) < 60 else shade(gl, lum(c) / 60 * 0.5 + 0.5)
+            elif z == 'glove' and False:
+                out[y, x] = shade(gl, max(0.55, min(1.15, lum(c) / gref))) if lum(gl) >= 60 else gl
     # mangas (hombreras) y su franja: jersey fuera del torso, en las filas de los hombros
     ss = hx(u.get('ss') or u['s'])
     if nb:
@@ -183,15 +192,18 @@ def render(pose, u, num, skin='#E3B08A'):
         sl = np.zeros(Z.shape, bool)
         for y in range(neck, min(H, neck + 12)):
             for x in range(W):
-                if Z[y, x] in ('jersey', 'hl') and (x < tx0 or x > tx1):
+                if Z[y, x] in ('jersey', 'hl') and ((x < tx0 and pose != 'qb') or x > tx1):
                     sl[y, x] = True
                     out[y, x] = shade(s, lum(g[y, x]) / lum(bref)) if Z[y, x] == 'jersey' else shade(s, 1.25)
         if lum(ss) != lum(s) or (ss != s).any():
-            for x in range(W):
-                ys = np.where(sl[:, x])[0]
-                if len(ys) >= 4:
-                    for yy in (ys.max() - 2, ys.max() - 1):
-                        if sl[yy, x]: out[yy, x] = ss
+            for side in ((range(0, max(0, tx0)),) if pose != 'qb' else ()) + (range(min(W, tx1 + 1), W),):
+                bots = [np.where(sl[:, x])[0].max() for x in side if sl[:, x].sum() >= 4]
+                if not bots:
+                    continue
+                yb = int(np.median(bots)) - 1
+                for x in side:
+                    for yy in (yb - 1, yb):
+                        if 0 <= yy < H and sl[yy, x]: out[yy, x] = ss
     # visera polarizada
     if u.get('visor'):
         rows = [y for y in range(face[0], face[1] + 1) if dark[y, face[2]:face[3] + 1].any()][:3]
