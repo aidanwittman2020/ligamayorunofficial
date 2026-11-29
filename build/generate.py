@@ -1213,8 +1213,8 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
             f1 = lambda a: f'{a / J:.1f}'
             rows = [('Yardas por juego', f1(x['tot'])), ('Por tierra por juego', f1(x['rush'])), ('Por aire por juego', f1(x['pass'])), ('Primeros downs', x['fd']),
                     ('Yardas permitidas por juego', f1(x['totA'])), ('Por tierra permitidas', f1(x['rushA'])), ('Por aire permitidas', f1(x['passA'])), ('Balones perdidos', x['to'])]
-            body += ('<h2 style="font-size:28px;margin-top:22px">Estadísticas del equipo</h2><p class="sub" style="margin:-2px 0 8px">Temporada regular ' + str(YEAR) + f' ({J} juegos). Fuente: FBA Stats (Uriel González).</p>'
-                     '<div class="facts4 num">' + ''.join(f'<div><b>{val}</b><span>{lb}</span></div>' for lb, val in rows) + '</div>')
+            body += ('<!--TS--><h2 style="font-size:28px;margin-top:22px">Estadísticas del equipo</h2><p class="sub" style="margin:-2px 0 8px">Temporada regular ' + str(YEAR) + f' ({J} juegos). Fuente: FBA Stats (Uriel González).</p>'
+                     '<div class="facts4 num">' + ''.join(f'<div><b>{val}</b><span>{lb}</span></div>' for lb, val in rows) + '</div><!--/TS-->')
         cal = ''
         for g in mine:
             home = g['h'] == k
