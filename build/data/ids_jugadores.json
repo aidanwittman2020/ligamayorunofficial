@@ -1,0 +1,7548 @@
+{
+"AGU-adrian-mendoza-aguirre": {
+"liga": "14G",
+"team": "AGU",
+"n": 18,
+"name": "Adrián Mendoza Aguirre",
+"pos": "QB"
+},
+"AGU-alberto-antonio-contreras": {
+"liga": "14G",
+"team": "AGU",
+"n": 6,
+"name": "Alberto Antonio Contreras",
+"pos": "CB"
+},
+"AGU-alejandro-sanchez-calderon": {
+"liga": "14G",
+"team": "AGU",
+"n": 92,
+"name": "Alejandro Sánchez Calderón",
+"pos": "DL"
+},
+"AGU-alejandro-victoria-robledo": {
+"liga": "14G",
+"team": "AGU",
+"n": 9,
+"name": "Alejandro Victoria Robledo",
+"pos": "WR"
+},
+"AGU-alexander-mercado-diaz": {
+"liga": "14G",
+"team": "AGU",
+"n": 83,
+"name": "Alexander Mercado Díaz",
+"pos": "WR"
+},
+"AGU-alexis-kenai-contreras-vivas": {
+"liga": "14G",
+"team": "AGU",
+"n": 41,
+"name": "Alexis Kenai Contreras Vivas",
+"pos": "LB"
+},
+"AGU-ali-natael-gutierrez-lau": {
+"liga": "14G",
+"team": "AGU",
+"n": 75,
+"name": "Ali Natael Gutiérrez Lau",
+"pos": "OL"
+},
+"AGU-alvaro-matias-vargas-estrella": {
+"liga": "14G",
+"team": "AGU",
+"n": 80,
+"name": "Álvaro Matías Vargas Estrella",
+"pos": "K"
+},
+"AGU-angel-bernardo-sanchez-sanchez": {
+"liga": "14G",
+"team": "AGU",
+"n": 34,
+"name": "Ángel Bernardo Sánchez Sánchez",
+"pos": "RB"
+},
+"AGU-angel-gael-buendia-fabian": {
+"liga": "14G",
+"team": "AGU",
+"n": 12,
+"name": "Ángel Gael Buendía Fabián",
+"pos": "WR"
+},
+"AGU-arturo-meza-mastache": {
+"liga": "14G",
+"team": "AGU",
+"n": 84,
+"name": "Arturo Meza Mastache",
+"pos": "WR"
+},
+"AGU-arturo-nicolas-cruces-martinez": {
+"liga": "14G",
+"team": "AGU",
+"n": 90,
+"name": "Arturo Nicolás Cruces Martínez",
+"pos": "DL"
+},
+"AGU-axel-aguilar-aguilar": {
+"liga": "14G",
+"team": "AGU",
+"n": 2,
+"name": "Axel Aguilar Aguilar",
+"pos": "WR"
+},
+"AGU-axel-chavez-ramirez": {
+"liga": "14G",
+"team": "AGU",
+"n": 77,
+"name": "Axel Chávez Ramírez",
+"pos": "OL"
+},
+"AGU-bruno-maldonado-pelayo": {
+"liga": "14G",
+"team": "AGU",
+"n": 37,
+"name": "Bruno Maldonado Pelayo",
+"pos": "CB"
+},
+"AGU-cristofer-nayn-lagos-castro": {
+"liga": "14G",
+"team": "AGU",
+"n": 24,
+"name": "Cristofer Nayn Lagos Castro",
+"pos": "LB"
+},
+"AGU-daniel-guerrero-hernandez": {
+"liga": "14G",
+"team": "AGU",
+"n": 91,
+"name": "Daniel Guerrero Hernández",
+"pos": "DL"
+},
+"AGU-david-garcia-perez": {
+"liga": "14G",
+"team": "AGU",
+"n": 52,
+"name": "David García Pérez",
+"pos": "DL"
+},
+"AGU-derek-adonay-reyes-perez": {
+"liga": "14G",
+"team": "AGU",
+"n": 31,
+"name": "Derek Adonay Reyes Pérez",
+"pos": "FS"
+},
+"AGU-diego-alonso-rodriguez-munoz": {
+"liga": "14G",
+"team": "AGU",
+"n": 36,
+"name": "Diego Alonso Rodríguez Muñóz",
+"pos": "FS"
+},
+"AGU-diego-calvo-araiza": {
+"liga": "14G",
+"team": "AGU",
+"n": 32,
+"name": "Diego Calvo Araiza",
+"pos": "FB"
+},
+"AGU-diego-rodriguez-flores": {
+"liga": "14G",
+"team": "AGU",
+"n": 39,
+"name": "Diego Rodríguez Flores",
+"pos": "CB"
+},
+"AGU-diego-sanchez-zarza": {
+"liga": "14G",
+"team": "AGU",
+"n": 19,
+"name": "Diego Sánchez Zarza",
+"pos": "LB"
+},
+"AGU-diego-vera-cortes": {
+"liga": "14G",
+"team": "AGU",
+"n": 65,
+"name": "Diego Vera Cortés",
+"pos": "OL"
+},
+"AGU-edrei-abimelec-ocana-lopez": {
+"liga": "14G",
+"team": "AGU",
+"n": 22,
+"name": "Edrei Abimelec Ocaña López",
+"pos": "LB"
+},
+"AGU-eduardo-manjarrez-escudero": {
+"liga": "14G",
+"team": "AGU",
+"n": 56,
+"name": "Eduardo Manjarrez Escudero",
+"pos": "OL"
+},
+"AGU-edwin-gutierrez-valera": {
+"liga": "14G",
+"team": "AGU",
+"n": 26,
+"name": "Edwin Gutiérrez Valera",
+"pos": "RB"
+},
+"AGU-eliut-yael-juarez-medina": {
+"liga": "14G",
+"team": "AGU",
+"n": 30,
+"name": "Eliut Yael Juárez Medina",
+"pos": "LB"
+},
+"AGU-emiliano-bautista-leyva": {
+"liga": "14G",
+"team": "AGU",
+"n": 7,
+"name": "Emiliano Bautista Leyva",
+"pos": "WR"
+},
+"AGU-emilio-maximiliano-delgadillo-rdz": {
+"liga": "14G",
+"team": "AGU",
+"n": 17,
+"name": "Emilio Maximiliano Delgadillo Rdz",
+"pos": "QB"
+},
+"AGU-emilio-sanchez-garcia": {
+"liga": "14G",
+"team": "AGU",
+"n": 10,
+"name": "Emilio Sánchez García",
+"pos": "QB"
+},
+"AGU-emilio-santiago-trejo-rivera": {
+"liga": "14G",
+"team": "AGU",
+"n": 71,
+"name": "Emilio Santiago Trejo Rivera",
+"pos": "OL"
+},
+"AGU-gerardo-ibarra-carmona": {
+"liga": "14G",
+"team": "AGU",
+"n": 59,
+"name": "Gerardo Ibarra Carmona",
+"pos": "OL"
+},
+"AGU-gustavo-lopez-castanon": {
+"liga": "14G",
+"team": "AGU",
+"n": 33,
+"name": "Gustavo López Castañón",
+"pos": "CB"
+},
+"AGU-harold-alexis-garibay-barrera": {
+"liga": "14G",
+"team": "AGU",
+"n": 1,
+"name": "Harold Alexis Garibay Barrera",
+"pos": "WR"
+},
+"AGU-ian-arturo-ipina-gonzalez": {
+"liga": "14G",
+"team": "AGU",
+"n": 40,
+"name": "Ian Arturo Ipiña González",
+"pos": "LB"
+},
+"AGU-ian-dair-figueroa-benavides": {
+"liga": "14G",
+"team": "AGU",
+"n": 81,
+"name": "Ian Dair Figueroa Benavides",
+"pos": "WR"
+},
+"AGU-issac-zacarias-de-la-rosa": {
+"liga": "14G",
+"team": "AGU",
+"n": 98,
+"name": "Issac Zacarías De La Rosa",
+"pos": "DL"
+},
+"AGU-ithan-nahum-rodriguez-ramirez": {
+"liga": "14G",
+"team": "AGU",
+"n": 11,
+"name": "Ithan Nahum Rodríguez Ramírez",
+"pos": "LB"
+},
+"AGU-ivan-eduardo-nicolas-ide-cortez": {
+"liga": "14G",
+"team": "AGU",
+"n": 97,
+"name": "Iván Eduardo Nicolás Ide Cortéz",
+"pos": "DL"
+},
+"AGU-javier-rojas-ramirez": {
+"liga": "14G",
+"team": "AGU",
+"n": 13,
+"name": "Javier Rojas Ramírez",
+"pos": "LB"
+},
+"AGU-joel-abinadab-ocana-lopez": {
+"liga": "14G",
+"team": "AGU",
+"n": 27,
+"name": "Joel Abinadab Ocaña López",
+"pos": "LB"
+},
+"AGU-jonathan-emanuel-acevedo-cortes": {
+"liga": "14G",
+"team": "AGU",
+"n": 28,
+"name": "Jonathan Emanuel Acevedo Cortés",
+"pos": "RB"
+},
+"AGU-jonathan-falcon-garcia": {
+"liga": "14G",
+"team": "AGU",
+"n": 25,
+"name": "Jonathan Falcon García",
+"pos": "FS"
+},
+"AGU-joohan-blanquet-sandoval": {
+"liga": "14G",
+"team": "AGU",
+"n": 20,
+"name": "Joohan Blanquet Sandoval",
+"pos": "LB"
+},
+"AGU-jorge-blanco-vargas": {
+"liga": "14G",
+"team": "AGU",
+"n": 23,
+"name": "Jorge Blanco Vargas",
+"pos": "FS"
+},
+"AGU-jose-emilio-contreras-rodriguez": {
+"liga": "14G",
+"team": "AGU",
+"n": 70,
+"name": "José Emilio Contreras Rodríguez",
+"pos": "OL"
+},
+"AGU-jose-luis-amador-torres": {
+"liga": "14G",
+"team": "AGU",
+"n": 61,
+"name": "José Luis Amador Torres",
+"pos": "OL"
+},
+"AGU-julian-jesus-aldaz-soberano": {
+"liga": "14G",
+"team": "AGU",
+"n": 88,
+"name": "Julián Jesús Aldaz Soberano",
+"pos": "WR"
+},
+"AGU-julio-damian-gracida-ruiz": {
+"liga": "14G",
+"team": "AGU",
+"n": 15,
+"name": "Julio Damián Gracida Ruíz",
+"pos": "DL"
+},
+"AGU-leonardo-alberto-perez-trejo": {
+"liga": "14G",
+"team": "AGU",
+"n": 2,
+"name": "Leonardo Alberto Pérez Trejo",
+"pos": "DL"
+},
+"AGU-luis-eduardo-saint-martin-vanzzini": {
+"liga": "14G",
+"team": "AGU",
+"n": 29,
+"name": "Luis Eduardo Saint Martin Vanzzini",
+"pos": "RB"
+},
+"AGU-luis-felipe-galvan-beltran": {
+"liga": "14G",
+"team": "AGU",
+"n": 8,
+"name": "Luis Felipe Galván Beltrán",
+"pos": "FS"
+},
+"AGU-marco-alejandro-perez-sanchez": {
+"liga": "14G",
+"team": "AGU",
+"n": 54,
+"name": "Marco Alejandro Pérez Sánchez",
+"pos": "DL"
+},
+"AGU-miguel-angel-salgado-vital": {
+"liga": "14G",
+"team": "AGU",
+"n": 43,
+"name": "Miguel Ángel Salgado Vital",
+"pos": "FS"
+},
+"AGU-obed-hurtado-cervantes": {
+"liga": "14G",
+"team": "AGU",
+"n": 4,
+"name": "Obed Hurtado Cervantes",
+"pos": "RB"
+},
+"AGU-octavio-nieto-guzman": {
+"liga": "14G",
+"team": "AGU",
+"n": 42,
+"name": "Octavio Nieto Guzmán",
+"pos": "DL"
+},
+"AGU-oliver-centeno-leon": {
+"liga": "14G",
+"team": "AGU",
+"n": 60,
+"name": "Oliver Centeno León",
+"pos": "OL"
+},
+"AGU-omar-aguilar-patino": {
+"liga": "14G",
+"team": "AGU",
+"n": 76,
+"name": "Omar Aguilar Patiño",
+"pos": "OL"
+},
+"AGU-oscar-guzman-martinez": {
+"liga": "14G",
+"team": "AGU",
+"n": 38,
+"name": "Óscar Guzmán Martínez",
+"pos": "CB"
+},
+"AGU-patricio-foster-encinas": {
+"liga": "14G",
+"team": "AGU",
+"n": 0,
+"name": "Patricio Foster Encinas",
+"pos": "WR"
+},
+"AGU-patricio-monzon-cuevas": {
+"liga": "14G",
+"team": "AGU",
+"n": 16,
+"name": "Patricio Monzón Cuevas",
+"pos": "WR"
+},
+"AGU-paulo-leonardo-palacios-zamora": {
+"liga": "14G",
+"team": "AGU",
+"n": 21,
+"name": "Paulo Leonardo Palacios Zamora",
+"pos": "RB"
+},
+"AGU-pedro-emiliano-sanchez-peralta": {
+"liga": "14G",
+"team": "AGU",
+"n": 69,
+"name": "Pedro Emiliano Sánchez Peralta",
+"pos": "OL"
+},
+"AGU-rodrigo-gaona-garcia": {
+"liga": "14G",
+"team": "AGU",
+"n": 63,
+"name": "Rodrigo Gaona García",
+"pos": "OL"
+},
+"AGU-rodrigo-sandoval-mendez": {
+"liga": "14G",
+"team": "AGU",
+"n": 3,
+"name": "Rodrigo Sandoval Méndez",
+"pos": "CB"
+},
+"AGU-romel-romero-sanchez": {
+"liga": "14G",
+"team": "AGU",
+"n": 94,
+"name": "Romel Romero Sánchez",
+"pos": "DL"
+},
+"AGU-santiago-hernandez-macias": {
+"liga": "14G",
+"team": "AGU",
+"n": 35,
+"name": "Santiago Hernández Macías",
+"pos": "LB"
+},
+"AGU-yael-alexis-caballero-avila": {
+"liga": "14G",
+"team": "AGU",
+"n": 99,
+"name": "Yael Alexis Caballero Ávila",
+"pos": "DL"
+},
+"AGU-yoab-alejandro-kobeh-flores": {
+"liga": "14G",
+"team": "AGU",
+"n": 5,
+"name": "Yoab Alejandro Kobeh Flores",
+"pos": "RB"
+},
+"BUH-edgar-lira-salvador": {
+"liga": "NAC",
+"team": "BUH",
+"n": null,
+"name": "Edgar Lira Salvador",
+"pos": "OL"
+},
+"BUH-luis-mario-mancilla-rendon": {
+"liga": "NAC",
+"team": "BUH",
+"n": null,
+"name": "Luis Mario Mancilla Rendón",
+"pos": "LB"
+},
+"BUR-abdulah-avila-sada": {
+"liga": "14G",
+"team": "BUR",
+"n": 4,
+"name": "Abdulah Ávila Sada",
+"pos": "WR"
+},
+"BUR-abidan-ahizer-velasco-gonzalez": {
+"liga": "14G",
+"team": "BUR",
+"n": 34,
+"name": "Abidan Ahizer Velasco González",
+"pos": "LB"
+},
+"BUR-adair-bautista-malagon": {
+"liga": "14G",
+"team": "BUR",
+"n": 86,
+"name": "Adair Bautista Malagón",
+"pos": "WR"
+},
+"BUR-alan-gabriel-rivera-garduno": {
+"liga": "14G",
+"team": "BUR",
+"n": 88,
+"name": "Alan Gabriel Rivera Garduño",
+"pos": "WR"
+},
+"BUR-alan-gonzalo-hernandez-palapa": {
+"liga": "14G",
+"team": "BUR",
+"n": 13,
+"name": "Alan Gonzálo Hernández Palapa",
+"pos": "WR"
+},
+"BUR-aldo-herrera-perez": {
+"liga": "14G",
+"team": "BUR",
+"n": 5,
+"name": "Aldo Herrera Pérez",
+"pos": "QB"
+},
+"BUR-alex-ahmed-gutierrez-arumir": {
+"liga": "14G",
+"team": "BUR",
+"n": 19,
+"name": "Alex Ahmed Gutiérrez Arumir",
+"pos": "LB"
+},
+"BUR-alfonso-cedillo-milan": {
+"liga": "14G",
+"team": "BUR",
+"n": 36,
+"name": "Alfonso Cedillo Milán",
+"pos": "LB"
+},
+"BUR-alton-martinez-hernandez": {
+"liga": "14G",
+"team": "BUR",
+"n": 54,
+"name": "Alton Martínez Hernández",
+"pos": "LB"
+},
+"BUR-andrei-tellez-pineda": {
+"liga": "14G",
+"team": "BUR",
+"n": 12,
+"name": "Andrei Tellez Pineda",
+"pos": "WR"
+},
+"BUR-angel-israel-vargas-sanchez": {
+"liga": "14G",
+"team": "BUR",
+"n": 12,
+"name": "Ángel Israel Vargas Sánchez",
+"pos": "FS"
+},
+"BUR-carlos-alberto-ortiz-gomez": {
+"liga": "14G",
+"team": "BUR",
+"n": 57,
+"name": "Carlos Alberto Ortíz Gómez",
+"pos": "OL"
+},
+"BUR-carlos-emilio-sanchez-bureos": {
+"liga": "14G",
+"team": "BUR",
+"n": 95,
+"name": "Carlos Emilio Sánchez Bureos",
+"pos": "DL"
+},
+"BUR-carlos-enrique-thierryb-garcia": {
+"liga": "14G",
+"team": "BUR",
+"n": 56,
+"name": "Carlos Enrique Thierryb García",
+"pos": "OL"
+},
+"BUR-carlos-yair-flores-cano": {
+"liga": "14G",
+"team": "BUR",
+"n": 83,
+"name": "Carlos Yair Flores Cano",
+"pos": "WR"
+},
+"BUR-christian-david-monroy-gonzalez": {
+"liga": "14G",
+"team": "BUR",
+"n": 58,
+"name": "Christian David Monroy González",
+"pos": "OL"
+},
+"BUR-christian-fernando-molina-sanchez": {
+"liga": "14G",
+"team": "BUR",
+"n": 55,
+"name": "Christian Fernando Molina Sánchez",
+"pos": "DL"
+},
+"BUR-diego-felipe-palma-escamilla": {
+"liga": "14G",
+"team": "BUR",
+"n": 62,
+"name": "Diego Felipe Palma Escamilla",
+"pos": "OL"
+},
+"BUR-diego-moreno-villagomez": {
+"liga": "14G",
+"team": "BUR",
+"n": 1,
+"name": "Diego Moreno Villagomez",
+"pos": "CB"
+},
+"BUR-diego-perez-barrera": {
+"liga": "14G",
+"team": "BUR",
+"n": 41,
+"name": "Diego Pérez Barrera",
+"pos": "LB"
+},
+"BUR-dominik-icarus-luna-sandoval": {
+"liga": "14G",
+"team": "BUR",
+"n": 29,
+"name": "Dominik Icarus Luna Sandoval",
+"pos": "RB"
+},
+"BUR-eduardo-brown-medina": {
+"liga": "14G",
+"team": "BUR",
+"n": 68,
+"name": "Eduardo Brown Medina",
+"pos": "OL"
+},
+"BUR-erick-barrero-gallardo": {
+"liga": "14G",
+"team": "BUR",
+"n": 11,
+"name": "Erick Barrero Gallardo",
+"pos": "WR"
+},
+"BUR-erick-esteban-estrada-lopez": {
+"liga": "14G",
+"team": "BUR",
+"n": 14,
+"name": "Erick Esteban Estrada López",
+"pos": "CB"
+},
+"BUR-franco-baruch-diaz-castillo": {
+"liga": "14G",
+"team": "BUR",
+"n": 33,
+"name": "Franco Baruch Díaz Castillo",
+"pos": "LB"
+},
+"BUR-havneel-eduardo-banaga-barraza": {
+"liga": "14G",
+"team": "BUR",
+"n": 28,
+"name": "Havneel Eduardo Bañaga Barraza",
+"pos": "RB"
+},
+"BUR-hazel-ivan-bautista-arlanzon": {
+"liga": "14G",
+"team": "BUR",
+"n": 22,
+"name": "Hazel Iván Bautista Arlanzon",
+"pos": "CB"
+},
+"BUR-horacio-ivan-hernandez-perez": {
+"liga": "14G",
+"team": "BUR",
+"n": 97,
+"name": "Horacio Iván Hernández Pérez",
+"pos": "DL"
+},
+"BUR-ivan-anzures-laguna": {
+"liga": "14G",
+"team": "BUR",
+"n": 6,
+"name": "Iván Anzures Laguna",
+"pos": "LB"
+},
+"BUR-ivan-gomora-sanchez": {
+"liga": "14G",
+"team": "BUR",
+"n": 11,
+"name": "Iván Gómora Sánchez",
+"pos": "LB"
+},
+"BUR-ivan-maximiliano-monroy-flores": {
+"liga": "14G",
+"team": "BUR",
+"n": 48,
+"name": "Iván Maximiliano Monroy Flores",
+"pos": "LB"
+},
+"BUR-jacobo-garcia-baltasegua": {
+"liga": "14G",
+"team": "BUR",
+"n": 3,
+"name": "Jacobo García Baltasegua",
+"pos": "LB"
+},
+"BUR-jaime-daniel-davalos-gonzalez": {
+"liga": "14G",
+"team": "BUR",
+"n": 17,
+"name": "Jaime Daniel Dávalos González",
+"pos": "QB"
+},
+"BUR-jese-joaquin-oliva-godinez": {
+"liga": "14G",
+"team": "BUR",
+"n": 73,
+"name": "Jese Joaquín Oliva Godínez",
+"pos": "OL"
+},
+"BUR-jose-emilio-salas-rodriguez": {
+"liga": "14G",
+"team": "BUR",
+"n": 90,
+"name": "José Emilio Salas Rodríguez",
+"pos": "DL"
+},
+"BUR-jose-imanol-martinez-flores": {
+"liga": "14G",
+"team": "BUR",
+"n": 32,
+"name": "José Imanol Martínez Flores",
+"pos": "CB"
+},
+"BUR-jose-luis-esteva-contreras": {
+"liga": "14G",
+"team": "BUR",
+"n": 84,
+"name": "José Luis Esteva Contreras",
+"pos": "WR"
+},
+"BUR-jose-miguel-espinoza-alvarez": {
+"liga": "14G",
+"team": "BUR",
+"n": 93,
+"name": "José Miguel Espinoza Álvarez",
+"pos": "DL"
+},
+"BUR-juan-pablo-garcia-rivera": {
+"liga": "14G",
+"team": "BUR",
+"n": 77,
+"name": "Juan Pablo García Rivera",
+"pos": "OL"
+},
+"BUR-kaleb-alejandro-maldonado-varela": {
+"liga": "14G",
+"team": "BUR",
+"n": 79,
+"name": "Kaleb Alejandro Maldonado Varela",
+"pos": "DL"
+},
+"BUR-kevin-gabriel-lopez-cruz": {
+"liga": "14G",
+"team": "BUR",
+"n": 19,
+"name": "Kevin Gabriel López Cruz",
+"pos": "WR"
+},
+"BUR-kevin-gabriel-manzano-garcia": {
+"liga": "14G",
+"team": "BUR",
+"n": 4,
+"name": "Kevin Gabriel Manzano García",
+"pos": "FS"
+},
+"BUR-leonardo-altamirano-vazquez": {
+"liga": "14G",
+"team": "BUR",
+"n": 44,
+"name": "Leonardo Altamirano Vázquez",
+"pos": "LB"
+},
+"BUR-leonardo-moron-martinez": {
+"liga": "14G",
+"team": "BUR",
+"n": 50,
+"name": "Leonardo Morón Martínez",
+"pos": "OL"
+},
+"BUR-lesra-joshafat-padierna-hernandez": {
+"liga": "14G",
+"team": "BUR",
+"n": 70,
+"name": "Lesra Joshafat Padierna Hernández",
+"pos": "OL"
+},
+"BUR-lucas-villalpando-sanchez": {
+"liga": "14G",
+"team": "BUR",
+"n": 71,
+"name": "Lucas Villalpando Sánchez",
+"pos": "OL"
+},
+"BUR-luis-abdul-hamid-santiago-guerrero": {
+"liga": "14G",
+"team": "BUR",
+"n": 89,
+"name": "Luis Abdul Hamid Santiago Guerrero",
+"pos": "WR"
+},
+"BUR-mario-alejandro-hernandez-hernandez": {
+"liga": "14G",
+"team": "BUR",
+"n": 9,
+"name": "Mario Alejandro Hernández Hernández",
+"pos": "WR"
+},
+"BUR-maximiliano-garcia-perez": {
+"liga": "14G",
+"team": "BUR",
+"n": 2,
+"name": "Maximiliano García Pérez",
+"pos": "DL"
+},
+"BUR-maykie-silva-valera": {
+"liga": "14G",
+"team": "BUR",
+"n": 26,
+"name": "Maykie Silva Valera",
+"pos": "CB"
+},
+"BUR-mixel-franco-cortes": {
+"liga": "14G",
+"team": "BUR",
+"n": 18,
+"name": "Mixel Franco Cortés",
+"pos": "K"
+},
+"BUR-natan-emiliano-jimenez-cruz": {
+"liga": "14G",
+"team": "BUR",
+"n": 60,
+"name": "Natan Emiliano Jiménez Cruz",
+"pos": "OL"
+},
+"BUR-oliver-vargas-valencia": {
+"liga": "14G",
+"team": "BUR",
+"n": 91,
+"name": "Oliver Vargas Valencia",
+"pos": "DL"
+},
+"BUR-orlando-felipe-vladimir-vega-rosas": {
+"liga": "14G",
+"team": "BUR",
+"n": 20,
+"name": "Orlando Felipe Vladimir Vega Rosas",
+"pos": "RB"
+},
+"BUR-oscar-adrian-santana-garcia": {
+"liga": "14G",
+"team": "BUR",
+"n": 24,
+"name": "Oscar Adrián Santana García",
+"pos": "FS"
+},
+"BUR-oscar-gael-savala-hernandez": {
+"liga": "14G",
+"team": "BUR",
+"n": 21,
+"name": "Oscar Gael Savala Hernández",
+"pos": "RB"
+},
+"BUR-oscar-javier-lopez-castellanos": {
+"liga": "14G",
+"team": "BUR",
+"n": 7,
+"name": "Óscar Javier López Castellanos",
+"pos": "QB"
+},
+"BUR-oscar-tonatiuh-olvera-ramos": {
+"liga": "14G",
+"team": "BUR",
+"n": 98,
+"name": "Oscar Tonatiuh Olvera Ramos",
+"pos": "DL"
+},
+"BUR-raul-leonardo-ramirez-vaca": {
+"liga": "14G",
+"team": "BUR",
+"n": 80,
+"name": "Raúl Leonardo Ramírez Vaca",
+"pos": "FB"
+},
+"BUR-ricardo-mauricio-munoz-lopez": {
+"liga": "14G",
+"team": "BUR",
+"n": 23,
+"name": "Ricardo Mauricio Muñoz López",
+"pos": "RB"
+},
+"BUR-roberto-manuel-aparicio-ponce": {
+"liga": "14G",
+"team": "BUR",
+"n": 25,
+"name": "Roberto Manuel Aparicio Ponce",
+"pos": "FS"
+},
+"BUR-rodolfo-badillo-salinas": {
+"liga": "14G",
+"team": "BUR",
+"n": 53,
+"name": "Rodolfo Badillo Salinas",
+"pos": "DL"
+},
+"BUR-rodrigo-alejandro-hernandez-vidal": {
+"liga": "14G",
+"team": "BUR",
+"n": 39,
+"name": "Rodrigo Alejandro Hernández Vidal",
+"pos": "RB"
+},
+"BUR-rodrigo-daniel-espinoza-vite": {
+"liga": "14G",
+"team": "BUR",
+"n": 13,
+"name": "Rodrigo Daniel Espinoza Vite",
+"pos": "LB"
+},
+"BUR-rogelio-altamirano-vazquez": {
+"liga": "14G",
+"team": "BUR",
+"n": 1,
+"name": "Rogelio Altamirano Vázquez",
+"pos": "RB"
+},
+"BUR-salvador-alejandro-villegas-velazco": {
+"liga": "14G",
+"team": "BUR",
+"n": 0,
+"name": "Salvador Alejandro Villegas Velazco",
+"pos": "DL"
+},
+"BUR-santiago-yahir-monroy-aldaco": {
+"liga": "14G",
+"team": "BUR",
+"n": 78,
+"name": "Santiago Yahir Monroy Aldaco",
+"pos": "OL"
+},
+"BUR-saul-alejandro-landin-samano": {
+"liga": "14G",
+"team": "BUR",
+"n": 52,
+"name": "Saúl Alejandro Landin Samano",
+"pos": "DL"
+},
+"BUR-victor-ivan-olvera-chavez": {
+"liga": "14G",
+"team": "BUR",
+"n": 15,
+"name": "Víctor Iván Olvera Chávez",
+"pos": "FS"
+},
+"BUR-yael-kalid-rivera-garay": {
+"liga": "14G",
+"team": "BUR",
+"n": 75,
+"name": "Yael Kalid Rivera Garay",
+"pos": "OL"
+},
+"CCM-adan-avila-esparza": {
+"liga": "14G",
+"team": "CCM",
+"n": 9,
+"name": "Adán Ávila Esparza",
+"pos": "RB"
+},
+"CCM-adrian-flores-lince": {
+"liga": "14G",
+"team": "CCM",
+"n": 31,
+"name": "Adrián Flores Lince",
+"pos": "CB"
+},
+"CCM-adrian-martinez-garcia": {
+"liga": "14G",
+"team": "CCM",
+"n": 56,
+"name": "Adrián Martínez García",
+"pos": "OL"
+},
+"CCM-alan-alejandro-sanroman-salgado": {
+"liga": "14G",
+"team": "CCM",
+"n": 35,
+"name": "Alan Alejandro Sanroman Salgado",
+"pos": "S"
+},
+"CCM-ander-ruiz-guazo": {
+"liga": "14G",
+"team": "CCM",
+"n": 83,
+"name": "Ander Ruíz Guazo",
+"pos": "WR"
+},
+"CCM-bruno-zuradelli-ramirez": {
+"liga": "14G",
+"team": "CCM",
+"n": 15,
+"name": "Bruno Zuradelli Ramírez",
+"pos": "WR"
+},
+"CCM-carlo-confalonieri-wallace": {
+"liga": "14G",
+"team": "CCM",
+"n": 4,
+"name": "Carlo Confalonieri Wallace",
+"pos": "WR"
+},
+"CCM-carlo-velez-alvarez": {
+"liga": "14G",
+"team": "CCM",
+"n": 0,
+"name": "Carlo Vélez Álvarez",
+"pos": "CB"
+},
+"CCM-carlos-adrian-serra-morachis": {
+"liga": "14G",
+"team": "CCM",
+"n": 37,
+"name": "Carlos Adrián Serra Morachis",
+"pos": "LB"
+},
+"CCM-carlos-alejandro-yanez-enriquez": {
+"liga": "14G",
+"team": "CCM",
+"n": 12,
+"name": "Carlos Alejandro Yáñez Enriquez",
+"pos": "LB"
+},
+"CCM-carlos-daniel-duran-venado": {
+"liga": "14G",
+"team": "CCM",
+"n": 55,
+"name": "Carlos Daniel Durán Venado",
+"pos": "OL"
+},
+"CCM-carlos-david-rivera-grajales": {
+"liga": "14G",
+"team": "CCM",
+"n": 47,
+"name": "Carlos David Rivera Grajales",
+"pos": "LB"
+},
+"CCM-carlos-fernando-valdez-sanchez": {
+"liga": "14G",
+"team": "CCM",
+"n": 70,
+"name": "Carlos Fernando Valdez Sánchez",
+"pos": "OL"
+},
+"CCM-carlos-javier-hinojosa-vigo": {
+"liga": "14G",
+"team": "CCM",
+"n": 84,
+"name": "Carlos Javier Hinojosa Vigo",
+"pos": "WR"
+},
+"CCM-daniel-alejandro-estrada-chavez": {
+"liga": "14G",
+"team": "CCM",
+"n": 40,
+"name": "Daniel Alejandro Estrada Chávez",
+"pos": "LB"
+},
+"CCM-diego-mejia-camacho": {
+"liga": "14G",
+"team": "CCM",
+"n": 81,
+"name": "Diego Mejía Camacho",
+"pos": "WR"
+},
+"CCM-diego-oropeza-galvez": {
+"liga": "14G",
+"team": "CCM",
+"n": 8,
+"name": "Diego Oropeza Gálvez",
+"pos": "WR"
+},
+"CCM-diego-silva-ochoa": {
+"liga": "14G",
+"team": "CCM",
+"n": 51,
+"name": "Diego Silva Ochoa",
+"pos": "OL"
+},
+"CCM-edgar-santiago-martin-del-campo-mejia": {
+"liga": "14G",
+"team": "CCM",
+"n": 60,
+"name": "Edgar Santiago Martín Del Campo Mejía",
+"pos": "OL"
+},
+"CCM-edgar-yael-canales-luna": {
+"liga": "14G",
+"team": "CCM",
+"n": 24,
+"name": "Edgar Yael Canales Luna",
+"pos": "CB"
+},
+"CCM-eduardo-valdes-fregoso": {
+"liga": "14G",
+"team": "CCM",
+"n": 33,
+"name": "Eduardo Valdés Fregoso",
+"pos": "S"
+},
+"CCM-emiliano-flores-justo": {
+"liga": "14G",
+"team": "CCM",
+"n": 59,
+"name": "Emiliano Flores Justo",
+"pos": "DL"
+},
+"CCM-emiliano-hernandez-moreno": {
+"liga": "14G",
+"team": "CCM",
+"n": 96,
+"name": "Emiliano Hernández Moreno",
+"pos": "DL"
+},
+"CCM-emilio-gomez-montuy": {
+"liga": "14G",
+"team": "CCM",
+"n": 10,
+"name": "Emilio Gómez Montuy",
+"pos": "RB"
+},
+"CCM-emilio-sebastian-martin-del-campo-mejia": {
+"liga": "14G",
+"team": "CCM",
+"n": 62,
+"name": "Emilio Sebastián Martín Del Campo Mejía",
+"pos": "OL"
+},
+"CCM-enrique-sanchez-meixueiro": {
+"liga": "14G",
+"team": "CCM",
+"n": 17,
+"name": "Enrique Sánchez Meixueiro",
+"pos": "TE"
+},
+"CCM-francisco-murad-martinez-gonzalez": {
+"liga": "14G",
+"team": "CCM",
+"n": 36,
+"name": "Francisco Murad Martínez González",
+"pos": "CB"
+},
+"CCM-gadiel-gabriel-martinez-gonzalez": {
+"liga": "14G",
+"team": "CCM",
+"n": 21,
+"name": "Gadiel Gabriel Martínez González",
+"pos": "RB"
+},
+"CCM-gael-rendon-meza": {
+"liga": "14G",
+"team": "CCM",
+"n": 98,
+"name": "Gael Rendón Meza",
+"pos": "DL"
+},
+"CCM-gonzalo-herrera-olmos": {
+"liga": "14G",
+"team": "CCM",
+"n": 92,
+"name": "Gonzálo Herrera Olmos",
+"pos": "DL"
+},
+"CCM-gustavo-sandoval-baz": {
+"liga": "14G",
+"team": "CCM",
+"n": 6,
+"name": "Gustavo Sandoval Baz",
+"pos": "WR"
+},
+"CCM-hector-isaac-valdes-espejel": {
+"liga": "14G",
+"team": "CCM",
+"n": 42,
+"name": "Héctor Isaac Valdes Espejel",
+"pos": "RB"
+},
+"CCM-hernan-minarro-sanchez": {
+"liga": "14G",
+"team": "CCM",
+"n": 94,
+"name": "Hernán Miñarro Sánchez",
+"pos": "LB"
+},
+"CCM-iker-colin-guazo": {
+"liga": "14G",
+"team": "CCM",
+"n": 5,
+"name": "Iker Colin Guazo",
+"pos": "QB"
+},
+"CCM-ivan-andres-perez-fletes": {
+"liga": "14G",
+"team": "CCM",
+"n": 1,
+"name": "Iván Andrés Pérez Fletes",
+"pos": "DL"
+},
+"CCM-jorge-arturo-mejia-garcia": {
+"liga": "14G",
+"team": "CCM",
+"n": 43,
+"name": "Jorge Arturo Mejía García",
+"pos": "DL"
+},
+"CCM-jorge-emilio-gonzalez-guzman": {
+"liga": "14G",
+"team": "CCM",
+"n": 7,
+"name": "Jorge Emilio González Guzmán",
+"pos": "QB"
+},
+"CCM-jorge-emilio-moreno-trevino": {
+"liga": "14G",
+"team": "CCM",
+"n": 39,
+"name": "Jorge Emilio Moreno Treviño",
+"pos": "K"
+},
+"CCM-jorge-luna-rueda": {
+"liga": "14G",
+"team": "CCM",
+"n": 27,
+"name": "Jorge Luna Rueda",
+"pos": "CB"
+},
+"CCM-jose-emiliano-martinez-rodriguez": {
+"liga": "14G",
+"team": "CCM",
+"n": 26,
+"name": "José Emiliano Martínez Rodríguez",
+"pos": "LB"
+},
+"CCM-jose-maria-sandoval-cu": {
+"liga": "14G",
+"team": "CCM",
+"n": 32,
+"name": "José María Sandoval Cu",
+"pos": "LB"
+},
+"CCM-jose-maximiliano-gomez-virgen": {
+"liga": "14G",
+"team": "CCM",
+"n": 85,
+"name": "José Maximiliano Gómez Virgen",
+"pos": "WR"
+},
+"CCM-jose-ramon-martinez-suarez": {
+"liga": "14G",
+"team": "CCM",
+"n": 78,
+"name": "José Ramón Martínez Suárez",
+"pos": "OL"
+},
+"CCM-jose-rodriguez-arenivar": {
+"liga": "14G",
+"team": "CCM",
+"n": 2,
+"name": "José Rodríguez Arenivar",
+"pos": "RB"
+},
+"CCM-joseph-alonso-torres-lopez": {
+"liga": "14G",
+"team": "CCM",
+"n": 46,
+"name": "Joseph Alonso Torres López",
+"pos": "S"
+},
+"CCM-juan-manuel-galvan-garcia": {
+"liga": "14G",
+"team": "CCM",
+"n": 75,
+"name": "Juan Manuel Galván García",
+"pos": "OL"
+},
+"CCM-kevin-emmanuel-gonzalez-garcia": {
+"liga": "14G",
+"team": "CCM",
+"n": 79,
+"name": "Kevin Emmanuel González García",
+"pos": "OL"
+},
+"CCM-leonardo-arciga-priego": {
+"liga": "14G",
+"team": "CCM",
+"n": 87,
+"name": "Leonardo Arciga Priego",
+"pos": "TE"
+},
+"CCM-leonardo-duran-nunez": {
+"liga": "14G",
+"team": "CCM",
+"n": 73,
+"name": "Leonardo Durán Núñez",
+"pos": "OL"
+},
+"CCM-liam-lopez-ferrer": {
+"liga": "14G",
+"team": "CCM",
+"n": 88,
+"name": "Liam López Ferrer",
+"pos": "TE"
+},
+"CCM-marcelo-alejandro-rabago-villareal": {
+"liga": "14G",
+"team": "CCM",
+"n": 49,
+"name": "Marcelo Alejandro Rabago Villareal",
+"pos": "S"
+},
+"CCM-mario-emilio-martinez-hernandez": {
+"liga": "14G",
+"team": "CCM",
+"n": 91,
+"name": "Mario Emilio Martínez Hernández",
+"pos": "DL"
+},
+"CCM-mario-ivan-ruiz-valerio": {
+"liga": "14G",
+"team": "CCM",
+"n": 44,
+"name": "Mario Iván Ruíz Valerio",
+"pos": "RB"
+},
+"CCM-martin-alejandro-martinez-rdz": {
+"liga": "14G",
+"team": "CCM",
+"n": 90,
+"name": "Martín Alejandro Martínez Rdz.",
+"pos": "DL"
+},
+"CCM-matias-lascano-muniz": {
+"liga": "14G",
+"team": "CCM",
+"n": 82,
+"name": "Matías Lascano Muñiz",
+"pos": "WR"
+},
+"CCM-maximiliano-gama-cedillo": {
+"liga": "14G",
+"team": "CCM",
+"n": 99,
+"name": "Maximiliano Gama Cedillo",
+"pos": "DL"
+},
+"CCM-miguel-angel-diaz-martinez": {
+"liga": "14G",
+"team": "CCM",
+"n": 58,
+"name": "Miguel Ángel Díaz Martínez",
+"pos": "LB"
+},
+"CCM-otto-aguirre-rivera": {
+"liga": "14G",
+"team": "CCM",
+"n": 34,
+"name": "Otto Aguirre Rivera",
+"pos": "S"
+},
+"CCM-patricio-sanchez-canseco-turtle": {
+"liga": "14G",
+"team": "CCM",
+"n": 16,
+"name": "Patricio Sánchez Canseco Turtle",
+"pos": "QB"
+},
+"CCM-pedro-antonio-rosales-corrales": {
+"liga": "14G",
+"team": "CCM",
+"n": 30,
+"name": "Pedro Antonio Rosales Corrales",
+"pos": "LB"
+},
+"CCM-rogelio-flores-talayero": {
+"liga": "14G",
+"team": "CCM",
+"n": 20,
+"name": "Rogelio Flores Talayero",
+"pos": "CB"
+},
+"CCM-salvador-gutierrez-solorio": {
+"liga": "14G",
+"team": "CCM",
+"n": 22,
+"name": "Salvador Gutiérrez Solorio",
+"pos": "S"
+},
+"CCM-samar-cervantes-magana": {
+"liga": "14G",
+"team": "CCM",
+"n": 54,
+"name": "Samar Cervantes Magaña",
+"pos": "OL"
+},
+"CCM-santiago-garcia-gandarillas": {
+"liga": "14G",
+"team": "CCM",
+"n": 14,
+"name": "Santiago García Gandarillas",
+"pos": "S"
+},
+"CCM-santiago-massieu-garcia": {
+"liga": "14G",
+"team": "CCM",
+"n": 28,
+"name": "Santiago Massieu García",
+"pos": "CB"
+},
+"CCM-santiago-ulloa-flores": {
+"liga": "14G",
+"team": "CCM",
+"n": 3,
+"name": "Santiago Ulloa Flores",
+"pos": "S"
+},
+"CCM-sebastian-angel-pedraza": {
+"liga": "14G",
+"team": "CCM",
+"n": 71,
+"name": "Sebastián Ángel Pedraza",
+"pos": "OL"
+},
+"CCM-sergio-arturo-camacho-garcia": {
+"liga": "14G",
+"team": "CCM",
+"n": 25,
+"name": "Sergio Arturo Camacho García",
+"pos": "RB"
+},
+"CCM-tristan-gamez-alvarez": {
+"liga": "14G",
+"team": "CCM",
+"n": 11,
+"name": "Tristan Gamez Alvarez",
+"pos": "WR"
+},
+"CCM-zygmunt-miguel-herrera-miedzinski": {
+"liga": "14G",
+"team": "CCM",
+"n": 52,
+"name": "Zygmunt Miguel Herrera Miedziñski",
+"pos": "OL"
+},
+"CEM-abner-david-lerma-ortega": {
+"liga": "14G",
+"team": "CEM",
+"n": 29,
+"name": "Abner David Lerma Ortega",
+"pos": "CB"
+},
+"CEM-abraham-antonio-mena-camacho": {
+"liga": "14G",
+"team": "CEM",
+"n": 86,
+"name": "Abraham Antonio Mena Camacho",
+"pos": "TE"
+},
+"CEM-alan-daniel-calderon-salazar": {
+"liga": "14G",
+"team": "CEM",
+"n": 76,
+"name": "Alan Daniel Calderón Salazar",
+"pos": "OL"
+},
+"CEM-alejandro-ferruz-lopez": {
+"liga": "14G",
+"team": "CEM",
+"n": 7,
+"name": "Alejandro Ferruz López",
+"pos": "RB"
+},
+"CEM-alejandro-hernandez-martinez": {
+"liga": "14G",
+"team": "CEM",
+"n": 30,
+"name": "Alejandro Hernández Martínez",
+"pos": "RB"
+},
+"CEM-alejandro-urtusuastegui-guerrero": {
+"liga": "14G",
+"team": "CEM",
+"n": 80,
+"name": "Alejandro Urtusuástegui Guerrero",
+"pos": "WR"
+},
+"CEM-angel-zuriel-ugartechea-martinez": {
+"liga": "14G",
+"team": "CEM",
+"n": 2,
+"name": "Angel Zuriel Ugartechea Martínez",
+"pos": "RB"
+},
+"CEM-armando-rodriguez-franco": {
+"liga": "14G",
+"team": "CEM",
+"n": 87,
+"name": "Armando Rodríguez Franco",
+"pos": "TE"
+},
+"CEM-arturo-tapia-sanchez": {
+"liga": "14G",
+"team": "CEM",
+"n": 3,
+"name": "Arturo Tapia Sánchez",
+"pos": "CB"
+},
+"CEM-axel-gael-corona-torices": {
+"liga": "14G",
+"team": "CEM",
+"n": 50,
+"name": "Axel Gael Corona Torices",
+"pos": "OL"
+},
+"CEM-carlos-alejandro-navarrete-bonilla": {
+"liga": "14G",
+"team": "CEM",
+"n": 96,
+"name": "Carlos Alejandro Navarrete Bonilla",
+"pos": "DL"
+},
+"CEM-carlos-arturo-hernandez-marin": {
+"liga": "14G",
+"team": "CEM",
+"n": 21,
+"name": "Carlos Arturo Hernández Marín",
+"pos": "RB"
+},
+"CEM-christian-alberto-hernandez-koguel": {
+"liga": "14G",
+"team": "CEM",
+"n": 74,
+"name": "Christian Alberto Hernández Koguel",
+"pos": "OL"
+},
+"CEM-christian-palacios-ortiz": {
+"liga": "14G",
+"team": "CEM",
+"n": 9,
+"name": "Christian Palacios Ortíz",
+"pos": "S"
+},
+"CEM-christian-vargas-flores": {
+"liga": "14G",
+"team": "CEM",
+"n": 58,
+"name": "Christian Vargas Flores",
+"pos": "WR"
+},
+"CEM-damian-chirinos-ruiz": {
+"liga": "14G",
+"team": "CEM",
+"n": 4,
+"name": "Damian Chirinos Ruíz",
+"pos": "WR"
+},
+"CEM-daniel-emiliano-torres-perez": {
+"liga": "14G",
+"team": "CEM",
+"n": 23,
+"name": "Daniel Emiliano Torres Pérez",
+"pos": "S"
+},
+"CEM-diego-abraham-cabrera-perez": {
+"liga": "14G",
+"team": "CEM",
+"n": 84,
+"name": "Diego Abraham Cabrera Pérez",
+"pos": "WR"
+},
+"CEM-diego-castillo-peres": {
+"liga": "14G",
+"team": "CEM",
+"n": 5,
+"name": "Diego Castillo Péres",
+"pos": "DL"
+},
+"CEM-diego-eduardo-bolivar-morales": {
+"liga": "14G",
+"team": "CEM",
+"n": 6,
+"name": "Diego Eduardo Bolívar Morales",
+"pos": "LB"
+},
+"CEM-diego-garcia-rizo": {
+"liga": "14G",
+"team": "CEM",
+"n": 5,
+"name": "Diego García Rizo",
+"pos": "QB"
+},
+"CEM-diego-leonardo-enriquez-velazquez": {
+"liga": "14G",
+"team": "CEM",
+"n": 97,
+"name": "Diego Leonardo Enríquez Velázquez",
+"pos": "DL"
+},
+"CEM-diego-viveros-acevedo": {
+"liga": "14G",
+"team": "CEM",
+"n": 26,
+"name": "Diego Viveros Acevedo",
+"pos": "S"
+},
+"CEM-edgar-kareem-ochoa-ortiz": {
+"liga": "14G",
+"team": "CEM",
+"n": 1,
+"name": "Edgar Kareem Ochoa Ortíz",
+"pos": "QB"
+},
+"CEM-eliam-chavez-casillas": {
+"liga": "14G",
+"team": "CEM",
+"n": 37,
+"name": "Eliam Chávez Casillas",
+"pos": "CB"
+},
+"CEM-emiliano-adan-rios-dominguez": {
+"liga": "14G",
+"team": "CEM",
+"n": 16,
+"name": "Emiliano Adán Ríos Domínguez",
+"pos": "S"
+},
+"CEM-emiliano-quezada-paredes": {
+"liga": "14G",
+"team": "CEM",
+"n": 41,
+"name": "Emiliano Quezada Paredes",
+"pos": "TE"
+},
+"CEM-emiliano-rodriguez-alcantara": {
+"liga": "14G",
+"team": "CEM",
+"n": 24,
+"name": "Emiliano Rodríguez Alcántara",
+"pos": "CB"
+},
+"CEM-esteban-ducoing-riojas": {
+"liga": "14G",
+"team": "CEM",
+"n": 63,
+"name": "Esteban Ducoing Riojas",
+"pos": "DL"
+},
+"CEM-felipe-sebastian-borjas-torres": {
+"liga": "14G",
+"team": "CEM",
+"n": 98,
+"name": "Felipe Sebastián Borjas Torres",
+"pos": "DL"
+},
+"CEM-fermin-garcia-campos": {
+"liga": "14G",
+"team": "CEM",
+"n": 4,
+"name": "Fermín García Campos",
+"pos": "LB"
+},
+"CEM-filiberto-cortes-meraz": {
+"liga": "14G",
+"team": "CEM",
+"n": 8,
+"name": "Filiberto Cortés Meraz",
+"pos": "RB"
+},
+"CEM-gabriel-valladolid-camacho": {
+"liga": "14G",
+"team": "CEM",
+"n": 33,
+"name": "Gabriel Valladolid Camacho",
+"pos": "CB"
+},
+"CEM-gael-ruiz-sanchez": {
+"liga": "14G",
+"team": "CEM",
+"n": 89,
+"name": "Gael Ruíz Sánchez",
+"pos": "WR"
+},
+"CEM-hans-sebastian-rangel-rodriguez": {
+"liga": "14G",
+"team": "CEM",
+"n": 91,
+"name": "Hans Sebastián Rangel Rodríguez",
+"pos": "DL"
+},
+"CEM-hugo-de-la-o-ventura": {
+"liga": "14G",
+"team": "CEM",
+"n": 68,
+"name": "Hugo De La O Ventura",
+"pos": "OL"
+},
+"CEM-hugo-eduardo-campuzano-sanchez": {
+"liga": "14G",
+"team": "CEM",
+"n": 71,
+"name": "Hugo Eduardo Campuzano Sánchez",
+"pos": "OL"
+},
+"CEM-ivan-octavio-hernandez-gamez": {
+"liga": "14G",
+"team": "CEM",
+"n": 57,
+"name": "Iván Octavio Hernández Gámez",
+"pos": "OL"
+},
+"CEM-jan-ali-casafont-zahuna": {
+"liga": "14G",
+"team": "CEM",
+"n": 13,
+"name": "Jan Ali Casafont Zahuna",
+"pos": "WR"
+},
+"CEM-jesus-alfredo-ruiz-garcia": {
+"liga": "14G",
+"team": "CEM",
+"n": 52,
+"name": "Jesús Alfredo Ruíz García",
+"pos": "WR"
+},
+"CEM-joel-mateo-scott-restrepo": {
+"liga": "14G",
+"team": "CEM",
+"n": 0,
+"name": "Joel Mateo Scott Restrepo",
+"pos": "WR"
+},
+"CEM-jorge-cordero-gonzalez": {
+"liga": "14G",
+"team": "CEM",
+"n": 99,
+"name": "Jorge Cordero González",
+"pos": "DL"
+},
+"CEM-jose-franco-lorenzini-lopez": {
+"liga": "14G",
+"team": "CEM",
+"n": 77,
+"name": "José Franco Lorenzini López",
+"pos": "OL"
+},
+"CEM-jose-luis-diaz-ramos": {
+"liga": "14G",
+"team": "CEM",
+"n": 47,
+"name": "José Luis Díaz Ramos",
+"pos": "DL"
+},
+"CEM-juan-miguel-fontes-bejar": {
+"liga": "14G",
+"team": "CEM",
+"n": 17,
+"name": "Juan Miguel Fontes Bejar",
+"pos": "QB"
+},
+"CEM-juan-pablo-sandoval-mendieta": {
+"liga": "14G",
+"team": "CEM",
+"n": 27,
+"name": "Juan Pablo Sandoval Mendieta",
+"pos": "CB"
+},
+"CEM-luis-hector-miranda-bravo": {
+"liga": "14G",
+"team": "CEM",
+"n": 88,
+"name": "Luis Héctor Miranda Bravo",
+"pos": "WR"
+},
+"CEM-matias-bonilla-molina": {
+"liga": "14G",
+"team": "CEM",
+"n": 82,
+"name": "Matías Bonilla Molina",
+"pos": "WR"
+},
+"CEM-mikel-cuervo-yrigoyen": {
+"liga": "14G",
+"team": "CEM",
+"n": 32,
+"name": "Mikel Cuervo Yrigoyen",
+"pos": "DL"
+},
+"CEM-pablo-ducoing-riojas": {
+"liga": "14G",
+"team": "CEM",
+"n": 11,
+"name": "Pablo Ducoing Riojas",
+"pos": "WR"
+},
+"CEM-patricio-macias-valadez-madero": {
+"liga": "14G",
+"team": "CEM",
+"n": 20,
+"name": "Patricio Macías Valadez Madero",
+"pos": "RB"
+},
+"CEM-pelayo-barredo-martinez": {
+"liga": "14G",
+"team": "CEM",
+"n": 7,
+"name": "Pelayo Barredo Martínez",
+"pos": "S"
+},
+"CEM-rene-regalado-fattel": {
+"liga": "14G",
+"team": "CEM",
+"n": 56,
+"name": "René Regalado Fattel",
+"pos": "OL"
+},
+"CEM-ricardo-campuzano-sanchez": {
+"liga": "14G",
+"team": "CEM",
+"n": 10,
+"name": "Ricardo Campuzano Sánchez",
+"pos": "WR"
+},
+"CEM-rodrigo-munoz-santiago": {
+"liga": "14G",
+"team": "CEM",
+"n": 44,
+"name": "Rodrigo Muñoz Santiago",
+"pos": "LB"
+},
+"CEM-rodrigo-trujillo-slim": {
+"liga": "14G",
+"team": "CEM",
+"n": 43,
+"name": "Rodrigo Trujillo Slim",
+"pos": "S"
+},
+"CEM-rodrigo-zamora-perez": {
+"liga": "14G",
+"team": "CEM",
+"n": 14,
+"name": "Rodrigo Zamora Pérez",
+"pos": "WR"
+},
+"CEM-said-abraham-bravo-lara": {
+"liga": "14G",
+"team": "CEM",
+"n": 12,
+"name": "Said Abraham Bravo Lara",
+"pos": "WR"
+},
+"CEM-santiago-alonso-lopez": {
+"liga": "14G",
+"team": "CEM",
+"n": 1,
+"name": "Santiago Alonso López",
+"pos": "LB"
+},
+"CEM-santiago-estrada-cuervo": {
+"liga": "14G",
+"team": "CEM",
+"n": 40,
+"name": "Santiago Estrada Cuervo",
+"pos": "LB"
+},
+"CEM-santiago-lopez-gomez-luna": {
+"liga": "14G",
+"team": "CEM",
+"n": 15,
+"name": "Santiago López Gomez Luna",
+"pos": "S"
+},
+"CEM-saul-mayorga-rodriguez": {
+"liga": "14G",
+"team": "CEM",
+"n": 55,
+"name": "Saúl Mayorga Rodríguez",
+"pos": "OL"
+},
+"CEM-yael-michel-garcia-lopez": {
+"liga": "14G",
+"team": "CEM",
+"n": 25,
+"name": "Yael Michel García López",
+"pos": "K"
+},
+"CET-abraham-ricardo-anchondo-garza": {
+"liga": "14G",
+"team": "CET",
+"n": 5,
+"name": "Abraham Ricardo Anchondo Garza",
+"pos": "CB"
+},
+"CET-adrian-valenzuela-gonzalez": {
+"liga": "14G",
+"team": "CET",
+"n": 14,
+"name": "Adrián Valenzuela González",
+"pos": "K"
+},
+"CET-aldrick-auerbash-oviedo": {
+"liga": "14G",
+"team": "CET",
+"n": 55,
+"name": "Aldrick Auerbash Oviedo",
+"pos": "DL"
+},
+"CET-alejandro-calderon-chavez": {
+"liga": "14G",
+"team": "CET",
+"n": 45,
+"name": "Alejandro Calderón Chávez",
+"pos": "LB"
+},
+"CET-alejandro-olguin-medel": {
+"liga": "14G",
+"team": "CET",
+"n": 31,
+"name": "Alejandro Olguín Medel",
+"pos": "FS"
+},
+"CET-alejandro-robles-soto": {
+"liga": "14G",
+"team": "CET",
+"n": 78,
+"name": "Alejandro Robles Soto",
+"pos": "OL"
+},
+"CET-andrev-fernando-encinas-vizcarra": {
+"liga": "14G",
+"team": "CET",
+"n": 88,
+"name": "Andrev Fernando Encinas Vizcarra",
+"pos": "WR"
+},
+"CET-angel-sebastian-chairez-meza": {
+"liga": "14G",
+"team": "CET",
+"n": 2,
+"name": "Ángel Sebastián Chairez Meza",
+"pos": "RB"
+},
+"CET-ayax-emiliano-gomez-medel": {
+"liga": "14G",
+"team": "CET",
+"n": 56,
+"name": "Ayax Emiliano Gómez Medel",
+"pos": "OL"
+},
+"CET-carlos-andres-acuna-ramirez": {
+"liga": "14G",
+"team": "CET",
+"n": 58,
+"name": "Carlos Andrés Acuña Ramírez",
+"pos": "DL"
+},
+"CET-carlos-ivan-nieblas-sanchez": {
+"liga": "14G",
+"team": "CET",
+"n": 97,
+"name": "Carlos Iván Nieblas Sánchez",
+"pos": "DL"
+},
+"CET-cesar-arturo-villa-torres": {
+"liga": "14G",
+"team": "CET",
+"n": 77,
+"name": "César Arturo Villa Torres",
+"pos": "OL"
+},
+"CET-christopher-giovanni-flores-mercado": {
+"liga": "14G",
+"team": "CET",
+"n": 12,
+"name": "Christopher Giovanni Flores Mercado",
+"pos": "WR"
+},
+"CET-daniel-alejandro-murrieta-garcia": {
+"liga": "14G",
+"team": "CET",
+"n": 9,
+"name": "Daniel Alejandro Murrieta García",
+"pos": "WR"
+},
+"CET-daniel-elias-navarrete-flores": {
+"liga": "14G",
+"team": "CET",
+"n": 85,
+"name": "Daniel Elías Navarrete Flores",
+"pos": "WR"
+},
+"CET-dario-altair-esteves-gutierrez": {
+"liga": "14G",
+"team": "CET",
+"n": 70,
+"name": "Darío Altair Esteves Gutiérrez",
+"pos": "OL"
+},
+"CET-diego-agustin-contreras-valdez": {
+"liga": "14G",
+"team": "CET",
+"n": 32,
+"name": "Diego Agustín Contreras Valdez",
+"pos": "DB"
+},
+"CET-diego-alfonso-garayzar-charles": {
+"liga": "14G",
+"team": "CET",
+"n": 74,
+"name": "Diego Alfonso Garayzar Charles",
+"pos": "OL"
+},
+"CET-diego-castro-mujica": {
+"liga": "14G",
+"team": "CET",
+"n": 18,
+"name": "Diego Castro Mujica",
+"pos": "DB"
+},
+"CET-diego-navarrete-yee": {
+"liga": "14G",
+"team": "CET",
+"n": 7,
+"name": "Diego Navarrete Yee",
+"pos": "LB"
+},
+"CET-edgar-leonardo-chavez-velazquez": {
+"liga": "14G",
+"team": "CET",
+"n": 39,
+"name": "Edgar Leonardo Chávez Velázquez",
+"pos": "DB"
+},
+"CET-emiliano-nunez-perez": {
+"liga": "14G",
+"team": "CET",
+"n": 0,
+"name": "Emiliano Nuñez Pérez",
+"pos": "WR"
+},
+"CET-emilio-agonizante-torres": {
+"liga": "14G",
+"team": "CET",
+"n": 4,
+"name": "Emilio Agonizante Torres",
+"pos": "DB"
+},
+"CET-fernando-fontes-corona": {
+"liga": "14G",
+"team": "CET",
+"n": 17,
+"name": "Fernando Fontes Corona",
+"pos": "QB"
+},
+"CET-fernando-perez-rascon": {
+"liga": "14G",
+"team": "CET",
+"n": 40,
+"name": "Fernando Pérez Rascon",
+"pos": "DL"
+},
+"CET-franco-elias-flores-castro": {
+"liga": "14G",
+"team": "CET",
+"n": 34,
+"name": "Franco Elías Flores Castro",
+"pos": "DL"
+},
+"CET-gabriel-ramirez-flores": {
+"liga": "14G",
+"team": "CET",
+"n": 20,
+"name": "Gabriel Ramírez Flores",
+"pos": "RB"
+},
+"CET-gael-antonio-gonzalez-duenez": {
+"liga": "14G",
+"team": "CET",
+"n": 92,
+"name": "Gael Antonio González Dueñez",
+"pos": "DL"
+},
+"CET-gael-emiliano-arevalo-huerta": {
+"liga": "14G",
+"team": "CET",
+"n": 10,
+"name": "Gael Emiliano Arévalo Huerta",
+"pos": "WR"
+},
+"CET-gael-galicia-moroyoqui": {
+"liga": "14G",
+"team": "CET",
+"n": 57,
+"name": "Gael Galicia Moroyoqui",
+"pos": "OL"
+},
+"CET-gael-sandoval-nieblas": {
+"liga": "14G",
+"team": "CET",
+"n": 11,
+"name": "Gael Sandoval Nieblas",
+"pos": "CB"
+},
+"CET-humberto-payan-gurrola": {
+"liga": "14G",
+"team": "CET",
+"n": 95,
+"name": "Humberto Payan Gurrola",
+"pos": "DL"
+},
+"CET-iker-german-breton-cruz": {
+"liga": "14G",
+"team": "CET",
+"n": 35,
+"name": "Iker Germán Breton Cruz",
+"pos": "LB"
+},
+"CET-israel-velazquez-souto": {
+"liga": "14G",
+"team": "CET",
+"n": 53,
+"name": "Israel Velázquez Souto",
+"pos": "OL"
+},
+"CET-ivan-martinez-morales": {
+"liga": "14G",
+"team": "CET",
+"n": 6,
+"name": "Iván Martínez Morales",
+"pos": "DL"
+},
+"CET-jesus-alejandro-cordero-natal": {
+"liga": "14G",
+"team": "CET",
+"n": 33,
+"name": "Jesús Alejandro Cordero Natal",
+"pos": "LB"
+},
+"CET-jesus-sebastian-sanchez-casillas": {
+"liga": "14G",
+"team": "CET",
+"n": 71,
+"name": "Jesús Sebastián Sánchez Casillas",
+"pos": "OL"
+},
+"CET-jezrrael-torres-aragon": {
+"liga": "14G",
+"team": "CET",
+"n": 19,
+"name": "Jezrrael Torres Aragon",
+"pos": "RB"
+},
+"CET-joel-armando-cervantes-castro": {
+"liga": "14G",
+"team": "CET",
+"n": 36,
+"name": "Joel Armando Cervantes Castro",
+"pos": "WR"
+},
+"CET-jose-alberto-aispuro-duarte": {
+"liga": "14G",
+"team": "CET",
+"n": 42,
+"name": "José Alberto Aispuro Duarte",
+"pos": "WR"
+},
+"CET-jose-luis-esquivel-escudero": {
+"liga": "14G",
+"team": "CET",
+"n": 24,
+"name": "José Luis Esquivel Escudero",
+"pos": "DB"
+},
+"CET-jose-mario-figueroa-hernandez": {
+"liga": "14G",
+"team": "CET",
+"n": 86,
+"name": "José Mario Figueroa Hernández",
+"pos": "WR"
+},
+"CET-jose-miguel-sarabia-trinado": {
+"liga": "14G",
+"team": "CET",
+"n": 72,
+"name": "José Miguel Sarabia Trinado",
+"pos": "OL"
+},
+"CET-jose-raymundo-chicuate-torres": {
+"liga": "14G",
+"team": "CET",
+"n": 73,
+"name": "José Raymundo Chicuate Torres",
+"pos": "OL"
+},
+"CET-juan-carlos-campillo-olea": {
+"liga": "14G",
+"team": "CET",
+"n": 28,
+"name": "Juan Carlos Campillo Olea",
+"pos": "CB"
+},
+"CET-julian-silva-gonzalez": {
+"liga": "14G",
+"team": "CET",
+"n": 47,
+"name": "Julián Silva González",
+"pos": "LB"
+},
+"CET-julio-cesar-cancino-banuelos": {
+"liga": "14G",
+"team": "CET",
+"n": 98,
+"name": "Julio César Cancino Bañuelos",
+"pos": "DL"
+},
+"CET-leo-canchola-salaices": {
+"liga": "14G",
+"team": "CET",
+"n": 13,
+"name": "Leo Canchola-Salaices",
+"pos": "DB"
+},
+"CET-leonel-emilio-reza-acevedo": {
+"liga": "14G",
+"team": "CET",
+"n": 22,
+"name": "Leonel Emilio Reza Acevedo",
+"pos": "RB"
+},
+"CET-luis-angelo-alcala-valdez": {
+"liga": "14G",
+"team": "CET",
+"n": 29,
+"name": "Luis Angelo Alcalá Valdez",
+"pos": "LB"
+},
+"CET-mariano-torres-salomon": {
+"liga": "14G",
+"team": "CET",
+"n": 26,
+"name": "Mariano Torres Salomón",
+"pos": "RB"
+},
+"CET-mark-schimpf-larios": {
+"liga": "14G",
+"team": "CET",
+"n": 25,
+"name": "Mark Schimpf Larios",
+"pos": "LB"
+},
+"CET-martin-ignacio-espinosa-olivas": {
+"liga": "14G",
+"team": "CET",
+"n": 27,
+"name": "Martín Ignacio Espinosa Olivas",
+"pos": "RB"
+},
+"CET-miguel-ernesto-rodriguez-morales": {
+"liga": "14G",
+"team": "CET",
+"n": 1,
+"name": "Miguel Ernesto Rodríguez Morales",
+"pos": "QB"
+},
+"CET-nicolas-valdez-rodriguez": {
+"liga": "14G",
+"team": "CET",
+"n": 3,
+"name": "Nicolás Valdez Rodríguez",
+"pos": "WR"
+},
+"CET-omar-tadeo-velazquez-souto": {
+"liga": "14G",
+"team": "CET",
+"n": 68,
+"name": "Omar Tadeo Velázquez Souto",
+"pos": "OL"
+},
+"CET-oscar-andre-navarrete-yee": {
+"liga": "14G",
+"team": "CET",
+"n": 54,
+"name": "Oscar André Navarrete Yee",
+"pos": "LB"
+},
+"CET-oscar-valenzuela-cardona": {
+"liga": "14G",
+"team": "CET",
+"n": 46,
+"name": "Oscar Valenzuela Cardona",
+"pos": "DB"
+},
+"CET-pedro-daniel-aguirre-castillo": {
+"liga": "14G",
+"team": "CET",
+"n": 80,
+"name": "Pedro Daniel Aguirre Castillo",
+"pos": "WR"
+},
+"CET-ramiro-mora-navarro": {
+"liga": "14G",
+"team": "CET",
+"n": 23,
+"name": "Ramiro Mora Navarro",
+"pos": "RB"
+},
+"CET-rodolfo-alberto-ortega-garcia": {
+"liga": "14G",
+"team": "CET",
+"n": 16,
+"name": "Rodolfo Alberto Ortega García",
+"pos": "WR"
+},
+"CET-ryan-oswaldo-barrera-villa": {
+"liga": "14G",
+"team": "CET",
+"n": 30,
+"name": "Ryan Oswaldo Barrera Villa",
+"pos": "RB"
+},
+"CET-said-bustamante-mendoza": {
+"liga": "14G",
+"team": "CET",
+"n": 90,
+"name": "Said Bustamante Mendoza",
+"pos": "DL"
+},
+"CET-santiago-felix-durazo": {
+"liga": "14G",
+"team": "CET",
+"n": 93,
+"name": "Santiago Félix Durazo",
+"pos": "DL"
+},
+"CET-santiago-rivas-lizarraga": {
+"liga": "14G",
+"team": "CET",
+"n": 37,
+"name": "Santiago Rivas Lizarraga",
+"pos": "RB"
+},
+"CET-sergio-daniel-perez-del-rincon": {
+"liga": "14G",
+"team": "CET",
+"n": 21,
+"name": "Sergio Daniel Pérez del Rincón",
+"pos": "LB"
+},
+"CET-ulises-jimenez-nunez": {
+"liga": "14G",
+"team": "CET",
+"n": 82,
+"name": "Ulises Jiménez Núñez",
+"pos": "WR"
+},
+"CET-wallace-lastra-martinez": {
+"liga": "14G",
+"team": "CET",
+"n": 44,
+"name": "Wallace Lastra Martínez",
+"pos": "DB"
+},
+"CET-yeeto-raul-ernesto-barragan-avila": {
+"liga": "14G",
+"team": "CET",
+"n": 8,
+"name": "Yeeto Raúl Ernesto Barragán Ávila",
+"pos": "FS"
+},
+"CET-yonathan-lizarraga-alvarez": {
+"liga": "14G",
+"team": "CET",
+"n": 38,
+"name": "Yonathan Lizárraga Álvarez",
+"pos": "RB"
+},
+"FRA-axel-carreno": {
+"liga": "NAC",
+"team": "FRA",
+"n": null,
+"name": "Axel Carreño",
+"pos": "RB"
+},
+"FRA-gustavo-adolfo-arana-guzman": {
+"liga": "NAC",
+"team": "FRA",
+"n": 13,
+"name": "Gustavo Adolfo Arana Guzmán",
+"pos": "WR"
+},
+"FRA-jose-sandoval": {
+"liga": "NAC",
+"team": "FRA",
+"n": 97,
+"name": "José Sandoval",
+"pos": "DL"
+},
+"FRA-karim-arines-cruz": {
+"liga": "NAC",
+"team": "FRA",
+"n": null,
+"name": "Karim Arines Cruz",
+"pos": "WR"
+},
+"GDL-albert-paz-napoles": {
+"liga": "14G",
+"team": "GDL",
+"n": 95,
+"name": "Albert Paz Nápoles",
+"pos": "DL"
+},
+"GDL-aldo-saldana-gasca": {
+"liga": "14G",
+"team": "GDL",
+"n": 23,
+"name": "Aldo Saldaña Gasca",
+"pos": "RB"
+},
+"GDL-aldo-soto-valadez": {
+"liga": "14G",
+"team": "GDL",
+"n": 6,
+"name": "Aldo Soto Valadéz",
+"pos": "LB"
+},
+"GDL-alejandro-perez-villalobos": {
+"liga": "14G",
+"team": "GDL",
+"n": 0,
+"name": "Alejandro Pérez Villalobos",
+"pos": "LB"
+},
+"GDL-alejandro-vargas-avila": {
+"liga": "14G",
+"team": "GDL",
+"n": 40,
+"name": "Alejandro Vargas Ávila",
+"pos": "LB"
+},
+"GDL-alfredo-lira-leano": {
+"liga": "14G",
+"team": "GDL",
+"n": 2,
+"name": "Alfredo Lira Leaño",
+"pos": "RB"
+},
+"GDL-alfredo-salmones-herrera": {
+"liga": "14G",
+"team": "GDL",
+"n": 14,
+"name": "Alfredo Salmones Herrera",
+"pos": "WR"
+},
+"GDL-ander-wittman-barba": {
+"liga": "14G",
+"team": "GDL",
+"n": 90,
+"name": "Ander Wittman Barba",
+"pos": "DL"
+},
+"GDL-andrik-flores-dominguez": {
+"liga": "14G",
+"team": "GDL",
+"n": 84,
+"name": "Andrik Flores Domínguez",
+"pos": "PB"
+},
+"GDL-andrik-velasco-lozano": {
+"liga": "14G",
+"team": "GDL",
+"n": 20,
+"name": "Andrik Velasco Lozano",
+"pos": "RB"
+},
+"GDL-andy-valladares-lopez": {
+"liga": "14G",
+"team": "GDL",
+"n": 77,
+"name": "Andy Valladares López",
+"pos": "OL"
+},
+"GDL-angel-emmanuel-fuente-contreras": {
+"liga": "14G",
+"team": "GDL",
+"n": 75,
+"name": "Angel Emmanuel Fuente Contreras",
+"pos": "OL"
+},
+"GDL-angel-feliciano-barba-martinez": {
+"liga": "14G",
+"team": "GDL",
+"n": 28,
+"name": "Ángel Feliciano Barba Martínez",
+"pos": "SS"
+},
+"GDL-braulio-jabib-ayala-espinoza": {
+"liga": "14G",
+"team": "GDL",
+"n": 7,
+"name": "Braulio Jabib Ayala Espinoza",
+"pos": "RB"
+},
+"GDL-carlos-santiago-sanchez-gomez": {
+"liga": "14G",
+"team": "GDL",
+"n": 15,
+"name": "Carlos Santiago Sánchez Gómez",
+"pos": "QB"
+},
+"GDL-christopher-dimitri-esparza-vzq": {
+"liga": "14G",
+"team": "GDL",
+"n": 80,
+"name": "Christopher Dimitri Esparza Vzq.",
+"pos": "WR"
+},
+"GDL-christopher-oman-vazquez-ruiz-e": {
+"liga": "14G",
+"team": "GDL",
+"n": 47,
+"name": "Christopher Oman Vázquez Ruíz E.",
+"pos": "LB"
+},
+"GDL-daniel-emiliano-carreon-aleman": {
+"liga": "14G",
+"team": "GDL",
+"n": 70,
+"name": "Daniel Emiliano Carreón Alemán",
+"pos": "OL"
+},
+"GDL-david-hernandez-prud-homme": {
+"liga": "14G",
+"team": "GDL",
+"n": 55,
+"name": "David Hernández Prud´Homme",
+"pos": "DL"
+},
+"GDL-david-jared-hernandez-rostro": {
+"liga": "14G",
+"team": "GDL",
+"n": 94,
+"name": "David Jared Hernández Rostro",
+"pos": "DL"
+},
+"GDL-diego-alejandro-molina-lopez": {
+"liga": "14G",
+"team": "GDL",
+"n": 3,
+"name": "Diego Alejandro Molina López",
+"pos": "LB"
+},
+"GDL-diego-antonio-avitia-canales": {
+"liga": "14G",
+"team": "GDL",
+"n": 69,
+"name": "Diego Antonio Avitia Canales",
+"pos": "OL"
+},
+"GDL-diego-hernandez-gonzalez": {
+"liga": "14G",
+"team": "GDL",
+"n": 93,
+"name": "Diego Hernández González",
+"pos": "K"
+},
+"GDL-diego-lopez-camacho": {
+"liga": "14G",
+"team": "GDL",
+"n": 12,
+"name": "Diego López Camacho",
+"pos": "QB"
+},
+"GDL-diego-mendoza-hernandez": {
+"liga": "14G",
+"team": "GDL",
+"n": 39,
+"name": "Diego Mendoza Hernández",
+"pos": "CB"
+},
+"GDL-diego-valencia-blanco": {
+"liga": "14G",
+"team": "GDL",
+"n": 85,
+"name": "Diego Valencia Blanco",
+"pos": "RB"
+},
+"GDL-eder-dario-rivera-lopez": {
+"liga": "14G",
+"team": "GDL",
+"n": 88,
+"name": "Eder Darío Rivera López",
+"pos": "WR"
+},
+"GDL-eduardo-gaytan-perales": {
+"liga": "14G",
+"team": "GDL",
+"n": 99,
+"name": "Eduardo Gaytan Perales",
+"pos": "DL"
+},
+"GDL-emiliano-gallegos-arcila": {
+"liga": "14G",
+"team": "GDL",
+"n": 72,
+"name": "Emiliano Gallegos Arcila",
+"pos": "OL"
+},
+"GDL-emilio-ernesto-morales-navarro": {
+"liga": "14G",
+"team": "GDL",
+"n": 30,
+"name": "Emilio Ernesto Morales Navarro",
+"pos": "LB"
+},
+"GDL-felipe-emiliano-ulloa-ramirez": {
+"liga": "14G",
+"team": "GDL",
+"n": 43,
+"name": "Felipe Emiliano Ulloa Ramírez",
+"pos": "DL"
+},
+"GDL-gabriel-isai-navarro-garcia": {
+"liga": "14G",
+"team": "GDL",
+"n": 76,
+"name": "Gabriel Isaí Navarro García",
+"pos": "OL"
+},
+"GDL-hugo-uriel-torres-garcia": {
+"liga": "14G",
+"team": "GDL",
+"n": 73,
+"name": "Hugo Uriel Torres García",
+"pos": "OL"
+},
+"GDL-ian-eliel-perez-carrilllo": {
+"liga": "14G",
+"team": "GDL",
+"n": 42,
+"name": "Ian Eliel Pérez Carrilllo",
+"pos": "LB"
+},
+"GDL-inaki-govela-castillo": {
+"liga": "14G",
+"team": "GDL",
+"n": 33,
+"name": "Iñaki Govela Castillo",
+"pos": "LB"
+},
+"GDL-iram-americo-gastelum-rodriguez": {
+"liga": "14G",
+"team": "GDL",
+"n": 96,
+"name": "Iram Américo Gastelum Rodríguez",
+"pos": "DL"
+},
+"GDL-isaac-ornelas-gutierrez": {
+"liga": "14G",
+"team": "GDL",
+"n": 79,
+"name": "Isaac Ornelas Gutiérrez",
+"pos": "OL"
+},
+"GDL-ivan-valentino-sanchez-gomez": {
+"liga": "14G",
+"team": "GDL",
+"n": 36,
+"name": "Iván Valentino Sánchez Gómez",
+"pos": "DB"
+},
+"GDL-javier-barrera-esparza": {
+"liga": "14G",
+"team": "GDL",
+"n": 78,
+"name": "Javier Barrera Esparza",
+"pos": "OL"
+},
+"GDL-joaquin-alessandro-zozaya-alcala": {
+"liga": "14G",
+"team": "GDL",
+"n": 11,
+"name": "Joaquín Alessandro Zozaya Alcalá",
+"pos": "LB"
+},
+"GDL-jose-emiliano-villareal": {
+"liga": "14G",
+"team": "GDL",
+"n": 9,
+"name": "José Emiliano Villareal",
+"pos": "QB"
+},
+"GDL-jose-maria-rodriguez-guzman": {
+"liga": "14G",
+"team": "GDL",
+"n": 45,
+"name": "José María Rodríguez Guzmán",
+"pos": "LB"
+},
+"GDL-jose-mateo-rico-ocampo": {
+"liga": "14G",
+"team": "GDL",
+"n": 83,
+"name": "José Mateo Rico Ocampo",
+"pos": "WR"
+},
+"GDL-jose-miguel-flores-padilla": {
+"liga": "14G",
+"team": "GDL",
+"n": 35,
+"name": "José Miguel Flores Padilla",
+"pos": "CB"
+},
+"GDL-jose-miguel-rosas-chaparro": {
+"liga": "14G",
+"team": "GDL",
+"n": 10,
+"name": "José Miguel Rosas Chaparro",
+"pos": "FS"
+},
+"GDL-josue-emiliano-navarro-ramirez": {
+"liga": "14G",
+"team": "GDL",
+"n": 19,
+"name": "Josué Emiliano Navarro Ramírez",
+"pos": "WR"
+},
+"GDL-juan-antonio-rabia-miranda": {
+"liga": "14G",
+"team": "GDL",
+"n": 44,
+"name": "Juan Antonio Rabia Miranda",
+"pos": "LB"
+},
+"GDL-juan-diego-hinojosa-carrillo": {
+"liga": "14G",
+"team": "GDL",
+"n": 50,
+"name": "Juan Diego Hinojosa Carrillo",
+"pos": "DL"
+},
+"GDL-juan-pedro-parada-vargas": {
+"liga": "14G",
+"team": "GDL",
+"n": 22,
+"name": "Juan Pedro Parada Vargas",
+"pos": "RB"
+},
+"GDL-julio-cesar-garcia-herrera": {
+"liga": "14G",
+"team": "GDL",
+"n": 54,
+"name": "Julio César García Herrera",
+"pos": "OL"
+},
+"GDL-leonardo-flores-orozco": {
+"liga": "14G",
+"team": "GDL",
+"n": 21,
+"name": "Leonardo Flores Orozco",
+"pos": "RB"
+},
+"GDL-lucio-lecuona-gallegos": {
+"liga": "14G",
+"team": "GDL",
+"n": 34,
+"name": "Lucio Lecuona Gallegos",
+"pos": "CB"
+},
+"GDL-mario-humberto-villasenor-portillo": {
+"liga": "14G",
+"team": "GDL",
+"n": 82,
+"name": "Mario Humberto Villaseñor Portillo",
+"pos": "PB"
+},
+"GDL-mateo-robles-leon": {
+"liga": "14G",
+"team": "GDL",
+"n": 32,
+"name": "Mateo Robles León",
+"pos": "DB"
+},
+"GDL-mauricio-mendoza-morales": {
+"liga": "14G",
+"team": "GDL",
+"n": 13,
+"name": "Mauricio Mendoza Morales",
+"pos": "WR"
+},
+"GDL-mauro-luciano-sanchez-alatorre": {
+"liga": "14G",
+"team": "GDL",
+"n": 29,
+"name": "Mauro Luciano Sánchez Alatorre",
+"pos": "DB"
+},
+"GDL-maximiliano-baltazar-macedo": {
+"liga": "14G",
+"team": "GDL",
+"n": 1,
+"name": "Maximiliano Baltazar Macedo",
+"pos": "DL"
+},
+"GDL-pablo-tomae-tijerina": {
+"liga": "14G",
+"team": "GDL",
+"n": 71,
+"name": "Pablo Tomae Tijerina",
+"pos": "OL"
+},
+"GDL-pablo-velazquez-vargas": {
+"liga": "14G",
+"team": "GDL",
+"n": 17,
+"name": "Pablo Velázquez Vargas",
+"pos": "WR"
+},
+"GDL-patricio-alberto-ruiz-valerio": {
+"liga": "14G",
+"team": "GDL",
+"n": 4,
+"name": "Patricio Alberto Ruiz Valerio",
+"pos": "WR"
+},
+"GDL-ramiro-ochoa-loaiza": {
+"liga": "14G",
+"team": "GDL",
+"n": 18,
+"name": "Ramiro Ochoa Loaiza",
+"pos": "WR"
+},
+"GDL-ramon-franco-vaca": {
+"liga": "14G",
+"team": "GDL",
+"n": 8,
+"name": "Ramón Franco Vaca",
+"pos": "WR"
+},
+"GDL-renato-martinez-zaragoza": {
+"liga": "14G",
+"team": "GDL",
+"n": 81,
+"name": "Renato Martínez Zaragoza",
+"pos": "WR"
+},
+"GDL-rodrigo-morales-camacho": {
+"liga": "14G",
+"team": "GDL",
+"n": 57,
+"name": "Rodrigo Morales Camacho",
+"pos": "DL"
+},
+"GDL-rodrigo-romero-hernandez": {
+"liga": "14G",
+"team": "GDL",
+"n": 26,
+"name": "Rodrigo Romero Hernández",
+"pos": "RB"
+},
+"GDL-salvador-antonio-cruz-vernet": {
+"liga": "14G",
+"team": "GDL",
+"n": 37,
+"name": "Salvador Antonio Cruz Vernet",
+"pos": "FS"
+},
+"GDL-santiago-gallardo-muniz": {
+"liga": "14G",
+"team": "GDL",
+"n": 74,
+"name": "Santiago Gallardo Muñiz",
+"pos": "OL"
+},
+"GDL-sebastian-gonzalez-neri": {
+"liga": "14G",
+"team": "GDL",
+"n": 38,
+"name": "Sebastián González Neri",
+"pos": "DB"
+},
+"GDL-sebastian-solorazno-orozco": {
+"liga": "14G",
+"team": "GDL",
+"n": 5,
+"name": "Sebastián Solorazno Orozco",
+"pos": "DB"
+},
+"GDL-ulises-hermida-gonzalez": {
+"liga": "14G",
+"team": "GDL",
+"n": 31,
+"name": "Ulises Hermida González",
+"pos": "FS"
+},
+"HAL-david-vazquez": {
+"liga": "NAC",
+"team": "HAL",
+"n": 3,
+"name": "David Vázquez",
+"pos": "WR"
+},
+"HAL-hector-mendoza": {
+"liga": "NAC",
+"team": "HAL",
+"n": 4,
+"name": "Héctor Mendoza",
+"pos": "DL"
+},
+"HAL-jair-gonzalez": {
+"liga": "NAC",
+"team": "HAL",
+"n": 15,
+"name": "Jair González",
+"pos": "QB"
+},
+"HAL-jose-manuel-gonzalez-cerda": {
+"liga": "NAC",
+"team": "HAL",
+"n": 44,
+"name": "José Manuel González Cerda",
+"pos": "LB"
+},
+"ITS-jesus-gutierrez": {
+"liga": "NAC",
+"team": "ITS",
+"n": 3,
+"name": "Jesús Gutiérrez",
+"pos": "QB"
+},
+"ITS-juan-portillo": {
+"liga": "NAC",
+"team": "ITS",
+"n": 83,
+"name": "Juan Portillo",
+"pos": "WR"
+},
+"ITS-kevin-sanchez": {
+"liga": "NAC",
+"team": "ITS",
+"n": 50,
+"name": "Kevin Sánchez",
+"pos": "LB"
+},
+"ITS-omar-ortega": {
+"liga": "NAC",
+"team": "ITS",
+"n": 4,
+"name": "Omar Ortega",
+"pos": "LB"
+},
+"ITS-zaid-hernandez": {
+"liga": "NAC",
+"team": "ITS",
+"n": 1,
+"name": "Zaid Hernández",
+"pos": ""
+},
+"LAC-abraham-alejandro-rojas-armendariz": {
+"liga": "14G",
+"team": "LAC",
+"n": 64,
+"name": "Abraham Alejandro Rojas Armendariz",
+"pos": "OL"
+},
+"LAC-adriano-ortiz-perez": {
+"liga": "14G",
+"team": "LAC",
+"n": 42,
+"name": "Adriano Ortíz Pérez",
+"pos": "FS"
+},
+"LAC-aitor-amondarain-mendez": {
+"liga": "14G",
+"team": "LAC",
+"n": 31,
+"name": "Aitor Amondarain Méndez",
+"pos": "LB"
+},
+"LAC-alberto-diaz-escobar-salazar": {
+"liga": "14G",
+"team": "LAC",
+"n": 13,
+"name": "Alberto Díaz Escobar Salazar",
+"pos": "WR"
+},
+"LAC-alejandro-alek-jaimes-juarez": {
+"liga": "14G",
+"team": "LAC",
+"n": 21,
+"name": "Alejandro Alek Jaimes Juárez",
+"pos": "RB"
+},
+"LAC-alejandro-basave-junior": {
+"liga": "14G",
+"team": "LAC",
+"n": 15,
+"name": "Alejandro Basave Junior",
+"pos": "LB"
+},
+"LAC-alessandro-valdes-ponce": {
+"liga": "14G",
+"team": "LAC",
+"n": 19,
+"name": "Alessandro Valdés Ponce",
+"pos": "CB"
+},
+"LAC-andres-mares-perez": {
+"liga": "14G",
+"team": "LAC",
+"n": 54,
+"name": "Andrés Mares Pérez",
+"pos": "DL"
+},
+"LAC-angel-aguilar-lopez-de-lara": {
+"liga": "14G",
+"team": "LAC",
+"n": 48,
+"name": "Ángel Aguilar López De Lara",
+"pos": "DL"
+},
+"LAC-angel-allard-cruz": {
+"liga": "14G",
+"team": "LAC",
+"n": 53,
+"name": "Ángel Allard Cruz",
+"pos": "OL"
+},
+"LAC-anuar-yusef-duran-triay": {
+"liga": "14G",
+"team": "LAC",
+"n": 18,
+"name": "Anuar Yusef Durán Triay",
+"pos": "DL"
+},
+"LAC-armando-axel-palma-andrade": {
+"liga": "14G",
+"team": "LAC",
+"n": 72,
+"name": "Armando Axel Palma Andrade",
+"pos": "OL"
+},
+"LAC-audrick-martinez-fuentes": {
+"liga": "14G",
+"team": "LAC",
+"n": 26,
+"name": "Audrick Martínez Fuentes",
+"pos": "LB"
+},
+"LAC-benjamin-german-tovar-vasquez": {
+"liga": "14G",
+"team": "LAC",
+"n": 79,
+"name": "Benjamín Germán Tovar Vásquez",
+"pos": "DL"
+},
+"LAC-bruno-valpuesta-rodriguez": {
+"liga": "14G",
+"team": "LAC",
+"n": 22,
+"name": "Bruno Valpuesta Rodríguez",
+"pos": "RB"
+},
+"LAC-cesar-rodolfo-acosta-miller": {
+"liga": "14G",
+"team": "LAC",
+"n": 7,
+"name": "César Rodolfo Acosta Miller",
+"pos": "QB"
+},
+"LAC-daniel-enrique-vasquez-caniza": {
+"liga": "14G",
+"team": "LAC",
+"n": 92,
+"name": "Daniel Enrique Vásquez Cañiza",
+"pos": "DL"
+},
+"LAC-danny-manuel-guzman-paredes": {
+"liga": "14G",
+"team": "LAC",
+"n": 93,
+"name": "Danny Manuel Guzmán Paredes",
+"pos": "DL"
+},
+"LAC-dante-morales-de-oliveira": {
+"liga": "14G",
+"team": "LAC",
+"n": 95,
+"name": "Dante Morales De Oliveira",
+"pos": "DL"
+},
+"LAC-diego-aguilar-lopez-de-lara": {
+"liga": "14G",
+"team": "LAC",
+"n": 30,
+"name": "Diego Aguilar López De Lara",
+"pos": "RB"
+},
+"LAC-diego-alejandro-sanchez-camacho": {
+"liga": "14G",
+"team": "LAC",
+"n": 28,
+"name": "Diego Alejandro Sánchez Camacho",
+"pos": "SS"
+},
+"LAC-eduardo-santiago-castro-albores": {
+"liga": "14G",
+"team": "LAC",
+"n": 3,
+"name": "Eduardo Santiago Castro Albores",
+"pos": "DL"
+},
+"LAC-emanuel-rocha-rodriguez": {
+"liga": "14G",
+"team": "LAC",
+"n": 11,
+"name": "Emanuel Rocha Rodriguez",
+"pos": "LB"
+},
+"LAC-emiliano-rafael-ayala-rizo": {
+"liga": "14G",
+"team": "LAC",
+"n": 12,
+"name": "Emiliano Rafael Ayala Rizo",
+"pos": "WR"
+},
+"LAC-emiliano-resillas-lopez": {
+"liga": "14G",
+"team": "LAC",
+"n": 20,
+"name": "Emiliano Resillas López",
+"pos": "LB"
+},
+"LAC-ernest-ceasar-iii": {
+"liga": "14G",
+"team": "LAC",
+"n": 3,
+"name": "Ernest Ceasar III",
+"pos": "RB"
+},
+"LAC-ezequiel-alberto-villar-ramirez": {
+"liga": "14G",
+"team": "LAC",
+"n": 38,
+"name": "Ezequiel Alberto Villar Ramírez",
+"pos": "K"
+},
+"LAC-fabio-daniel-herrera-medina": {
+"liga": "14G",
+"team": "LAC",
+"n": 27,
+"name": "Fabio Daniel Herrera Medina",
+"pos": "CB"
+},
+"LAC-francisco-jared-manrique-sanchez": {
+"liga": "14G",
+"team": "LAC",
+"n": 78,
+"name": "Francisco Jared Manrique Sánchez",
+"pos": "OL"
+},
+"LAC-gabriel-andres-avalos-ortega": {
+"liga": "14G",
+"team": "LAC",
+"n": 75,
+"name": "Gabriel Andrés Avalos Ortega",
+"pos": "OL"
+},
+"LAC-gabriel-silviano-alatorre-gomez": {
+"liga": "14G",
+"team": "LAC",
+"n": 77,
+"name": "Gabriel Silviano Alatorre Gómez",
+"pos": "OL"
+},
+"LAC-geomar-pena-paulino": {
+"liga": "14G",
+"team": "LAC",
+"n": 69,
+"name": "Geomar Peña Paulino",
+"pos": "DL"
+},
+"LAC-ian-belli-trujeque": {
+"liga": "14G",
+"team": "LAC",
+"n": 5,
+"name": "Ian Belli Trujeque",
+"pos": "DB"
+},
+"LAC-iker-garcia-nunez-irigoyen": {
+"liga": "14G",
+"team": "LAC",
+"n": 14,
+"name": "Iker García Núñez Irigoyen",
+"pos": "WR"
+},
+"LAC-ismael-proa-vazquez": {
+"liga": "14G",
+"team": "LAC",
+"n": 17,
+"name": "Ismael Proa Vázquez",
+"pos": "WR"
+},
+"LAC-jesus-amilkar-torres-hernandez": {
+"liga": "14G",
+"team": "LAC",
+"n": 74,
+"name": "Jesús Amilkar Torres Hernández",
+"pos": "OL"
+},
+"LAC-jorge-daniel-de-la-rosa-gutierrez": {
+"liga": "14G",
+"team": "LAC",
+"n": 16,
+"name": "Jorge Daniel De la Rosa Gutiérrez",
+"pos": "QB"
+},
+"LAC-jose-alejandro-dorantes-silveyra": {
+"liga": "14G",
+"team": "LAC",
+"n": 1,
+"name": "José Alejandro Dorantes Silveyra",
+"pos": "RB"
+},
+"LAC-jose-armando-garcia-arriaga": {
+"liga": "14G",
+"team": "LAC",
+"n": 36,
+"name": "José Armando García Arriaga",
+"pos": "FS"
+},
+"LAC-jose-eduardo-rayon-legorreta": {
+"liga": "14G",
+"team": "LAC",
+"n": 85,
+"name": "José Eduardo Rayon Legorreta",
+"pos": "DL"
+},
+"LAC-jose-francisco-melendez-espana": {
+"liga": "14G",
+"team": "LAC",
+"n": 4,
+"name": "José Francisco Meléndez España",
+"pos": "WR"
+},
+"LAC-joshua-fernando-lopez-hernandez": {
+"liga": "14G",
+"team": "LAC",
+"n": 73,
+"name": "Joshua Fernando López Hernández",
+"pos": "OL"
+},
+"LAC-juan-humberto-miranda-villareal": {
+"liga": "14G",
+"team": "LAC",
+"n": 0,
+"name": "Juan Humberto Miranda Villareal",
+"pos": "CB"
+},
+"LAC-karim-bassila-alva": {
+"liga": "14G",
+"team": "LAC",
+"n": 24,
+"name": "Karim Bassila Alva",
+"pos": "FS"
+},
+"LAC-karlos-alexis-jimenez-marmolejo": {
+"liga": "14G",
+"team": "LAC",
+"n": 9,
+"name": "Karlos Alexis Jiménez Marmolejo",
+"pos": "WR"
+},
+"LAC-lander-amondarain-mendez": {
+"liga": "14G",
+"team": "LAC",
+"n": 99,
+"name": "Lander Amondarain Mendez",
+"pos": "DL"
+},
+"LAC-lorenzo-manolo-calvo-rivera": {
+"liga": "14G",
+"team": "LAC",
+"n": 8,
+"name": "Lorenzo Manolo Calvo Rivera",
+"pos": "QB"
+},
+"LAC-luis-rodrigo-zambrano-bazan": {
+"liga": "14G",
+"team": "LAC",
+"n": 71,
+"name": "Luis Rodrigo Zambrano Bazan",
+"pos": "OL"
+},
+"LAC-mario-alberto-olivo-baez": {
+"liga": "14G",
+"team": "LAC",
+"n": 96,
+"name": "Mario Alberto Olivo Baez",
+"pos": "DL"
+},
+"LAC-mauricio-charbel-casarrubias-mtz": {
+"liga": "14G",
+"team": "LAC",
+"n": 33,
+"name": "Mauricio Charbel Casarrubias Mtz.",
+"pos": "LB"
+},
+"LAC-miguel-angel-infante-galvan": {
+"liga": "14G",
+"team": "LAC",
+"n": 70,
+"name": "Miguel Ángel Infante Galvan",
+"pos": "OL"
+},
+"LAC-miguel-angel-sanchez-camacho": {
+"liga": "14G",
+"team": "LAC",
+"n": 68,
+"name": "Miguel Ángel Sánchez Camacho",
+"pos": "OL"
+},
+"LAC-nicolas-ceballos-ortiz": {
+"liga": "14G",
+"team": "LAC",
+"n": 6,
+"name": "Nicolás Ceballos Ortíz",
+"pos": "LB"
+},
+"LAC-norman-alejandro-chong-gil": {
+"liga": "14G",
+"team": "LAC",
+"n": 44,
+"name": "Norman Alejandro Chong Gil",
+"pos": "LB"
+},
+"LAC-omar-leonardo-vazquez-may": {
+"liga": "14G",
+"team": "LAC",
+"n": 29,
+"name": "Omar Leonardo Vázquez May",
+"pos": "FS"
+},
+"LAC-oscar-esteban-vargas-sesteaga": {
+"liga": "14G",
+"team": "LAC",
+"n": 52,
+"name": "Oscar Esteban Vargas Sesteaga",
+"pos": "LB"
+},
+"LAC-pablo-casas-calzada": {
+"liga": "14G",
+"team": "LAC",
+"n": 91,
+"name": "Pablo Casas Calzada",
+"pos": "DL"
+},
+"LAC-pablo-madero-valdizon": {
+"liga": "14G",
+"team": "LAC",
+"n": 56,
+"name": "Pablo Madero Valdizon",
+"pos": "OL"
+},
+"LAC-patricio-alberto-olvera-benitez": {
+"liga": "14G",
+"team": "LAC",
+"n": 2,
+"name": "Patricio Alberto Olvera Benítez",
+"pos": "WR"
+},
+"LAC-patricio-julian-gonzalez-prieto": {
+"liga": "14G",
+"team": "LAC",
+"n": 97,
+"name": "Patricio Julián González Prieto",
+"pos": "DL"
+},
+"LAC-pedro-aurelio-polanco-camelo": {
+"liga": "14G",
+"team": "LAC",
+"n": 23,
+"name": "Pedro Aurelio Polanco Camelo",
+"pos": "RB"
+},
+"LAC-roberto-alvarado-ramos": {
+"liga": "14G",
+"team": "LAC",
+"n": 98,
+"name": "Roberto Alvarado Ramos",
+"pos": "DL"
+},
+"LAC-rogelio-martinez-lopez": {
+"liga": "14G",
+"team": "LAC",
+"n": 10,
+"name": "Rogelio Martínez López",
+"pos": "WR"
+},
+"LAC-santiago-arias-aguilar": {
+"liga": "14G",
+"team": "LAC",
+"n": 50,
+"name": "Santiago Arias Aguilar",
+"pos": "OL"
+},
+"LAC-santiago-elizalde-espinosa": {
+"liga": "14G",
+"team": "LAC",
+"n": 32,
+"name": "Santiago Elizalde Espinosa",
+"pos": "RB"
+},
+"LAC-sebastian-vega-mendoza": {
+"liga": "14G",
+"team": "LAC",
+"n": 59,
+"name": "Sebastián Vega Mendoza",
+"pos": "OL"
+},
+"LAC-tadeo-eduardo-de-la-garza-sanchez": {
+"liga": "14G",
+"team": "LAC",
+"n": 18,
+"name": "Tadeo Eduardo De la Garza Sánchez",
+"pos": "RB"
+},
+"LAC-victor-francisco-perez-riera": {
+"liga": "14G",
+"team": "LAC",
+"n": 25,
+"name": "Victor Francisco Pérez Riera",
+"pos": "LB"
+},
+"LAC-william-joseph-davis-iv": {
+"liga": "14G",
+"team": "LAC",
+"n": 87,
+"name": "William Joseph Davis IV",
+"pos": "WR"
+},
+"LAN-aaron-vazquez": {
+"liga": "14G",
+"team": "LAN",
+"n": 12,
+"name": "Aarón Vázquez",
+"pos": "QB"
+},
+"LAN-abraham-salinas-jimenez": {
+"liga": "14G",
+"team": "LAN",
+"n": 62,
+"name": "Abraham Salinas Jiménez",
+"pos": "OL"
+},
+"LAN-alberto-chi": {
+"liga": "14G",
+"team": "LAN",
+"n": 22,
+"name": "Alberto Chi",
+"pos": "DB"
+},
+"LAN-alejandro-gonzalez": {
+"liga": "14G",
+"team": "LAN",
+"n": 17,
+"name": "Alejandro González",
+"pos": "WR"
+},
+"LAN-alexis-villafan": {
+"liga": "14G",
+"team": "LAN",
+"n": 20,
+"name": "Alexis Villafán",
+"pos": "DB"
+},
+"LAN-arnold-becerra": {
+"liga": "14G",
+"team": "LAN",
+"n": 77,
+"name": "Arnold Becerra",
+"pos": "OL"
+},
+"LAN-axel-gabriel-dominguez-lopez": {
+"liga": "14G",
+"team": "LAN",
+"n": 53,
+"name": "Axel Gabriel Domínguez López",
+"pos": "OL"
+},
+"LAN-brian-cigarroa": {
+"liga": "14G",
+"team": "LAN",
+"n": 42,
+"name": "Brian Cigarroa",
+"pos": "LB"
+},
+"LAN-bruno-mora": {
+"liga": "14G",
+"team": "LAN",
+"n": 18,
+"name": "Bruno Mora",
+"pos": "WR"
+},
+"LAN-carlos-jaime": {
+"liga": "14G",
+"team": "LAN",
+"n": 11,
+"name": "Carlos Jaime",
+"pos": "WR"
+},
+"LAN-christian-alvarez": {
+"liga": "14G",
+"team": "LAN",
+"n": 58,
+"name": "Christian Álvarez",
+"pos": "OL"
+},
+"LAN-christian-hernandez": {
+"liga": "14G",
+"team": "LAN",
+"n": 43,
+"name": "Christian Hernández",
+"pos": "LB"
+},
+"LAN-damian-langarica-camacho": {
+"liga": "14G",
+"team": "LAN",
+"n": 88,
+"name": "Damián Langarica Camacho",
+"pos": "TE"
+},
+"LAN-daniel-contreras": {
+"liga": "14G",
+"team": "LAN",
+"n": 5,
+"name": "Daniel Contreras",
+"pos": "LB"
+},
+"LAN-daniel-estrada": {
+"liga": "14G",
+"team": "LAN",
+"n": 7,
+"name": "Daniel Estrada",
+"pos": "DL"
+},
+"LAN-david-gutierrez": {
+"liga": "14G",
+"team": "LAN",
+"n": 7,
+"name": "David Gutiérrez",
+"pos": "WR"
+},
+"LAN-diego-aguirre": {
+"liga": "14G",
+"team": "LAN",
+"n": 15,
+"name": "Diego Aguirre",
+"pos": "WR"
+},
+"LAN-diego-alcantara": {
+"liga": "14G",
+"team": "LAN",
+"n": 30,
+"name": "Diego Alcántara",
+"pos": "DB"
+},
+"LAN-diego-gutierrez": {
+"liga": "14G",
+"team": "LAN",
+"n": 33,
+"name": "Diego Gutiérrez",
+"pos": "LB"
+},
+"LAN-diego-morales": {
+"liga": "14G",
+"team": "LAN",
+"n": 27,
+"name": "Diego Morales",
+"pos": "DB"
+},
+"LAN-diego-munoz": {
+"liga": "14G",
+"team": "LAN",
+"n": 95,
+"name": "Diego Muñóz",
+"pos": "DL"
+},
+"LAN-diego-salvador": {
+"liga": "14G",
+"team": "LAN",
+"n": 3,
+"name": "Diego Salvador",
+"pos": "LB"
+},
+"LAN-donnovan-mendieta": {
+"liga": "14G",
+"team": "LAN",
+"n": 92,
+"name": "Donnovan Mendieta",
+"pos": "DL"
+},
+"LAN-eduardo-canabal-de-la-cruz": {
+"liga": "14G",
+"team": "LAN",
+"n": 99,
+"name": "Eduardo Canabal De la Cruz",
+"pos": "DL"
+},
+"LAN-eduardo-moreno": {
+"liga": "14G",
+"team": "LAN",
+"n": 3,
+"name": "Eduardo Moreno",
+"pos": "TE"
+},
+"LAN-emanuel-ramirez": {
+"liga": "14G",
+"team": "LAN",
+"n": 74,
+"name": "Emanuel Ramírez",
+"pos": "OL"
+},
+"LAN-emiliano-pacheco": {
+"liga": "14G",
+"team": "LAN",
+"n": 71,
+"name": "Emiliano Pacheco",
+"pos": "OL"
+},
+"LAN-emiliano-rodriguez": {
+"liga": "14G",
+"team": "LAN",
+"n": 19,
+"name": "Emiliano Rodriguez",
+"pos": "WR"
+},
+"LAN-emilio-carrillo": {
+"liga": "14G",
+"team": "LAN",
+"n": 68,
+"name": "Emilio Carrillo",
+"pos": "OL"
+},
+"LAN-emilio-crespo": {
+"liga": "14G",
+"team": "LAN",
+"n": 21,
+"name": "Emilio Crespo",
+"pos": "DB"
+},
+"LAN-erick-murillo": {
+"liga": "14G",
+"team": "LAN",
+"n": 4,
+"name": "Erick Murillo",
+"pos": "LB"
+},
+"LAN-fabricio-almaguer": {
+"liga": "14G",
+"team": "LAN",
+"n": 13,
+"name": "Fabricio Almaguer",
+"pos": "WR"
+},
+"LAN-gabriel-charnevitz": {
+"liga": "14G",
+"team": "LAN",
+"n": 97,
+"name": "Gabriel Charnevitz",
+"pos": "DL"
+},
+"LAN-gael-gutierrez": {
+"liga": "14G",
+"team": "LAN",
+"n": 5,
+"name": "Gael Gutiérrez",
+"pos": "RB"
+},
+"LAN-gerardo-reyes-gutierrez": {
+"liga": "14G",
+"team": "LAN",
+"n": 1,
+"name": "Gerardo Reyes Gutiérrez",
+"pos": "QB"
+},
+"LAN-gianluca-chiquini": {
+"liga": "14G",
+"team": "LAN",
+"n": 14,
+"name": "Gianluca Chiquini",
+"pos": "WR"
+},
+"LAN-ian-ernesto-almaguer-rodriguez": {
+"liga": "14G",
+"team": "LAN",
+"n": 0,
+"name": "Ian Ernesto Almaguer Rodríguez",
+"pos": "DL"
+},
+"LAN-iram-palomino": {
+"liga": "14G",
+"team": "LAN",
+"n": 1,
+"name": "Iram Palomino",
+"pos": "CB"
+},
+"LAN-jafet-shmulkovsky": {
+"liga": "14G",
+"team": "LAN",
+"n": 72,
+"name": "Jafet Shmulkovsky",
+"pos": "OL"
+},
+"LAN-jaime-labastida": {
+"liga": "14G",
+"team": "LAN",
+"n": 66,
+"name": "Jaime Labastida",
+"pos": "OL"
+},
+"LAN-javier-moncada": {
+"liga": "14G",
+"team": "LAN",
+"n": 52,
+"name": "Javier Moncada",
+"pos": "DL"
+},
+"LAN-jonathan-iram-ayala-correa": {
+"liga": "14G",
+"team": "LAN",
+"n": 9,
+"name": "Jonathan Iram Ayala Correa",
+"pos": "QB"
+},
+"LAN-jose-luis-rello": {
+"liga": "14G",
+"team": "LAN",
+"n": 8,
+"name": "José Luis Rello",
+"pos": "WR"
+},
+"LAN-josue-coria": {
+"liga": "14G",
+"team": "LAN",
+"n": 23,
+"name": "Josué Coria",
+"pos": "RB"
+},
+"LAN-justin-nieto": {
+"liga": "14G",
+"team": "LAN",
+"n": 21,
+"name": "Justin Nieto",
+"pos": "RB"
+},
+"LAN-leonardo-desarmaus": {
+"liga": "14G",
+"team": "LAN",
+"n": 57,
+"name": "Leonardo Desarmaus",
+"pos": "OL"
+},
+"LAN-leonardo-salinas": {
+"liga": "14G",
+"team": "LAN",
+"n": 75,
+"name": "Leonardo Salinas",
+"pos": "OL"
+},
+"LAN-liam-arath-shmulkovsky": {
+"liga": "14G",
+"team": "LAN",
+"n": 24,
+"name": "Liam Arath Shmulkovsky",
+"pos": "RB"
+},
+"LAN-lucas-ethan-schejter": {
+"liga": "14G",
+"team": "LAN",
+"n": 16,
+"name": "Lucas Ethan Schejter",
+"pos": "WR"
+},
+"LAN-luis-gustavo-lozano": {
+"liga": "14G",
+"team": "LAN",
+"n": 94,
+"name": "Luis Gustavo Lozano",
+"pos": "DL"
+},
+"LAN-manuel-rodriguez-carvallo": {
+"liga": "14G",
+"team": "LAN",
+"n": 2,
+"name": "Manuel Rodríguez Carvallo",
+"pos": "WR"
+},
+"LAN-max-robles": {
+"liga": "14G",
+"team": "LAN",
+"n": 44,
+"name": "Max Robles",
+"pos": "DL"
+},
+"LAN-miguel-vazquez": {
+"liga": "14G",
+"team": "LAN",
+"n": 49,
+"name": "Miguel Vázquez",
+"pos": "LB"
+},
+"LAN-nestor-diaz": {
+"liga": "14G",
+"team": "LAN",
+"n": 12,
+"name": "Nestor Díaz",
+"pos": "LB"
+},
+"LAN-nicolas-robles": {
+"liga": "14G",
+"team": "LAN",
+"n": 26,
+"name": "Nicolás Robles",
+"pos": "DB"
+},
+"LAN-oscar-bautista": {
+"liga": "14G",
+"team": "LAN",
+"n": 93,
+"name": "Oscar Bautista",
+"pos": "DL"
+},
+"LAN-pablo-ravelo-rodriguez": {
+"liga": "14G",
+"team": "LAN",
+"n": 31,
+"name": "Pablo Ravelo Rodríguez",
+"pos": "DB"
+},
+"LAN-rafael-dupre": {
+"liga": "14G",
+"team": "LAN",
+"n": 6,
+"name": "Rafael Dupre",
+"pos": "LB"
+},
+"LAN-rafael-gomez": {
+"liga": "14G",
+"team": "LAN",
+"n": 28,
+"name": "Rafael Gómez",
+"pos": "RB"
+},
+"LAN-ricardo-ronces": {
+"liga": "14G",
+"team": "LAN",
+"n": 10,
+"name": "Ricardo Ronces",
+"pos": "TE"
+},
+"LAN-roberto-martinez": {
+"liga": "14G",
+"team": "LAN",
+"n": 39,
+"name": "Roberto Martínez",
+"pos": "DB"
+},
+"LAN-roberto-rivera": {
+"liga": "14G",
+"team": "LAN",
+"n": 2,
+"name": "Roberto Rivera",
+"pos": "LB"
+},
+"LAN-rodrigo-diaz-hill": {
+"liga": "14G",
+"team": "LAN",
+"n": 98,
+"name": "Rodrigo Díaz Hill",
+"pos": "DL"
+},
+"LAN-rodrigo-rosales": {
+"liga": "14G",
+"team": "LAN",
+"n": 10,
+"name": "Rodrigo Rosales",
+"pos": "DB"
+},
+"LAN-salomon-vargas": {
+"liga": "14G",
+"team": "LAN",
+"n": 6,
+"name": "Salomon Vargas",
+"pos": "TE"
+},
+"LAN-santiago-hernandez": {
+"liga": "14G",
+"team": "LAN",
+"n": 83,
+"name": "Santiago Hernández",
+"pos": "TE"
+},
+"LAN-saul-hernandez": {
+"liga": "14G",
+"team": "LAN",
+"n": 80,
+"name": "Saúl Hernández",
+"pos": "WR"
+},
+"LAN-tonathiu-premio": {
+"liga": "14G",
+"team": "LAN",
+"n": 18,
+"name": "Tonathiu Premio",
+"pos": "LB"
+},
+"LAN-victor-manuel-borjas": {
+"liga": "14G",
+"team": "LAN",
+"n": 52,
+"name": "Victor Manuel Borjas",
+"pos": "OL"
+},
+"LAN-yair-raul-policarpo-rivera": {
+"liga": "14G",
+"team": "LAN",
+"n": 90,
+"name": "Yair Raúl Policarpo Rivera",
+"pos": "DL"
+},
+"LQR-axel-fernandez": {
+"liga": "NAC",
+"team": "LQR",
+"n": 6,
+"name": "Axel Fernández",
+"pos": "RB"
+},
+"LQR-claudio-bautista": {
+"liga": "NAC",
+"team": "LQR",
+"n": 15,
+"name": "Claudio Bautista",
+"pos": "QB"
+},
+"LQR-jose-castillo": {
+"liga": "NAC",
+"team": "LQR",
+"n": 17,
+"name": "José Castillo",
+"pos": "WR"
+},
+"LQR-manuel-farfan": {
+"liga": "NAC",
+"team": "LQR",
+"n": 45,
+"name": "Manuel Farfán",
+"pos": ""
+},
+"MTY-alejandro-alvarez-ceballos": {
+"liga": "14G",
+"team": "MTY",
+"n": 51,
+"name": "Alejandro Álvarez Ceballos",
+"pos": "OL"
+},
+"MTY-alejandro-elizondo-gonzalez": {
+"liga": "14G",
+"team": "MTY",
+"n": 17,
+"name": "Alejandro Elizondo González",
+"pos": "WR"
+},
+"MTY-alejandro-galvan-trevino": {
+"liga": "14G",
+"team": "MTY",
+"n": 4,
+"name": "Alejandro Galván Treviño",
+"pos": "FS"
+},
+"MTY-alvaro-canales-osuna": {
+"liga": "14G",
+"team": "MTY",
+"n": 58,
+"name": "Álvaro Canales Osuna",
+"pos": "OL"
+},
+"MTY-andres-garcia-villareal": {
+"liga": "14G",
+"team": "MTY",
+"n": 19,
+"name": "Andrés García Villareal",
+"pos": "QB"
+},
+"MTY-arsenio-salmones-herrera": {
+"liga": "14G",
+"team": "MTY",
+"n": 6,
+"name": "Arsenio Salmones Herrera",
+"pos": "FS"
+},
+"MTY-atalo-gabriel-zazueta-hernandez": {
+"liga": "14G",
+"team": "MTY",
+"n": 44,
+"name": "Atalo Gabriel Zazueta Hernández",
+"pos": "LB"
+},
+"MTY-bernardo-delgado-rodriguez": {
+"liga": "14G",
+"team": "MTY",
+"n": 95,
+"name": "Bernardo Delgado Rodríguez",
+"pos": "DL"
+},
+"MTY-braulio-villeda-molina": {
+"liga": "14G",
+"team": "MTY",
+"n": 71,
+"name": "Braulio Villeda Molina",
+"pos": "OL"
+},
+"MTY-carlos-emiliano-martinez-trevino": {
+"liga": "14G",
+"team": "MTY",
+"n": 24,
+"name": "Carlos Emiliano Martínez Treviño",
+"pos": "RB"
+},
+"MTY-cristobal-montemayor-moctezuma": {
+"liga": "14G",
+"team": "MTY",
+"n": 52,
+"name": "Cristobal Montemayor Moctezuma",
+"pos": "LB"
+},
+"MTY-cuauhtemoc-labastida": {
+"liga": "14G",
+"team": "MTY",
+"n": 32,
+"name": "Cuauhtemoc Labastida",
+"pos": "LB"
+},
+"MTY-daniel-de-alba-aguirre": {
+"liga": "14G",
+"team": "MTY",
+"n": 18,
+"name": "Daniel De Alba Aguirre",
+"pos": "QB"
+},
+"MTY-daniel-santos-guerra": {
+"liga": "14G",
+"team": "MTY",
+"n": 11,
+"name": "Daniel Santos Guerra",
+"pos": "WR"
+},
+"MTY-david-salvador-andrade-ramos": {
+"liga": "14G",
+"team": "MTY",
+"n": 22,
+"name": "David Salvador Andrade Ramos",
+"pos": "CB"
+},
+"MTY-diego-ponce-de-leon-betanzos": {
+"liga": "14G",
+"team": "MTY",
+"n": 75,
+"name": "Diego Ponce de León Betanzos",
+"pos": "OL"
+},
+"MTY-diego-zuniga-martinez": {
+"liga": "14G",
+"team": "MTY",
+"n": 76,
+"name": "Diego Zuñiga Martínez",
+"pos": "OL"
+},
+"MTY-eduardo-emilio-roiz-barron": {
+"liga": "14G",
+"team": "MTY",
+"n": 55,
+"name": "Eduardo Emilio Roiz Barrón",
+"pos": "LB"
+},
+"MTY-emiliano-rodriguez-garza": {
+"liga": "14G",
+"team": "MTY",
+"n": 29,
+"name": "Emiliano Rodríguez Garza",
+"pos": "DB"
+},
+"MTY-emilio-carrillo-ceballos": {
+"liga": "14G",
+"team": "MTY",
+"n": 0,
+"name": "Emilio Carrillo Ceballos",
+"pos": "LB"
+},
+"MTY-emilio-sebastian-saucedo-gamboa": {
+"liga": "14G",
+"team": "MTY",
+"n": 91,
+"name": "Emilio Sebastián Saucedo Gamboa",
+"pos": "DL"
+},
+"MTY-ernesto-guevara-trevino": {
+"liga": "14G",
+"team": "MTY",
+"n": 85,
+"name": "Ernesto Guevara Treviño",
+"pos": "WR"
+},
+"MTY-fabio-ernesto-palmero-sau": {
+"liga": "14G",
+"team": "MTY",
+"n": 88,
+"name": "Fabio Ernesto Palmero Sau",
+"pos": "WR"
+},
+"MTY-felix-de-leon-rodriguez": {
+"liga": "14G",
+"team": "MTY",
+"n": 3,
+"name": "Félix De León Rodríguez",
+"pos": "DL"
+},
+"MTY-fernando-mayen-marin": {
+"liga": "14G",
+"team": "MTY",
+"n": 21,
+"name": "Fernando Mayén Marín",
+"pos": "RB"
+},
+"MTY-fernando-sarabia-rodriguez": {
+"liga": "14G",
+"team": "MTY",
+"n": 15,
+"name": "Fernando Sarabia Rodríguez",
+"pos": "QB"
+},
+"MTY-fernando-tonda-urias": {
+"liga": "14G",
+"team": "MTY",
+"n": 14,
+"name": "Fernando Tonda Urías",
+"pos": "WR"
+},
+"MTY-gustavo-brayan-acevedo-morin": {
+"liga": "14G",
+"team": "MTY",
+"n": 92,
+"name": "Gustavo Brayan Acevedo Morín",
+"pos": "DL"
+},
+"MTY-homero-montano-palacios": {
+"liga": "14G",
+"team": "MTY",
+"n": 8,
+"name": "Homero Montano Palacios",
+"pos": "QB"
+},
+"MTY-isaac-sanchez-castaneda": {
+"liga": "14G",
+"team": "MTY",
+"n": 72,
+"name": "Isaac Sánchez Castañeda",
+"pos": "OL"
+},
+"MTY-israel-alejandro-cadena-soto": {
+"liga": "14G",
+"team": "MTY",
+"n": 90,
+"name": "Israel Alejandro Cadena Soto",
+"pos": "DL"
+},
+"MTY-ivan-alejandro-covarrubias-elizondo": {
+"liga": "14G",
+"team": "MTY",
+"n": 5,
+"name": "Iván Alejandro Covarrubias Elizondo",
+"pos": "CB"
+},
+"MTY-jose-alfonso-canthu-hinojosa": {
+"liga": "14G",
+"team": "MTY",
+"n": 48,
+"name": "José Alfonso Canthu Hinojosa",
+"pos": "DL"
+},
+"MTY-juan-sebastian-meza-salinas": {
+"liga": "14G",
+"team": "MTY",
+"n": 37,
+"name": "Juan Sebastián Meza Salinas",
+"pos": "LB"
+},
+"MTY-kharlo-antonio-sandez": {
+"liga": "14G",
+"team": "MTY",
+"n": 78,
+"name": "Kharlo Antonio Sandez",
+"pos": "OL"
+},
+"MTY-lauro-guajardo-villarreal": {
+"liga": "14G",
+"team": "MTY",
+"n": 40,
+"name": "Lauro Guajardo Villarreal",
+"pos": "LB"
+},
+"MTY-lucio-demetrio-ascolani-del-bosque": {
+"liga": "14G",
+"team": "MTY",
+"n": 30,
+"name": "Lucio Demetrio Ascolani Del Bosque",
+"pos": "DB"
+},
+"MTY-luis-eduardo-velazquez-salinas": {
+"liga": "14G",
+"team": "MTY",
+"n": 36,
+"name": "Luis Eduardo Velázquez Salinas",
+"pos": "K"
+},
+"MTY-luis-olivares-macias": {
+"liga": "14G",
+"team": "MTY",
+"n": 89,
+"name": "Luis Olivares Macías",
+"pos": "WR"
+},
+"MTY-luis-torres-fierro": {
+"liga": "14G",
+"team": "MTY",
+"n": 97,
+"name": "Luis Torres Fierro",
+"pos": "DL"
+},
+"MTY-mario-alfonso-juarez-garza": {
+"liga": "14G",
+"team": "MTY",
+"n": 77,
+"name": "Mario Alfonso Juárez Garza",
+"pos": "OL"
+},
+"MTY-mario-luis-contreras-rivera": {
+"liga": "14G",
+"team": "MTY",
+"n": 20,
+"name": "Mario Luis Contreras Rivera",
+"pos": "RB"
+},
+"MTY-mauricio-fernandez-salazar": {
+"liga": "14G",
+"team": "MTY",
+"n": 87,
+"name": "Mauricio Fernández Salazar",
+"pos": "WR"
+},
+"MTY-mauricio-santos-guerra": {
+"liga": "14G",
+"team": "MTY",
+"n": 82,
+"name": "Mauricio Santos Guerra",
+"pos": "WR"
+},
+"MTY-miguel-angel-lozano-ortiz": {
+"liga": "14G",
+"team": "MTY",
+"n": 16,
+"name": "Miguel Ángel Lozano Ortiz",
+"pos": "WR"
+},
+"MTY-miguel-armando-salazar-aleman": {
+"liga": "14G",
+"team": "MTY",
+"n": 74,
+"name": "Miguel Armando Salazar Alemán",
+"pos": "OL"
+},
+"MTY-mikel-exal-delgado-saenz": {
+"liga": "14G",
+"team": "MTY",
+"n": 7,
+"name": "Mikel Exal Delgado Saenz",
+"pos": "DL"
+},
+"MTY-pablo-islas-pro": {
+"liga": "14G",
+"team": "MTY",
+"n": 25,
+"name": "Pablo Islas Pro",
+"pos": "FS"
+},
+"MTY-patricio-trevino-quiroga": {
+"liga": "14G",
+"team": "MTY",
+"n": 73,
+"name": "Patricio Treviño Quiroga",
+"pos": "OL"
+},
+"MTY-paulo-emilio-aranalde-nunez": {
+"liga": "14G",
+"team": "MTY",
+"n": 23,
+"name": "Paulo Emilio Aranalde Nunez",
+"pos": "DB"
+},
+"MTY-paulo-jimenez-sanabria": {
+"liga": "14G",
+"team": "MTY",
+"n": 80,
+"name": "Paulo Jiménez Sanabria",
+"pos": "WR"
+},
+"MTY-renzo-bibiano-aguirre": {
+"liga": "14G",
+"team": "MTY",
+"n": 27,
+"name": "Renzo Bibiano Aguirre",
+"pos": "CB"
+},
+"MTY-roberto-medina-letayf": {
+"liga": "14G",
+"team": "MTY",
+"n": 28,
+"name": "Roberto Medina Letayf",
+"pos": "K"
+},
+"MTY-rocco-roberto-villareal-santos": {
+"liga": "14G",
+"team": "MTY",
+"n": 1,
+"name": "Rocco Roberto Villareal Santos",
+"pos": "RB"
+},
+"MTY-rodrigo-fernandez-garza": {
+"liga": "14G",
+"team": "MTY",
+"n": 42,
+"name": "Rodrigo Fernández Garza",
+"pos": "LB"
+},
+"MTY-rodrigo-gabriel-aceves-arce": {
+"liga": "14G",
+"team": "MTY",
+"n": 10,
+"name": "Rodrigo Gabriel Aceves Arce",
+"pos": "LB"
+},
+"MTY-rodrigo-garza-martinez": {
+"liga": "14G",
+"team": "MTY",
+"n": 81,
+"name": "Rodrigo Garza Martínez",
+"pos": "WR"
+},
+"MTY-rodrigo-garza-martinez-98": {
+"liga": "14G",
+"team": "MTY",
+"n": 98,
+"name": "Rodrigo Garza Martínez",
+"pos": "DL"
+},
+"MTY-rogelio-baker-olvera": {
+"liga": "14G",
+"team": "MTY",
+"n": 34,
+"name": "Rogelio Baker Olvera",
+"pos": "RB"
+},
+"MTY-ruben-david-rodriguez-trevino": {
+"liga": "14G",
+"team": "MTY",
+"n": 45,
+"name": "Rubén David Rodríguez Treviño",
+"pos": "LB"
+},
+"MTY-santiago-francisco-salazar-quintero": {
+"liga": "14G",
+"team": "MTY",
+"n": 54,
+"name": "Santiago Francisco Salazar Quintero",
+"pos": "LB"
+},
+"MTY-sebastian-ramirez-hernandez": {
+"liga": "14G",
+"team": "MTY",
+"n": 59,
+"name": "Sebastián Ramirez Hernández",
+"pos": "DL"
+},
+"MTY-victor-aburto-galvan": {
+"liga": "14G",
+"team": "MTY",
+"n": 35,
+"name": "Víctor Aburto Galván",
+"pos": "DB"
+},
+"MTY-victor-hugo-palacios-martinez": {
+"liga": "14G",
+"team": "MTY",
+"n": 2,
+"name": "Victor Hugo Palacios Martínez",
+"pos": "WR"
+},
+"MTY-wilfredo-fausto-valdez": {
+"liga": "14G",
+"team": "MTY",
+"n": 83,
+"name": "Wilfredo Fausto Valdez",
+"pos": "WR"
+},
+"PAC-axel-jose-armando-hernandez-reyes": {
+"liga": "NAC",
+"team": "PAC",
+"n": 15,
+"name": "Axel José Armando Hernández Reyes",
+"pos": "WR"
+},
+"PAC-brandon-di-steffano-cardona-padron": {
+"liga": "NAC",
+"team": "PAC",
+"n": 0,
+"name": "Brandon Di-Steffano Cardona Padrón",
+"pos": "CB"
+},
+"PAC-cesar-morales": {
+"liga": "NAC",
+"team": "PAC",
+"n": 32,
+"name": "César Morales",
+"pos": "RB"
+},
+"PAC-daniel-sanchez": {
+"liga": "NAC",
+"team": "PAC",
+"n": 38,
+"name": "Daniel Sánchez",
+"pos": "K"
+},
+"PAC-jose-miguel-munoz-flores": {
+"liga": "NAC",
+"team": "PAC",
+"n": 25,
+"name": "José Miguel Muñoz Flores",
+"pos": "CB"
+},
+"PAC-kevin-martinez": {
+"liga": "NAC",
+"team": "PAC",
+"n": 21,
+"name": "Kevin Martínez",
+"pos": "WR"
+},
+"PAC-omar-gibran-valadez-diaz": {
+"liga": "NAC",
+"team": "PAC",
+"n": 7,
+"name": "Omar Gibrán Valadez Díaz",
+"pos": "QB"
+},
+"PAC-sebastian-hernandez": {
+"liga": "NAC",
+"team": "PAC",
+"n": 1,
+"name": "Sebastián Hernández",
+"pos": "LB"
+},
+"PAC-sebastian-lopez": {
+"liga": "NAC",
+"team": "PAC",
+"n": 9,
+"name": "Sebastián López",
+"pos": "DL"
+},
+"PAC-ulises-santiago-martinez-lopez": {
+"liga": "NAC",
+"team": "PAC",
+"n": null,
+"name": "Ulises Santiago Martínez López",
+"pos": "DL"
+},
+"PAC-victor-patino-mejia": {
+"liga": "NAC",
+"team": "PAC",
+"n": 5,
+"name": "Víctor Patiño Mejía",
+"pos": "QB"
+},
+"PAN-johan-villalon": {
+"liga": "NAC",
+"team": "PAN",
+"n": 13,
+"name": "Johan Villalón",
+"pos": ""
+},
+"PAN-richard-villanon": {
+"liga": "NAC",
+"team": "PAN",
+"n": 32,
+"name": "Richard Villanón",
+"pos": "LB"
+},
+"PAN-samir-laboriel": {
+"liga": "NAC",
+"team": "PAN",
+"n": 2,
+"name": "Samir Laboriel",
+"pos": "DB"
+},
+"PSA-angel-mejia": {
+"liga": "NAC",
+"team": "PSA",
+"n": 28,
+"name": "Ángel Mejía",
+"pos": "DL"
+},
+"PSA-brayan-bodner": {
+"liga": "NAC",
+"team": "PSA",
+"n": 89,
+"name": "Brayan Bodner",
+"pos": "K"
+},
+"PSA-diego-hernandez": {
+"liga": "NAC",
+"team": "PSA",
+"n": 5,
+"name": "Diego Hernández",
+"pos": "RB"
+},
+"PSA-eduardo-romero-chavez": {
+"liga": "NAC",
+"team": "PSA",
+"n": 96,
+"name": "Eduardo Romero Chávez",
+"pos": "DL"
+},
+"PUE-alberto-parra-rubio": {
+"liga": "14G",
+"team": "PUE",
+"n": 95,
+"name": "Alberto Parra Rubio",
+"pos": "DL"
+},
+"PUE-alejandro-contreras-rivera": {
+"liga": "14G",
+"team": "PUE",
+"n": 51,
+"name": "Alejandro Contreras Rivera",
+"pos": "OL"
+},
+"PUE-alfredo-mr-grizzly-novelo-flores": {
+"liga": "14G",
+"team": "PUE",
+"n": 22,
+"name": "Alfredo “Mr. Grizzly” Novelo Flores",
+"pos": "LB"
+},
+"PUE-alonso-arzate-cruz": {
+"liga": "14G",
+"team": "PUE",
+"n": 21,
+"name": "Alonso Arzate Cruz",
+"pos": "RB"
+},
+"PUE-alonso-barrenechea-romay": {
+"liga": "14G",
+"team": "PUE",
+"n": 8,
+"name": "Alonso Barrenechea Romay",
+"pos": "FS"
+},
+"PUE-alvaro-romeo-arreola": {
+"liga": "14G",
+"team": "PUE",
+"n": 52,
+"name": "Alvaro Romeo Arreola",
+"pos": "OL"
+},
+"PUE-alvaro-santiago-patricio": {
+"liga": "14G",
+"team": "PUE",
+"n": 55,
+"name": "Álvaro Santiago Patricio",
+"pos": "DL"
+},
+"PUE-angel-alejandro-gonzalez-rodriguez": {
+"liga": "14G",
+"team": "PUE",
+"n": 85,
+"name": "Ángel Alejandro González Rodríguez",
+"pos": "LB"
+},
+"PUE-antonio-roberto-farrera-osuna": {
+"liga": "14G",
+"team": "PUE",
+"n": 11,
+"name": "Antonio Roberto Farrera Osuna",
+"pos": "RB"
+},
+"PUE-ayner-jaen-hernandez-vazquez": {
+"liga": "14G",
+"team": "PUE",
+"n": 9,
+"name": "Ayner Jaén Hernández Vázquez",
+"pos": "LB"
+},
+"PUE-benjamin-joseph-schmelz-paz-paredes": {
+"liga": "14G",
+"team": "PUE",
+"n": 35,
+"name": "Benjamín Joseph Schmelz Paz Paredes",
+"pos": "CB"
+},
+"PUE-benjamin-michael-lax": {
+"liga": "14G",
+"team": "PUE",
+"n": 82,
+"name": "Benjamin Michael Lax",
+"pos": "WR"
+},
+"PUE-bernardo-colunga-antuano": {
+"liga": "14G",
+"team": "PUE",
+"n": 42,
+"name": "Bernardo Colunga Antuaño",
+"pos": "LB"
+},
+"PUE-carlos-javier-cruz-jimenez": {
+"liga": "14G",
+"team": "PUE",
+"n": 99,
+"name": "Carlos Javier Cruz Jiménez",
+"pos": "DL"
+},
+"PUE-dario-delgado-torres": {
+"liga": "14G",
+"team": "PUE",
+"n": 25,
+"name": "Darío Delgado Torres",
+"pos": "CB"
+},
+"PUE-david-gutierrez-diaz-santana": {
+"liga": "14G",
+"team": "PUE",
+"n": 67,
+"name": "David Gutiérrez Díaz Santana",
+"pos": "OL"
+},
+"PUE-derek-contreras-rodriguez": {
+"liga": "14G",
+"team": "PUE",
+"n": 11,
+"name": "Derek Contreras Rodríguez",
+"pos": "LB"
+},
+"PUE-diego-perez-cruz": {
+"liga": "14G",
+"team": "PUE",
+"n": 33,
+"name": "Diego Pérez Cruz",
+"pos": "RB"
+},
+"PUE-diego-sebastian-cruces-rivera": {
+"liga": "14G",
+"team": "PUE",
+"n": 71,
+"name": "Diego Sebastián Cruces Rivera",
+"pos": "OL"
+},
+"PUE-edgar-eduardo-robledo-arizmendi": {
+"liga": "14G",
+"team": "PUE",
+"n": 2,
+"name": "Edgar Eduardo Robledo Arizmendi",
+"pos": "RB"
+},
+"PUE-edson-rincon-funez": {
+"liga": "14G",
+"team": "PUE",
+"n": 1,
+"name": "Edson Rincón Funez",
+"pos": "QB"
+},
+"PUE-eduardo-montes-lopez-de-lara": {
+"liga": "14G",
+"team": "PUE",
+"n": 94,
+"name": "Eduardo Montes López De Lara",
+"pos": "DL"
+},
+"PUE-emiliano-bello-muriel": {
+"liga": "14G",
+"team": "PUE",
+"n": 23,
+"name": "Emiliano Bello Muriel",
+"pos": "WR"
+},
+"PUE-emiliano-cerezo-cervantes": {
+"liga": "14G",
+"team": "PUE",
+"n": 16,
+"name": "Emiliano Cerezo Cervantes",
+"pos": "WR"
+},
+"PUE-emilio-lozada-del-olmo": {
+"liga": "14G",
+"team": "PUE",
+"n": 3,
+"name": "Emilio Lozada Del Olmo",
+"pos": "WR"
+},
+"PUE-enrique-marquez-quezada": {
+"liga": "14G",
+"team": "PUE",
+"n": 54,
+"name": "Enrique Márquez Quezada",
+"pos": "OL"
+},
+"PUE-ethan-gabriel-real-torres": {
+"liga": "14G",
+"team": "PUE",
+"n": 2,
+"name": "Ethan Gabriel Real Torres",
+"pos": "CB"
+},
+"PUE-evan-albarran-moreno": {
+"liga": "14G",
+"team": "PUE",
+"n": 0,
+"name": "Evan Albarrán Moreno",
+"pos": "WR"
+},
+"PUE-felix-ignacio-gutierrez-magana": {
+"liga": "14G",
+"team": "PUE",
+"n": 77,
+"name": "Félix Ignacio Gutiérrez Magaña",
+"pos": "OL"
+},
+"PUE-fernando-jardon-juarez": {
+"liga": "14G",
+"team": "PUE",
+"n": 96,
+"name": "Fernando Jardón Juárez",
+"pos": "DL"
+},
+"PUE-fernando-soto-garza": {
+"liga": "14G",
+"team": "PUE",
+"n": 92,
+"name": "Fernando Soto Garza",
+"pos": "DL"
+},
+"PUE-gabriel-adrian-ibarra-altamirano": {
+"liga": "14G",
+"team": "PUE",
+"n": 8,
+"name": "Gabriel Adrián Ibarra Altamirano",
+"pos": "QB"
+},
+"PUE-gerardo-rocha-otero": {
+"liga": "14G",
+"team": "PUE",
+"n": 29,
+"name": "Gerardo Rocha Otero",
+"pos": "WR"
+},
+"PUE-ian-gael-gonzalez-rioz": {
+"liga": "14G",
+"team": "PUE",
+"n": 18,
+"name": "Ian Gael González Rioz",
+"pos": "QB"
+},
+"PUE-iker-reyes-martinez": {
+"liga": "14G",
+"team": "PUE",
+"n": 10,
+"name": "Iker Reyes Martínez",
+"pos": "RB"
+},
+"PUE-jaime-gutierrez-esnaurrizar": {
+"liga": "14G",
+"team": "PUE",
+"n": 65,
+"name": "Jaime Gutiérrez Esnaurrizar",
+"pos": "OL"
+},
+"PUE-jannick-lopz-leiste": {
+"liga": "14G",
+"team": "PUE",
+"n": 6,
+"name": "Jannick Lópz Leiste",
+"pos": "QB"
+},
+"PUE-jesus-ignacio-becerril-bermudez": {
+"liga": "14G",
+"team": "PUE",
+"n": 19,
+"name": "Jesús Ignacio Becerril Bermúdez",
+"pos": "FS"
+},
+"PUE-johan-andre-heredia-zazueta": {
+"liga": "14G",
+"team": "PUE",
+"n": 7,
+"name": "Johan André Heredia Zazueta",
+"pos": "FS"
+},
+"PUE-jorge-alberto-chavez-saavedra": {
+"liga": "14G",
+"team": "PUE",
+"n": 66,
+"name": "Jorge Alberto Chávez Saavedra",
+"pos": "OL"
+},
+"PUE-jorge-antonio-fontes-bernal": {
+"liga": "14G",
+"team": "PUE",
+"n": 97,
+"name": "Jorge Antonio Fontes Bernal",
+"pos": "DL"
+},
+"PUE-jorge-gabriel-ramirez-martinez": {
+"liga": "14G",
+"team": "PUE",
+"n": 50,
+"name": "Jorge Gabriel Ramírez Martínez",
+"pos": "DL"
+},
+"PUE-jorge-romero-rivera-pachicano": {
+"liga": "14G",
+"team": "PUE",
+"n": 43,
+"name": "Jorge Romero Rivera Pachicano",
+"pos": "LB"
+},
+"PUE-jose-luis-sobreira-zuniga": {
+"liga": "14G",
+"team": "PUE",
+"n": 90,
+"name": "José Luis Sobreira Zúñiga",
+"pos": "DL"
+},
+"PUE-juan-cruz-pajon": {
+"liga": "14G",
+"team": "PUE",
+"n": 17,
+"name": "Juan Cruz Pajón",
+"pos": "QB"
+},
+"PUE-juan-ramiro-fogarin": {
+"liga": "14G",
+"team": "PUE",
+"n": 91,
+"name": "Juan Ramiro Fogarin",
+"pos": "DL"
+},
+"PUE-karlo-iturralde-diaz": {
+"liga": "14G",
+"team": "PUE",
+"n": 14,
+"name": "Karlo Iturralde Díaz",
+"pos": "WR"
+},
+"PUE-luis-alejandro-hernandez-noguez": {
+"liga": "14G",
+"team": "PUE",
+"n": 32,
+"name": "Luis Alejandro Hernández Noguez",
+"pos": "LB"
+},
+"PUE-luis-carlos-salazar-bollain-ygoitia": {
+"liga": "14G",
+"team": "PUE",
+"n": 64,
+"name": "Luis Carlos Salazar Bollain Ygoitia",
+"pos": "OL"
+},
+"PUE-luis-serrano-perez": {
+"liga": "14G",
+"team": "PUE",
+"n": 32,
+"name": "Luis Serrano Pérez",
+"pos": "RB"
+},
+"PUE-manuel-alejandro-acevedo-mora": {
+"liga": "14G",
+"team": "PUE",
+"n": 24,
+"name": "Manuel Alejandro Acevedo Mora",
+"pos": "RB"
+},
+"PUE-marcelo-mijares-gonzalez": {
+"liga": "14G",
+"team": "PUE",
+"n": 13,
+"name": "Marcelo Mijares González",
+"pos": "WR"
+},
+"PUE-mariano-flores-castaneda": {
+"liga": "14G",
+"team": "PUE",
+"n": 84,
+"name": "Mariano Flores Castañeda",
+"pos": "WR"
+},
+"PUE-mariano-galicia-hernandez": {
+"liga": "14G",
+"team": "PUE",
+"n": 93,
+"name": "Mariano Galicia Hernández",
+"pos": "DL"
+},
+"PUE-maximiliano-espinoza-velez": {
+"liga": "14G",
+"team": "PUE",
+"n": 53,
+"name": "Maximiliano Espinoza Velez",
+"pos": "OL"
+},
+"PUE-maximiliano-roldan-pimienta": {
+"liga": "14G",
+"team": "PUE",
+"n": 78,
+"name": "Maximiliano Roldán Pimienta",
+"pos": "OL"
+},
+"PUE-noah-james-prasad-smith": {
+"liga": "14G",
+"team": "PUE",
+"n": 89,
+"name": "Noah James Prasad-Smith",
+"pos": "WR"
+},
+"PUE-pablo-mendez-de-icaza": {
+"liga": "14G",
+"team": "PUE",
+"n": 75,
+"name": "Pablo Méndez de Icaza",
+"pos": "OL"
+},
+"PUE-patricio-camarena-carregha": {
+"liga": "14G",
+"team": "PUE",
+"n": 4,
+"name": "Patricio Camarena Carregha",
+"pos": "WR"
+},
+"PUE-patricio-hernandez-velazquez": {
+"liga": "14G",
+"team": "PUE",
+"n": 7,
+"name": "Patricio Hernández Velázquez",
+"pos": "WR"
+},
+"PUE-rafael-rodriguez-botello-fierro": {
+"liga": "14G",
+"team": "PUE",
+"n": 44,
+"name": "Rafael Rodríguez Botello Fierro",
+"pos": "DL"
+},
+"PUE-rodrigo-daniel-ranal-figueroa": {
+"liga": "14G",
+"team": "PUE",
+"n": 34,
+"name": "Rodrigo Daniel Rañal Figueroa",
+"pos": "DL"
+},
+"PUE-rodrigo-ocampo-lara-gugel": {
+"liga": "14G",
+"team": "PUE",
+"n": 5,
+"name": "Rodrigo Ocampo Lara Gugel",
+"pos": "CB"
+},
+"PUE-rodrigo-trujillo-mateos": {
+"liga": "14G",
+"team": "PUE",
+"n": 27,
+"name": "Rodrigo Trujillo Mateos",
+"pos": "CB"
+},
+"PUE-santiago-marroquin-islas": {
+"liga": "14G",
+"team": "PUE",
+"n": 26,
+"name": "Santiago Marroquín Islas",
+"pos": "CB"
+},
+"PUE-sebastian-ikimin-arellano-trinidad": {
+"liga": "14G",
+"team": "PUE",
+"n": 5,
+"name": "Sebastián Ikimin Arellano Trinidad",
+"pos": "WR"
+},
+"PUE-victor-santiago-mondragon-garcia": {
+"liga": "14G",
+"team": "PUE",
+"n": 3,
+"name": "Victor Santiago Mondragón García",
+"pos": "LB"
+},
+"PUM-aaron-soriano-vacaseydel": {
+"liga": "14G",
+"team": "PUM",
+"n": 2,
+"name": "Aarón Soriano Vacaseydel",
+"pos": "DB"
+},
+"PUM-abraham-gonzalez-lopez": {
+"liga": "14G",
+"team": "PUM",
+"n": 6,
+"name": "Abraham González López",
+"pos": "LB"
+},
+"PUM-alan-andres-mariano-malagon": {
+"liga": "14G",
+"team": "PUM",
+"n": 80,
+"name": "Alan Andrés Mariano Malagón",
+"pos": "WR"
+},
+"PUM-alexis-trejo-caudillo": {
+"liga": "14G",
+"team": "PUM",
+"n": 42,
+"name": "Alexis Trejo Caudillo",
+"pos": "LB"
+},
+"PUM-alonso-baez-jimarez": {
+"liga": "14G",
+"team": "PUM",
+"n": 32,
+"name": "Alonso Baez Jimarez",
+"pos": "RB"
+},
+"PUM-andrik-sanchez-benitez": {
+"liga": "14G",
+"team": "PUM",
+"n": 76,
+"name": "Andrik Sánchez Benitez",
+"pos": "OL"
+},
+"PUM-angel-santiago-reyes-perez": {
+"liga": "14G",
+"team": "PUM",
+"n": 83,
+"name": "Ángel Santiago Reyes Pérez",
+"pos": "WR"
+},
+"PUM-armando-moreno-martinez": {
+"liga": "14G",
+"team": "PUM",
+"n": 21,
+"name": "Armando Moreno Martínez",
+"pos": "DB"
+},
+"PUM-bruno-said-granados-almeida": {
+"liga": "14G",
+"team": "PUM",
+"n": 84,
+"name": "Bruno Said Granados Almeida",
+"pos": "WR"
+},
+"PUM-carlos-eduardo-aparicio-gasca": {
+"liga": "14G",
+"team": "PUM",
+"n": 70,
+"name": "Carlos Eduardo Aparicio Gasca",
+"pos": "OL"
+},
+"PUM-cesar-adonai-roman-castrejon": {
+"liga": "14G",
+"team": "PUM",
+"n": 81,
+"name": "César Adonai Román Castrejón",
+"pos": "WR"
+},
+"PUM-christopher-cardona-padron": {
+"liga": "14G",
+"team": "PUM",
+"n": 12,
+"name": "Christopher Cardona Padrón",
+"pos": "WR"
+},
+"PUM-daniel-romero-quezada": {
+"liga": "14G",
+"team": "PUM",
+"n": 74,
+"name": "Daniel Romero Quezada",
+"pos": "OL"
+},
+"PUM-david-ceballos-gutierrez": {
+"liga": "14G",
+"team": "PUM",
+"n": 24,
+"name": "David Ceballos Gutiérrez",
+"pos": "CB"
+},
+"PUM-diego-angel-banuelos-medina": {
+"liga": "14G",
+"team": "PUM",
+"n": 33,
+"name": "Diego Ángel Bañuelos Medina",
+"pos": "LB"
+},
+"PUM-diego-eliel-contreras-cervantez": {
+"liga": "14G",
+"team": "PUM",
+"n": 52,
+"name": "Diego Eliel Contreras Cervantez",
+"pos": "LB"
+},
+"PUM-diego-jack-cerda-alvarez": {
+"liga": "14G",
+"team": "PUM",
+"n": 25,
+"name": "Diego Jack Cerda Álvarez",
+"pos": "PB"
+},
+"PUM-diego-mercado-sanchez": {
+"liga": "14G",
+"team": "PUM",
+"n": 4,
+"name": "Diego Mercado Sánchez",
+"pos": "LB"
+},
+"PUM-emiliano-alvarez-reyes": {
+"liga": "14G",
+"team": "PUM",
+"n": 15,
+"name": "Emiliano Álvarez Reyes",
+"pos": "CB"
+},
+"PUM-emiliano-sanchez-hernandez": {
+"liga": "14G",
+"team": "PUM",
+"n": 10,
+"name": "Emiliano Sánchez Hernández",
+"pos": "QB"
+},
+"PUM-emiliano-zamora-jeronimo": {
+"liga": "14G",
+"team": "PUM",
+"n": 87,
+"name": "Emiliano Zamora Jerónimo",
+"pos": "K"
+},
+"PUM-emilio-melo-robles": {
+"liga": "14G",
+"team": "PUM",
+"n": 34,
+"name": "Emilio Melo Robles",
+"pos": "RB"
+},
+"PUM-erick-yael-rodriguez-perez": {
+"liga": "14G",
+"team": "PUM",
+"n": 43,
+"name": "Erick Yael Rodríguez Pérez",
+"pos": "CB"
+},
+"PUM-francisco-nogueda-carmona": {
+"liga": "14G",
+"team": "PUM",
+"n": 51,
+"name": "Francisco Nogueda Carmona",
+"pos": "OL"
+},
+"PUM-hussein-manzur-santillan-rios": {
+"liga": "14G",
+"team": "PUM",
+"n": 35,
+"name": "Hussein Manzur Santillan Ríos",
+"pos": "RB"
+},
+"PUM-ian-jeyden-aguilar-rodriguez": {
+"liga": "14G",
+"team": "PUM",
+"n": 16,
+"name": "Ian Jeyden Aguilar Rodríguez",
+"pos": "LB"
+},
+"PUM-jahdiel-alejandro-ponce-hernandez": {
+"liga": "14G",
+"team": "PUM",
+"n": 18,
+"name": "Jahdiel Alejandro Ponce Hernández",
+"pos": "WR"
+},
+"PUM-javier-santiago-vivas-rodriguez": {
+"liga": "14G",
+"team": "PUM",
+"n": 13,
+"name": "Javier Santiago Vivas Rodríguez",
+"pos": "WR"
+},
+"PUM-jesus-eduardo-trejo-lopez": {
+"liga": "14G",
+"team": "PUM",
+"n": 72,
+"name": "Jesús Eduardo Trejo López",
+"pos": "OL"
+},
+"PUM-jesus-fernando-inzunza-lopez": {
+"liga": "14G",
+"team": "PUM",
+"n": 73,
+"name": "Jesús Fernando Inzunza López",
+"pos": "OL"
+},
+"PUM-jesus-gael-puente-basanez": {
+"liga": "14G",
+"team": "PUM",
+"n": 68,
+"name": "Jesús Gael Puente Basañez",
+"pos": "OL"
+},
+"PUM-jesus-hernandez-alvarez": {
+"liga": "14G",
+"team": "PUM",
+"n": 53,
+"name": "Jesús Hernández Álvarez",
+"pos": "OL"
+},
+"PUM-jioshi-alexander-morrison-gonzalez": {
+"liga": "14G",
+"team": "PUM",
+"n": 0,
+"name": "Jioshi Alexander Morrison González",
+"pos": "DL"
+},
+"PUM-jirvan-velasco-gonzalez": {
+"liga": "14G",
+"team": "PUM",
+"n": 19,
+"name": "Jirvan Velasco González",
+"pos": "LB"
+},
+"PUM-joaquin-aramis-carriles-palma": {
+"liga": "14G",
+"team": "PUM",
+"n": 9,
+"name": "Joaquín Aramis Carriles Palma",
+"pos": "DL"
+},
+"PUM-jonathan-michel-reyes-perez": {
+"liga": "14G",
+"team": "PUM",
+"n": 82,
+"name": "Jonathan Michel Reyes Pérez",
+"pos": "WR"
+},
+"PUM-jorge-emilio-corona-sandoval": {
+"liga": "14G",
+"team": "PUM",
+"n": 17,
+"name": "Jorge Emilio Corona Sandoval",
+"pos": "QB"
+},
+"PUM-jose-manuel-valdez-orea": {
+"liga": "14G",
+"team": "PUM",
+"n": 99,
+"name": "José Manuel Valdéz Orea",
+"pos": "DL"
+},
+"PUM-juan-carlos-arreola-ramirez": {
+"liga": "14G",
+"team": "PUM",
+"n": 31,
+"name": "Juan Carlos Arreola Ramírez",
+"pos": "LB"
+},
+"PUM-juan-maximiliano-soriano-silva": {
+"liga": "14G",
+"team": "PUM",
+"n": 94,
+"name": "Juan Maximiliano Soriano Silva",
+"pos": "DL"
+},
+"PUM-juan-pablo-acosta-gutierrez": {
+"liga": "14G",
+"team": "PUM",
+"n": 22,
+"name": "Juan Pablo Acosta Gutiérrez",
+"pos": "LB"
+},
+"PUM-julio-cesar-hernandez-hernandez": {
+"liga": "14G",
+"team": "PUM",
+"n": 5,
+"name": "Julio César Hernández Hernández",
+"pos": "PB"
+},
+"PUM-kin-xanhun-villafuerte-rodriguez": {
+"liga": "14G",
+"team": "PUM",
+"n": 88,
+"name": "Kin Xanhun Villafuerte Rodríguez",
+"pos": "WR"
+},
+"PUM-leonardo-garza-pena-villamil": {
+"liga": "14G",
+"team": "PUM",
+"n": 3,
+"name": "Leonardo Garza Peña Villamil",
+"pos": "QB"
+},
+"PUM-luis-antonio-schrader-rodriguez": {
+"liga": "14G",
+"team": "PUM",
+"n": 26,
+"name": "Luis Antonio Schrader Rodríguez",
+"pos": "RB"
+},
+"PUM-luis-enrique-fernandez-vera": {
+"liga": "14G",
+"team": "PUM",
+"n": 77,
+"name": "Luis Enrique Fernández Vera",
+"pos": "OL"
+},
+"PUM-luis-higelin-castanon": {
+"liga": "14G",
+"team": "PUM",
+"n": 8,
+"name": "Luis Higelin Castañón",
+"pos": "DB"
+},
+"PUM-luis-mario-medrano-silva": {
+"liga": "14G",
+"team": "PUM",
+"n": 14,
+"name": "Luis Mario Medrano Silva",
+"pos": "WR"
+},
+"PUM-luis-miguel-banuelos-medina": {
+"liga": "14G",
+"team": "PUM",
+"n": 7,
+"name": "Luis Miguel Bañuelos Medina",
+"pos": "DB"
+},
+"PUM-luis-vadhir-corona-torices": {
+"liga": "14G",
+"team": "PUM",
+"n": 58,
+"name": "Luis Vadhir Corona Torices",
+"pos": "OL"
+},
+"PUM-manlio-fabio-hernandez": {
+"liga": "14G",
+"team": "PUM",
+"n": 44,
+"name": "Manlio Fabio Hernández",
+"pos": "RB"
+},
+"PUM-miguel-alexis-gaytan-arias": {
+"liga": "14G",
+"team": "PUM",
+"n": 20,
+"name": "Miguel Alexis Gaytán Arias",
+"pos": "PB"
+},
+"PUM-miguel-martinez-ayala": {
+"liga": "14G",
+"team": "PUM",
+"n": 91,
+"name": "Miguel Martínez Ayala",
+"pos": "DL"
+},
+"PUM-nestor-milan-cabrera-botello": {
+"liga": "14G",
+"team": "PUM",
+"n": 30,
+"name": "Néstor Milan Cabrera Botello",
+"pos": "CB"
+},
+"PUM-oscar-alan-miranda-becerril": {
+"liga": "14G",
+"team": "PUM",
+"n": 98,
+"name": "Óscar Alan Miranda Becerril",
+"pos": "DL"
+},
+"PUM-oscar-gonzalez-real": {
+"liga": "14G",
+"team": "PUM",
+"n": 59,
+"name": "Óscar González Real",
+"pos": "LB"
+},
+"PUM-pedro-brito-almaguer": {
+"liga": "14G",
+"team": "PUM",
+"n": 71,
+"name": "Pedro Brito Almaguer",
+"pos": "OL"
+},
+"PUM-rafael-uriel-saavedra-mendoza": {
+"liga": "14G",
+"team": "PUM",
+"n": 90,
+"name": "Rafael Uriel Saavedra Mendoza",
+"pos": "LB"
+},
+"PUM-raul-rodrigo-blanco": {
+"liga": "14G",
+"team": "PUM",
+"n": 1,
+"name": "Raúl Rodrigo Blanco",
+"pos": "WR"
+},
+"PUM-raymundo-licea-gomez": {
+"liga": "14G",
+"team": "PUM",
+"n": 11,
+"name": "Raymundo Licea Gómez",
+"pos": "DL"
+},
+"PUM-rodrigo-eugenio-villegas-delgado": {
+"liga": "14G",
+"team": "PUM",
+"n": 27,
+"name": "Rodrigo Eugenio Villegas Delgado",
+"pos": "LB"
+},
+"PUM-rodrigo-perez-rivera": {
+"liga": "14G",
+"team": "PUM",
+"n": 23,
+"name": "Rodrigo Pérez Rivera",
+"pos": "RB"
+},
+"PUM-santiago-de-cristo-saldana-sarabia": {
+"liga": "14G",
+"team": "PUM",
+"n": 39,
+"name": "Santiago de Cristo Saldaña Sarabia",
+"pos": "LB"
+},
+"PUM-santiago-yael-juarez-gonzalez": {
+"liga": "14G",
+"team": "PUM",
+"n": 29,
+"name": "Santiago Yael Juárez González",
+"pos": "CB"
+},
+"PUM-saul-bautista-balderrama": {
+"liga": "14G",
+"team": "PUM",
+"n": 95,
+"name": "Saúl Bautista Balderrama",
+"pos": "DL"
+},
+"PUM-sergio-alejandro-cervantes-franzoni": {
+"liga": "14G",
+"team": "PUM",
+"n": 28,
+"name": "Sergio Alejandro Cervantes Franzoni",
+"pos": "LB"
+},
+"PUM-sergio-paul-bautista-balderrama": {
+"liga": "14G",
+"team": "PUM",
+"n": 92,
+"name": "Sergio Paul Bautista Balderrama",
+"pos": "DL"
+},
+"PUM-victor-barrientos-garcia": {
+"liga": "14G",
+"team": "PUM",
+"n": 54,
+"name": "Víctor Barrientos García",
+"pos": "OL"
+},
+"PUM-yeshua-ocampo-garcia": {
+"liga": "14G",
+"team": "PUM",
+"n": 40,
+"name": "Yeshua Ocampo García",
+"pos": "LB"
+},
+"TEC-emiliano-bernal": {
+"liga": "NAC",
+"team": "TEC",
+"n": 3,
+"name": "Emiliano Bernal",
+"pos": ""
+},
+"TEC-jesus-reyes": {
+"liga": "NAC",
+"team": "TEC",
+"n": 15,
+"name": "Jesús Reyes",
+"pos": "QB"
+},
+"TEC-jose-vargas": {
+"liga": "NAC",
+"team": "TEC",
+"n": 0,
+"name": "José Vargas",
+"pos": "WR"
+},
+"TIG-abraham-torres-salinas": {
+"liga": "14G",
+"team": "TIG",
+"n": 32,
+"name": "Abraham Torres Salinas",
+"pos": "S"
+},
+"TIG-adrian-diaz-espinoza": {
+"liga": "14G",
+"team": "TIG",
+"n": 9,
+"name": "Adrián Díaz Espinoza",
+"pos": "DE"
+},
+"TIG-alan-patricio-silva-martinez": {
+"liga": "14G",
+"team": "TIG",
+"n": 87,
+"name": "Alan Patricio Silva Martínez",
+"pos": "PB"
+},
+"TIG-alberto-isaak-garcia-castillo": {
+"liga": "14G",
+"team": "TIG",
+"n": 67,
+"name": "Alberto Isaak García Castillo",
+"pos": "OL"
+},
+"TIG-aldo-herrera-montoya": {
+"liga": "14G",
+"team": "TIG",
+"n": 3,
+"name": "Aldo Herrera Montoya",
+"pos": "WR"
+},
+"TIG-alejandro-quintanilla-nava": {
+"liga": "14G",
+"team": "TIG",
+"n": 88,
+"name": "Alejandro Quintanilla Nava",
+"pos": "PB"
+},
+"TIG-alfredo-emiliano-sarco-negrete": {
+"liga": "14G",
+"team": "TIG",
+"n": 52,
+"name": "Alfredo Emiliano Sarco Negrete",
+"pos": "LB"
+},
+"TIG-angel-adrian-lopez-de-stefano": {
+"liga": "14G",
+"team": "TIG",
+"n": 5,
+"name": "Ángel Adrián López De Stefano",
+"pos": "LB"
+},
+"TIG-angel-fernando-elizondo-hdz": {
+"liga": "14G",
+"team": "TIG",
+"n": 93,
+"name": "Ángel Fernando Elizondo Hdz.",
+"pos": "DT"
+},
+"TIG-angel-fernando-fernandez-gamez": {
+"liga": "14G",
+"team": "TIG",
+"n": 18,
+"name": "Ángel Fernando Fernández Gamez",
+"pos": "QB"
+},
+"TIG-angel-gabriel-alvarado-nevarez": {
+"liga": "14G",
+"team": "TIG",
+"n": 31,
+"name": "Ángel Gabriel Alvarado Nevarez",
+"pos": "RB"
+},
+"TIG-angel-yarek-ortiz-patino": {
+"liga": "14G",
+"team": "TIG",
+"n": 90,
+"name": "Ángel Yarek Ortíz Patiño",
+"pos": "DT"
+},
+"TIG-carlos-moreno-requena": {
+"liga": "14G",
+"team": "TIG",
+"n": 42,
+"name": "Carlos Moreno Requena",
+"pos": "DE"
+},
+"TIG-christian-espinosa-vazquez": {
+"liga": "14G",
+"team": "TIG",
+"n": 6,
+"name": "Christian Espinosa Vázquez",
+"pos": "WR"
+},
+"TIG-cruz-alberto-rodriguez-garcia": {
+"liga": "14G",
+"team": "TIG",
+"n": 26,
+"name": "Cruz Alberto Rodríguez García",
+"pos": "RB"
+},
+"TIG-daniel-alejandro-de-hoyos": {
+"liga": "14G",
+"team": "TIG",
+"n": 58,
+"name": "Daniel Alejandro De Hoyos",
+"pos": "DT"
+},
+"TIG-daniel-carranza-sepulveda": {
+"liga": "14G",
+"team": "TIG",
+"n": 4,
+"name": "Daniel Carranza Sepulveda",
+"pos": "S"
+},
+"TIG-diego-blade-elizondo": {
+"liga": "14G",
+"team": "TIG",
+"n": 7,
+"name": "Diego Bladé Elizondo",
+"pos": "LB"
+},
+"TIG-diego-espinoza-vazquez": {
+"liga": "14G",
+"team": "TIG",
+"n": 1,
+"name": "Diego Espinoza Vázquez",
+"pos": "WR"
+},
+"TIG-edgar-tadeo-bocado-cepeda": {
+"liga": "14G",
+"team": "TIG",
+"n": 11,
+"name": "Edgar Tadeo Bocado Cepeda",
+"pos": "LB"
+},
+"TIG-emiliano-acosta-sanchez": {
+"liga": "14G",
+"team": "TIG",
+"n": 76,
+"name": "Emiliano Acosta Sánchez",
+"pos": "OL"
+},
+"TIG-emiliano-arredondo-sandoval": {
+"liga": "14G",
+"team": "TIG",
+"n": 96,
+"name": "Emiliano Arredondo Sandoval",
+"pos": "DT"
+},
+"TIG-emiliano-gonzalez-garcia": {
+"liga": "14G",
+"team": "TIG",
+"n": 29,
+"name": "Emiliano González García",
+"pos": "CB"
+},
+"TIG-emilio-velazquez-garza": {
+"liga": "14G",
+"team": "TIG",
+"n": 25,
+"name": "Emilio Velázquez Garza",
+"pos": "CB"
+},
+"TIG-enrique-josaphat-goyco-villareal": {
+"liga": "14G",
+"team": "TIG",
+"n": 81,
+"name": "Enrique Josaphat Goyco Villareal",
+"pos": "WR"
+},
+"TIG-erick-fernando-zamora-chapa": {
+"liga": "14G",
+"team": "TIG",
+"n": 72,
+"name": "Erick Fernando Zamora Chapa",
+"pos": "OL"
+},
+"TIG-erik-enrique-mercado-garza": {
+"liga": "14G",
+"team": "TIG",
+"n": 14,
+"name": "Erik Enrique Mercado Garza",
+"pos": "WR"
+},
+"TIG-fernando-ramirez-salado": {
+"liga": "14G",
+"team": "TIG",
+"n": 92,
+"name": "Fernando Ramírez Salado",
+"pos": "DT"
+},
+"TIG-gabriel-caballero-parra": {
+"liga": "14G",
+"team": "TIG",
+"n": 28,
+"name": "Gabriel Caballero Parra",
+"pos": "CB"
+},
+"TIG-gael-reyes-grande": {
+"liga": "14G",
+"team": "TIG",
+"n": 2,
+"name": "Gael Reyes Grande",
+"pos": "LB"
+},
+"TIG-hector-andres-marines-alcocer": {
+"liga": "14G",
+"team": "TIG",
+"n": 44,
+"name": "Héctor Andrés Marines Alcocer",
+"pos": "LB"
+},
+"TIG-hector-mario-valles-gamboa": {
+"liga": "14G",
+"team": "TIG",
+"n": 57,
+"name": "Héctor Mario Valles Gamboa",
+"pos": "LB"
+},
+"TIG-hector-tadeo-torres-berber": {
+"liga": "14G",
+"team": "TIG",
+"n": 70,
+"name": "Héctor Tadeo Torres Berber",
+"pos": "OL"
+},
+"TIG-humberto-saldana-trejo": {
+"liga": "14G",
+"team": "TIG",
+"n": 24,
+"name": "Humberto Saldaña Trejo",
+"pos": "RB"
+},
+"TIG-ivan-alejandro-neaves-barrera": {
+"liga": "14G",
+"team": "TIG",
+"n": 40,
+"name": "Iván Alejandro Neaves Barrera",
+"pos": "RB"
+},
+"TIG-ivan-israel-hernandez-badillo": {
+"liga": "14G",
+"team": "TIG",
+"n": 10,
+"name": "Iván Israel Hernández Badillo",
+"pos": "WR"
+},
+"TIG-jabes-adolfo-diaz-vasquez": {
+"liga": "14G",
+"team": "TIG",
+"n": 78,
+"name": "Jabes Adolfo Díaz Vasquez",
+"pos": "OL"
+},
+"TIG-jack-sebastian-duenas-silva": {
+"liga": "14G",
+"team": "TIG",
+"n": 99,
+"name": "Jack Sebastián Dueñas Silva",
+"pos": "DT"
+},
+"TIG-jeronimo-palos-cortes": {
+"liga": "14G",
+"team": "TIG",
+"n": 37,
+"name": "Jerónimo Palos Cortés",
+"pos": "S"
+},
+"TIG-joel-ramirez-barrientos": {
+"liga": "14G",
+"team": "TIG",
+"n": 12,
+"name": "Joel Ramírez Barrientos",
+"pos": "QB"
+},
+"TIG-jorge-armando-cavazos-mendez": {
+"liga": "14G",
+"team": "TIG",
+"n": 91,
+"name": "Jorge Armando Cavazos Méndez",
+"pos": "DL"
+},
+"TIG-jorge-luis-chaib-de-leon": {
+"liga": "14G",
+"team": "TIG",
+"n": 20,
+"name": "Jorge Luis Chaib De León",
+"pos": "RB"
+},
+"TIG-jorge-pedro-pina-martinez": {
+"liga": "14G",
+"team": "TIG",
+"n": 89,
+"name": "Jorge Pedro Piña Martínez",
+"pos": "PB"
+},
+"TIG-jose-azael-granados-perez": {
+"liga": "14G",
+"team": "TIG",
+"n": 63,
+"name": "José Azael Granados Pérez",
+"pos": "OL"
+},
+"TIG-jose-fernando-alvarez-amaro": {
+"liga": "14G",
+"team": "TIG",
+"n": 36,
+"name": "José Fernando Álvarez Amaro",
+"pos": "K"
+},
+"TIG-jose-ramon-cobas-sanchez": {
+"liga": "14G",
+"team": "TIG",
+"n": 13,
+"name": "José Ramón Cobas Sánchez",
+"pos": "QB"
+},
+"TIG-juan-pablo-mandujano-castruita": {
+"liga": "14G",
+"team": "TIG",
+"n": 35,
+"name": "Juan Pablo Mandujano Castruita",
+"pos": "LB"
+},
+"TIG-kyahn-yahir-williams-munoz": {
+"liga": "14G",
+"team": "TIG",
+"n": 80,
+"name": "Kyahn Yahir Williams Muñóz",
+"pos": "WR"
+},
+"TIG-leonardo-abraham-martinez-nieto": {
+"liga": "14G",
+"team": "TIG",
+"n": 98,
+"name": "Leonardo Abraham Martínez Nieto",
+"pos": "DE"
+},
+"TIG-luis-angel-cavazos-mendez": {
+"liga": "14G",
+"team": "TIG",
+"n": 22,
+"name": "Luis Ángel Cavazos Méndez",
+"pos": "CB"
+},
+"TIG-luis-homero-rios-montemayor": {
+"liga": "14G",
+"team": "TIG",
+"n": 33,
+"name": "Luis Homero Ríos Montemayor",
+"pos": "S"
+},
+"TIG-marcelo-marines-alcocer": {
+"liga": "14G",
+"team": "TIG",
+"n": 69,
+"name": "Marcelo Marines Alcocer",
+"pos": "OL"
+},
+"TIG-marcelo-salinas-zambrano": {
+"liga": "14G",
+"team": "TIG",
+"n": 16,
+"name": "Marcelo Salinas Zambrano",
+"pos": "WR"
+},
+"TIG-marco-antonio-tellez-valdes": {
+"liga": "14G",
+"team": "TIG",
+"n": 68,
+"name": "Marco Antonio Téllez Valdes",
+"pos": "OL"
+},
+"TIG-marco-pablo-merino-perez": {
+"liga": "14G",
+"team": "TIG",
+"n": 75,
+"name": "Marco Pablo Merino Pérez",
+"pos": "OL"
+},
+"TIG-mario-alfonso-garcia-lozano": {
+"liga": "14G",
+"team": "TIG",
+"n": 94,
+"name": "Mario Alfonso García Lozano",
+"pos": "DE"
+},
+"TIG-miguel-angel-rosales-estrada": {
+"liga": "14G",
+"team": "TIG",
+"n": 15,
+"name": "Miguel Ángel Rosales Estrada",
+"pos": "WR"
+},
+"TIG-mirko-martos-munoz": {
+"liga": "14G",
+"team": "TIG",
+"n": 17,
+"name": "Mirko Martos Muñoz",
+"pos": "QB"
+},
+"TIG-nagib-ricardo-alvarez-cordoba": {
+"liga": "14G",
+"team": "TIG",
+"n": 30,
+"name": "Nagib Ricardo Álvarez Córdoba",
+"pos": "DE"
+},
+"TIG-nilson-garcia-vargas": {
+"liga": "14G",
+"team": "TIG",
+"n": 23,
+"name": "Nilson García Vargas",
+"pos": "RB"
+},
+"TIG-patricio-alejandro-abrego-lopez": {
+"liga": "14G",
+"team": "TIG",
+"n": 83,
+"name": "Patricio Alejandro Abrego López",
+"pos": "WR"
+},
+"TIG-patricio-de-la-rosa-perez": {
+"liga": "14G",
+"team": "TIG",
+"n": 0,
+"name": "Patricio de la Rosa Pérez",
+"pos": "CB"
+},
+"TIG-rey-david-cavazos-loredo": {
+"liga": "14G",
+"team": "TIG",
+"n": 73,
+"name": "Rey David Cavazos Loredo",
+"pos": "OL"
+},
+"TIG-ricardo-gabino-fernandez-gamez": {
+"liga": "14G",
+"team": "TIG",
+"n": 8,
+"name": "Ricardo Gabino Fernandez Gamez",
+"pos": "QB"
+},
+"TIG-roberto-andoni-sanchez-castaneda": {
+"liga": "14G",
+"team": "TIG",
+"n": 97,
+"name": "Roberto Andoni Sánchez Castañeda",
+"pos": "DE"
+},
+"TIG-salvador-agustin-luna-nava": {
+"liga": "14G",
+"team": "TIG",
+"n": 34,
+"name": "Salvador Agustín Luna Nava",
+"pos": "CB"
+},
+"TIG-santiago-arredondo-sandoval": {
+"liga": "14G",
+"team": "TIG",
+"n": 53,
+"name": "Santiago Arredondo Sandoval",
+"pos": "LB"
+},
+"TIG-sebastian-emilio-padilla-escobosa": {
+"liga": "14G",
+"team": "TIG",
+"n": 21,
+"name": "Sebastián Emilio Padilla Escobosa",
+"pos": "LB"
+},
+"TIG-sebastian-emilio-salinas-teran": {
+"liga": "14G",
+"team": "TIG",
+"n": 86,
+"name": "Sebastián Emilio Salinas Terán",
+"pos": "PB"
+},
+"TIG-sergio-miguel-velazquez-garcia": {
+"liga": "14G",
+"team": "TIG",
+"n": 19,
+"name": "Sergio Miguel Velázquez García",
+"pos": "DB"
+},
+"UAC-heriberto-lopez-carbajal": {
+"liga": "NAC",
+"team": "UAC",
+"n": 23,
+"name": "Heriberto López Carbajal",
+"pos": "SS"
+},
+"UAC-jose-antonio-vazquez-hernandez": {
+"liga": "NAC",
+"team": "UAC",
+"n": 50,
+"name": "José Antonio Vázquez Hernández",
+"pos": "LB"
+},
+"UAC-nestor-molina": {
+"liga": "NAC",
+"team": "UAC",
+"n": 1,
+"name": "Néstor Molina",
+"pos": "RB"
+},
+"UCH-abraham-rene-gallo-guerrero": {
+"liga": "NAC",
+"team": "UCH",
+"n": 26,
+"name": "Abraham Rene Gallo Guerrero",
+"pos": "WR"
+},
+"UCH-acuario-reyes-villalobos": {
+"liga": "NAC",
+"team": "UCH",
+"n": 0,
+"name": "Acuario Reyes Villalobos",
+"pos": "LB"
+},
+"UCH-adrian-gonzalez-gaytan": {
+"liga": "NAC",
+"team": "UCH",
+"n": 32,
+"name": "Adrian Gonzalez Gaytan",
+"pos": "CB"
+},
+"UCH-alan-oswaldo-ortega-gutierrez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 16,
+"name": "Alan Oswaldo Ortega Gutierrez",
+"pos": "CB"
+},
+"UCH-aldo-arturo-cuervo-ponce": {
+"liga": "NAC",
+"team": "UCH",
+"n": 54,
+"name": "Aldo Arturo Cuervo Ponce",
+"pos": "LB"
+},
+"UCH-andres-caleb-esparza-ramirez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 15,
+"name": "Andres Caleb Esparza Ramirez",
+"pos": "LB"
+},
+"UCH-andres-jimenez-rodarte": {
+"liga": "NAC",
+"team": "UCH",
+"n": 2,
+"name": "Andres Jimenez Rodarte",
+"pos": "QB"
+},
+"UCH-bruno-regalado-lopez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 98,
+"name": "Bruno Regalado Lopez",
+"pos": "DL"
+},
+"UCH-bryan-alan-moreno-rodriguez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 25,
+"name": "Bryan Alan Moreno Rodriguez",
+"pos": "LB"
+},
+"UCH-carlos-eduardo-flores-jimenez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 44,
+"name": "Carlos Eduardo Flores Jimenez",
+"pos": "K"
+},
+"UCH-cesar-alejandro-rivera-guzman": {
+"liga": "NAC",
+"team": "UCH",
+"n": 51,
+"name": "Cesar Alejandro Rivera Guzman",
+"pos": "LB"
+},
+"UCH-christian-israel-herrera-torres": {
+"liga": "NAC",
+"team": "UCH",
+"n": 3,
+"name": "Christian Israel Herrera Torres",
+"pos": "LB"
+},
+"UCH-david-alejandro-zamora-villagran": {
+"liga": "NAC",
+"team": "UCH",
+"n": 99,
+"name": "David Alejandro Zamora Villagran",
+"pos": "DL"
+},
+"UCH-derek-flores-dominguez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 11,
+"name": "Derek Flores Dominguez",
+"pos": "WR"
+},
+"UCH-diego-fernando-batista-roquer": {
+"liga": "NAC",
+"team": "UCH",
+"n": 96,
+"name": "Diego Fernando Batista Roquer",
+"pos": "DL"
+},
+"UCH-diego-flores-corral": {
+"liga": "NAC",
+"team": "UCH",
+"n": 58,
+"name": "Diego Flores Corral",
+"pos": "OL"
+},
+"UCH-diego-mata-loya": {
+"liga": "NAC",
+"team": "UCH",
+"n": 34,
+"name": "Diego Mata Loya",
+"pos": "FS"
+},
+"UCH-diego-reyes-lara": {
+"liga": "NAC",
+"team": "UCH",
+"n": 22,
+"name": "Diego Reyes Lara",
+"pos": "CB"
+},
+"UCH-dylan-alejandro-guillen-rojo": {
+"liga": "NAC",
+"team": "UCH",
+"n": 46,
+"name": "Dylan Alejandro Guillen Rojo",
+"pos": "DL"
+},
+"UCH-eden-fernando-sanchez-gonzalez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 69,
+"name": "Eden Fernando Sanchez Gonzalez",
+"pos": "OL"
+},
+"UCH-eduardo-cortes-duran": {
+"liga": "NAC",
+"team": "UCH",
+"n": 23,
+"name": "Eduardo Cortes Duran",
+"pos": "WR"
+},
+"UCH-elmer-ernesto-soto-lopez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 17,
+"name": "Elmer Ernesto Soto Lopez",
+"pos": "CB"
+},
+"UCH-emilio-isaac-seanez-ortega": {
+"liga": "NAC",
+"team": "UCH",
+"n": 41,
+"name": "Emilio Isaac Seañez Ortega",
+"pos": "CB"
+},
+"UCH-emmanuel-alejandro-ruiz-marin": {
+"liga": "NAC",
+"team": "UCH",
+"n": 85,
+"name": "Emmanuel Alejandro Ruiz Marin",
+"pos": "FB"
+},
+"UCH-enrique-manuel-ramirez-lopez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 5,
+"name": "Enrique Manuel Ramirez Lopez",
+"pos": "LB"
+},
+"UCH-fabian-daniel-gutierrez-dominguez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 9,
+"name": "Fabian Daniel Gutierrez Dominguez",
+"pos": "LB"
+},
+"UCH-fabian-daniel-mora-gutierrez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 10,
+"name": "Fabian Daniel Mora Gutierrez",
+"pos": "LB"
+},
+"UCH-francisco-javier-escarcega-gonzalez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 87,
+"name": "Francisco Javier Escarcega Gonzalez",
+"pos": "WR"
+},
+"UCH-franco-emiliano-lozano-martinez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 30,
+"name": "Franco Emiliano Lozano Martinez",
+"pos": "WR"
+},
+"UCH-german-rodriguez-arenivar": {
+"liga": "NAC",
+"team": "UCH",
+"n": 4,
+"name": "German Rodriguez Arenivar",
+"pos": "LB"
+},
+"UCH-hector-arturo-carrasco-morales": {
+"liga": "NAC",
+"team": "UCH",
+"n": 13,
+"name": "Hector Arturo Carrasco Morales",
+"pos": "WR"
+},
+"UCH-hector-esteban-rodriguez-martinez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 47,
+"name": "Hector Esteban Rodriguez Martinez",
+"pos": "DL"
+},
+"UCH-hector-gabriel-rojas-robledo": {
+"liga": "NAC",
+"team": "UCH",
+"n": 28,
+"name": "Hector Gabriel Rojas Robledo",
+"pos": "RB"
+},
+"UCH-hugo-eduardo-dominguez-hernandez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 24,
+"name": "Hugo Eduardo Dominguez Hernandez",
+"pos": "RB"
+},
+"UCH-irving-ezequiel-pena-caldera": {
+"liga": "NAC",
+"team": "UCH",
+"n": 81,
+"name": "Irving Ezequiel Peña Caldera",
+"pos": "WR"
+},
+"UCH-ivan-mauricio-rodriguez-gonzalez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 76,
+"name": "Ivan Mauricio Rodriguez Gonzalez",
+"pos": "OL"
+},
+"UCH-jahir-ismael-hinojos-padilla": {
+"liga": "NAC",
+"team": "UCH",
+"n": 6,
+"name": "Jahir Ismael Hinojos Padilla",
+"pos": "DL"
+},
+"UCH-jesus-andres-corral-lopez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 7,
+"name": "Jesus Andres Corral Lopez",
+"pos": "WR"
+},
+"UCH-jorge-andre-rosales-chavez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 0,
+"name": "Jorge Andre Rosales Chavez",
+"pos": "WR"
+},
+"UCH-jorge-eduardo-lucero-rodriguez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 6,
+"name": "Jorge Eduardo Lucero Rodriguez",
+"pos": "RB"
+},
+"UCH-jorge-emilio-rivera-vazquez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 53,
+"name": "Jorge Emilio Rivera Vazquez",
+"pos": "LB"
+},
+"UCH-jose-antonio-iguado-portillo": {
+"liga": "NAC",
+"team": "UCH",
+"n": 91,
+"name": "Jose Antonio Iguado Portillo",
+"pos": "DL"
+},
+"UCH-jose-carlos-mendez-sanchez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 29,
+"name": "Jose Carlos Mendez Sanchez",
+"pos": "FS"
+},
+"UCH-jose-fernando-perez-rios": {
+"liga": "NAC",
+"team": "UCH",
+"n": 31,
+"name": "Jose Fernando Perez Rios",
+"pos": "CB"
+},
+"UCH-jose-manuel-paez-rodriguez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 95,
+"name": "Jose Manuel Paez Rodriguez",
+"pos": "DL"
+},
+"UCH-kaleb-neri-santos": {
+"liga": "NAC",
+"team": "UCH",
+"n": 33,
+"name": "Kaleb Neri Santos",
+"pos": "FS"
+},
+"UCH-kevin-armando-villanueva-rodriguez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 55,
+"name": "Kevin Armando Villanueva Rodriguez",
+"pos": "OL"
+},
+"UCH-luis-adrian-herrera-montoya": {
+"liga": "NAC",
+"team": "UCH",
+"n": 19,
+"name": "Luis Adrian Herrera Montoya",
+"pos": "LB"
+},
+"UCH-luis-alejandro-ramirez-sanchez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 3,
+"name": "Luis Alejandro Ramirez Sanchez",
+"pos": "QB"
+},
+"UCH-luis-enrique-castro-melecio": {
+"liga": "NAC",
+"team": "UCH",
+"n": 56,
+"name": "Luis Enrique Castro Melecio",
+"pos": "OL"
+},
+"UCH-luis-fernando-rivera-reyes": {
+"liga": "NAC",
+"team": "UCH",
+"n": 57,
+"name": "Luis Fernando Rivera Reyes",
+"pos": "OL"
+},
+"UCH-luis-fernando-rodriguez-chavez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 43,
+"name": "Luis Fernando Rodriguez Chavez",
+"pos": "LB"
+},
+"UCH-luis-fernando-saldivar-saenz": {
+"liga": "NAC",
+"team": "UCH",
+"n": 39,
+"name": "Luis Fernando Saldivar Saenz",
+"pos": "FB"
+},
+"UCH-luis-gael-ramos-ordonez": {
+"liga": "NAC",
+"team": "UCH",
+"n": 18,
+"name": "Luis Gael Ramos Ordoñez",
+"pos": "WR"
+},
+"UCH-luis-jacobo-mendez-ontiveros": {
+"liga": "NAC",
+"team": "UCH",
+"n": 20,
+"name": "Luis Jacobo Mendez Ontiveros",
+"pos": "RB"
+},
+"UCH-luis-oswaldo-macias-rubio": {
+"liga": "NAC",
+"team": "UCH",
+"n": 8,
+"name": "Luis Oswaldo Macias Rubio",
+"pos": "WR"
+},
+"UCH-manuel-antonio-garcia-lechuga": {
+"liga": "NAC",
+"team": "UCH",
+"n": 9,
+"name": "Manuel Antonio Garcia Lechuga",
+"pos": "WR"
+},
+"UCH-manuel-antonio-perea-munoz": {
+"liga": "NAC",
+"team": "UCH",
+"n": 77,
+"name": "Manuel Antonio Perea Muñoz",
+"pos": "OL"
+},
+"UCH-marcos-alonzo-limon-contreras": {
+"liga": "NAC",
+"team": "UCH",
+"n": 14,
+"name": "Marcos Alonzo Limon Contreras",
+"pos": "WR"
+},
+"UCH-murad-andres-carreon-soria": {
+"liga": "NAC",
+"team": "UCH",
+"n": 40,
+"name": "Murad Andres Carreon Soria",
+"pos": "CB"
+},
+"UCH-reydesel-montes-talamantes": {
+"liga": "NAC",
+"team": "UCH",
+"n": 52,
+"name": "Reydesel Montes Talamantes",
+"pos": "DL"
+},
+"UCH-ricardo-emiliano-duran-tinajero": {
+"liga": "NAC",
+"team": "UCH",
+"n": 71,
+"name": "Ricardo Emiliano Duran Tinajero",
+"pos": "OL"
+},
+"UCH-roberto-mendoza-favela": {
+"liga": "NAC",
+"team": "UCH",
+"n": 50,
+"name": "Roberto Mendoza Favela",
+"pos": "OL"
+},
+"UCH-santiago-najera-lara": {
+"liga": "NAC",
+"team": "UCH",
+"n": 1,
+"name": "Santiago Najera Lara",
+"pos": "QB"
+},
+"UCH-sebastian-roberto-banda-mendoza": {
+"liga": "NAC",
+"team": "UCH",
+"n": 68,
+"name": "Sebastian Roberto Banda Mendoza",
+"pos": "OL"
+},
+"UCH-set-alejandro-hernandez-trevino": {
+"liga": "NAC",
+"team": "UCH",
+"n": 27,
+"name": "Set Alejandro Hernandez Treviño",
+"pos": "CB"
+},
+"UCH-victor-luis-perez-rios": {
+"liga": "NAC",
+"team": "UCH",
+"n": 92,
+"name": "Victor Luis Perez Rios",
+"pos": "DL"
+},
+"UCH-victor-molina-montes": {
+"liga": "NAC",
+"team": "UCH",
+"n": 21,
+"name": "Victor Molina Montes",
+"pos": "FS"
+},
+"UDL-abel-emmanuel-dominguez-cruz": {
+"liga": "14G",
+"team": "UDL",
+"n": 18,
+"name": "Abel Emmanuel Domínguez Cruz",
+"pos": "WR"
+},
+"UDL-abel-ugarte-martinez": {
+"liga": "14G",
+"team": "UDL",
+"n": 45,
+"name": "Abel Ugarte Martínez",
+"pos": "LB"
+},
+"UDL-adrian-cantu-guerra": {
+"liga": "14G",
+"team": "UDL",
+"n": 72,
+"name": "Adrián Cantú Guerra",
+"pos": "OL"
+},
+"UDL-ahmir-alessandro-nunez-romero": {
+"liga": "14G",
+"team": "UDL",
+"n": 98,
+"name": "Ahmir Alessandro Núñez Romero",
+"pos": "DL"
+},
+"UDL-aldo-borda-ramos": {
+"liga": "14G",
+"team": "UDL",
+"n": 33,
+"name": "Aldo Borda Ramos",
+"pos": "DB"
+},
+"UDL-alejandro-torres-barrios": {
+"liga": "14G",
+"team": "UDL",
+"n": 74,
+"name": "Alejandro Torres Barrios",
+"pos": "OL"
+},
+"UDL-axel-ivan-gomez-carrillo": {
+"liga": "14G",
+"team": "UDL",
+"n": 51,
+"name": "Axel Iván Gómez Carrillo",
+"pos": "LB"
+},
+"UDL-braulio-nicolas-enrique-solis": {
+"liga": "14G",
+"team": "UDL",
+"n": 92,
+"name": "Braulio Nicolás Enrique Solís",
+"pos": "DL"
+},
+"UDL-carlos-cesar-reza-martinez": {
+"liga": "14G",
+"team": "UDL",
+"n": 23,
+"name": "Carlos César Reza Martínez",
+"pos": "DB"
+},
+"UDL-carlos-roberto-grageda-flores": {
+"liga": "14G",
+"team": "UDL",
+"n": 54,
+"name": "Carlos Roberto Grageda Flores",
+"pos": "OL"
+},
+"UDL-cesar-garcia-gonzalez": {
+"liga": "14G",
+"team": "UDL",
+"n": 16,
+"name": "César García González",
+"pos": "DB"
+},
+"UDL-david-arias-garcia": {
+"liga": "14G",
+"team": "UDL",
+"n": 93,
+"name": "David Arias García",
+"pos": "DL"
+},
+"UDL-david-trejo-duhart": {
+"liga": "14G",
+"team": "UDL",
+"n": 27,
+"name": "David Trejo Duhart",
+"pos": "DB"
+},
+"UDL-denilson-santiago-rodriguez-reyes": {
+"liga": "14G",
+"team": "UDL",
+"n": 1,
+"name": "Denilson Santiago Rodríguez Reyes",
+"pos": "RB"
+},
+"UDL-diego-balvas-marin": {
+"liga": "14G",
+"team": "UDL",
+"n": 79,
+"name": "Diego Balvas Marín",
+"pos": "OL"
+},
+"UDL-diego-marcelo-perez-resendiz": {
+"liga": "14G",
+"team": "UDL",
+"n": 34,
+"name": "Diego Marcelo Pérez Reséndiz",
+"pos": "RB"
+},
+"UDL-diego-ramon-ortiz-flores": {
+"liga": "14G",
+"team": "UDL",
+"n": 95,
+"name": "Diego Ramón Ortíz Flores",
+"pos": "DL"
+},
+"UDL-diego-rosado-espino": {
+"liga": "14G",
+"team": "UDL",
+"n": 21,
+"name": "Diego Rosado Espino",
+"pos": "WR"
+},
+"UDL-diego-zamarripa-toxqui": {
+"liga": "14G",
+"team": "UDL",
+"n": 31,
+"name": "Diego Zamarripa Toxqui",
+"pos": "DB"
+},
+"UDL-edgar-lissandro-leon-lopez": {
+"liga": "14G",
+"team": "UDL",
+"n": 40,
+"name": "Edgar Lissandro León López",
+"pos": "DL"
+},
+"UDL-edoardo-aldrete-alnais": {
+"liga": "14G",
+"team": "UDL",
+"n": 48,
+"name": "Edoardo Aldrete Alnaís",
+"pos": "K"
+},
+"UDL-emiliano-baz-galicia": {
+"liga": "14G",
+"team": "UDL",
+"n": 7,
+"name": "Emiliano Baz Galicia",
+"pos": "WR"
+},
+"UDL-emiliano-garza-guevara": {
+"liga": "14G",
+"team": "UDL",
+"n": 96,
+"name": "Emiliano Garza Guevara",
+"pos": "DL"
+},
+"UDL-emiliano-vizcaino-estrada": {
+"liga": "14G",
+"team": "UDL",
+"n": 53,
+"name": "Emiliano Vizcaíno Estrada",
+"pos": "OL"
+},
+"UDL-esteban-espinoza": {
+"liga": "14G",
+"team": "UDL",
+"n": 11,
+"name": "Esteban Espinoza",
+"pos": "RB"
+},
+"UDL-fernando-lara-monter": {
+"liga": "14G",
+"team": "UDL",
+"n": 97,
+"name": "Fernando Lara Monter",
+"pos": "DL"
+},
+"UDL-francisco-javier-trevizo-gutierrez": {
+"liga": "14G",
+"team": "UDL",
+"n": 56,
+"name": "Francisco Javier Trevizo Gutiérrez",
+"pos": "LB"
+},
+"UDL-gael-ramos-contreras": {
+"liga": "14G",
+"team": "UDL",
+"n": 71,
+"name": "Gael Ramos Contreras",
+"pos": "OL"
+},
+"UDL-gael-rodriguez-miranda": {
+"liga": "14G",
+"team": "UDL",
+"n": 99,
+"name": "Gael Rodríguez Miranda",
+"pos": "DL"
+},
+"UDL-gael-sebastian-terrazas-mendoza": {
+"liga": "14G",
+"team": "UDL",
+"n": 12,
+"name": "Gael Sebastián Terrazas Mendoza",
+"pos": "QB"
+},
+"UDL-gerardo-arzaga-mora": {
+"liga": "14G",
+"team": "UDL",
+"n": 90,
+"name": "Gerardo Arzaga Mora",
+"pos": "DL"
+},
+"UDL-giovanni-martinez-almeida": {
+"liga": "14G",
+"team": "UDL",
+"n": 29,
+"name": "Giovanni Martínez Almeida",
+"pos": "RB"
+},
+"UDL-guillermo-sebastian-hernandez-rz": {
+"liga": "14G",
+"team": "UDL",
+"n": 69,
+"name": "Guillermo Sebastián Hernández Rz.",
+"pos": "OL"
+},
+"UDL-habib-yussif-barquet-sandoval": {
+"liga": "14G",
+"team": "UDL",
+"n": 75,
+"name": "Habib Yussif Barquet Sandoval",
+"pos": "OL"
+},
+"UDL-hector-chacon-esquivel": {
+"liga": "14G",
+"team": "UDL",
+"n": 86,
+"name": "Héctor Chacón Esquivel",
+"pos": "WR"
+},
+"UDL-helaman-isaac-gonzalez-zarraga": {
+"liga": "14G",
+"team": "UDL",
+"n": 24,
+"name": "Helaman Isaac González Zárraga",
+"pos": "DB"
+},
+"UDL-hugo-alejandro-arballo-grana": {
+"liga": "14G",
+"team": "UDL",
+"n": 30,
+"name": "Hugo Alejandro Arballo Grana",
+"pos": "RB"
+},
+"UDL-hugo-cesar-ortiz-gonzalez": {
+"liga": "14G",
+"team": "UDL",
+"n": 73,
+"name": "Hugo César Ortíz González",
+"pos": "OL"
+},
+"UDL-iker-alejandro-navarro-rivera": {
+"liga": "14G",
+"team": "UDL",
+"n": 28,
+"name": "Iker Alejandro Navarro Rivera",
+"pos": "RB"
+},
+"UDL-iker-joab-ayala-correa": {
+"liga": "14G",
+"team": "UDL",
+"n": 9,
+"name": "Iker Joab Ayala Correa",
+"pos": "QB"
+},
+"UDL-ivan-de-jesus-ramirez-carbajo": {
+"liga": "14G",
+"team": "UDL",
+"n": 3,
+"name": "Iván de Jesús Ramírez Carbajo",
+"pos": "WR"
+},
+"UDL-javier-gonzalez-cicero": {
+"liga": "14G",
+"team": "UDL",
+"n": 88,
+"name": "Javier González Cicero",
+"pos": "WR"
+},
+"UDL-jesus-ricardo-del-bosque-gonzalez": {
+"liga": "14G",
+"team": "UDL",
+"n": 49,
+"name": "Jesús Ricardo del Bosque González",
+"pos": "LB"
+},
+"UDL-jorge-emilio-benitez-sosa": {
+"liga": "14G",
+"team": "UDL",
+"n": 19,
+"name": "Jorge Emilio Benitez Sosa",
+"pos": "QB"
+},
+"UDL-jorge-ivan-presuel-gutierrez": {
+"liga": "14G",
+"team": "UDL",
+"n": 94,
+"name": "Jorge Iván Presuel Gutiérrez",
+"pos": "DL"
+},
+"UDL-jose-leon-caso-perez": {
+"liga": "14G",
+"team": "UDL",
+"n": 8,
+"name": "José León Caso Pérez",
+"pos": "DB"
+},
+"UDL-jose-luis-aceves-belmar": {
+"liga": "14G",
+"team": "UDL",
+"n": 84,
+"name": "José Luis Aceves Belmar",
+"pos": "TE"
+},
+"UDL-joshua-martinez-almeida": {
+"liga": "14G",
+"team": "UDL",
+"n": 55,
+"name": "Joshua Martínez Almeida",
+"pos": "LB"
+},
+"UDL-juan-carlos-castillo-najera-trujillo": {
+"liga": "14G",
+"team": "UDL",
+"n": 44,
+"name": "Juan Carlos Castillo Nájera Trujillo",
+"pos": "WR"
+},
+"UDL-juan-david-elizalde": {
+"liga": "14G",
+"team": "UDL",
+"n": 64,
+"name": "Juan David Elizalde",
+"pos": "OL"
+},
+"UDL-juan-jose-acosta-miller": {
+"liga": "14G",
+"team": "UDL",
+"n": 2,
+"name": "Juan José Acosta Miller",
+"pos": "RB"
+},
+"UDL-juan-pablo-santana-zuniga": {
+"liga": "14G",
+"team": "UDL",
+"n": 10,
+"name": "Juan Pablo Santana Zúñiga",
+"pos": "WR"
+},
+"UDL-julian-baruc-peraza-alcaraz": {
+"liga": "14G",
+"team": "UDL",
+"n": 91,
+"name": "Julián Baruc Peraza Alcaráz",
+"pos": "DL"
+},
+"UDL-ludwig-zaragoza-ruvalcaba": {
+"liga": "14G",
+"team": "UDL",
+"n": 17,
+"name": "Ludwig Zaragoza Ruvalcaba",
+"pos": "QB"
+},
+"UDL-luis-adelfo-aguirre-reyes": {
+"liga": "14G",
+"team": "UDL",
+"n": 4,
+"name": "Luis Adelfo Aguirre Reyes",
+"pos": "QB"
+},
+"UDL-luis-arley-sanudo": {
+"liga": "14G",
+"team": "UDL",
+"n": 58,
+"name": "Luis Arley Sañudo",
+"pos": "OL"
+},
+"UDL-marco-luis-palafox": {
+"liga": "14G",
+"team": "UDL",
+"n": 43,
+"name": "Marco Luis Palafox",
+"pos": "TE"
+},
+"UDL-mauricio-fonseca-ostos": {
+"liga": "14G",
+"team": "UDL",
+"n": 26,
+"name": "Mauricio Fonseca Ostos",
+"pos": "DB"
+},
+"UDL-mauro-emilio-garcia-morales": {
+"liga": "14G",
+"team": "UDL",
+"n": 87,
+"name": "Mauro Emilio García Morales",
+"pos": "TE"
+},
+"UDL-nicolas-aceves-bohorquez": {
+"liga": "14G",
+"team": "UDL",
+"n": 81,
+"name": "Nicolás Aceves Bohórquez",
+"pos": "WR"
+},
+"UDL-oscar-fraschetto-saldana": {
+"liga": "14G",
+"team": "UDL",
+"n": 6,
+"name": "Óscar Fraschetto Saldaña",
+"pos": "FS"
+},
+"UDL-ricardo-lopez-orozco": {
+"liga": "14G",
+"team": "UDL",
+"n": 52,
+"name": "Ricardo López Orozco",
+"pos": "LB"
+},
+"UDL-roberto-palazuelos-gutierrez": {
+"liga": "14G",
+"team": "UDL",
+"n": 5,
+"name": "Roberto Palazuelos Gutiérrez",
+"pos": "RB"
+},
+"UDL-roberto-tamayo-ochoa": {
+"liga": "14G",
+"team": "UDL",
+"n": 15,
+"name": "Roberto Tamayo Ochoa",
+"pos": "LB"
+},
+"UDL-rodrigo-garza-pena-villamil": {
+"liga": "14G",
+"team": "UDL",
+"n": 20,
+"name": "Rodrigo Garza Peña Villamil",
+"pos": "DB"
+},
+"UDL-rodrigo-zadkiel-hernandez-perez": {
+"liga": "14G",
+"team": "UDL",
+"n": 25,
+"name": "Rodrigo Zadkiel Hernández Pérez",
+"pos": "LB"
+},
+"UDL-santiago-madero-robredo": {
+"liga": "14G",
+"team": "UDL",
+"n": 13,
+"name": "Santiago Madero Robredo",
+"pos": "WR"
+},
+"UDL-sebastian-capon-pozos": {
+"liga": "14G",
+"team": "UDL",
+"n": 78,
+"name": "Sebastián Capón Pozos",
+"pos": "OL"
+},
+"UDL-shael-andrei-gomez-del-villar": {
+"liga": "14G",
+"team": "UDL",
+"n": 22,
+"name": "Shael Andrei Gómez del Villar",
+"pos": "WR"
+},
+"UDL-yael-aleman-nares": {
+"liga": "14G",
+"team": "UDL",
+"n": 59,
+"name": "Yael Alemán Nares",
+"pos": "LB"
+},
+"UIW-max-navarro": {
+"liga": "NAC",
+"team": "UIW",
+"n": 82,
+"name": "Max Navarro",
+"pos": "WR"
+},
+"ULM-francisco-sebastian-ilizaliturri-lara": {
+"liga": "NAC",
+"team": "ULM",
+"n": null,
+"name": "Francisco Sebastián Ilizaliturri Lara",
+"pos": "OL"
+},
+"ULM-gabriel-lopez": {
+"liga": "NAC",
+"team": "ULM",
+"n": 5,
+"name": "Gabriel López",
+"pos": "DB"
+},
+"ULM-jukani-crespo": {
+"liga": "NAC",
+"team": "ULM",
+"n": 28,
+"name": "Jukani Crespo",
+"pos": "LB"
+},
+"UVM-aldo-emiliano-silva-vera": {
+"liga": "14G",
+"team": "UVM",
+"n": 9,
+"name": "Aldo Emiliano Silva Vera",
+"pos": "LB"
+},
+"UVM-alexis-guzman-flores": {
+"liga": "14G",
+"team": "UVM",
+"n": 0,
+"name": "Alexis Guzmán Flores",
+"pos": "WR"
+},
+"UVM-alfonso-rivera-lopez": {
+"liga": "14G",
+"team": "UVM",
+"n": 9,
+"name": "Alfonso Rivera López",
+"pos": "QB"
+},
+"UVM-angel-diego-abrego-paz": {
+"liga": "14G",
+"team": "UVM",
+"n": 37,
+"name": "Ángel Diego Abrego Paz",
+"pos": "LB"
+},
+"UVM-armando-miguel-rivera-barrera": {
+"liga": "14G",
+"team": "UVM",
+"n": 73,
+"name": "Armando Miguel Rivera Barrera",
+"pos": "OL"
+},
+"UVM-atzin-daniel-lopez-vizuet": {
+"liga": "14G",
+"team": "UVM",
+"n": 15,
+"name": "Atzin Daniel López Vizuet",
+"pos": "CB"
+},
+"UVM-axel-garcia-serratos": {
+"liga": "14G",
+"team": "UVM",
+"n": 34,
+"name": "Axel García Serratos",
+"pos": "RB"
+},
+"UVM-brandon-donovan-marquez-gazga": {
+"liga": "14G",
+"team": "UVM",
+"n": 1,
+"name": "Brandon Donovan Márquez Gazga",
+"pos": "RB"
+},
+"UVM-carlos-leonardo-uzarraga-ortega": {
+"liga": "14G",
+"team": "UVM",
+"n": 21,
+"name": "Carlos Leonardo Uzarraga Ortega",
+"pos": "WR"
+},
+"UVM-cesar-velazquez-lomeli": {
+"liga": "14G",
+"team": "UVM",
+"n": 20,
+"name": "César Velázquez Lomelí",
+"pos": "LB"
+},
+"UVM-daniel-ignacio-de-la-mora-velazquez": {
+"liga": "14G",
+"team": "UVM",
+"n": 13,
+"name": "Daniel Ignacio De La Mora Velázquez",
+"pos": "LB"
+},
+"UVM-david-alexis-gomez-morales": {
+"liga": "14G",
+"team": "UVM",
+"n": 23,
+"name": "David Alexis Gómez Morales",
+"pos": "WR"
+},
+"UVM-david-arturo-baltazar-valdez": {
+"liga": "14G",
+"team": "UVM",
+"n": 4,
+"name": "David Arturo Baltazar Valdez",
+"pos": "DL"
+},
+"UVM-diego-aldana-perez": {
+"liga": "14G",
+"team": "UVM",
+"n": 4,
+"name": "Diego Aldana Pérez",
+"pos": "WR"
+},
+"UVM-diego-alejandro-gutierrez-reyes": {
+"liga": "14G",
+"team": "UVM",
+"n": 54,
+"name": "Diego Alejandro Gutiérrez Reyes",
+"pos": "OL"
+},
+"UVM-diego-alexander-lara-medeles": {
+"liga": "14G",
+"team": "UVM",
+"n": 24,
+"name": "Diego Alexander Lara Medeles",
+"pos": "RB"
+},
+"UVM-diego-andres-romero-sabido": {
+"liga": "14G",
+"team": "UVM",
+"n": 55,
+"name": "Diego Andrés Romero Sabido",
+"pos": "DL"
+},
+"UVM-diego-armando-sanchez-jurado": {
+"liga": "14G",
+"team": "UVM",
+"n": 84,
+"name": "Diego Armando Sánchez Jurado",
+"pos": "WR"
+},
+"UVM-diego-jimenez-acosta": {
+"liga": "14G",
+"team": "UVM",
+"n": 69,
+"name": "Diego Jiménez Acosta",
+"pos": "OL"
+},
+"UVM-diego-rojas-percastre": {
+"liga": "14G",
+"team": "UVM",
+"n": 6,
+"name": "Diego Rojas Percastre",
+"pos": "RB"
+},
+"UVM-eduardo-armando-camacho-carrion": {
+"liga": "14G",
+"team": "UVM",
+"n": 28,
+"name": "Eduardo Armando Camacho Carrión",
+"pos": "RB"
+},
+"UVM-edwin-gael-ruiz-arellano": {
+"liga": "14G",
+"team": "UVM",
+"n": 14,
+"name": "Edwin Gael Ruíz Arellano",
+"pos": "WR"
+},
+"UVM-emiliano-beltran-reyes": {
+"liga": "14G",
+"team": "UVM",
+"n": 93,
+"name": "Emiliano Beltrán Reyes",
+"pos": "DL"
+},
+"UVM-emilio-aguilar-sanroman": {
+"liga": "14G",
+"team": "UVM",
+"n": 2,
+"name": "Emilio Aguilar Sanroman",
+"pos": "QB"
+},
+"UVM-emilio-arturo-jimenez-parroquin": {
+"liga": "14G",
+"team": "UVM",
+"n": 58,
+"name": "Emilio Arturo Jiménez Parroquin",
+"pos": "OL"
+},
+"UVM-emmanuel-burgos-vargas": {
+"liga": "14G",
+"team": "UVM",
+"n": 5,
+"name": "Emmanuel Burgos Vargas",
+"pos": "FS"
+},
+"UVM-erik-oswaldo-gonzalez-mendoza": {
+"liga": "14G",
+"team": "UVM",
+"n": 22,
+"name": "Erik Oswaldo González Mendoza",
+"pos": "K"
+},
+"UVM-fernando-daniel-lara-medeles": {
+"liga": "14G",
+"team": "UVM",
+"n": 25,
+"name": "Fernando Daniel Lara Medeles",
+"pos": "LB"
+},
+"UVM-francisco-gabriel-ruelas-lopez": {
+"liga": "14G",
+"team": "UVM",
+"n": 30,
+"name": "Francisco Gabriel Ruelas López",
+"pos": "LB"
+},
+"UVM-gael-navarro-menez": {
+"liga": "14G",
+"team": "UVM",
+"n": 5,
+"name": "Gael Navarro Menez",
+"pos": "QB"
+},
+"UVM-gerardo-aldayr-policarpo-rivera": {
+"liga": "14G",
+"team": "UVM",
+"n": 44,
+"name": "Gerardo Aldayr Policarpo Rivera",
+"pos": "FS"
+},
+"UVM-gerardo-salas-caballero": {
+"liga": "14G",
+"team": "UVM",
+"n": 17,
+"name": "Gerardo Salas Caballero",
+"pos": "WR"
+},
+"UVM-iker-xavier-navarro-sanchez": {
+"liga": "14G",
+"team": "UVM",
+"n": 61,
+"name": "Iker Xavier Navarro Sánchez",
+"pos": "OL"
+},
+"UVM-inaki-catalan-fuentes": {
+"liga": "14G",
+"team": "UVM",
+"n": 36,
+"name": "Iñaki Catalán Fuentes",
+"pos": "CB"
+},
+"UVM-isaac-josue-vargas-olvera": {
+"liga": "14G",
+"team": "UVM",
+"n": 39,
+"name": "Isaac Josué Vargas Olvera",
+"pos": "FS"
+},
+"UVM-isaac-perez-gomez": {
+"liga": "14G",
+"team": "UVM",
+"n": 0,
+"name": "Isaac Pérez Gómez",
+"pos": "CB"
+},
+"UVM-israel-alejandro-sanchez-comparan": {
+"liga": "14G",
+"team": "UVM",
+"n": 8,
+"name": "Israel Alejandro Sánchez Comparán",
+"pos": "LB"
+},
+"UVM-jesus-jared-toledo-gonzalez": {
+"liga": "14G",
+"team": "UVM",
+"n": 56,
+"name": "Jesús Jared Toledo González",
+"pos": "OL"
+},
+"UVM-jesus-reyes-gomez": {
+"liga": "14G",
+"team": "UVM",
+"n": 19,
+"name": "Jesús Reyes Gómez",
+"pos": "FS"
+},
+"UVM-johan-alejandro-vega-rodriguez": {
+"liga": "14G",
+"team": "UVM",
+"n": 3,
+"name": "Johan Alejandro Vega Rodríguez",
+"pos": "LB"
+},
+"UVM-jorge-ivan-munoz-rodriguez": {
+"liga": "14G",
+"team": "UVM",
+"n": 52,
+"name": "Jorge Iván Muñoz Rodríguez",
+"pos": "DL"
+},
+"UVM-jose-emiliano-barron-flores": {
+"liga": "14G",
+"team": "UVM",
+"n": 91,
+"name": "José Emiliano Barrón Flores",
+"pos": "DL"
+},
+"UVM-jose-luis-villarreal-rubio": {
+"liga": "14G",
+"team": "UVM",
+"n": 72,
+"name": "José Luis Villarreal Rubio",
+"pos": "OL"
+},
+"UVM-juan-carlos-calderon-escamilla": {
+"liga": "14G",
+"team": "UVM",
+"n": 27,
+"name": "Juan Carlos Calderón Escamilla",
+"pos": "CB"
+},
+"UVM-leonardo-gonzalez-mendoza": {
+"liga": "14G",
+"team": "UVM",
+"n": 85,
+"name": "Leonardo González Mendoza",
+"pos": "WR"
+},
+"UVM-leonardo-segoviano-maldonado": {
+"liga": "14G",
+"team": "UVM",
+"n": 78,
+"name": "Leonardo Segoviano Maldonado",
+"pos": "OL"
+},
+"UVM-lorenzo-ocampo-margain": {
+"liga": "14G",
+"team": "UVM",
+"n": 92,
+"name": "Lorenzo Ocampo Margain",
+"pos": "DL"
+},
+"UVM-lorenzo-torres-calderon": {
+"liga": "14G",
+"team": "UVM",
+"n": 99,
+"name": "Lorenzo Torres Calderón",
+"pos": "DL"
+},
+"UVM-luis-antonio-meza-sandoval": {
+"liga": "14G",
+"team": "UVM",
+"n": 6,
+"name": "Luis Antonio Meza Sandoval",
+"pos": "LB"
+},
+"UVM-luis-daniel-romero-orozco": {
+"liga": "14G",
+"team": "UVM",
+"n": 12,
+"name": "Luis Daniel Romero Orozco",
+"pos": "LB"
+},
+"UVM-luis-enrique-aleman-mata": {
+"liga": "14G",
+"team": "UVM",
+"n": 8,
+"name": "Luis Enrique Alemán Mata",
+"pos": "WR"
+},
+"UVM-marco-antonio-lopez-bautista": {
+"liga": "14G",
+"team": "UVM",
+"n": 88,
+"name": "Marco Antonio López Bautista",
+"pos": "WR"
+},
+"UVM-mauricio-castillo-huerta": {
+"liga": "14G",
+"team": "UVM",
+"n": 38,
+"name": "Mauricio Castillo Huerta",
+"pos": "FS"
+},
+"UVM-maximo-miranda-araujo": {
+"liga": "14G",
+"team": "UVM",
+"n": 29,
+"name": "Máximo Miranda Araujo",
+"pos": "FS"
+},
+"UVM-miguel-angel-beltran-lopez": {
+"liga": "14G",
+"team": "UVM",
+"n": 74,
+"name": "Miguel Ángel Beltrán López",
+"pos": "OL"
+},
+"UVM-miguel-omar-quiroz-armenta": {
+"liga": "14G",
+"team": "UVM",
+"n": 79,
+"name": "Miguel Omar Quiroz Armenta",
+"pos": "OL"
+},
+"UVM-moises-jonathan-garcia-zorza": {
+"liga": "14G",
+"team": "UVM",
+"n": 77,
+"name": "Moisés Jonathan García Zorza",
+"pos": "OL"
+},
+"UVM-nicolas-jimenez-gonzalez": {
+"liga": "14G",
+"team": "UVM",
+"n": 66,
+"name": "Nicolás Jiménez González",
+"pos": "OL"
+},
+"UVM-nicolas-olivares-saavedra": {
+"liga": "14G",
+"team": "UVM",
+"n": 33,
+"name": "Nicolás Olivares Saavedra",
+"pos": "DL"
+},
+"UVM-oscar-tonameyotzin-garcia-jimenez": {
+"liga": "14G",
+"team": "UVM",
+"n": 76,
+"name": "Oscar Tonameyotzin García Jiménez",
+"pos": "OL"
+},
+"UVM-patricio-sebastian-gomez-hernandez": {
+"liga": "14G",
+"team": "UVM",
+"n": 3,
+"name": "Patricio Sebastián Gómez Hernández",
+"pos": "RB"
+},
+"UVM-ricardo-daniel-perez-garcia": {
+"liga": "14G",
+"team": "UVM",
+"n": 18,
+"name": "Ricardo Daniel Pérez García",
+"pos": "FS"
+},
+"UVM-ricardo-emiliano-montes-ramirez": {
+"liga": "14G",
+"team": "UVM",
+"n": 97,
+"name": "Ricardo Emiliano Montes Ramírez",
+"pos": "DL"
+},
+"UVM-roberto-emiliano-gonzalez-lopez": {
+"liga": "14G",
+"team": "UVM",
+"n": 10,
+"name": "Roberto Emiliano González López",
+"pos": "FS"
+},
+"UVM-rodrigo-antonio-vazquez-castillo": {
+"liga": "14G",
+"team": "UVM",
+"n": 11,
+"name": "Rodrigo Antonio Vázquez Castillo",
+"pos": "DL"
+},
+"UVM-samuel-alejandro-meza-cordero": {
+"liga": "14G",
+"team": "UVM",
+"n": 94,
+"name": "Samuel Alejandro Meza Cordero",
+"pos": "DL"
+},
+"UVM-samuel-silva-ramirez": {
+"liga": "14G",
+"team": "UVM",
+"n": 16,
+"name": "Samuel Silva Ramírez",
+"pos": "CB"
+},
+"UVM-sebastian-rivera-salinas": {
+"liga": "14G",
+"team": "UVM",
+"n": 10,
+"name": "Sebastián Rivera Salinas",
+"pos": "QB"
+},
+"UVM-ulises-santiago-ortiz-campos": {
+"liga": "14G",
+"team": "UVM",
+"n": 7,
+"name": "Ulises Santiago Ortíz Campos",
+"pos": "WR"
+},
+"UVM-zabdiel-edimar-salas-sanchez": {
+"liga": "14G",
+"team": "UVM",
+"n": 32,
+"name": "Zabdiel Edimar Salas Sánchez",
+"pos": "FS"
+}
+}

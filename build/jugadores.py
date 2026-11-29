@@ -113,6 +113,51 @@ def assign_urls(P):
         seen[p['url']] = p
 
 
+IDS_FILE = os.path.join(DATA, 'ids_jugadores.json')
+
+
+def assign_ids(P):
+    """ID fijo por jugador (EQUIPO-nombre). Se guarda en build/data/ids_jugadores.json y se reutiliza aunque después
+    se corrija el nombre o cambie el número, siempre que sea el mismo equipo y se parezca el nombre o coincida el número."""
+    reg = json.load(open(IDS_FILE, encoding='utf-8')) if os.path.exists(IDS_FILE) else {}
+    used = set()
+    by_team = {}
+    for i, r in reg.items():
+        by_team.setdefault((r['liga'], r['team']), []).append((i, r))
+    nuevos = 0
+    for p in P:
+        cands = [(i, r) for i, r in by_team.get((p['liga'], p['team']), []) if i not in used]
+        hit = next((i for i, r in cands if slug(r['name']) == slug(p['name']) and r.get('n') == p['n']), None)
+        hit = hit or next((i for i, r in cands if r.get('n') == p['n'] and p['n'] is not None and same(r['name'], p['name'])), None)
+        hit = hit or next((i for i, r in cands if slug(r['name']) == slug(p['name'])), None)
+        if not hit:
+            base = f"{p['team']}-{slug(p['name'])}"
+            hit, k = base, 2
+            while hit in reg or hit in used:
+                hit = f'{base}-{p["n"] if p["n"] is not None and k == 2 else k}'
+                k += 1
+            nuevos += 1
+        used.add(hit)
+        reg[hit] = {'liga': p['liga'], 'team': p['team'], 'n': p['n'], 'name': p['name'], 'pos': p.get('pos') or ''}
+        p['id'] = hit
+    json.dump(dict(sorted(reg.items())), open(IDS_FILE, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    return nuevos
+
+
+def write_registry(P):
+    """/jugadores/registro.csv: ID, liga, equipo, número, nombre, posición y perfil. La hoja lo importa en la pestaña Registro."""
+    rows = sorted(P, key=lambda p: (p['liga'] != '14G', p['team'], p['n'] if p['n'] is not None else 999, p['name']))
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(['ID', 'Liga', 'Equipo', 'Numero', 'Jugador', 'Posicion', 'Perfil'])
+    for p in rows:
+        w.writerow([p['id'], '14 Grandes' if p['liga'] == '14G' else 'Nacional', p['team'], '' if p['n'] is None else p['n'], p['name'], p.get('pos') or '', URL + p['url']])
+    fp = os.path.join(SITE, 'jugadores', 'registro.csv')
+    txt = buf.getvalue()
+    if not os.path.exists(fp) or open(fp, encoding='utf-8').read() != txt:
+        open(fp, 'w', encoding='utf-8', newline='').write(txt)
+
+
 def stats(local, P):
     """Pega las estadísticas de la temporada actual (líderes y 'jugadores a seguir') a cada jugador."""
     rows = []
@@ -131,7 +176,7 @@ def stats(local, P):
             if not r or G.norm(r[0]) == 'corte' or len(r) < 5:
                 continue
             d = {h: (r[i].strip() if i < len(r) else '') for i, h in enumerate(H)}
-            rows.append({'Temporada': str(YEAR), 'Liga': liga, 'Equipo': d.get('EQUIPO', '').upper(), 'Numero': d.get('NUMERO', ''),
+            rows.append({'ID': d.get('ID', ''), 'Temporada': str(YEAR), 'Liga': liga, 'Equipo': d.get('EQUIPO', '').upper(), 'Numero': d.get('NUMERO', ''),
                          'Jugador': d.get('JUGADOR', ''), 'Categoria': d.get('CATEGORIA', '').upper(), 'Lugar': d.get('LUGAR', ''),
                          **{c: d.get(c, '') for c in HIST_COLS[7:]}})
     stars = []
@@ -139,13 +184,17 @@ def stats(local, P):
         R = list(csv.reader(io.StringIO(G.fetch('estrellas', local))))
         for r in R[1:]:
             if len(r) >= 5 and r[0].strip():
-                stars.append({'Equipo': r[0].strip().upper(), 'Jugador': r[1].strip(), 'Pos': r[2].strip(), 'Numero': r[3].strip(), 'Linea': r[4].strip()})
+                stars.append({'Equipo': r[0].strip().upper(), 'Jugador': r[1].strip(), 'Pos': r[2].strip(), 'Numero': r[3].strip(), 'Linea': r[4].strip(), 'ID': r[5].strip() if len(r) > 5 else ''})
     except Exception:
         pass
     return rows, stars
 
 
-def find_player(P, liga, k, n, name):
+def find_player(P, liga, k, n, name, pid=None):
+    if pid:
+        hit = next((p for p in P if p.get('id') == pid), None)
+        if hit:
+            return hit
     try:
         n = int(float(n))
     except (TypeError, ValueError):
@@ -362,7 +411,7 @@ def attach(P, rows, stars, hist):
         p['star'] = ''
     extra = []
     for r in hist + rows:
-        p = find_player(P, r['Liga'], r['Equipo'], r['Numero'], r['Jugador'])
+        p = find_player(P, r['Liga'], r['Equipo'], r['Numero'], r['Jugador'], r.get('ID'))
         if not p and r['Liga'] == 'NAC' and r['Equipo'] in NTEAMS and r['Jugador']:
             # jugador de la Nacional sin roster: se crea su perfil con lo que dicen las estadísticas
             n = int(float(r['Numero'])) if re.match(r'^\d+(\.0)?$', r['Numero'] or '') else None
@@ -373,7 +422,7 @@ def attach(P, rows, stars, hist):
             continue
         p['seasons'].setdefault(r['Temporada'], {'team': r['Equipo'], 'liga': r['Liga'], 'cats': {}})['cats'][r['Categoria']] = r
     for s in stars:
-        p = find_player(P, '14G', s['Equipo'], s['Numero'], s['Jugador'])
+        p = find_player(P, '14G', s['Equipo'], s['Numero'], s['Jugador'], s.get('ID'))
         if p:
             p['star'] = s['Linea']
             # FBA Stats es la base: la línea de "jugador a seguir" también cuenta como estadística FBA del perfil
@@ -753,11 +802,14 @@ def main():
             w.writerows(hist + rows)
         print(f'Temporada {YEAR} guardada en el historial ({len(rows)} renglones).')
     assign_urls(P)
+    assign_ids(P)
     extra = attach(P, rows, stars, hist)
     print(f"FBA (Modo Blitz): {attach_mb(P, load_mb())} renglones ligados a un perfil")
     cc = load_cc()
     print(f"Cover Cero: {attach_cc(P, cc)}/{len(cc)} renglones ligados a un perfil")
     assign_urls(P)
+    print(f'IDs de jugadores: {assign_ids(P)} nuevos')
+    write_registry(P)
     LES = EX.load_les(local)
     EX.apply_les(P, LES)
     EX.build_xs(P)

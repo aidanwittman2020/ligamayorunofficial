@@ -141,7 +141,9 @@ def load_les(local):
     for r in R[1:]:
         v = lambda n: (r[c(n)].strip() if 0 <= c(n) < len(r) else '')
         k, num, st = v('equipo').upper(), v('numero').lstrip('#'), v('estatus')
-        if k and num.isdigit() and st:
+        if v('id') and st:
+            out[('ID', v('id'))] = (st, v('nota'), '')
+        elif k and num.isdigit() and st:
             out[(k, int(num))] = (st, v('nota'), v('jugador'))
     return out
 
@@ -149,7 +151,7 @@ def load_les(local):
 def apply_les(P, LES):
     for p in P:
         p['les'] = None
-        x = LES.get((p['team'], p['n']))
+        x = LES.get(('ID', p.get('id'))) or LES.get((p['team'], p['n']))
         if x and (not x[2] or G.norm(x[2]).split()[0] == G.norm(p['name']).split()[0]):
             p['les'] = x[:2]
 
