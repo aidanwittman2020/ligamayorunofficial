@@ -12,7 +12,7 @@ CFG = {
     'qb': dict(helmet=(1, 13, 12, 28), face=(9, 13, 15, 25), num=(19, 24, 15, 23), belt=25),
     'rb': dict(helmet=(1, 13, 6, 22), face=(10, 17, 9, 19), num=(20, 24, 11, 19), belt=25),
     'line': dict(helmet=(1, 14, 10, 25), face=(9, 15, 14, 22), num=(18, 23, 13, 22), belt=24),
-    'def': dict(helmet=(1, 13, 10, 26), face=(9, 15, 13, 23), num=(20, 24, 13, 23), belt=25),
+    'def': dict(helmet=(1, 14, 10, 25), face=(9, 15, 13, 23), num=(20, 24, 13, 23), belt=25, mirror=(1, 13, 35)),
 }
 FONT6 = {'0': ["0110", "1001", "1001", "1001", "1001", "0110"], '1': ["0010", "0110", "0010", "0010", "0010", "0111"],
          '2': ["0110", "1001", "0001", "0010", "0100", "1111"], '3': ["1110", "0001", "0110", "0001", "0001", "1110"],
@@ -79,8 +79,22 @@ def classify(pose):
             for x in range(W):
                 if Z[y, x] in ('x', 'w', 'S') and any(Z[y + dy, x + dx] == '.' for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)) if 0 <= y + dy < H and 0 <= x + dx < W):
                     Z[y, x] = '.'
+    if c.get('mirror'):                                 # cabeza simétrica: el lado derecho (bien dibujado) se copia al izquierdo
+        my0, my1, c2 = c['mirror']
+        for y in range(my0, my1 + 1):
+            for x in range(0, (c2 + 1) // 2):
+                if 0 <= c2 - x < W and (y0 <= y <= y1 and x0 - 1 <= x):
+                    Z[y, x] = Z[y, c2 - x]; g[y, x] = g[y, c2 - x]; L[y, x] = L[y, c2 - x]
     if pose == 'def':                                   # el linebacker no trae balón: lo café son guantes
         Z[Z == 'B'] = 'K'
+    for y in range(max(0, fy1 - 1), H):                 # nada de cuerno a la altura de los hombros
+        for x in range(W):
+            if Z[y, x] == 'H': Z[y, x] = 'J'
+    for y in range(y0, y1 + 1):                         # huecos claros dentro del casco
+        row = [x for x in range(x0, x1 + 1) if Z[y, x] != '.']
+        if row:
+            for x in range(row[0], row[-1] + 1):
+                if Z[y, x] == '.': Z[y, x] = 'S'
     # barra de la careta sobre la frente (no es adorno del casco)
     for y in range(fy0 - 1, fy0 + 1):
         for x in range(fx0 - 1, fx1 + 2):
@@ -240,3 +254,41 @@ def scene(pa, pb, scale=4):
         img = Image.fromarray(d.astype(np.uint8))
         img.alpha_composite(Image.fromarray(sp), (x0, y0))
     return img.resize((w * scale, h * scale), Image.NEAREST)
+
+
+MV_VERSION = 1
+POSE_MV = {}
+for k in ('OL', 'OT', 'OG', 'C', 'G', 'T'): POSE_MV[k] = 'line'
+for k in ('RB', 'FB', 'HB', 'PB', 'WR', 'TE', 'K', 'P', 'LS', 'KR'): POSE_MV[k] = 'rb'
+POSE_MV['QB'] = 'qb'
+
+
+def sprite_file(u, num, skin, pos, site):
+    """PNG 44x46 del jugador con su sombra (para el comparador). Devuelve la ruta pública."""
+    import hashlib
+    pose = POSE_MV.get((pos or '').upper(), 'def')
+    key = hashlib.md5(repr((MV_VERSION, pose, sorted(u.items()), num, skin)).encode()).hexdigest()[:12]
+    fp = os.path.join(site, 'img', 'mv', key + '.png')
+    if not os.path.exists(fp):
+        os.makedirs(os.path.dirname(fp), exist_ok=True)
+        sp = render(pose, u, num if num != '' else None, skin)
+        H, W, _ = sp.shape
+        ys, xs = np.where(sp[..., 3] > 0)
+        bot = ys.max()
+        can = np.zeros((46, 44, 4), np.uint8)
+        oy, ox = 43 - bot, (44 - W) // 2
+        for x in range(xs.min() - 1, xs.max() + 2):
+            for dy in (0, 1):
+                X, Y = ox + x, 43 + dy
+                if 0 <= X < 44 and (dy == 0 or xs.min() + 1 < x < xs.max() - 1):
+                    can[Y, X] = (0, 0, 0, 72)
+        part = Image.fromarray(can)
+        part.alpha_composite(Image.fromarray(sp), (ox, oy))
+        part.save(fp, optimize=True)
+    return '/img/mv/' + key + '.png'
+
+
+def field_file(site):
+    fp = os.path.join(site, 'img', 'campo.png')
+    Image.fromarray(field().astype(np.uint8)).save(fp, optimize=True)
+    return '/img/campo.png'

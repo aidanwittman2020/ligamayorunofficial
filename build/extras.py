@@ -8,6 +8,7 @@ import csv, io, json, os, re, zlib
 
 import generate as G
 import avatar as AV
+import avatar_motion as AM
 
 SITE, URL, YEAR = G.SITE, G.URL, G.YEAR
 e = G.e if hasattr(G, 'e') else (lambda x: str(x).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;'))
@@ -468,7 +469,10 @@ def stats_json(P, J):
             mb['tdt'] = [tot]
         if not (mb or age or h or w):
             continue
-        out.append([p['name'], p['team'], p['T']['n'], p['pos'], p['n'] if p['n'] is not None else '', int(age) if age else None, float(h) if h else None, int(w) if w else None, p['url'], mb, p['liga']])
+        sk = AV.SKIN_DARK if (p['team'], p['n']) in J.SKIN_FIX else AV.SKIN[zlib.crc32(p['name'].encode('utf-8')) % len(AV.SKIN)]
+        mv = AM.sprite_file(AV.uniform(p['liga'], p['team']), p['n'], sk, p['pos'], SITE)
+        out.append([p['name'], p['team'], p['T']['n'], p['pos'], p['n'] if p['n'] is not None else '', int(age) if age else None, float(h) if h else None, int(w) if w else None, p['url'], mb, p['liga'], mv])
+    AM.field_file(SITE)
     js = json.dumps({'keys': SKEYS, 'p': out}, ensure_ascii=False, separators=(',', ':'))
     fp = os.path.join(SITE, 'jugadores', 'stats.json')
     if not os.path.exists(fp) or open(fp, encoding='utf-8').read() != js:
@@ -487,7 +491,7 @@ const ROWS=[['Físico',[['Edad',p=>p[5],0],['Estatura (m)',p=>p[6]==null?null:Nu
 let D=null;const sel=[null,null];
 function get(p,r){if(!p)return null;if(typeof r[1]==='function')return r[1](p);const c=p[9][r[1]];return c?c[r[2]]:null}
 function draw(){const A=sel[0],B=sel[1],o=document.getElementById('cmp');if(!A&&!B){o.innerHTML='';return}
- let h=`<table class="cmpx"><thead><tr><th>${A?`<a href="${A[8]}">${E(A[0])}</a><small>${E(A[2])} · ${E(A[3])} #${A[4]}</small>`:''}</th><th></th><th>${B?`<a href="${B[8]}">${E(B[0])}</a><small>${E(B[2])} · ${E(B[3])} #${B[4]}</small>`:''}</th></tr></thead><tbody>`;
+ let h=`<div class="cfield"><img class="cf" src="/img/campo.png" alt="" width="104" height="62">${A&&A[11]?`<img class="cp a" src="${A[11]}" alt="${E(A[0])}" width="44" height="46">`:''}${B&&B[11]?`<img class="cp b" src="${B[11]}" alt="${E(B[0])}" width="44" height="46">`:''}</div><table class="cmpx"><thead><tr><th>${A?`<a href="${A[8]}">${E(A[0])}</a><small>${E(A[2])} · ${E(A[3])} #${A[4]}</small>`:''}</th><th></th><th>${B?`<a href="${B[8]}">${E(B[0])}</a><small>${E(B[2])} · ${E(B[3])} #${B[4]}</small>`:''}</th></tr></thead><tbody>`;
  for(const[g,rs]of ROWS){const lines=rs.map(r=>{const a=get(A,r),b=get(B,r);if(a==null&&b==null)return'';
   const merged=p=>p&&p[9].tdt&&p[9][r[1]]&&p[9][r[1]][4]==null;if((r[1]==='rushing'||r[1]==='receiving')&&r[2]===4&&(merged(A)||merged(B)))return'';const f=v=>v==null?'—':r[3]?r[3](v):(typeof r[1]==='function'?v:Math.round(v).toLocaleString('es-MX'));
   const lowGood=r[4],win=a!=null&&b!=null&&a!==b&&r[1]!=='function'&&typeof r[1]!=='function'?((a>b)!==!!lowGood?0:1):-1;

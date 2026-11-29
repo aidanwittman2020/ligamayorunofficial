@@ -260,6 +260,7 @@ nav.tabs .in{grid-template-columns:repeat(6,1fr)!important}
 .xig2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
 .tchip{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:2px;background:var(--surface)}
 /* comparador */
+.cfield{position:relative;max-width:620px;margin:6px auto 10px;border:2px solid #1d3a1f;border-radius:6px;overflow:hidden;background:#3e8a40}.cfield img{display:block;image-rendering:pixelated}.cfield .cf{width:100%;height:auto}.cfield .cp{position:absolute;width:42.31%;height:auto;top:24.19%}.cfield .cp.a{left:4.81%}.cfield .cp.b{left:52.88%}
 .cmpp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
 @media (max-width:600px){.cmpp{grid-template-columns:1fr}}
 .cres{display:grid;gap:4px;margin-top:4px}
