@@ -649,7 +649,7 @@ def hub_pages(P, J):
     # /equipos/
     nav, ld = G.crumbs([('Inicio', '/'), ('Equipos', None)])
     t14 = sorted(G.TEAMS.items(), key=lambda x: G.norm(x[1]['n']))
-    body = nav + f'<h1 class="gm-h1">Equipos de la Liga Mayor ONEFA {YEAR}</h1><div class="cta2"><a href="/equipos/comparar/">⚖ Comparar equipos</a><a href="/equipos/estadisticas/">📊 Rankings de equipos</a><a href="/jugadores/comparar/">⚖ Comparar jugadores</a></div><h2 style="font-size:26px;margin-top:14px">14 Grandes</h2><div class="tg">'
+    body = nav + f'<h1 class="gm-h1">Equipos de la Liga Mayor ONEFA {YEAR}</h1><div class="cta2"><a href="/equipos/comparar/"><b>Comparar equipos</b><span>Ofensiva, defensiva y más</span></a><a href="/equipos/estadisticas/"><b>Rankings de equipos</b><span>Los 14 Grandes en cada categoría</span></a><a href="/jugadores/comparar/"><b>Comparar jugadores</b><span>Dos jugadores lado a lado</span></a></div><h2 style="font-size:26px;margin-top:14px">14 Grandes</h2><div class="tg">'
     body += ''.join(f'<a href="/equipos/{G.SLUG[k]}/"><img src="/img/{k}.png" alt="" width="30" height="30">{e(v["n"])}</a>' for k, v in t14) + '</div>'
     body += '<h2 style="font-size:26px;margin-top:18px">Conferencia Nacional</h2><div class="tg">' + ''.join(
         f'<a href="/nacional/#equipos"><img src="/img/N_{k}.png" alt="" width="30" height="30">{e(n)}</a>' for k, n in sorted(G.NFULL.items(), key=lambda x: G.norm(x[1]))) + '</div>'

@@ -512,7 +512,7 @@ def player_page(p, P):
             f'<h1>{e(p["name"])}</h1>{EX.badge(p.get("les"))}<div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24">{e(T["n"])}</a><span>{e(pos) if pos else "Jugador"} · {T["conf"]}</span></div></div></div>')
     tiles = [(age or '—', 'Edad', 'años' if age else ''), (h or '—', 'Estatura', ft(h) if h else ''), (w or '—', 'Peso', f'{round(int(w) * 2.2046)} lb' if w else ''), (e(p['pos'] or '—'), 'Posición', '')]
     body = nav + head + '<div class="pf">' + ''.join(f'<div><b>{v}</b>{f"<small>{s}</small>" if s else ""}<span>{l}</span></div>' for v, l, s in tiles) + '</div>'
-    body += f'<div class="cta2"><a href="/jugadores/comparar/?a={p["url"]}">⚖ Compáralo con otro jugador</a></div>'
+    body += f'<div class="cta2 one"><a href="/jugadores/comparar/?a={p["url"]}"><b>Comparar con otro jugador</b><span>Sus números {YEAR} lado a lado con los de cualquier jugador</span></a></div>'
     if p.get('les'):
         body += f'<div class="card injc" style="margin-top:10px"><b>{e(p["les"][0])}</b>{(" · " + e(p["les"][1])) if p["les"][1] else ""}</div>'
     if p.get('draft'):
@@ -607,7 +607,7 @@ def index_page(P, teams):
     idx = [[p['name'], p['T']['n'], p['pos'], p['n'] if p['n'] is not None else '', p['url']] for p in P]
     g = lambda conf: '<div class="tg">' + ''.join(f'<a href="/jugadores/{T["slug"]}/"><img src="{T["img"]}" alt="" width="30" height="30">{e(T["n"])}</a>' for T in teams if T['conf'] == conf) + '</div>'
     body = nav + f'<h1 class="gm-h1">Jugadores de la Liga Mayor {YEAR}</h1><p class="gm-meta">Perfil de {len(P)} jugadores de los 14 Grandes y la Conferencia Nacional: número, posición, edad, estatura, peso y estadísticas.</p>'
-    body += '<div class="cta2"><a href="/jugadores/comparar/">⚖ Comparar jugadores</a><a href="/equipos/comparar/">⚖ Comparar equipos</a><a href="/equipos/estadisticas/">📊 Rankings de equipos</a></div><input id="q" class="srch" type="search" placeholder="Busca un jugador, equipo o sección (ej. equipo ideal)" aria-label="Buscar jugador"><div id="res" class="pl2"></div>'
+    body += '<div class="cta2"><a href="/jugadores/comparar/"><b>Comparar jugadores</b><span>Dos jugadores lado a lado</span></a><a href="/equipos/comparar/"><b>Comparar equipos</b><span>Ofensiva, defensiva y más</span></a><a href="/equipos/estadisticas/"><b>Rankings de equipos</b><span>Los 14 Grandes en cada categoría</span></a></div><input id="q" class="srch" type="search" placeholder="Busca un jugador, equipo o sección (ej. equipo ideal)" aria-label="Buscar jugador"><div id="res" class="pl2"></div>'
     body += '<h2 style="font-size:26px;margin-top:18px">14 Grandes</h2>' + g('14 Grandes')
     body += '<h2 style="font-size:26px;margin-top:18px">Conferencia Nacional</h2>' + g('Conferencia Nacional')
     body += '<p class="note">De la Conferencia Nacional solo hay perfil de los líderes estadísticos y de Águilas UACH, porque los demás equipos no publican roster.</p>'

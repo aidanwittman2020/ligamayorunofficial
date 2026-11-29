@@ -489,6 +489,34 @@
    "jugador": "José Miguel Muñoz Flores",
    "pos": "CB",
    "numero": 25
+  },
+  {
+   "liga": "14G",
+   "equipo": "UDL",
+   "jugador": "Iván de Jesús Ramírez Carbajo",
+   "pos": "WR",
+   "numero": 3
+  },
+  {
+   "liga": "14G",
+   "equipo": "TIG",
+   "jugador": "José Azael Granados Pérez",
+   "pos": "OL",
+   "numero": 63
+  },
+  {
+   "liga": "14G",
+   "equipo": "GDL",
+   "jugador": "David Jared Hernández Rostro",
+   "pos": "DL",
+   "numero": 94
+  },
+  {
+   "liga": "14G",
+   "equipo": "MTY",
+   "jugador": "Iván Alejandro Covarrubias Elizondo",
+   "pos": "CB",
+   "numero": 5
   }
  ],
  "fuente_cc": [
