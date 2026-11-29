@@ -45,6 +45,46 @@
    "equipo": "UVM",
    "jugador": "Luis Alemán",
    "pos": "WR"
+  },
+  {
+   "liga": "14G",
+   "equipo": "MTY",
+   "jugador": "Iván Covarrubias",
+   "pos": "CB",
+   "numero": 5,
+   "fuente": "Cover Cero"
+  },
+  {
+   "liga": "14G",
+   "equipo": "TIG",
+   "jugador": "Azael Granados",
+   "pos": "OL",
+   "numero": 63,
+   "fuente": "Cover Cero"
+  },
+  {
+   "liga": "14G",
+   "equipo": "TIG",
+   "jugador": "Aldo Herrera",
+   "pos": "WR",
+   "numero": 3,
+   "fuente": "Cover Cero"
+  },
+  {
+   "liga": "14G",
+   "equipo": "UDL",
+   "jugador": "Iván Carbajo",
+   "pos": "WR",
+   "numero": 3,
+   "fuente": "Cover Cero"
+  },
+  {
+   "liga": "14G",
+   "equipo": "PUE",
+   "jugador": "Bernardo Colunga",
+   "pos": "LB",
+   "numero": 42,
+   "fuente": "Cover Cero"
   }
  ],
  "rankings": [
@@ -520,6 +560,117 @@
   }
  ],
  "fuente_cc": [
+  "Cover Cero",
+  "https://covercero.com.mx/prospectos-lfa-2027/"
+ ],
+ "top15_cc": [
+  {
+   "liga": "14G",
+   "equipo": "UDL",
+   "jugador": "Alejandro Torres",
+   "pos": "OL",
+   "numero": 74
+  },
+  {
+   "liga": "14G",
+   "equipo": "BUR",
+   "jugador": "Aldo Herrera",
+   "pos": "QB",
+   "numero": 5
+  },
+  {
+   "liga": "14G",
+   "equipo": "GDL",
+   "jugador": "David Jared Hernández",
+   "pos": "DL",
+   "numero": 94
+  },
+  {
+   "liga": "14G",
+   "equipo": "TIG",
+   "jugador": "Juan Mandujano",
+   "pos": "LB",
+   "numero": 35
+  },
+  {
+   "liga": "14G",
+   "equipo": "AGU",
+   "jugador": "Joel Ocaña",
+   "pos": "LB",
+   "numero": 27
+  },
+  {
+   "liga": "14G",
+   "equipo": "CCM",
+   "jugador": "Iker Colín",
+   "pos": "QB",
+   "numero": 5
+  },
+  {
+   "liga": "14G",
+   "equipo": "MTY",
+   "jugador": "Renzo Bibiano",
+   "pos": "CB",
+   "numero": 27
+  },
+  {
+   "liga": "14G",
+   "equipo": "LAN",
+   "jugador": "Erick Murillo",
+   "pos": "LB",
+   "numero": 4
+  },
+  {
+   "liga": "14G",
+   "equipo": "LAN",
+   "jugador": "Emmanuel Robles",
+   "pos": "OL",
+   "numero": 74
+  },
+  {
+   "liga": "14G",
+   "equipo": "MTY",
+   "jugador": "Emilio Carrillo",
+   "pos": "LB",
+   "numero": 0
+  },
+  {
+   "liga": "14G",
+   "equipo": "LAN",
+   "jugador": "Yair Policarpo",
+   "pos": "DL",
+   "numero": 90
+  },
+  {
+   "liga": "14G",
+   "equipo": "PUM",
+   "jugador": "José Manuel Valdez",
+   "pos": "DL",
+   "numero": 99
+  },
+  {
+   "liga": "14G",
+   "equipo": "UVM",
+   "jugador": "Luis Alemán",
+   "pos": "WR",
+   "numero": 8
+  },
+  {
+   "liga": "14G",
+   "equipo": "AGU",
+   "jugador": "Andrés Bautista",
+   "pos": "WR",
+   "numero": 7
+  },
+  {
+   "liga": "14G",
+   "equipo": "LAN",
+   "jugador": "Leonardo Salinas",
+   "pos": "OL",
+   "numero": 75
+  }
+ ],
+ "fuente_top15": [
   "Cover Cero",
   "https://covercero.com.mx/prospectos-lfa-2027/"
  ]

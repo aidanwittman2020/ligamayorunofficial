@@ -350,6 +350,10 @@ def load_draft(P):
             x['p'] = find(x)
             if x['p']:
                 x['p']['draft'].append(f'Top 5 clase {YEAR} · {r["titulo"]}: #{i + 1}')
+    for i, x in enumerate(D.setdefault('top15_cc', [])):
+        x['p'] = find(x)
+        if x['p']:
+            x['p']['draft'].insert(0, f'Top 15 rumbo al {DRAFT} by Cover Cero: #{i + 1}')
     for x in D.setdefault('elegibles_cc', []):
         x['p'] = find(x, True)
         if x['p'] and not x['p']['draft']:
@@ -380,6 +384,12 @@ def draft_card(x, J, pos='', rank=None):
 
 def draft_html(D, J):
     out = ''
+    t15 = D.get('top15_cc') or []
+    if t15:
+        fc = D.get('fuente_top15') or ['Cover Cero', '']
+        out += (f'<h2 style="font-size:26px;margin-top:18px">Top 15 rumbo al {DRAFT} <small style="font-size:15px;color:var(--muted);font-weight:600">by Cover Cero</small></h2>'
+                f'<p class="gm-meta">Los 15 mejores prospectos declarados según el staff de <a href="{e(fc[1])}" rel="noopener">{e(fc[0])}</a>.</p><div class="xig">'
+                + ''.join(draft_card(x, J, x.get('pos', ''), f'{i + 1}.º') for i, x in enumerate(t15)) + '</div>')
     el = D['elegibles']
     if el:
         out += (f'<h2 style="font-size:26px;margin-top:18px">Declarados elegibles al {DRAFT}</h2>'
@@ -392,8 +402,8 @@ def draft_html(D, J):
         for r, L in rk:
             out += f'<h3 style="font-size:19px;margin:14px 0 6px">{e(r["titulo"])}</h3><div class="xig">' + ''.join(draft_card(x, J, r['pos'], f'{i + 1}.º') for i, x in L) + '</div>'
     if out:
-        out += f'<p class="note">Declarados y rankings: <a href="{e(D["fuente"][1])}" rel="noopener">{e(D["fuente"][0])}</a>. Números: FBA Stats.</p>'
-    shown = {id(x['p']) for x in el + [y for r in D['rankings'] for y in r['lista']] if x.get('p')}
+        out += f'<p class="note">Declarados: <a href="{e(D["fuente"][1])}" rel="noopener">{e(D["fuente"][0])}</a> y Cover Cero. Top 5 por posición: {e(D["fuente"][0])}. Números: FBA Stats.</p>'
+    shown = {id(x['p']) for x in el + t15 + [y for r in D['rankings'] for y in r['lista']] if x.get('p')}
     cc = [x for x in D.get('elegibles_cc', []) if not (x.get('p') and id(x['p']) in shown)]
     if cc:
         out += (f'<h2 style="font-size:26px;margin-top:22px">Lista de elegibles al {DRAFT}</h2>'
@@ -458,6 +468,9 @@ def y2027_page(J):
     t14 = sorted([v['n'] for k, v in G.TEAMS.items() if k != 'CET'] + ['Leones Anáhuac Querétaro'], key=lambda x: G.norm(x))
     body = nav + '<h1 class="gm-h1">Qué cambia en la Liga Mayor 2027</h1>'
     body += '<p class="gm-meta">Ascenso y descenso entre los 14 Grandes y la Conferencia Nacional al cerrar la temporada 2026.</p>'
+    body += ('<div class="card" style="margin:10px 0 14px"><b>Sin Tazón en diciembre de 2026.</b> Al terminar la Liga Mayor, la ONEFA no organizará el juego de estrellas que se jugaba en diciembre '
+             '(en 2025 fue en el Estadio Wilfrido Massieu, Selección Norte contra Selección Centro). No se han dado los motivos; la ONEFA adelantó sorpresas para 2027. '
+             '<span style="color:var(--muted)">Fuente: <a href="https://www.instagram.com/abcfoootball/" rel="noopener">ABC Football</a>.</span></div>')
     body += ('<div class="xig2"><div class="card"><span class="xp">Sube</span><h3 style="margin:4px 0">Leones Anáhuac Querétaro</h3>'
              '<p class="sub" style="margin:0">Campeones de la Conferencia Nacional 2026: vencieron 24-21 en tiempo extra a Águilas UACH en la final. '
              'El campeón de la Nacional gana el derecho de jugar en los 14 Grandes la siguiente temporada.</p></div>'
