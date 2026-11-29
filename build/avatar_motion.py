@@ -9,8 +9,8 @@ from avatar2 import hx, lum
 HERE = os.path.dirname(os.path.abspath(__file__))
 # helmet: (y0, y1, x0, x1); face: caja de la cara; num: caja del número; belt: primera fila del pantalón
 CFG = {
-    'qb': dict(helmet=(1, 13, 12, 28), face=(9, 13, 15, 25), num=(19, 24, 15, 23), belt=25),
-    'rb': dict(helmet=(1, 13, 6, 22), face=(10, 17, 9, 19), num=(20, 24, 11, 19), belt=25),
+    'qb': dict(helmet=(1, 13, 12, 28), face=(9, 13, 15, 25), num=(19, 24, 15, 23), belt=25, hands=[(19, 24, 22, 32), (12, 16, 3, 10)]),
+    'rb': dict(helmet=(1, 13, 6, 22), face=(10, 17, 9, 19), num=(20, 24, 11, 19), belt=25, hands=[(18, 25, 0, 10)]),
     'line': dict(helmet=(1, 14, 10, 25), face=(9, 15, 14, 22), num=(18, 23, 13, 22), belt=24),
     'def': dict(helmet=(1, 14, 10, 25), face=(9, 15, 13, 23), num=(20, 24, 13, 23), belt=25, mirror=(1, 13, 35)),
 }
@@ -95,6 +95,12 @@ def classify(pose):
         if row:
             for x in range(row[0], row[-1] + 1):
                 if Z[y, x] == '.': Z[y, x] = 'S'
+    # balón = el grupo café más grande; lo demás café es sombra de la piel (o contorno si es muy oscuro)
+    lab, n = ndimage.label(Z == 'B')
+    if n:
+        big = max(range(1, n + 1), key=lambda i: (lab == i).sum())
+        for y, x in zip(*np.where((lab > 0) & (lab != big))):
+            Z[y, x] = 'a' if L[y, x] > 70 else 'K'
     # barra de la careta sobre la frente (no es adorno del casco)
     for y in range(fy0 - 1, fy0 + 1):
         for x in range(fx0 - 1, fx1 + 2):
@@ -155,7 +161,9 @@ def render(pose, u, num, skin='#E3B08A'):
             elif z == 'J': c = sh(col['j'], k)
             elif z == 'N': c = col['j']
             elif z == 'x': c = col['ss']
-            elif z == 'a': c = arm if arm is not None else sh(sk, k)
+            elif z == 'a':
+                hand = any(a0 <= y <= a1 and b0 <= x <= b1 for a0, a1, b0, b1 in CFG[pose].get('hands', []))
+                c = arm if arm is not None and not hand else sh(sk, min(k, 1.1))
             elif z == 'B': c = g[y, x]
             elif z == 'P': c = sh(p, k)
             elif z == 'w': c = np.array([240, 240, 240]) if L[y, x] > 150 else np.array([150, 150, 156])
@@ -256,7 +264,7 @@ def scene(pa, pb, scale=4):
     return img.resize((w * scale, h * scale), Image.NEAREST)
 
 
-MV_VERSION = 1
+MV_VERSION = 2
 POSE_MV = {}
 for k in ('OL', 'OT', 'OG', 'C', 'G', 'T'): POSE_MV[k] = 'line'
 for k in ('RB', 'FB', 'HB', 'PB', 'WR', 'TE', 'K', 'P', 'LS', 'KR'): POSE_MV[k] = 'rb'
