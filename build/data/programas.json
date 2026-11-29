@@ -529,5 +529,35 @@
         "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
       ]
     ]
+  },
+  "red-wolves-asu": {
+    "txt": [
+      "Los Red Wolves representan a Arkansas State University Querétaro, el campus en México de la universidad estadounidense. Es un programa nuevo: ya jugaba en la Conferencia Nacional en 2021, la temporada de reactivación después de la pandemia."
+    ],
+    "src": [
+      [
+        "Por Esto!",
+        "https://www.poresto.com/deportes/2021/12/5/leones-de-la-anahuac-vence-los-red-wolves-de-arkansas-state-queretaro-con-29-puntos.html"
+      ],
+      [
+        "Arkansas State Querétaro",
+        "https://astate.edu.mx/?p=18350"
+      ]
+    ]
+  },
+  "cardinals-uiw": {
+    "txt": [
+      "Los Cardinals representan a la Universidad Incarnate Word, campus Bajío, una institución de origen estadounidense. Es un programa nuevo: en 2022 ya jugaba en la Conferencia Nacional, en el grupo Centro-Sur."
+    ],
+    "src": [
+      [
+        "Tec: temporada 2022",
+        "https://conectastg.tec.mx/es/pdf-generator/125926"
+      ],
+      [
+        "Diario de Querétaro",
+        "https://oem.com.mx/diariodequeretaro/deportes/jugadores-de-vaqueros-firman-con-uiw-bajio-22732830"
+      ]
+    ]
   }
 }

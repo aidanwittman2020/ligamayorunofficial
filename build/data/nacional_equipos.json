@@ -1,0 +1,150 @@
+{
+ "LQR": {
+  "txt": "Temporada perfecta: 8-0 en la temporada regular y campeones de la Conferencia Nacional tras ganar 43-42 a Potros ITSON en semifinales y 24-21 en tiempo extra a Águilas UACH en la final. En 2027 juegan en los 14 Grandes.",
+  "hist": {
+   "2025": "5-3 (3.º grupo Bajío) · playoffs",
+   "2024": "7-1 (1.º grupo Bajío) · playoffs",
+   "2023": "4-4 (3.º grupo Bajío)"
+  }
+ },
+ "UCH": {
+  "txt": "Otra vez invictas en la temporada regular (8-0) y en su segunda final seguida, pero cayeron 21-24 en tiempo extra ante Anáhuac Querétaro. El ascenso se les escapó en la final en 2025 y en 2026.",
+  "hist": {
+   "2025": "8-0 (1.º grupo Norte) · subcampeón: perdió la final 14-17 ante Leones Anáhuac Cancún",
+   "2024": "14 Grandes: 1-8 (14.º) · bajó a la Conferencia Nacional",
+   "2023": "6-2 (1.º grupo Norte) · campeón de la Conferencia Nacional"
+  }
+ },
+ "ITS": {
+  "txt": "6-2 y semifinalistas: eliminaron 21-14 a Pumas Acatlán en cuartos y cayeron 42-43 ante Anáhuac Querétaro, el futuro campeón.",
+  "hist": {
+   "2025": "6-2 (2.º grupo Norte) · playoffs",
+   "2024": "6-1 (2.º grupo Norte) · playoffs",
+   "2023": "5-3 (4.º grupo Norte)"
+  }
+ },
+ "TEC": {
+  "txt": "7-1 y segundos del Bajío; ganaron 23-20 a Potros Salvajes en cuartos y cayeron 6-49 en semifinales ante Águilas UACH.",
+  "hist": {
+   "2025": "6-2 (2.º grupo Bajío) · playoffs",
+   "2024": "3-5 (4.º grupo Bajío)",
+   "2023": "5-3 (2.º grupo Bajío) · playoffs"
+  }
+ },
+ "PAC": {
+  "txt": "En su primer año de vuelta en la Nacional terminaron 7-1 y líderes del grupo Centro, pero cayeron 14-21 en cuartos ante Potros ITSON. Seis de sus jugadores aparecen en la lista de elegibles al Draft LFA 2027 de Cover Cero, entre ellos los quarterbacks Víctor Patiño y Omar Valadez.",
+  "hist": {
+   "2025": "14 Grandes: 1-8 (14.º) · bajó a la Conferencia Nacional",
+   "2024": "14 Grandes: 1-8 (12.º)",
+   "2023": "14 Grandes: 4-4 (4.º grupo B) · playoffs"
+  }
+ },
+ "PSA": {
+  "txt": "7-1 en la temporada regular y eliminados por tres puntos en cuartos: 20-23 ante Tecos UAG. Eduardo Romero (DL) aparece en la lista de elegibles al Draft LFA 2027 de Cover Cero.",
+  "hist": {
+   "2025": "4-4 (3.º grupo Centro) · playoffs",
+   "2024": "6-2 (3.º grupo Centro) · playoffs",
+   "2023": "14 Grandes: 0-8 (7.º grupo B)"
+  }
+ },
+ "UAC": {
+  "txt": "5-3 y de vuelta en playoffs, pero cayeron 10-41 en cuartos ante Águilas UACH. Heriberto López (SS) y José Antonio Vázquez (LB) aparecen en la lista de elegibles al Draft LFA 2027 de Cover Cero.",
+  "hist": {
+   "2025": "3-5 (4.º grupo Bajío)",
+   "2024": "5-3 (2.º grupo Bajío) · playoffs",
+   "2023": "6-2 (3.º grupo Norte)"
+  }
+ },
+ "BUH": {
+  "txt": "4-4 y a playoffs como terceros del grupo Centro; cayeron 7-30 en cuartos ante Anáhuac Querétaro. Edgar Lira (OL) y Luis Mario Mancilla (LB) aparecen en la lista de elegibles al Draft LFA 2027 de Cover Cero.",
+  "hist": {
+   "2025": "6-2 (2.º grupo Centro) · playoffs",
+   "2024": "6-2 (1.º grupo Centro) · playoffs",
+   "2023": "7-1 (2.º grupo Centro) · playoffs"
+  }
+ },
+ "FRA": {
+  "txt": "4-4 por tercer año seguido y fuera de playoffs. Sus receptores Gustavo Arana y Karim Arines aparecen en la lista de elegibles al Draft LFA 2027 de Cover Cero.",
+  "hist": {
+   "2025": "4-4 (4.º grupo Centro)",
+   "2024": "4-4 (4.º grupo Centro)",
+   "2023": "6-2 (3.º grupo Centro)"
+  }
+ },
+ "HAL": {
+  "txt": "De 0-8 en 2025 a 4-4: el salto más grande del grupo Centro, aunque no les alcanzó para playoffs. José Manuel González (LB) aparece en la lista de elegibles al Draft LFA 2027 de Cover Cero.",
+  "hist": {
+   "2025": "0-8 (7.º grupo Centro)",
+   "2024": "4-4 (5.º grupo Centro)",
+   "2023": "3-5 (4.º grupo Centro)"
+  }
+ },
+ "TSA": {
+  "txt": "2-6 y fuera de playoffs, un paso atrás después del 3-5 de 2025.",
+  "hist": {
+   "2025": "3-5 (5.º grupo Centro)",
+   "2024": "2-6 (6.º grupo Centro)",
+   "2023": "3-5 (5.º grupo Centro)"
+  }
+ },
+ "PAN": {
+  "txt": "No ganaron un partido (0-9); en 2024 y 2025 habían ganado uno por temporada.",
+  "hist": {
+   "2025": "1-7 (6.º grupo Centro)",
+   "2024": "1-7 (7.º grupo Centro)"
+  }
+ },
+ "ULM": {
+  "txt": "4-4, su mejor récord de las últimas cuatro temporadas: venían de 1-7, 2-6 y 3-5. Francisco Ilizaliturri (OL) aparece en la lista de elegibles al Draft LFA 2027 de Cover Cero.",
+  "hist": {
+   "2025": "3-5 (6.º grupo Bajío)",
+   "2024": "2-6 (6.º grupo Bajío)",
+   "2023": "1-7 (6.º grupo Bajío)"
+  }
+ },
+ "UIW": {
+  "txt": "2-6 y fuera de playoffs, después del 3-5 de 2024 y 2025.",
+  "hist": {
+   "2025": "3-5 (5.º grupo Bajío)",
+   "2024": "3-5 (5.º grupo Bajío)",
+   "2023": "1-7 (5.º grupo Bajío)"
+  }
+ },
+ "ASU": {
+  "txt": "2-6: un triunfo más que en 2024 y 2025 (1-7 en ambos años), pero lejos de playoffs.",
+  "hist": {
+   "2025": "1-7 (7.º grupo Bajío)",
+   "2024": "1-7 (7.º grupo Bajío)",
+   "2023": "2-6 (4.º grupo Bajío)"
+  }
+ },
+ "UAT": {
+  "txt": "Temporada sin victorias (0-8), después del 1-7 de 2025.",
+  "hist": {
+   "2025": "1-7 (5.º grupo Norte)",
+   "2024": "0-6 (5.º grupo Norte)"
+  }
+ },
+ "UCJ": {
+  "txt": "4-4 por segundo año seguido, a la mitad del grupo Norte y sin llegar a playoffs.",
+  "hist": {
+   "2025": "4-4 (3.º grupo Norte)",
+   "2024": "3-4 (3.º grupo Norte)",
+   "2023": "3-5 (5.º grupo Norte)"
+  }
+ },
+ "UBC": {
+  "txt": "3-6 y fuera de playoffs; han ganado tres partidos en cada una de las últimas tres temporadas.",
+  "hist": {
+   "2025": "3-5 (4.º grupo Norte)",
+   "2024": "3-4 (4.º grupo Norte)",
+   "2023": "1-7 (6.º grupo Norte)"
+  }
+ },
+ "_fuentes": [
+  "https://receptor.com.mx/2023/09/17/standings-liga-mayor-onefa-2023/",
+  "https://receptor.com.mx/2024/10/15/standings-liga-mayor-onefa-2024/",
+  "https://receptor.com.mx/2025/09/08/standings-liga-mayor-onefa-2025/",
+  "https://www.clarosports.com/futbol-americano/calendario-completo-onefa-2025/"
+ ]
+}

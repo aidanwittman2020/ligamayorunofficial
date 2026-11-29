@@ -1176,6 +1176,10 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
     except Exception:
         pass
     TT = nac_titles()
+    try:
+        NEQ = {kk: vv for kk, vv in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'nacional_equipos.json'), encoding='utf-8')).items() if not kk.startswith('_')}
+    except Exception:
+        NEQ = {}
     mt = re.search(r'const TIT=\{(.*?)\};', M, re.S)
     TIT = {kk: re.findall(r"\['([^']*)','([^']*)'\]", body_) for kk, body_ in re.findall(r"(\w{3}):\[(.*?\])\](?=,\w{3}:|$)", mt.group(1))} if mt else {}
     PO = {'CF': 'cuartos de final', 'SF': 'semifinales', 'F': 'la final'}
@@ -1242,9 +1246,16 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
             res = f'<a href="{gp}">{res}</a>' if gp else res
             cal += f'<tr><td class="pos">{e(lbl)}</td><td class="team"><a href="{nteam_path(o)}">{"vs" if home else "en"} {e(NFULL[o])}</a></td><td class="r num">{res}</td></tr>'
         body += (f'<h2 style="font-size:28px;margin-top:22px">Calendario y resultados {YEAR}</h2><div class="tbl-box"><table class="cal"><thead><tr><th>Sem</th><th>Rival</th><th>Resultado</th></tr></thead><tbody>{cal}</tbody></table></div>')
-        if S:
-            body += (f'<h2 style="font-size:28px;margin-top:22px">El equipo</h2><div class="card"><dl class="facts"><div><dt>Head coach</dt><dd>{e(S[0])}</dd></div>'
-                     + (f'<div><dt>Estadio</dt><dd>{e(S[1])}</dd></div>' if S[1] else '') + f'<div><dt>Institución</dt><dd>{e(t["s"])}</dd></div></dl></div>')
+        NE = NEQ.get(k, {})
+        y26 = f'<b>{YEAR}:</b> {t["w"]}-{t["l"]} en temporada regular ({pos}.º grupo {e(t["g"])})' + (' · ' + (lambda x: x[:1].lower() + x[1:])(re.sub(r'<[^>]+>', '', st).replace(f' {YEAR}', '').replace('. Sube a los 14 Grandes.', ' y sube a los 14 Grandes').rstrip('.')) if st else '') + '.'
+        hist = ''.join(f'<span><b>{yr}:</b> {e(tx)}</span>' for yr, tx in sorted(NE.get('hist', {}).items(), reverse=True))
+        if hist:
+            hist = ('<span class="yhist">' + hist + '<small>Años anteriores: <a href="https://receptor.com.mx/2025/09/08/standings-liga-mayor-onefa-2025/" rel="noopener">Receptor</a> y '
+                    '<a href="https://www.clarosports.com/futbol-americano/calendario-completo-onefa-2025/" rel="noopener">Claro Sports</a>.</small></span>')
+        body += ('<h2 style="font-size:28px;margin-top:22px">El equipo</h2><div class="card"><p class="y26">' + y26 + hist + '</p>'
+                 + (f'<p class="tblurb">{e(NE["txt"])}</p>' if NE.get('txt') else '')
+                 + ('<dl class="facts">' + (f'<div><dt>Head coach</dt><dd>{e(S[0])}</dd></div>' + (f'<div><dt>Estadio</dt><dd>{e(S[1])}</dd></div>' if S[1] else '') if S else '')
+                    + f'<div><dt>Institución</dt><dd>{e(t["s"])}</dd></div></dl>') + '</div>')
         if L.get(k):
             body += ('<h2 style="font-size:28px;margin-top:22px">En los líderes de la Nacional</h2><p class="sub" style="margin:-2px 0 8px">Sus jugadores entre los cinco mejores de la conferencia en cada categoría.</p><div class="nld">'
                      + ''.join(f'<div><span>{e(c)} · {e(pl)}º de la Nacional</span><b>{("#" + e(nu) + " ") if nu and nu != "0" else ""}{e(j)}</b><small>{e(val)}</small></div>' for c, pl, j, nu, val in L[k]) + '</div>')
