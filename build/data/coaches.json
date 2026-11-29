@@ -859,5 +859,295 @@
    "Campeón como jugador con la UACH (1991–1992)"
   ],
   "origen": "Chihuahua"
+ },
+ "_coord": {
+  "Jorge Valdez": {
+   "nombre": "Jorge «Pelón» Valdez",
+   "origen": "Monterrey, Nuevo León",
+   "bio": [
+    "Exlinebacker regiomontano. Fue asistente del head coach y coordinador defensivo de Auténticos Tigres antes de dar el salto a la LFA.",
+    "El 9 de abril de 2023 tomó a los Fundidores de Monterrey (hoy Osos) como head coach y coordinador defensivo, en lugar de Carlos Strevel."
+   ],
+   "carrera": [
+    [
+     "—",
+     "Auténticos Tigres",
+     "Asistente del head coach y coord. defensivo"
+    ],
+    [
+     "2023–hoy",
+     "Fundidores / Osos de Monterrey (LFA)",
+     "Head coach y coord. defensivo"
+    ],
+    [
+     "2026",
+     "Auténticos Tigres",
+     "Coord. defensivo"
+    ]
+   ],
+   "palmares": [
+    "Con Fundidores/Osos: playoffs de la LFA en 2023 y 2024 (semifinal ambos años)",
+    "Con Osos: finalista del Tazón México VIII (2025) y del Tazón México IX (2026)"
+   ],
+   "jugador": [
+    "Linebacker"
+   ],
+   "src": [
+    [
+     "Wikipedia (Fundidores de Monterrey)",
+     "https://en.wikipedia.org/wiki/Fundidores_de_Monterrey"
+    ],
+    [
+     "Wikipedia (temporada 2023)",
+     "https://en.wikipedia.org/wiki/2023_Fundidores_de_Monterrey_season"
+    ],
+    [
+     "ABC Noticias",
+     "https://abcnoticias.mx/temas/lfa-14071.html"
+    ]
+   ]
+  },
+  "Julio Nava": {
+   "nombre": "Julio César Nava Piña",
+   "bio": [
+    "Era el coordinador ofensivo de Pumas CU cuando, en septiembre de 2023, tras el despido de José Luis Canales, asumió como head coach interino; debutó con un 49-7 sobre Borregos Guadalajara en el Olímpico Universitario.",
+    "Se quedó como head coach de Pumas hasta finales de 2025, cuando la DGDU anunció a César Belmonte como su relevo. En 2026 es coordinador ofensivo de los Aztecas UDLAP."
+   ],
+   "carrera": [
+    [
+     "—–2023",
+     "Pumas CU",
+     "Coord. ofensivo"
+    ],
+    [
+     "2023–2025",
+     "Pumas CU",
+     "Head coach (interino desde sept. 2023)"
+    ],
+    [
+     "2026",
+     "Aztecas UDLAP",
+     "Coord. ofensivo"
+    ]
+   ],
+   "src": [
+    [
+     "Mediotiempo",
+     "https://www.mediotiempo.com/futbol-americano/en-su-debut-el-coach-julio-nava-afirmo-que-era-vital-cambiar-la-actitud"
+    ],
+    [
+     "Claro Sports",
+     "https://www.clarosports.com/futbol-americano/pumas-cu-anuncia-a-su-nuevo-entrenador-en-jefe/"
+    ]
+   ]
+  },
+  "David Aceves": {
+   "bio": [
+    "Fue el coordinador defensivo de Pumas CU en 2025, en el staff de Julio Nava. En 2026 llegó a Borregos CCM con el mismo cargo."
+   ],
+   "carrera": [
+    [
+     "2025",
+     "Pumas CU",
+     "Coord. defensivo"
+    ],
+    [
+     "2026",
+     "Borregos CCM",
+     "Coord. defensivo"
+    ]
+   ],
+   "src": [
+    [
+     "N+",
+     "https://www.nmas.com.mx/deportes/pumas-cu-se-tomo-la-foto-oficial-de-la-temporada-en-el-estadio-olimpico-universitario/"
+    ]
+   ]
+  },
+  "Gustavo Tella": {
+   "bio": [
+    "Jugó como receptor y pateador en Borregos Toluca y de 2005 a 2007 fue profesional en la NFL Europa con Rhein Fire y Berlin Thunder.",
+    "Volvió a Toluca como coordinador ofensivo y en junio de 2019 fue nombrado head coach, cargo que tuvo hasta que el programa de Liga Mayor desapareció. Después dirigió a Borregos Querétaro y en 2026 es coordinador ofensivo de Borregos CEM."
+   ],
+   "carrera": [
+    [
+     "—–2019",
+     "Borregos Toluca",
+     "Coord. ofensivo"
+    ],
+    [
+     "2019–2021",
+     "Borregos Toluca",
+     "Head coach"
+    ],
+    [
+     "2022",
+     "Borregos Querétaro",
+     "Head coach"
+    ],
+    [
+     "2026",
+     "Borregos CEM",
+     "Coord. ofensivo"
+    ]
+   ],
+   "jugador": [
+    "Receptor y pateador de Borregos Toluca",
+    "NFL Europa (2005–2007): Rhein Fire y Berlin Thunder"
+   ],
+   "src": [
+    [
+     "Wikipedia (Borregos Toluca)",
+     "https://en.wikipedia.org/wiki/Borregos_Salvajes_Toluca"
+    ],
+    [
+     "Conecta Tec (Borregos con los Broncos, 2022)",
+     "https://conectastg.tec.mx/es/pdf-generator/129966"
+    ]
+   ]
+  },
+  "Mario Acevedo": {
+   "bio": [
+    "Fue head coach de Borregos CEM; con él llegó Arely «Kelly» Pérez, una de las primeras mujeres coach de la Liga Mayor, a quien sumó a su staff al ser nombrado. En 2026 es coordinador defensivo de Borregos Monterrey, con Carlos Altamirano."
+   ],
+   "carrera": [
+    [
+     "2022",
+     "Borregos CEM",
+     "Head coach"
+    ],
+    [
+     "2026",
+     "Borregos Monterrey",
+     "Coord. defensivo"
+    ]
+   ],
+   "src": [
+    [
+     "Conecta Tec (Borregos con los Broncos, 2022)",
+     "https://conectastg.tec.mx/es/pdf-generator/129966"
+    ],
+    [
+     "Conecta Tec (coach Kelly)",
+     "https://conecta.tec.mx/es/noticias/estado-de-mexico/deportes/egresada-tec-y-primera-coach-mujer-de-futbol-americano-en-cem"
+    ]
+   ]
+  },
+  "Sergio Zuloaga": {
+   "nombre": "Sergio Zuloaga Melgarejo",
+   "bio": [
+    "Coordinador defensivo de Borregos Puebla desde la etapa de Hugo Lira como head coach. Define a su defensiva como «estratégicamente muy disciplinada y agresiva», bajo la filosofía «Hustle».",
+    "El Tec destacó en 2022 que su defensiva había sido la mejor de la liga en las temporadas previas: en el Minitorneo 2021 los tres mejores tacleadores fueron de Puebla."
+   ],
+   "carrera": [
+    [
+     "—–hoy",
+     "Borregos Puebla",
+     "Coord. defensivo"
+    ]
+   ],
+   "palmares": [
+    "Defensiva líder de la liga según el Tec (Minitorneo 2021: los tres mejores tacleadores, de Borregos Puebla)"
+   ],
+   "src": [
+    [
+     "Conecta Tec (temporada 2022)",
+     "https://conectastg.tec.mx/es/pdf-generator/133036"
+    ],
+    [
+     "Conecta Tec («Hustle»)",
+     "https://conectastg.tec.mx/es/pdf-generator/43151"
+    ]
+   ]
+  },
+  "Edgar Torres": {
+   "bio": [
+    "Director deportivo de la Anáhuac Cancún y parte del staff desde el arranque del programa. Fue head coach interino antes de que Jorge Jiménez Aréchiga tomara el equipo en 2019 y se quedó como coordinador defensivo.",
+    "Esa temporada los Leones se coronaron en la Conferencia Nacional al vencer 29-21 a Lobos UAdeC en la final."
+   ],
+   "carrera": [
+    [
+     "—–2019",
+     "Leones Anáhuac Cancún",
+     "Head coach interino"
+    ],
+    [
+     "2019–hoy",
+     "Leones Anáhuac Cancún",
+     "Coord. defensivo"
+    ]
+   ],
+   "palmares": [
+    "Campeón de la Conferencia Nacional 2019 como coordinador defensivo"
+   ],
+   "src": [
+    [
+     "Wikipedia (temporada 2019)",
+     "https://en.wikipedia.org/wiki/2019_Leones_An%C3%A1huac_Canc%C3%BAn_football_team"
+    ]
+   ]
+  },
+  "León Espejel": {
+   "bio": [
+    "Fue el coordinador ofensivo de Pumas CU en 2025, con Julio Nava como head coach. En 2026 llegó a los Leones Anáhuac con Jair Berny."
+   ],
+   "carrera": [
+    [
+     "2025",
+     "Pumas CU",
+     "Coord. ofensivo"
+    ],
+    [
+     "2026",
+     "Leones Anáhuac",
+     "Coord. ofensivo"
+    ]
+   ],
+   "src": [
+    [
+     "N+",
+     "https://www.nmas.com.mx/deportes/pumas-cu-se-tomo-la-foto-oficial-de-la-temporada-en-el-estadio-olimpico-universitario/"
+    ]
+   ]
+  },
+  "Frank Alonso": {
+   "nombre": "Francisco «Frank» Alonso",
+   "desde": "Dic. 2025",
+   "bio": [
+    "Uno de los dos coordinadores «con arraigo auriazul» que la DGDU anunció en diciembre de 2025 junto con el nombramiento de César Belmonte como head coach de Pumas CU."
+   ],
+   "carrera": [
+    [
+     "2026",
+     "Pumas CU",
+     "Coord. ofensivo"
+    ]
+   ],
+   "src": [
+    [
+     "Claro Sports",
+     "https://www.clarosports.com/futbol-americano/pumas-cu-anuncia-a-su-nuevo-entrenador-en-jefe/"
+    ]
+   ]
+  },
+  "Alejandro Vásquez": {
+   "desde": "Dic. 2025",
+   "bio": [
+    "Anunciado en diciembre de 2025 por la DGDU, junto con César Belmonte, como coordinador defensivo de Pumas CU; uno de los dos coordinadores «con arraigo auriazul» del nuevo staff."
+   ],
+   "carrera": [
+    [
+     "2026",
+     "Pumas CU",
+     "Coord. defensivo"
+    ]
+   ],
+   "src": [
+    [
+     "Claro Sports",
+     "https://www.clarosports.com/futbol-americano/pumas-cu-anuncia-a-su-nuevo-entrenador-en-jefe/"
+    ]
+   ]
+  }
  }
 }

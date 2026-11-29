@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Perfiles de coaches (/coaches/): head coaches y coordinadores de los 14 Grandes y head coaches de la Conferencia Nacional.
 
-Datos: build/data/coaches.json (bios con fuentes de los head coaches de los 14 Grandes), el staff de cada equipo
+Datos: build/data/coaches.json (bios con fuentes de los head coaches de los 14 Grandes; coordinadores en _coord, por nombre), el staff de cada equipo
 (INFO de la portada) y el STAFF de /nacional/. Cada coach tiene su muñequito (build/coach_av.py) con los colores del equipo.
 También pone el link al perfil en el cuerpo técnico de cada página de equipo.
 
@@ -55,7 +55,7 @@ def collect():
         if k not in G.TEAMS:
             continue
         for name, role in v[3]:
-            C.append({'liga': '14G', 'team': k, 'name': name, 'role': role, 'hc': role.lower().startswith('head coach'), 'bio': BIO.get(k) if role.lower().startswith('head coach') else None})
+            C.append({'liga': '14G', 'team': k, 'name': name, 'role': role, 'hc': role.lower().startswith('head coach'), 'bio': BIO.get(k) if role.lower().startswith('head coach') else BIO.get('_coord', {}).get(name)})
     for k in G.NSLUG:
         if k in NSTAFF and NSTAFF[k][0]:
             C.append({'liga': 'NAC', 'team': k, 'name': NSTAFF[k][0], 'role': 'Head coach', 'hc': True, 'bio': None})
