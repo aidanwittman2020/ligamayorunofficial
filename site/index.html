@@ -940,6 +940,8 @@ function viewInfo(){
 }
 
 function openTeam(k){
+  // cada equipo tiene una sola página: la completa en /equipos/<slug>/
+  if(SLUG[k]){location.href='/equipos/'+SLUG[k]+'/';return}
   currentTeam=k;currentGame=null;rosterF='Todos';rosterQ='';
   const t=TEAMS[k],r=standings({}).find(x=>x.k===k),st=BASE_SC.teams[k],pos=standings({}).findIndex(x=>x.k===k)+1;
   const gs=GAMES.filter(g=>g.a===k||g.h===k);
