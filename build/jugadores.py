@@ -144,14 +144,46 @@ def assign_ids(P):
     return nuevos
 
 
+def lado(pos):
+    """O = ofensiva, D = defensiva, E = equipos especiales. Sirve para separar a dos jugadores del mismo equipo con el mismo número (1O / 1D)."""
+    pos = (pos or '').upper()
+    return 'O' if pos in ('QB', 'RB', 'WR', 'TE', 'OL', 'FB') else 'D' if pos in ('DL', 'DE', 'DT', 'LB', 'CB', 'DB', 'FS', 'SS', 'S') else 'E' if pos in ('K', 'P', 'LS', 'PB') else ''
+
+
+def anot_players(P, local):
+    """Jugadores de la Nacional que solo aparecen en la pestaña Anotaciones (equipos sin roster): se les crea perfil e ID."""
+    try:
+        R, c = G.rows_of(G.fetch('anotaciones', local))
+    except Exception as ex:
+        print('aviso anotaciones:', ex)
+        return []
+    v = lambda r, n: (r[c[n]].strip() if n in c and c[n] < len(r) else '')
+    nuevos = []
+    for r in R:
+        k = v(r, 'equipo').upper()
+        if k not in NTEAMS:
+            continue
+        tipo = G.norm(v(r, 'tipo'))
+        for name, pos in ((v(r, 'jugador'), 'K' if tipo == 'fg' else ''), (v(r, 'pase de'), 'QB')):
+            name = ' '.join(name.split())
+            if not name or '.' in name or (pos == 'QB' and 'pase' not in tipo):
+                continue
+            if find_player(P, 'NAC', k, None, name):
+                continue
+            p = {'liga': 'NAC', 'team': k, 'n': None, 'name': name, 'pos': pos, 'fis': None, 'seasons': {}, 'star': ''}
+            P.append(p)
+            nuevos.append(p)
+    return nuevos
+
+
 def write_registry(P):
     """/jugadores/registro.csv: ID, liga, equipo, número, nombre, posición y perfil. La hoja lo importa en la pestaña Registro."""
     rows = sorted(P, key=lambda p: (p['liga'] != '14G', p['team'], p['n'] if p['n'] is not None else 999, p['name']))
     buf = io.StringIO()
     w = csv.writer(buf)
-    w.writerow(['ID', 'Liga', 'Equipo', 'Numero', 'Jugador', 'Posicion', 'Perfil'])
+    w.writerow(['ID', 'Liga', 'Equipo', 'Numero', 'Jugador', 'Posicion', 'Perfil', 'Lado'])
     for p in rows:
-        w.writerow([p['id'], '14 Grandes' if p['liga'] == '14G' else 'Nacional', p['team'], '' if p['n'] is None else p['n'], p['name'], p.get('pos') or '', URL + p['url']])
+        w.writerow([p['id'], '14 Grandes' if p['liga'] == '14G' else 'Nacional', p['team'], '' if p['n'] is None else p['n'], p['name'], p.get('pos') or '', URL + p['url'], lado(p.get('pos'))])
     fp = os.path.join(SITE, 'jugadores', 'registro.csv')
     txt = buf.getvalue()
     if not os.path.exists(fp) or open(fp, encoding='utf-8').read() != txt:
@@ -804,6 +836,7 @@ def main():
     assign_urls(P)
     assign_ids(P)
     extra = attach(P, rows, stars, hist)
+    extra += anot_players(P, local)
     print(f"FBA (Modo Blitz): {attach_mb(P, load_mb())} renglones ligados a un perfil")
     cc = load_cc()
     print(f"Cover Cero: {attach_cc(P, cc)}/{len(cc)} renglones ligados a un perfil")
