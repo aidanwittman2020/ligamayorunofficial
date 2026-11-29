@@ -494,6 +494,85 @@ def summary(season):
     return ' · '.join(dict.fromkeys(parts))
 
 
+def player_og(p, av_html, age, h, w):
+    """Imagen para compartir del perfil (1200x630): muñequito con su uniforme, nombre, equipo, número y su estadística."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except Exception:
+        return None
+    m = re.search(r'src="(/img/av/[0-9a-f]+\.png)"', av_html)
+    fpf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'Roboto.ttf')
+    def F(sz, wt=800, wd=75):
+        f = ImageFont.truetype(fpf, sz)
+        try:
+            f.set_variation_by_axes([wt, wd])
+        except Exception:
+            pass
+        return f
+    T = p['T']
+    u = AV.uniform(p['liga'], p['team'])
+    W, H = 1200, 630
+    im = Image.new('RGB', (W, H), '#0E1511')
+    d = ImageDraw.Draw(im)
+    jc = u.get('j', '#1F4FC1').lstrip('#')
+    dark = sum(int(jc[i:i + 2], 16) for i in (0, 2, 4)) / 3 < 70
+    if dark:  # jersey negro o muy oscuro: fondo claro para que se vea el muñequito
+        d.rectangle([0, 0, 470, H], fill='#C9D3CD')
+    else:
+        d.rectangle([0, 0, 470, H], fill='#' + jc)
+        ov = Image.new('RGBA', (470, H), (0, 0, 0, 70))
+        im.paste(Image.new('RGB', (470, H), '#000000'), (0, 0), ov)
+    if m:
+        try:
+            a = Image.open(os.path.join(SITE, m.group(1).lstrip('/'))).convert('RGBA').resize((440, 440), Image.NEAREST)
+            im.paste(a, (15, 120), a)
+        except Exception:
+            pass
+    d.rectangle([0, H - 14, W, H], fill='#3DBE73')
+    d.text((520, 52), 'LIGA MAYOR UNOFFICIAL', font=F(28, 800, 100), fill='#3DBE73')
+    name = p['name'].upper()
+    words, lines, cur = name.split(), [], ''
+    for wd in words:
+        t = (cur + ' ' + wd).strip()
+        if d.textlength(t, font=F(64)) > 620 and cur:
+            lines.append(cur); cur = wd
+        else:
+            cur = t
+    lines.append(cur)
+    y = 110
+    for ln in lines[:3]:
+        d.text((520, y), ln, font=F(64), fill='#F1F3F2'); y += 70
+    y += 10
+    try:
+        b = Image.open(os.path.join(SITE, T['img'].lstrip('/'))).convert('RGBA').resize((48, 48), Image.NEAREST)
+        im.paste(b, (520, y), b)
+    except Exception:
+        pass
+    meta = ' · '.join(x for x in [f"#{p['n']}" if p['n'] is not None else '', p['pos'] or '', T['n']] if x)
+    d.text((580, y + 6), meta, font=F(32, 600), fill='#C9D3CD')
+    y += 74
+    st = EX.pstat(p) if p.get('xs') else ''
+    if st:
+        d.text((520, y), f'{YEAR}: {st}', font=F(30, 700), fill='#3DBE73')
+        y += 56
+    facts = [(str(age), 'AÑOS') if age else None, (f'{h} m', 'ESTATURA') if h else None, (f'{w} kg', 'PESO') if w else None]
+    x = 520
+    for fct in [f for f in facts if f]:
+        d.text((x, 500), fct[0], font=F(48), fill='#F1F3F2')
+        d.text((x, 556), fct[1], font=F(20, 700, 100), fill='#9FB3A7')
+        x += 210
+    rel = p['url'] + 'og.png'
+    out = os.path.join(SITE, rel.strip('/'))
+    import io as _io
+    buf = _io.BytesIO()
+    im.convert('P', palette=Image.ADAPTIVE, colors=96).save(buf, 'PNG', optimize=True)
+    data = buf.getvalue()
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    if not os.path.exists(out) or open(out, 'rb').read() != data:
+        open(out, 'wb').write(data)
+    return rel
+
+
 def player_page(p, P):
     T = p['T']
     age, h, w = phys(p)
@@ -584,7 +663,7 @@ def player_page(p, P):
         person['height'] = {'@type': 'QuantitativeValue', 'value': float(h), 'unitCode': 'MTR'}
     if w:
         person['weight'] = {'@type': 'QuantitativeValue', 'value': int(w), 'unitCode': 'KGM'}
-    return G.page(title, desc, p['url'], CSS + body, [ld_b, person], og_type='profile')
+    return G.page(title, desc, p['url'], CSS + body, [ld_b, person], og_type='profile', og_img=player_og(p, av, age, h, w))
 
 
 def team_list_page(T, ps):

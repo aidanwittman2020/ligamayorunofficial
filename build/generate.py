@@ -358,7 +358,7 @@ fetch(CSV+'&t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=
  Object.keys(MY).forEach(id=>{const k=MY[id];if(k&&!(V[id]&&V[id][k]))(V[id]=V[id]||{})[k]=1});draw()}).catch(()=>{});draw()})();</script>"""
 
 
-def og_image(g, A, H, tv):
+def og_image(g, A, H, tv, nac=None):
     """Imagen para compartir del partido (1200x630): escudos, ronda, fecha y canal o marcador final."""
     try:
         from PIL import Image, ImageDraw, ImageFont
@@ -379,19 +379,22 @@ def og_image(g, A, H, tv):
     d.rectangle([0, Hh - 14, W, Hh], fill='#3DBE73')
     d.text((60, 46), 'LIGA MAYOR UNOFFICIAL', font=F(30, 800, 100), fill='#3DBE73')
     lbl = {'CF': 'CUARTOS DE FINAL', 'SF': 'SEMIFINAL', 'F': 'LA FINAL'}.get(g['w'], wk_label(g['w']).upper())
+    if nac:
+        lbl = 'NACIONAL · ' + lbl
     d.text((W - 60, 46), f'{lbl} · {YEAR}', font=F(30, 800, 100), fill='#F1F3F2', anchor='ra')
     for i, k in enumerate((g['a'], g['h'])):
         x = 230 if i == 0 else W - 230
         try:
-            b = Image.open(os.path.join(SITE, 'img', f'{k}.png')).convert('RGBA').resize((216, 216), Image.NEAREST)
+            b = Image.open(os.path.join(SITE, 'img', f"{'N_' if nac else ''}{k}.png")).convert('RGBA').resize((216, 216), Image.NEAREST)
             im.paste(b, (x - 108, 140), b)
         except Exception:
             pass
-        nm = SHORT.get(k, TEAMS[k]['n']).upper()
+        nm = (nac['ns'](k) if nac else SHORT.get(k, TEAMS[k]['n'])).upper()
         d.text((x, 384), nm, font=F(46 if len(nm) < 14 else 38), fill='#F1F3F2', anchor='ma')
     if g['fin']:
         d.text((W // 2, 200), f"{g['as']}  -  {g['hs']}", font=F(120), fill='#F1F3F2', anchor='ma')
-        win = TEAMS[g['a'] if g['as'] > g['hs'] else g['h']]['n']
+        wk = g['a'] if g['as'] > g['hs'] else g['h']
+        win = nac['ns'](wk) if nac else TEAMS[wk]['n']
         sub = (f'{win.upper()} CAMPEÓN {YEAR}' if g['w'] == 'F' else 'FINAL') + (f" · {g['det'].upper()}" if g.get('det') else '')
         d.text((W // 2, 350), sub, font=F(34), fill='#3DBE73', anchor='ma')
     else:
@@ -399,8 +402,9 @@ def og_image(g, A, H, tv):
         d.text((W // 2, 470), (long_date(g['d']) + (f" · {g['t']} h" if g['t'] else '')).upper(), font=F(40), fill='#F1F3F2', anchor='ma')
         if tv:
             d.text((W // 2, 528), f'TV: {tv}'.upper(), font=F(32, 600), fill='#9FB3A7', anchor='ma')
-    rel = game_path(g) + 'og.png'
+    rel = (nac['path'] if nac else game_path(g)) + 'og.png'
     out = os.path.join(SITE, rel.strip('/'))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     import io as _io
     buf = _io.BytesIO()
     im.save(buf, 'PNG', optimize=True)
@@ -559,7 +563,7 @@ def game_page(g, G, PL, S):
     # Google pide siempre la sede: si no hay estadio registrado, se usa la casa del equipo local
     ev['location'] = {'@type': 'Place', 'name': stadium or f"Casa de {H['n']}", 'address': {'@type': 'PostalAddress', 'addressLocality': city or H['n'], 'addressCountry': 'MX'}}
     ev['performer'] = [{'@type': 'SportsTeam', 'name': A['n']}, {'@type': 'SportsTeam', 'name': H['n']}]
-    og = og_image(g, A, H, tv) if g['w'] in ('CF', 'SF', 'F') else None
+    og = og_image(g, A, H, tv)
     if og:
         ev['image'] = [URL + og]
     return path, page(title, desc, path, body, [ev, bld], 'article', og)
@@ -1145,7 +1149,10 @@ def nac_game_page(g, P, rec, STAFF, path):
     if ld_date:
         ev['startDate'] = ld_date
         ev['endDate'] = (datetime.datetime.fromisoformat(ld_date) + datetime.timedelta(hours=3)).isoformat()
-    return page(title, desc, path, body, [ev, bld], 'article')
+    og = og_image(g, A, H, None, nac={'path': path, 'ns': ns})
+    if og:
+        ev['image'] = [URL + og]
+    return page(title, desc, path, body, [ev, bld], 'article', og_img=og)
 
 
 def main():
