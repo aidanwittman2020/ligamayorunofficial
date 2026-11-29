@@ -547,7 +547,6 @@ REDIRECT = '<!doctype html><meta charset="utf-8"><meta name="robots" content="no
 def y2027_page(J):
     path = '/2027/'
     nav, ld_b = G.crumbs([('Inicio', '/'), ('Qué cambia en 2027', None)])
-    t14 = sorted([v['n'] for k, v in G.TEAMS.items() if k != 'CET'] + ['Leones Anáhuac Querétaro'], key=lambda x: G.norm(x))
     body = nav + '<h1 class="gm-h1">Qué cambia en la Liga Mayor 2027</h1>'
     body += '<p class="gm-meta">Ascenso y descenso entre los 14 Grandes y la Conferencia Nacional al cerrar la temporada 2026.</p>'
     body += ('<div class="card" style="margin:10px 0 14px"><b>Sin Tazón en diciembre de 2026.</b> Al terminar la Liga Mayor, la ONEFA no organizará el juego de estrellas que se jugaba en diciembre '
@@ -558,7 +557,19 @@ def y2027_page(J):
              'El campeón de la Nacional gana el derecho de jugar en los 14 Grandes la siguiente temporada.</p></div>'
              '<div class="card"><span class="xp dn">Baja</span><h3 style="margin:4px 0">Zorros CETYS</h3>'
              '<p class="sub" style="margin:0">Terminaron últimos de los 14 Grandes con 0-9. El último lugar de la tabla desciende a la Conferencia Nacional.</p></div></div>')
-    body += '<h2 style="font-size:26px;margin-top:22px">Los 14 Grandes en 2027</h2><div class="pl2">' + ''.join(f'<span class="tchip">{e(n)}</span>' for n in t14) + '</div>'
+    cards = []
+    for k, v in sorted(((k, v) for k, v in G.TEAMS.items() if k != 'CET'), key=lambda kv: G.norm(kv[1]['n'])):
+        bl = (G.INFO.get(k) or [''] * 6)[5]
+        cards.append((v['n'], f'<a class="t27" href="/equipos/{G.SLUG[k]}/"><img src="/img/{k}.png" alt="" width="40" height="40"><div><b>{e(v["n"])}</b><p>{e(bl)}</p></div></a>'))
+    cards.append(('Leones Anáhuac Querétaro', '<a class="t27 new" href="/nacional/#equipos"><img src="/img/N_LQR.png" alt="" width="40" height="40"><div><b>Leones Anáhuac Querétaro <span class="xp">Nuevo</span></b>'
+                  '<p>Campeones invictos de la Conferencia Nacional 2026: 8-0 en la temporada regular y 24-21 en tiempo extra a Águilas UACH en la final. Debutan en los 14 Grandes en 2027.</p></div></a>'))
+    cards.sort(key=lambda c: G.norm(c[0]))
+    body += ('<style>.t27g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}@media (max-width:640px){.t27g{grid-template-columns:1fr}}'
+             '.t27{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:12px;text-decoration:none;color:var(--ink)}'
+             '.t27 img{image-rendering:pixelated;flex:none}.t27 b{font-family:var(--display);font-size:18px;text-transform:uppercase;letter-spacing:.02em}.t27 p{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.4}'
+             '.t27 .xp{font-size:11px;vertical-align:middle;margin-left:4px}</style>')
+    body += ('<h2 style="font-size:26px;margin-top:22px">Los 14 Grandes en 2027</h2><p class="sub" style="margin:-2px 0 6px">Cómo les fue en 2026 y quiénes se declararon al Draft LFA 2027.</p>'
+             '<div class="t27g">' + ''.join(c for _, c in cards) + '</div>')
     body += ('<p class="sub" style="margin-top:12px">Zorros CETYS había subido para 2025 tras ganar la Conferencia Nacional 2024. '
              'Ver <a href="/nacional/#inicio">la final de la Nacional</a> y <a href="/#tabla">la tabla final de los 14 Grandes</a>.</p>')
     body += ('<p class="note">Fuentes: resultados capturados en este sitio; reglas de ascenso y descenso según '

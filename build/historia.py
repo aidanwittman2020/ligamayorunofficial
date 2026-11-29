@@ -109,6 +109,9 @@ def final_page(i, f):
 
 
 # ---------------------------------------------------------------- ficha de historia de cada equipo
+PROG = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'programas.json'), encoding='utf-8')).items() if not k.startswith('_')}
+
+
 def years_links(ys, finals=False):
     return ', '.join(f'<a href="/historia/finales/{y}/">{y}</a>' if finals else str(y) for y in ys)
 
@@ -135,6 +138,10 @@ def team_card(slug):
         lines.append(f'<p><b>CONADEIP y otras conferencias:</b> {years_links(otr)}</p>')
     if not lines:
         lines.append('<p>Todavía no gana un campeonato de Liga Mayor. Su primer título puede llegar en cualquier temporada.</p>')
+    pg = PROG.get(slug)
+    if pg:
+        lines.append('<h3 style="margin:16px 0 6px;font-size:20px">El programa</h3>' + ''.join(f'<p>{e(t)}</p>' for t in pg['txt'])
+                     + '<p class="sub" style="font-size:12px;margin-top:4px">Fuentes: ' + ' · '.join(f'<a href="{e(u)}" rel="noopener">{e(n)}</a>' for n, u in pg['src']) + '</p>')
     return ('<!--HIST--><h2 style="font-size:28px;margin-top:22px">Historia</h2><div class="card">'
             '<div class="facts4 num">' + ''.join(f'<div><b>{v}</b><span>{l}</span></div>' for v, l in tiles) + '</div>'
             + ''.join(lines) + '<p><a href="/historia/#onefa">Todos los campeones de la Liga Mayor →</a></p></div><!--/HIST-->')

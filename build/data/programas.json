@@ -1,0 +1,99 @@
+{
+  "_nota": "Historia de cada programa (texto propio, con fuentes). Lo usa build/historia.py en la ficha 'Historia' de cada equipo. Los títulos y finales salen de /historia/, no de aquí.",
+  "autenticos-tigres": {
+    "txt": [
+      "El fútbol americano llegó a la Universidad de Nuevo León en 1943 y el equipo jugó su primera temporada en 1944. El «Auténticos» se lo puso el coach Cayetano Garza, que dirigió al equipo de 1970 a 1984, para distinguir a los estudiantes que jugaban americano del club profesional de fútbol Tigres. Según la UANL, en 1974 fueron campeones nacionales.",
+      "Su gran rival es Borregos Monterrey: el Clásico Regio se jugó por primera vez el 14 de octubre de 1950 en el Estadio Tecnológico (15-13 para Borregos). Después de perder tres finales seguidas contra el Tec (2022–2024), en 2025 le cortaron la racha con un 33-30 en Monterrey."
+    ],
+    "src": [["Memoria UANL", "https://memoria.uanl.mx/index.php/mu/article/download/123/122"], ["Memoria UANL: el clásico", "https://memoria.uanl.mx/index.php/mu/article/download/228/228"], ["Wikipedia", "https://en.wikipedia.org/wiki/Aut%C3%A9nticos_Tigres_UANL_football"], ["ESPN", "https://espndeportes.espn.com/futbol-americano/nota/_/id/16020068/autenticos-tigres-vs-borregos-monterrey-onefa-nuevo-campeon"]]
+  },
+  "borregos-monterrey": {
+    "txt": [
+      "El equipo nació en 1945, dos años después que el Tec, y el americano es desde entonces el deporte más representativo de la institución. En 1971 al equipo de Monterrey se le agregó el «Salvajes». En los setenta ganó cuatro campeonatos nacionales.",
+      "La gran era empezó con Frank González, head coach desde diciembre de 1985: tricampeón de la Conferencia Nacional (1986–1988), regresó a la máxima categoría y formó una dinastía que sumó 14 títulos hasta 2012. Con Carlos Altamirano volvió a ganar tres seguidos (2022–2024) y en 2026 recuperó la corona."
+    ],
+    "src": [["Tec: el deporte en el Tec", "https://conectastg.tec.mx/es/pdf-generator/44761"], ["Tec: los tricampeones", "https://conectastg.tec.mx/es/pdf-generator/47276"], ["Tec: campeonatos de Borregos", "https://conectastg.tec.mx/es/pdf-generator/90506"], ["Mediotiempo", "https://www.mediotiempo.com/futbol-americano/borregos-salvajes-70-anos-dando-topes"]]
+  },
+  "pumas-cu": {
+    "txt": [
+      "El americano de la UNAM se juega desde 1927 y es el programa con más campeonatos nacionales del país. En 1936 nació el Politécnico junto con Burros Blancos y con ellos el clásico Universidad contra Politécnico.",
+      "En 1970 el programa se dividió y Cóndores fue el equipo más exitoso de Ciudad Universitaria: 10 títulos en 14 finales. El Pumas CU de hoy juega en el Estadio Olímpico Universitario y en 2026 les rindió homenaje en un partido contra Águilas Blancas."
+    ],
+    "src": [["Gaceta UNAM: 95 años", "https://www.gaceta.unam.mx/una-historia-de-fuerza-agresividad-valentia-rapidez-e-inteligencia/"], ["Récord", "https://www.record.com.mx/historia/pumas-cu-domina-a-aguilas-blancas-y-cumple-con-homenaje-a-los-miticos-condores-2026101722124909194"], ["Wikipedia", "https://en.wikipedia.org/wiki/Pumas_CU_football"]]
+  },
+  "burros-blancos": {
+    "txt": [
+      "Burros Blancos nació en 1936 junto con el Instituto Politécnico Nacional, y con él empezó la rivalidad contra la UNAM. Su casa es el Estadio Wilfrido Massieu, en Zacatenco, que volvió a abrirse para el americano en 2015 después de 15 años cerrado.",
+      "En 2019 le dio al IPN su primer campeonato nacional en 27 años, en una final entre equipos hermanos: 24-17 a Águilas Blancas."
+    ],
+    "src": [["Gaceta UNAM", "https://www.gaceta.unam.mx/una-historia-de-fuerza-agresividad-valentia-rapidez-e-inteligencia/"], ["IPN, comunicado 177", "https://www.ipn.mx/assets/files/ccs/docs/comunicados/2020/10/c-177.pdf"], ["Excélsior", "https://www.excelsior.com.mx/adrenalina/2015/09/12/1045326"]]
+  },
+  "aguilas-blancas": {
+    "txt": [
+      "Águilas Blancas, el equipo politécnico de Santo Tomás, jugó su primera temporada en 1969. Jacinto Licea lo dirigió desde su fundación hasta 2011; la conferencia de los 14 Grandes llegó a llevar su nombre. Con René Gutiérrez como quarterback fue campeón en 1988 y en 1992.",
+      "En 2014 tomó el mando Enrique Zárate, que había jugado en el equipo, y en 2019 las Águilas volvieron a una final después de 26 años."
+    ],
+    "src": [["Wikipedia", "https://en.wikipedia.org/wiki/%C3%81guilas_Blancas_IPN_football"], ["ESPN", "https://espndeportes.espn.com/futbol-americano/nfl/nota/_/id/11212203/raul-gutierrez-jose-angel-gutierrez-dos-generaciones-mistica-aguilas-blancas"]]
+  },
+  "aztecas-udlap": {
+    "txt": [
+      "Los Aztecas, la «Tribu Verde» de la Universidad de las Américas Puebla, juegan desde 1990 en el Estadio Templo del Dolor, en San Andrés Cholula. En los noventa se repartieron los títulos con Borregos Monterrey: tres campeonatos seguidos (1995–1997) y varias finales contra el Tec.",
+      "Durante los años en que la Liga Mayor estuvo partida en dos, jugaron en la CONADEIP, donde fueron campeones y bicampeones."
+    ],
+    "src": [["Wikipedia: Templo del Dolor", "https://en.wikipedia.org/wiki/Estadio_Templo_del_Dolor"], ["ESPN / Notimex", "https://espndeportes.espn.com/mexico/noticias/campeonesligamayor1111.html"], ["Mediotiempo", "https://www.mediotiempo.com/futbol-americano/aztecas-udlap-bicampeon-de-conadeip"]]
+  },
+  "linces-uvm": {
+    "txt": [
+      "Linces es el equipo de la Universidad del Valle de México, campus Lomas Verdes, en Naucalpan. Su programa de Liga Mayor arrancó en 2005 y ese mismo año ganó la Conferencia Nacional con Rafael Duk como head coach; para 2007 ya jugaba en la máxima categoría.",
+      "Juega de local en el estadio José Ortega Martínez, el «JOM»."
+    ],
+    "src": [["El Siglo de Torreón", "https://www.elsiglodetorreon.com.mx/noticia/2007/habra-try-out-de-linces-en-el-futbol-americano.html"], ["Wikipedia", "https://www.wikipedia.com/wiki/List_of_Mexican_collegiate_American_football_programs"], ["Notimex", "https://vlex.com.mx/vid/autenticos-tigres-suman-victoria-742877701"]]
+  },
+  "borregos-cem": {
+    "txt": [
+      "El antecedente del equipo nació a finales de los setenta, con el campus Estado de México en Atizapán. Debutó en la Liga Mayor en 1994, en la Conferencia Nacional, y la ganó en 1996.",
+      "En 2000 fue campeón de la máxima categoría por primera vez y de forma invicta: remontó un 7-28 al medio tiempo para vencer 38-28 a Borregos Monterrey en su propio estadio, el «Corral de Plástico», con Rafael Duk como head coach. Volvió a ganar en 2003. En 2016 el Tec juntó a sus equipos del Valle de México en Borregos México. Desde 2022 compite otra vez como Borregos CEM."
+    ],
+    "src": [["Tec: a 20 años del título", "https://conectastg.tec.mx/es/pdf-generator/92996"], ["ESPN", "https://espndeportes.espn.com/mexico/noticias/onefa1111.html"], ["Wikipedia", "https://en.wikipedia.org/wiki/Borregos_Salvajes_CEM_football"]]
+  },
+  "borregos-ccm": {
+    "txt": [
+      "El americano del campus Ciudad de México tiene más de 25 años de tradición. En 2016 el Tec juntó a sus equipos del Valle de México en Borregos México y el CCM dejó de competir con su nombre.",
+      "Regresó a la Liga Mayor en 2022 con Hugo Lira como head coach. Ese año cerró la temporada con su primer partido en el campus en siete años, y lo ganó 35-0 a Potros Salvajes."
+    ],
+    "src": [["Tec: trayectoria de Borregos CCM", "https://conectastg.tec.mx/es/pdf-generator/132976"], ["Tec: regreso a la ONEFA", "https://conectastg.tec.mx/es/pdf-generator/133011"], ["Tec: cierre 2022", "https://conectastg.tec.mx/es/pdf-generator/135286"]]
+  },
+  "borregos-guadalajara": {
+    "txt": [
+      "Borregos Guadalajara jugó su primera temporada en la Liga Mayor de la ONEFA en 2021, cuando el Tec regresó a la organización después de casi diez años en la CONADEIP, y desde entonces compite en los 14 Grandes. Ernesto Alfaro fue su head coach en esas primeras temporadas."
+    ],
+    "src": [["Tec: primera temporada", "https://conectastg.tec.mx/es/pdf-generator/100871"], ["Tec: regreso a la ONEFA", "https://conectastg.tec.mx/es/pdf-generator/105641"], ["Tec: temporada 2022", "https://conectastg.tec.mx/es/pdf-generator/133276"]]
+  },
+  "borregos-puebla": {
+    "txt": [
+      "Borregos Puebla llegó a los 14 Grandes con el regreso del Tec a la ONEFA y se volvió protagonista con el head coach Eric Fisher. En 2023 su corredor Fernando Mayén fue el Jugador Más Valioso de la ONEFA, el primero en la historia del campus, después de haber sido Novato del Año.",
+      "En 2026 llegó a su tercera semifinal consecutiva."
+    ],
+    "src": [["Tec: Mayén, MVP", "https://conectastg.tec.mx/es/pdf-generator/151696"], ["Tec: temporada 2024", "https://conectastg.tec.mx/es/pdf-generator/151581"], ["Claro Sports", "https://www.clarosports.com/futbol-americano/borregos-puebla-elimina-a-leones-anahuac-y-firma-su-tercera-semifinal-consecutiva/"]]
+  },
+  "leones-anahuac-norte": {
+    "txt": [
+      "Los Leones de la Universidad Anáhuac México, en Huixquilucan, empezaron su programa de Liga Mayor en 2011. Durante la separación jugaron en la CONADEIP y regresaron a la ONEFA con la reunificación; hoy son uno de los equipos fijos de los 14 Grandes."
+    ],
+    "src": [["Wikipedia", "https://www.wikipedia.com/wiki/List_of_Mexican_collegiate_American_football_programs"], ["Anáhuac: memoria de deportes", "https://www.anahuac.mx/mexico/VidaUniversitaria/sites/default/files/gbb-uploads/Memoria-2021-2022-Direccion-de-Deportes.pdf"]]
+  },
+  "leones-anahuac-cancun": {
+    "txt": [
+      "Los Leones de la Universidad Anáhuac Cancún juegan en el Coliseo Maya. Fueron campeones de la Conferencia Sur en 2009 y de la Conferencia Nacional en 2019, invictos. Entre sus entrenadores estuvo Jacinto Licea, la leyenda de Águilas Blancas.",
+      "Fueron subcampeones de la Nacional en 2024 y la ganaron en 2025, lo que les dio el ascenso a los 14 Grandes para 2026."
+    ],
+    "src": [["Wikipedia", "https://en.wikipedia.org/wiki/Leones_An%C3%A1huac_Canc%C3%BAn_football"], ["Milenio: Jacinto Licea", "https://www.milenio.com/deportes/el-poder-lo-tiene-la-onefa-jacinto-licea"], ["Anáhuac", "https://www.anahuac.mx/blog/en/anahuac-university-cancun-lions-obtain-onefa-2024-national-conference-runner"], ["Por Esto!", "https://www.poresto.com/deportes/2025/8/12/-regresa-el-futbol-americano-universitario-a-cancun-con-los-leones-anahuac-.html"]]
+  },
+  "zorros-cetys": {
+    "txt": [
+      "Los Zorros del CETYS Universidad, campus Mexicali, tienen más de 60 años de historia en el americano y juegan en La Madriguera. En 2024, con Luis Cervantes como head coach, ganaron la Conferencia Nacional con marca perfecta de 10-0 (24-20 a Leones Anáhuac Cancún en la final), la victoria más importante de su historia.",
+      "Debutaron en los 14 Grandes en 2025. En 2026 terminaron 0-9 y regresan a la Conferencia Nacional para 2027."
+    ],
+    "src": [["Wikipedia", "https://en.wikipedia.org/wiki/2024_Zorros_CETYS_Mexicali_football_team"], ["Deportes Quintana Roo", "https://deportesquintanaroo.com/?p=13958"], ["El Imparcial", "https://www.elimparcial.com/mxl/mexicali/2025/11/22/temporada-de-aprendizajes-para-zorros-en-onefa/"]]
+  }
+}
