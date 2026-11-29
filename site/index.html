@@ -905,7 +905,7 @@ function viewStats(){
 }
 function viewEquipos(){
   const st=standings({});
-  return`<h2>Equipos</h2><p class="sub">Los 14 Grandes · roster, cuerpo técnico, estadio y jugadores a seguir</p>
+  return`<h2>Equipos</h2><p class="sub">Los 14 Grandes · roster, cuerpo técnico, estadio y líderes de la temporada</p>
   <div class="teamgrid">${st.map(r=>{const I=INFO[r.k];return`<button class="tcard" data-team="${r.k}">${abbr(r.k)}<b>${r.k===FAV?'★ ':''}${TEAMS[r.k].n}</b><span class="rec num">${r.w}-${r.l}</span><span class="meta2">${I?I[1]+' · HC '+I[3][0][0]:''}</span></button>`}).join('')}</div>
   <a class="histcard" href="https://ligamayorunofficial.com/historia/"><span class="hc-t">Historia de la Liga Mayor</span><span class="hc-s">Todos los campeones desde 1930, finales y la separación ONEFA–CONADEIP</span><span class="hc-n"><b>14</b> Borregos MTY · <b>8</b> Cóndores · <b>7</b> Tigres</span><span class="hc-a">Ver historia →</span></a>
   <p class="credit">Rosters y cuerpos técnicos: <b>Guía ONEFA 2026</b> de <a href="https://www.instagram.com/luciotrucios/" target="_blank" rel="noopener">Lucio Trucíos (@luciotrucios)</a>, con Rayo Negro.</p>`;
@@ -956,13 +956,14 @@ function seasonLine(k){const st=standings({}),i=st.findIndex(r=>r.k===k),r=st[i]
     if(my<ot){parts.push((g.w==='F'?'subcampeón: perdió la final ':`eliminado en ${L[g.w]}: `)+`${my}-${ot} ante ${o}`);break}if(g.w==='F')parts.push(`campeón: ganó la final ${my}-${ot} a ${o}`)}
   if(!mine.length&&PO_GAMES.length)parts.push(i===st.length-1?'desciende a la Conferencia Nacional para 2027':'no clasificó a playoffs');
   return`<b>2026:</b> ${parts.join(' · ')}.`}
+const LDR={pase:'Líder en pase',tierra:'Líder por tierra',aire:'Líder en recepción',total:'Líder en yardas totales',defensa:'Líder en tackles',sacks:'Líder en sacks'};
 function teamExtra(k){
   const I=INFO[k];if(!I)return'';
   const [city,stadium,cap,staff,stars,blurb]=I;
   return`<h3>El equipo</h3><div class="card"><p class="y26">${seasonLine(k)}${HISTY[k]?`<span class="yhist">${Object.keys(HISTY[k]).sort().reverse().map(y=>`<span><b>${y}:</b> ${HISTY[k][y]}</span>`).join('')}</span>`:''}</p><p>${blurb}</p>
     <dl class="facts"><div><dt>Sede</dt><dd>${city}</dd></div><div><dt>Estadio</dt><dd>${stadium}</dd></div><div><dt>Capacidad</dt><dd class="num">${cap.toLocaleString('es-MX')}</dd></div></dl></div>
   <h3>Cuerpo técnico</h3><div class="list">${staff.map(([n,r])=>`<div class="li"><b>${n}</b><span class="res" style="color:var(--muted);font-weight:500">${r}</span></div>`).join('')}</div>
-  <h3>Jugadores a seguir</h3><p class="sub" style="margin:-2px 0 8px">Los líderes del equipo según las estadísticas de la ${STATS_CUTOFF.toLowerCase()} (Uriel González, FBA Stats).</p><div class="stars">${stars.map(([n,p,num,sl])=>`<div class="star"><span class="jn num">#${num}</span><div><b>${pLink(k,num,n)}</b><div class="loc">${p}</div>${sl?`<div class="sl">${sl}</div>`:''}</div></div>`).join('')}</div>
+  <h3>Líderes de la temporada</h3><p class="sub" style="margin:-2px 0 8px">Los mejores del equipo en la temporada regular 2026: pase, tierra, recepción, yardas totales, tackles y sacks (Uriel González, FBA Stats).</p><div class="stars">${stars.map(([n,p,num,sl,r])=>`<div class="star"><span class="jn num">#${num}</span><div><b>${pLink(k,num,n)}</b><div class="loc">${LDR[r]?LDR[r]+' · ':''}${p}</div>${sl?`<div class="sl">${sl}</div>`:''}</div></div>`).join('')}</div>
   <details class="fold" style="margin-top:22px"><summary><span>Roster completo</span><span class="cnt">${ROSTERS[k].length} jugadores</span></summary><p class="credit" style="margin:4px 0 10px">Fuente: Guía ONEFA 2026 de <a href="https://www.instagram.com/luciotrucios/" target="_blank" rel="noopener">Lucio Trucíos (@luciotrucios)</a></p>
   <div class="row-btns" style="margin-top:0">${Object.keys(GROUPS).map(g=>`<button class="btn" data-rf="${g}" aria-pressed="${g===rosterF}">${g}</button>`).join('')}</div>
   <input id="rq" class="search" type="search" placeholder="Buscar por nombre, número o posición" value="${rosterQ}" aria-label="Buscar jugador">

@@ -13,7 +13,19 @@ import avatar_motion as AM
 SITE, URL, YEAR = G.SITE, G.URL, G.YEAR
 e = G.e if hasattr(G, 'e') else (lambda x: str(x).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;'))
 
-ROLES = [('pase', 'passing', 'YDS'), ('tierra', 'rushing', 'YDS'), ('aire', 'receiving', 'YDS'), ('defensa', 'tackles', 'TAC')]
+ROLES = [('pase', 'passing', 'YDS'), ('tierra', 'rushing', 'YDS'), ('aire', 'receiving', 'YDS'), ('total', None, None), ('defensa', 'tackles', 'TAC'), ('sacks', 'tackles', 'SACKS')]
+
+
+def scrim(p):
+    m = p.get('xs') or {}
+    r = (m.get('rushing') or {}).get('YDS') or 0
+    c = (m.get('receiving') or {}).get('YDS') or 0
+    return r + c, r, c
+
+
+def nf(x):
+    x = float(x or 0)
+    return f'{x:.1f}' if x % 1 else f'{int(x):,}'
 
 
 def n0(x):
@@ -53,6 +65,12 @@ def build_xs(P):
 
 def line(p, role):
     m = p['xs']
+    if role == 'total':
+        t, r, c = scrim(p)
+        return f"{n0(t)} yds totales ({n0(r)} por tierra · {n0(c)} por recepción)"
+    if role == 'sacks':
+        v = m['tackles']
+        return f"{nf(v.get('SACKS'))} sack" + ("" if v.get('SACKS') == 1 else "s") + (f" · {n0(v.get('TAC'))} tackles" if v.get('TAC') else '')
     if role == 'pase':
         v = m['passing']
         return f"{n0(v.get('YDS'))} yds de pase · {n0(v.get('TD'))} TD"
@@ -79,10 +97,11 @@ def team_leaders(P):
         ps = [p for p in P if p['liga'] == '14G' and p['team'] == k and p.get('xs')]
         out = []
         for role, cat, col in ROLES:
-            c = [p for p in ps if cat in p['xs'] and (p['xs'][cat].get(col) or 0) > 0]
+            val = (lambda p: scrim(p)[0]) if role == 'total' else (lambda p, cat=cat, col=col: (p['xs'].get(cat) or {}).get(col) or 0)
+            c = [p for p in ps if val(p) > 0]
             if not c:
                 continue
-            b = max(c, key=lambda p: p['xs'][cat].get(col) or 0)
+            b = max(c, key=val)
             out.append({'p': b, 'role': role, 'line': line(b, role)})
         L[k] = out
     return L
@@ -169,7 +188,7 @@ def patch_game_pages(L):
         a, hm = m.group(1), m.group(2)
         by = lambda k, r: next((x for x in L.get(k, []) if x['role'] == r), None)
         cell = lambda x: (f'<a href="{x["p"]["url"]}">{e(x["p"]["name"])}</a>{badge(x["p"].get("les"))}<small>#{x["p"]["n"]} · {e(x["line"])}</small>' if x else '<small>—</small>')
-        rows = ''.join(f'<div class="kpg-r"><div>{cell(by(a, r))}</div><span>{LBL[r]}</span><div>{cell(by(hm, r))}</div></div>' for r in ('pase', 'tierra', 'aire', 'defensa'))
+        rows = ''.join(f'<div class="kpg-r"><div>{cell(by(a, r))}</div><span>{LBL_KP[r]}</span><div>{cell(by(hm, r))}</div></div>' for r in ('pase', 'tierra', 'aire', 'defensa'))
         les = [x['p'] for k in (a, hm) for x in L.get(k, []) if x['p'].get('les')]
         note = ''.join(f'<p class="sub" style="margin:8px 0 0"><span class="inj">{e(p["les"][0])}</span> {e(p["name"])}: {e(p["les"][1])}</p>' for p in les)
         blk = (f'<h2 style="font-size:26px;margin-top:22px">Jugadores clave</h2><div class="card kpg"><div class="kpg-r kpg-h"><b>{e(G.TEAMS[a]["n"])}</b><span></span><b>{e(G.TEAMS[hm]["n"])}</b></div>{rows}{note}</div>'
@@ -182,7 +201,8 @@ def patch_game_pages(L):
 
 
 STAR_RX = re.compile(r'(<div class="stars" id="stars" data-k="([A-Z]+)">)(?:<div class="star">.*?</div></div></div>)*', re.S)
-LBL = {'pase': 'Pase', 'tierra': 'Tierra', 'aire': 'Recepción', 'defensa': 'Defensa'}
+LBL = {'pase': 'Líder en pase', 'tierra': 'Líder por tierra', 'aire': 'Líder en recepción', 'total': 'Líder en yardas totales', 'defensa': 'Líder en tackles', 'sacks': 'Líder en sacks'}
+LBL_KP = {'pase': 'Pase', 'tierra': 'Tierra', 'aire': 'Recepción', 'defensa': 'Defensa'}
 
 
 def patch_team_stars(L):
@@ -193,12 +213,13 @@ def patch_team_stars(L):
             continue
         h = open(fp, encoding='utf-8').read()
         cards = ''.join(f'<div class="star"><span class="jn num">#{x["p"]["n"]}</span><div><b><a href="{x["p"]["url"]}" style="color:inherit">{e(x["p"]["name"])}</a>{badge(x["p"].get("les"))}</b>'
-                        f'<div class="loc">{e(x["p"]["pos"])} · {LBL[x["role"]]}</div><div class="sl">{e(x["line"])}</div></div></div>' for x in L[k])
+                        f'<div class="loc">{LBL[x["role"]]} · {e(x["p"]["pos"])}</div><div class="sl">{e(x["line"])}</div></div></div>' for x in L[k])
         h2 = STAR_RX.sub(lambda m: m.group(1) + cards, h, count=1)
         # ya no se leen de la pestaña Jugadores: se quita el script que los reemplazaba en vivo
         h2 = re.sub(r"<script>\(function\(\)\{const el=document\.getElementById\('stars'\).*?</script>", '', h2, count=1, flags=re.S)
-        h2 = h2.replace('Los líderes del equipo según las estadísticas de Uriel González (FBA Stats).',
-                        'Los líderes del equipo en pase, tierra, recepción y tackles según FBA Stats (Uriel González), temporada regular.')
+        h2 = re.sub(r'<p class="sub" style="margin:-2px 0 8px">Los líderes del equipo[^<]*</p>',
+                    '<p class="sub" style="margin:-2px 0 8px">Los mejores del equipo en la temporada regular 2026: pase, tierra, recepción, yardas totales, tackles y sacks. Estadísticas de FBA Stats (Uriel González).</p>', h2, count=1)
+        h2 = h2.replace('>Jugadores a seguir</h2>', '>Líderes de la temporada</h2>', 1)
         if h2 != h:
             open(fp, 'w', encoding='utf-8').write(h2)
             n += 1
@@ -214,7 +235,7 @@ def avatar(p, J, size=84):
     ops = POSES.get(p['pos'])
     pose = ops[zlib.crc32(p['name'].encode('utf-8')) % len(ops)] if ops else None
     return AV.svg(p['n'], AV.uniform(p['liga'], p['team']), size, seed=p['name'], pose=pose, build=build,
-                  skin=AV.SKIN_DARK if (p['team'], p['n']) in J.SKIN_FIX else None, title=f'Muñequito de {e(p["name"])}', pos=p['pos'] or '')
+                  skin=J.skin_of(p), title=f'Muñequito de {e(p["name"])}', pos=p['pos'] or '')
 
 
 def val(p, cat, col):
@@ -469,7 +490,7 @@ def stats_json(P, J):
             mb['tdt'] = [tot]
         if not (mb or age or h or w):
             continue
-        sk = AV.SKIN_DARK if (p['team'], p['n']) in J.SKIN_FIX else AV.SKIN[zlib.crc32(p['name'].encode('utf-8')) % len(AV.SKIN)]
+        sk = J.skin_of(p) or AV.SKIN[zlib.crc32(p['name'].encode('utf-8')) % len(AV.SKIN)]
         mv = AM.sprite_file(AV.uniform(p['liga'], p['team']), p['n'], sk, p['pos'], SITE)
         out.append([p['name'], p['team'], p['T']['n'], p['pos'], p['n'] if p['n'] is not None else '', int(age) if age else None, float(h) if h else None, int(w) if w else None, p['url'], mb, p['liga'], mv])
     AM.field_file(SITE)

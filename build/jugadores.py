@@ -26,6 +26,12 @@ G.GID.update({'lideres': 1908116186, 'estrellas': 1355832789, 'nlideres': 104981
 
 # Tono de piel indicado por Aidan para el muñequito (equipo, número)
 SKIN_FIX = {('LAC', 3), ('MTY', 78), ('GDL', 2), ('CEM', 0)}
+SKIN_LIGHT = {('MTY', 21), ('TIG', 31)}   # Fernando Mayén y Ángel Gabriel Alvarado: tez clara (lo pidió Aidan)
+
+
+def skin_of(p):
+    k = (p['team'], p['n'])
+    return AV.SKIN_DARK if k in SKIN_FIX else (AV.SKIN[0] if k in SKIN_LIGHT else None)
 
 POS = {'QB': 'Quarterback', 'RB': 'Corredor', 'FB': 'Fullback', 'WR': 'Receptor', 'TE': 'Ala cerrada', 'PB': 'H-back', 'HB': 'H-back',
        'OL': 'Línea ofensiva', 'DL': 'Línea defensiva', 'DE': 'Ala defensiva', 'DT': 'Tackle defensivo', 'NT': 'Nose tackle',
@@ -498,7 +504,7 @@ def player_page(p, P):
     BIG = {'OL', 'DL', 'OT', 'OG', 'C', 'DT', 'DE', 'NT', 'G', 'T'}
     SKILL = {'QB', 'WR', 'CB', 'S', 'DB', 'FS', 'SS', 'K', 'P', 'LS', 'KR'}
     build = 'big' if p['pos'] in BIG else 'skill' if p['pos'] in SKILL else 'mid'
-    av = AV.svg(p['n'], AV.uniform(p['liga'], p['team']), 112, seed=p['name'], pose=pose, build=build, skin=AV.SKIN_DARK if (p['team'], p['n']) in SKIN_FIX else None, pos=p['pos'] or '', title=f'Muñequito con el uniforme de {e(T["n"])}' + (f' y el número {p["n"]}' if p['n'] is not None else ''))
+    av = AV.svg(p['n'], AV.uniform(p['liga'], p['team']), 112, seed=p['name'], pose=pose, build=build, skin=skin_of(p), pos=p['pos'] or '', title=f'Muñequito con el uniforme de {e(T["n"])}' + (f' y el número {p["n"]}' if p['n'] is not None else ''))
     head = (f'<div class="ph"><div class="av">{av}</div><div>{num}'
             f'<h1>{e(p["name"])}</h1>{EX.badge(p.get("les"))}<div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24">{e(T["n"])}</a><span>{e(pos) if pos else "Jugador"} · {T["conf"]}</span></div></div></div>')
     tiles = [(age or '—', 'Edad', 'años' if age else ''), (h or '—', 'Estatura', ft(h) if h else ''), (w or '—', 'Peso', f'{round(int(w) * 2.2046)} lb' if w else ''), (e(p['pos'] or '—'), 'Posición', '')]
