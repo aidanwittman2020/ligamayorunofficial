@@ -256,7 +256,7 @@ def load(local):
             pts = 6 if k.startswith('td') else 3 if k == 'fg' else 2 if k == 'safety' else 0
             pts += (1 if x == 'pat bueno' else 2 if x == '2 pts bueno' else 0) if k.startswith('td') else 0
             key = (av(r, 'semana').upper(), av(r, 'visitante').upper(), av(r, 'local').upper())
-            PL.setdefault(key, []).append({'q': q, 't': t, 'k': k, 'j': ' '.join(av(r, 'jugador').split()) or 'Sin nombre en la crónica', 'p': ' '.join(av(r, 'pase de').split()), 'y': av(r, 'yardas'), 'x': x, 'pts': pts})
+            PL.setdefault(key, []).append({'q': q, 't': t, 'k': k, 'j': ' '.join(av(r, 'jugador').split()) or 'Sin nombre en la crónica', 'p': ' '.join(av(r, 'pase de').split()), 'y': av(r, 'yardas'), 'x': x, 'pts': pts, 'id': av(r, 'id jugador')})
     except Exception:
         pass
     return G, PL
@@ -279,9 +279,27 @@ def watch(g):
     return tv, (lk if re.match(r'https?://', lk or '') else '')
 
 
+_REG = None
+
+
+def reg_url(pid):
+    """ID de jugador (columna 'ID jugador' de Anotaciones) -> ruta de su perfil, según /jugadores/registro.csv."""
+    global _REG
+    if _REG is None:
+        _REG = {}
+        fp = os.path.join(SITE, 'jugadores', 'registro.csv')
+        if os.path.exists(fp):
+            for r in csv.DictReader(open(fp, encoding='utf-8')):
+                _REG[r['ID']] = re.sub(r'^https?://[^/]+', '', r.get('Perfil') or '')
+    return _REG.get(pid or '', '')
+
+
 def play_text(p):
     yd = f"{p['y']} yd" if p['y'] else ''
     J = e(p['j'])
+    u = reg_url(p.get('id'))
+    if u and J:
+        J = f'<a href="{u}" style="color:inherit">{J}</a>'
     k = p['k']
     if k == 'td pase':
         return 'Touchdown · pase', (J or 'TD') + (f", pase{' de ' + yd if yd else ''} de {e(p['p'])}" if p['p'] else (f', pase de {yd}' if yd else ''))
@@ -1156,7 +1174,7 @@ def nac_pages(local):
             pts += (1 if x == 'pat bueno' else 2 if x == '2 pts bueno' else 0) if k.startswith('td') else 0
             key = (rd(av(r, 'semana')), av(r, 'visitante').upper(), av(r, 'local').upper())
             PL.setdefault(key, []).append({'q': q, 't': t, 'k': k, 'j': ' '.join(av(r, 'jugador').split()) or 'Sin nombre en la crónica',
-                                           'p': ' '.join(av(r, 'pase de').split()), 'y': av(r, 'yardas'), 'x': x, 'pts': pts})
+                                           'p': ' '.join(av(r, 'pase de').split()), 'y': av(r, 'yardas'), 'x': x, 'pts': pts, 'id': av(r, 'id jugador')})
     except Exception:
         pass
     out, paths = [], {}
