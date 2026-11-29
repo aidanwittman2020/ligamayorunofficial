@@ -69,8 +69,9 @@ def collect():
 
 def avatar(c, size=112):
     u = AV.uniform(c['liga'], c['team'])
-    skin = AV.SKIN[sum(map(ord, c['name'])) % len(AV.SKIN)]
-    return CA.img(u, skin, size, f'Muñequito de coach con los colores de {c["T"]["n"]}')
+    h = sum(map(ord, c['name']))
+    skin = AV.SKIN[h % len(AV.SKIN)]
+    return CA.img(u, skin, size, f'Muñequito de coach con los colores de {c["T"]["n"]}', hair=CA.HAIR[(h // 5) % len(CA.HAIR)])
 
 
 def card(c):
