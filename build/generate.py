@@ -46,6 +46,7 @@ TPL = open(os.path.join(SITE, 'equipos', 'borregos-monterrey', 'index.html'), en
 HEAD_COMMON = TPL[:TPL.find('<title>')]
 FONTS = re.search(r'(<link rel="preconnect".*?)(?=<style>)', TPL, re.S)
 FONTS = FONTS.group(1) if FONTS else ''
+FONTS = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', FONTS, flags=re.S)  # los datos estructurados de la plantilla (Borregos Monterrey) no van en las demás páginas
 STYLE = re.search(r'<style>.*?</style>', TPL, re.S).group(0)
 HEADER = re.search(r'<header class="top">.*?</header>', TPL, re.S).group(0)
 FOOT = re.search(r'<footer.*?</footer>', TPL, re.S)

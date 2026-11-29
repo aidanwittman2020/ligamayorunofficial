@@ -466,12 +466,21 @@
   },
   "correcaminos-uat": {
     "txt": [
-      "El americano de la Universidad Autónoma de Tamaulipas juega Liga Mayor desde 1996, con sede en Ciudad Victoria. En 2019 la universidad juntó a sus equipos de Victoria y Reynosa en uno solo. Ganó la Conferencia Roja en 2016, 2017 y 2018."
+      "El americano de la Universidad Autónoma de Tamaulipas juega Liga Mayor desde 1996, con sede en Ciudad Victoria. En 2019 la universidad juntó a sus equipos de Victoria y Reynosa en uno solo. Ganó la Conferencia Roja en 2016, 2017 y 2018.",
+      "En la tabla de la Conferencia Nacional de 2023 no aparecen; regresaron en 2024."
     ],
     "src": [
       [
         "Wikipedia: programas de americano en México",
         "https://en.wikipedia.org/wiki/List_of_Mexican_collegiate_American_football_programs"
+      ],
+      [
+        "Receptor: tablas 2023",
+        "https://receptor.com.mx/2023/09/17/standings-liga-mayor-onefa-2023/"
+      ],
+      [
+        "Receptor: tablas 2024",
+        "https://receptor.com.mx/2024/10/15/standings-liga-mayor-onefa-2024/"
       ]
     ]
   },
@@ -557,6 +566,21 @@
       [
         "Diario de Querétaro",
         "https://oem.com.mx/diariodequeretaro/deportes/jugadores-de-vaqueros-firman-con-uiw-bajio-22732830"
+      ]
+    ]
+  },
+  "panteras-siglo-21": {
+    "txt": [
+      "Los Panteras representan al Grupo Educativo Siglo 21 y juegan de local en La Fortaleza, en el Estado de México. Es uno de los programas más nuevos de la Liga Mayor: no aparecen en la tabla de la Conferencia Nacional de 2023 y su primera temporada fue 2024, con marca de 1-7."
+    ],
+    "src": [
+      [
+        "Receptor: tablas 2023",
+        "https://receptor.com.mx/2023/09/17/standings-liga-mayor-onefa-2023/"
+      ],
+      [
+        "Receptor: tablas 2024",
+        "https://receptor.com.mx/2024/10/15/standings-liga-mayor-onefa-2024/"
       ]
     ]
   }
