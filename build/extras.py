@@ -43,7 +43,19 @@ def build_xs(P):
     """Estadísticas en un solo formato: 14 Grandes = tablas completas de FBA (p['mb']); Nacional = categorías de líderes FBA."""
     for p in P:
         if p['liga'] == '14G':
-            p['xs'] = p.get('mb') or {}
+            x = dict(p.get('mb') or {})
+            cc = p.get('cc') or {}                        # lo que FBA no trae, de Cover Cero (igual que el comparador)
+            at = lambda v, i: fnum(v[i]) if v and i < len(v) else None
+            if 'passing' not in x and cc.get('passing'):
+                v = cc['passing']; x['passing'] = {'YDS': at(v, 4), 'TD': at(v, 6), 'INT': at(v, 7)}
+            if 'rushing' not in x and cc.get('rushing'):
+                v = cc['rushing']; x['rushing'] = {'ACA': at(v, 1), 'YDS': at(v, 2), 'TD': at(v, 4)}
+            if 'receiving' not in x and cc.get('receiving'):
+                v = cc['receiving']; x['receiving'] = {'REC': at(v, 1), 'YDS': at(v, 2), 'TD': at(v, 4)}
+            if 'tackles' not in x and cc.get('defense'):
+                v = cc['defense']; x['tackles'] = {'TAC': at(v, 1), 'SACKS': at(v, 4)}
+                if 'ints' not in x and at(v, 6): x['ints'] = {'INT': at(v, 6)}
+            p['xs'] = {k: v for k, v in x.items() if not isinstance(v, dict) or any(y for y in v.values())}
             continue
         cats = (p.get('seasons', {}).get(str(YEAR)) or {}).get('cats', {})
         x = {}
@@ -218,7 +230,7 @@ def patch_team_stars(L):
         # ya no se leen de la pestaña Jugadores: se quita el script que los reemplazaba en vivo
         h2 = re.sub(r"<script>\(function\(\)\{const el=document\.getElementById\('stars'\).*?</script>", '', h2, count=1, flags=re.S)
         h2 = re.sub(r'<p class="sub" style="margin:-2px 0 8px">Los líderes del equipo[^<]*</p>',
-                    '<p class="sub" style="margin:-2px 0 8px">Los mejores del equipo en la temporada regular 2026: pase, tierra, recepción, yardas totales, tackles y sacks. Estadísticas de FBA Stats (Uriel González).</p>', h2, count=1)
+                    '<p class="sub" style="margin:-2px 0 8px">Los mejores del equipo en la temporada regular 2026: pase, tierra, recepción, yardas totales, tackles y sacks. Estadísticas de FBA Stats (Uriel González) y Cover Cero.</p>', h2, count=1)
         h2 = h2.replace('>Jugadores a seguir</h2>', '>Líderes de la temporada</h2>', 1)
         if h2 != h:
             open(fp, 'w', encoding='utf-8').write(h2)
