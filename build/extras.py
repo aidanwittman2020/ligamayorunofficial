@@ -1034,7 +1034,7 @@ FAV_BLK = ('<!--FAV--><style>.tfav{font:inherit;font-family:var(--display,"Barlo
            '.tfav.on{color:var(--accent);border-color:var(--accent)}.hero>div{min-width:0}.hero h1{overflow-wrap:break-word}@media (max-width:480px){.hero h1{font-size:32px!important}}</style>'
            '<button type="button" class="tfav" id="tfav" data-k="{k}">☆ Marcar como mi equipo</button>'
            '<script>(function(){const b=document.getElementById("tfav"),k=b.dataset.k;const get=()=>{try{return localStorage.getItem("lmu-fav")}catch(e){return null}};'
-           'const paint=()=>{const on=get()===k;b.classList.toggle("on",on);b.textContent=on?"★ Es mi equipo":"☆ Marcar como mi equipo"};'
+           'const paint=()=>{const on=get()===k;b.classList.toggle("on",on);b.innerHTML=on?"★ Es mi equipo":"☆ <span class=shw>Marcar como </span>mi equipo"};'
            'b.addEventListener("click",()=>{try{get()===k?localStorage.removeItem("lmu-fav"):localStorage.setItem("lmu-fav",k)}catch(e){}paint()});paint()})()</script><!--/FAV-->')
 
 

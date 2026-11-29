@@ -1297,7 +1297,7 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
                  '.nld span{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.nld b{display:block;font-size:16px}.nld small{color:var(--muted)}</style>'
                  f'<button type="button" class="tfav" id="tfav" data-k="{k}">☆ Marcar como mi equipo</button>'
                  '<script>(function(){const b=document.getElementById("tfav"),k=b.dataset.k,K="lmu-fav-nac";const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};'
-                 'const paint=()=>{const on=get()===k;b.classList.toggle("on",on);b.textContent=on?"★ Es mi equipo":"☆ Marcar como mi equipo"};'
+                 'const paint=()=>{const on=get()===k;b.classList.toggle("on",on);b.innerHTML=on?"★ Es mi equipo":"☆ <span class=shw>Marcar como </span>mi equipo"};'
                  'b.addEventListener("click",()=>{try{get()===k?localStorage.removeItem(K):localStorage.setItem(K,k)}catch(e){}paint()});paint()})()</script>')
         body += (f'<div class="facts4 num"><div><b>{t["w"]}-{t["l"]}</b><span>Récord</span></div><div><b>{pos}°</b><span>Grupo {e(t["g"])}</span></div>'
                  f'<div><b>{t["pf"]}</b><span>Pts a favor</span></div><div><b>{t["pa"]}</b><span>Pts en contra</span></div></div>')
