@@ -35,6 +35,10 @@ jobs:
         run: python3 build/generate.py
       - name: Generar perfiles de jugadores
         run: python3 build/jugadores.py
+      - name: Coaches
+        run: python3 build/coaches.py
+      - name: LFA Unofficial
+        run: python3 build/lfa.py
       - name: Layout compartido
         run: python3 build/layout.py
       - name: Guardar cambios (solo si la hoja cambió)

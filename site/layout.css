@@ -318,3 +318,10 @@ nav.btm{display:none}
 /* pie de página de las páginas generadas: mismo ancho y margen que el contenido */
 footer.sitefoot{max-width:640px;margin-left:auto;margin-right:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:24px;box-sizing:border-box}
 @media (min-width:769px){footer.sitefoot{max-width:1180px;padding-left:32px;padding-right:32px}}
+/* Pestañita Liga Mayor / LFA junto al logo */
+.lgsw{display:inline-flex;align-items:center;flex-shrink:0;min-height:26px;padding:0 9px;border:1px solid #3DBE73;border-radius:3px;color:#3DBE73;text-decoration:none;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.lgsw::after{content:"›";margin-left:5px;font-size:15px;line-height:1}
+.lgsw:hover{background:#3DBE73;color:#06130B}
+@media (min-width:769px){header.top .lgsw{margin-left:-18px;padding:0 7px;font-size:12px}header.top .lgsw::after{display:none}}
+@media (max-width:768px){header.top .lgsw{order:0;min-height:24px;padding:0 7px;font-size:12px}}
+@media (min-width:769px) and (max-width:1180px){header.top .lgsw{margin-left:-6px}}

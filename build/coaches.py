@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Perfiles de coaches (/coaches/): head coaches y coordinadores de los 14 Grandes y head coaches de la Conferencia Nacional.
+
+Datos: build/data/coaches.json (bios con fuentes de los head coaches de los 14 Grandes), el staff de cada equipo
+(INFO de la portada) y el STAFF de /nacional/. Cada coach tiene su muñequito (build/coach_av.py) con los colores del equipo.
+También pone el link al perfil en el cuerpo técnico de cada página de equipo.
+
+Uso: python3 build/coaches.py   (después de jugadores.py y antes de layout.py)
+"""
+import os, re, json, html, datetime
+
+import generate as G
+import jugadores as J
+import avatar as AV
+import coach_av as CA
+
+e = html.escape
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
+BIO = json.load(open(os.path.join(DATA, 'coaches.json'), encoding='utf-8'))
+INFO = json.loads(re.search(r'(?:const|let) INFO=(\{.*?\});', G.MAIN, re.S).group(1))
+NAC_HTML = open(os.path.join(G.SITE, 'nacional', 'index.html'), encoding='utf-8').read()
+m = re.search(r'const STAFF=\{(.*?)\};', NAC_HTML, re.S)
+NSTAFF = {k: (a, b) for k, a, b in re.findall(r"(\w{3}):\['([^']*)','([^']*)'\]", m.group(1))} if m else {}
+
+CSS = '''<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.cc{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 10px;color:var(--ink);text-decoration:none}
+.cc:hover{border-color:var(--accent)}.cc img.pxp{width:56px;height:56px}.cc b{display:block;font-size:15px}.cc span{display:block;font-size:12.5px;color:var(--muted)}
+.cstaff{display:grid;gap:6px;margin-top:8px}
+.bio p{margin:0 0 10px;line-height:1.55}
+.src{font-size:12px;color:var(--muted)}
+.cnote{font-size:12px;color:var(--muted);margin-top:10px}
+</style>'''
+
+
+def role_short(r):
+    r = r.lower()
+    if r.startswith('head coach'):
+        return 'Head coach'
+    if 'ofensivo' in r:
+        return 'Coordinador ofensivo'
+    if 'defensivo' in r:
+        return 'Coordinador defensivo'
+    return r.capitalize()
+
+
+def collect():
+    """Lista de coaches: dicts con liga, team, name, role, slug, bio."""
+    C = []
+    for k, v in INFO.items():
+        if k not in G.TEAMS:
+            continue
+        for name, role in v[3]:
+            C.append({'liga': '14G', 'team': k, 'name': name, 'role': role, 'hc': role.lower().startswith('head coach'), 'bio': BIO.get(k) if role.lower().startswith('head coach') else None})
+    for k in G.NSLUG:
+        if k in NSTAFF and NSTAFF[k][0]:
+            C.append({'liga': 'NAC', 'team': k, 'name': NSTAFF[k][0], 'role': 'Head coach', 'hc': True, 'bio': None})
+    seen = {}
+    for c in C:
+        s = J.slug(c['name'])
+        if s in seen:
+            s = f"{s}-{J.slug(J.team(c['liga'], c['team'])['n'])}"
+        seen[s] = c
+        c['slug'] = s
+        c['url'] = f'/coaches/{s}/'
+        c['T'] = J.team(c['liga'], c['team'])
+    return C
+
+
+def avatar(c, size=112):
+    u = AV.uniform(c['liga'], c['team'])
+    skin = AV.SKIN[sum(map(ord, c['name'])) % len(AV.SKIN)]
+    return CA.img(u, skin, size, f'Muñequito de coach con los colores de {c["T"]["n"]}')
+
+
+def card(c):
+    return f'<a class="cc" href="{c["url"]}">{avatar(c, 56)}<div><b>{e(c["name"])}</b><span>{e(role_short(c["role"]))} · {e(c["T"]["n"])}</span></div></a>'
+
+
+def coach_page(c, C):
+    T = c['T']
+    nav, ld_b = G.crumbs([('Inicio', '/'), ('Coaches', '/coaches/'), (c['name'], None)])
+    B = c.get('bio') or {}
+    full = B.get('nombre') or c['name']
+    head = (f'<div class="ph"><div class="av">{avatar(c)}</div><div>'
+            f'<h1{" class=lng" if max(len(x) for x in full.split()) >= 10 else ""}>{e(full)}</h1><div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24">{e(T["n"])}</a>'
+            f'<span>{e(c["role"])} · {T["conf"]}</span></div></div></div>')
+    tiles = [(e(role_short(c['role'])), 'Cargo 2026')] + ([(e(B['desde']), 'En el puesto desde')] if B.get('desde') else []) + [(e(T['conf']), 'Conferencia')]
+    body = nav + head + '<div class="pf">' + ''.join(f'<div><b style="font-size:17px">{v}</b><span>{l}</span></div>' for v, l in tiles) + '</div>'
+    if B.get('nac'):
+        body += f'<p class="gm-meta" style="margin-top:10px">Nació el {e(B["nac"])}.</p>'
+    if B.get('bio'):
+        body += '<h2 style="font-size:26px;margin-top:20px">Trayectoria</h2><div class="bio">' + ''.join(f'<p>{e(x)}</p>' for x in B['bio']) + '</div>'
+        body += '<p class="src">Fuentes: ' + ', '.join(f'<a href="{e(u)}" rel="noopener">{e(t)}</a>' for t, u in B.get('src', [])) + '.</p>'
+    elif c['hc'] and c['liga'] == 'NAC':
+        body += f'<p class="gm-meta" style="margin-top:14px">Head coach de {e(T["n"])} en la Conferencia Nacional {G.YEAR}. Su trayectoria se agrega aquí en cuanto la tengamos.</p>'
+    else:
+        hc = next((x for x in C if x['team'] == c['team'] and x['liga'] == c['liga'] and x['hc']), None)
+        body += (f'<p class="gm-meta" style="margin-top:14px">{e(c["role"])} de {e(T["n"])} en la temporada 2026'
+                 + (f', en el staff del head coach <a href="{hc["url"]}">{e(hc["name"])}</a>' if hc and hc is not c else '') + '. Su trayectoria se agrega aquí en cuanto la tengamos.</p>')
+    staff = [x for x in C if x['team'] == c['team'] and x['liga'] == c['liga'] and x is not c]
+    if staff:
+        body += f'<h2 style="font-size:22px;margin-top:20px">Cuerpo técnico de {e(T["n"])}</h2><div class="cstaff cgrid">' + ''.join(card(x) for x in staff) + '</div>'
+    body += f'<div class="cta2 one" style="margin-top:14px"><a href="{T["url"]}"><b>Página de {e(T["n"])}</b><span>Calendario, roster, estadísticas e historia</span></a></div>'
+    body += '<p class="cnote">El muñequito es un diseño provisional del sitio, no una foto. ¿Ves un dato equivocado? <a href="/#info">Avísanos</a>.</p>'
+    desc = f'{full}, {c["role"].lower()} de {T["n"]} ({T["conf"]}): trayectoria, cuerpo técnico y equipo en la Liga Mayor ONEFA 2026.'
+    ld = {'@context': 'https://schema.org', '@type': 'Person', 'name': full, 'jobTitle': c['role'], 'worksFor': {'@type': 'SportsTeam', 'name': T['n']}}
+    return G.page(f'{full}, {role_short(c["role"]).lower()} de {T["n"]} | Liga Mayor Unofficial', desc, c['url'], J.CSS + CSS + body, [ld_b, ld])
+
+
+def index_page(C):
+    nav, ld_b = G.crumbs([('Inicio', '/'), ('Coaches', None)])
+    body = nav + '<h1 class="gm-h1">Coaches de la Liga Mayor 2026</h1>'
+    body += '<p class="gm-meta">Head coaches y coordinadores de los 14 Grandes, y head coaches de la Conferencia Nacional. Toca a cualquiera para ver su perfil.</p>'
+    body += '<h2 style="font-size:26px;margin-top:18px">14 Grandes · head coaches</h2><div class="cgrid">' + ''.join(card(c) for c in C if c['liga'] == '14G' and c['hc']) + '</div>'
+    body += '<h2 style="font-size:26px;margin-top:22px">14 Grandes · coordinadores</h2><div class="cgrid">' + ''.join(card(c) for c in C if c['liga'] == '14G' and not c['hc']) + '</div>'
+    body += '<h2 style="font-size:26px;margin-top:22px">Conferencia Nacional · head coaches</h2><div class="cgrid">' + ''.join(card(c) for c in C if c['liga'] == 'NAC') + '</div>'
+    body += '<p class="cnote">Los muñequitos son un diseño provisional del sitio. Cuerpos técnicos de la temporada 2026.</p>'
+    return G.page('Coaches de la Liga Mayor 2026: head coaches y coordinadores | Liga Mayor Unofficial',
+                  'Head coaches y coordinadores ofensivos y defensivos de los 14 Grandes y la Conferencia Nacional de la Liga Mayor ONEFA 2026, con su trayectoria.',
+                  '/coaches/', J.CSS + CSS + body, [ld_b])
+
+
+def link_team_pages(C):
+    """Pone el link al perfil en el cuerpo técnico de las páginas de equipo."""
+    n = 0
+    for c in C:
+        T = c['T']
+        fp = os.path.join(G.SITE, T['url'].strip('/'), 'index.html')
+        if not os.path.exists(fp):
+            continue
+        h = open(fp, encoding='utf-8').read()
+        a = f'<a href="{c["url"]}" style="color:inherit">{e(c["name"])}</a>'
+        new = h.replace(f'<b>{e(c["name"])}</b><span class="res"', f'<b>{a}</b><span class="res"')
+        new = new.replace(f'<dt>Head coach</dt><dd>{e(c["name"])}</dd>', f'<dt>Head coach</dt><dd>{a}</dd>')
+        if new != h:
+            open(fp, 'w', encoding='utf-8').write(new)
+            n += 1
+    return n
+
+
+def sitemap(urls):
+    sp = os.path.join(G.SITE, 'sitemap.xml')
+    sm = open(sp, encoding='utf-8').read()
+    sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'/coaches/[^<]*</loc>.*?</url>\n?', '', sm, flags=re.S)
+    today = datetime.date.today().isoformat()
+    sm = sm.replace('</urlset>', ''.join(f'<url><loc>{G.URL}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>')
+    open(sp, 'w', encoding='utf-8').write(sm)
+
+
+def main():
+    C = collect()
+    out = [G.write('/coaches/', index_page(C))]
+    for c in C:
+        out.append(G.write(c['url'], coach_page(c, C)))
+    keep = {c['slug'] for c in C}
+    d = os.path.join(G.SITE, 'coaches')
+    for s in os.listdir(d):
+        if os.path.isdir(os.path.join(d, s)) and s not in keep:
+            for f in os.listdir(os.path.join(d, s)):
+                os.remove(os.path.join(d, s, f))
+            os.rmdir(os.path.join(d, s))
+    sitemap(['/coaches/'] + [c['url'] for c in C])
+    print(f'coaches: {len(C)} perfiles ({sum(1 for c in C if c.get("bio"))} con trayectoria), {sum(1 for x in out if x)} páginas cambiaron, {link_team_pages(C)} páginas de equipo con link')
+
+
+if __name__ == '__main__':
+    main()

@@ -8,13 +8,22 @@ import os
 import re
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-CSS_V = '17'
+CSS_V = '18'
 LINK = f'<link rel="stylesheet" href="/layout.css?v={CSS_V}" id="lay">'
 
 MENU_14 = [('Inicio', '/#inicio'), ('Tabla', '/#tabla'), ('Juegos', '/#juegos'), ('Playoffs', '/#playoffs'), ('Equipos', '/#equipos'),
            ('Líderes', '/#stats'), ('Jugadores', '/jugadores/'), ('Historia', '/historia/'), ('Más', '/#mas')]
 MENU_NAC = [('Inicio', '/nacional/#inicio'), ('Tabla', '/nacional/#tabla'), ('Juegos', '/nacional/#juegos'), ('Playoffs', '/nacional/#playoffs'), ('Equipos', '/nacional/#equipos'),
             ('Líderes', '/nacional/#stats'), ('Jugadores', '/jugadores/'), ('Historia', '/historia/'), ('Más', '/nacional/#mas')]
+
+MENU_LFA = [('Inicio', '/lfa/'), ('Tabla', '/lfa/#tabla'), ('Juegos', '/lfa/#juegos'), ('Equipos', '/lfa/#equipos'), ('Draft', '/lfa/draft/'), ('Tazón México', '/lfa/#historia')]
+
+
+def lgsw(lfa):
+    """Pestañita junto al logo para cambiar entre Liga Mayor Unofficial y LFA Unofficial (mismo dominio)."""
+    return ('<a class="lgsw" href="/" title="Ir a Liga Mayor Unofficial (ONEFA)">Liga Mayor</a>' if lfa
+            else '<a class="lgsw" href="/lfa/" title="Ir a LFA Unofficial (liga profesional)">LFA</a>')
+
 
 FIT_JS = '''<script id="fit-nav">(function(){const n=document.getElementById('topnav');if(!n)return;
 const hi=n.querySelector('a[href="/historia/"]');
@@ -39,6 +48,12 @@ ICONS = {'inicio': '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', 'tabla': '<path d
 
 def bottom(path):
     """Barra inferior del celular (la misma de la portada) para las páginas interiores."""
+    if path.startswith('lfa/'):
+        on = 'equipos' if path.startswith('lfa/equipos/') else 'stats' if path.startswith('lfa/draft/') else 'inicio'
+        items = [('inicio', 'Inicio', '/lfa/'), ('tabla', 'Tabla', '/lfa/#tabla'), ('juegos', 'Juegos', '/lfa/#juegos'), ('equipos', 'Equipos', '/lfa/#equipos'),
+                 ('stats', 'Draft', '/lfa/draft/'), ('mas', 'Historia', '/lfa/#historia')]
+        return ('<nav class="btm" aria-label="Secciones">' + ''.join(
+            f'<a href="{u}"{" aria-current=\"page\"" if k == on else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>{t}</a>' for k, t, u in items) + '</nav>')
     nac = path.startswith('nacional/') or '/nacional/' in path
     base = '/nacional/' if nac else '/'
     on = 'juegos' if path.startswith('juegos/') else 'equipos' if path.startswith('equipos/') else 'mas'
@@ -48,6 +63,11 @@ def bottom(path):
 
 
 def header(path):
+    if path.startswith('lfa/'):
+        on = '/lfa/draft/' if path.startswith('lfa/draft/') else '/lfa/#equipos' if path.startswith('lfa/equipos/') else '/lfa/'
+        links = ''.join(f'<a href="{u}"{" class=\"on\"" if u == on else ""}>{t}</a>' for t, u in MENU_LFA)
+        return (f'<header class="top"><div class="in"><a class="brand" href="/lfa/">LFA <span>Unofficial</span></a>{lgsw(True)}'
+                f'<nav class="topnav" id="topnav" aria-label="Secciones de la LFA">{links}</nav></div></header>')
     nac = path.startswith('nacional/') or '/nacional/' in path
     menu = MENU_NAC if nac else MENU_14
     if path.startswith('jugadores/'):
@@ -68,7 +88,7 @@ def header(path):
             'stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>')
     confs = f'<div class="confs">{srch}<a href="/"{"" if nac else ON}>14 Grandes</a><a href="/nacional/"{ON if nac else ""}>Nacional</a></div>'
     app = ' data-app="1"' if nac else ''
-    return (f'<header class="top"{app}><div class="in"><a class="brand" href="/">Liga Mayor <span>Unofficial</span></a>'
+    return (f'<header class="top"{app}><div class="in"><a class="brand" href="/">Liga Mayor <span>Unofficial</span></a>{lgsw(False)}'
             f'<nav class="topnav" id="topnav" aria-label="Secciones">{links}</nav>{confs}</div></header>')
 
 
@@ -105,6 +125,8 @@ def main():
             new = new.replace('</head>', LINK + '</head>', 1)
             if rel != 'index.html':
                 new = re.sub(r'<header class="top".*?</header>', lambda m: header(rel), new, count=1, flags=re.S)
+            elif 'class="lgsw"' not in new:
+                new = re.sub(r'(<header class="top">.*?</h1>)', lambda m: m.group(1) + lgsw(False), new, count=1, flags=re.S)
             new = re.sub(r'<script id="fit-nav">.*?</script>', '', new, flags=re.S)
             new = new.replace('</body>', FIT_JS + '</body>', 1)
             new = re.sub(r'<script id="share-bar">.*?</script><style id="share-css">.*?</style>', '', new, flags=re.S)
