@@ -37,7 +37,7 @@ _CACHE = {}
 
 
 CH = {'.': 'bg', 'K': 'keep', 'W': 'keep', 'g': 'grey', 'S': 'shell', 'M': 'mask', 'f': 'skin', 'e': 'eye', 'J': 'jersey',
-      'N': 'num', 'h': 'hl', 'a': 'arm', 'G': 'glove', 'B': 'ball', 'P': 'pants'}
+      'N': 'num', 'h': 'hl', 'a': 'arm', 'G': 'glove', 'B': 'ball', 'P': 'pants', 'q': 'knee', 'O': 'sock', 'C': 'cleat', 'w': 'sole'}
 
 
 def analyze(pose):
@@ -123,6 +123,14 @@ def render(pose, u, num, skin='#E3B08A'):
                 out[y, x] = shade(j, 1.15)
             elif z == 'pants':
                 out[y, x] = shade(p, min(1.05, lum(c) / lum(bref)))
+            elif z == 'knee':
+                out[y, x] = shade(p, 1.18)
+            elif z == 'sock':
+                out[y, x] = j if lum(j) < 200 else shade(j, 0.95)
+            elif z == 'cleat':
+                out[y, x] = (24, 24, 28)
+            elif z == 'sole':
+                out[y, x] = (236, 236, 236)
             elif z == 'skin':
                 warm = c[0] > c[1] > c[2] and c[0] - c[2] > 45
                 out[y, x] = shade(sk, max(0.75, min(1.1, lum(c) / lum(skref)))) if warm else sk
@@ -209,4 +217,14 @@ def png(pose, u, num, skin):
     oy, ox = SIZE - H, (SIZE - W) // 2
     ys, xs = max(0, -oy), max(0, -ox)
     can[max(0, oy):max(0, oy) + H - ys, max(0, ox):max(0, ox) + W - xs] = im[ys:ys + SIZE, xs:xs + SIZE]
+    return Image.fromarray(can, 'RGBA')
+
+
+def png_full(pose, u, num, skin, w=40, h=52):
+    """Cuerpo completo (comparador): misma cabeza y torso del avatar, con piernas."""
+    im = render('full/' + pose, u, num, skin)
+    H, W, _ = im.shape
+    can = np.zeros((h, w, 4), np.uint8)
+    oy, ox = h - H, (w - W) // 2
+    can[oy:oy + H, ox:ox + W] = im
     return Image.fromarray(can, 'RGBA')
