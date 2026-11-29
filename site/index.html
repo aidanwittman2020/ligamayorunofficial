@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="es-MX">
-<head><script>document.documentElement.className+=' js'</script><style>.js #app>.pre{display:none}.cta2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:12px 0 16px}.cta2.one{grid-template-columns:minmax(0,420px)}.cta2 a{position:relative;display:block;padding:10px 34px 10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;background:var(--surface,transparent);text-decoration:none;color:var(--ink)}.cta2 a::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:translateY(-50%) rotate(45deg)}.cta2 a:hover{border-color:var(--accent)}.cta2 a:hover::after{border-color:var(--accent)}.cta2 b{display:block;font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.03em;text-transform:uppercase;line-height:1.1}.cta2 span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}</style>
+<head><script>document.documentElement.className+=' js'</script><style>.js #app>.pre{display:none}.cta2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:12px 0 16px}.cta2.one{grid-template-columns:minmax(0,420px)}.cta2 a{position:relative;display:block;padding:10px 34px 10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;background:var(--surface,transparent);text-decoration:none;color:var(--ink)}.cta2 a::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:translateY(-50%) rotate(45deg)}.cta2 a:hover{border-color:var(--accent)}.cta2 a:hover::after{border-color:var(--accent)}.cta2 b{display:block;font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.03em;text-transform:uppercase;line-height:1.1}.cta2 span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}.hfav{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:14px;margin:14px 0;display:grid;gap:10px}
+.hfav-t{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.hfav .sub{margin:0}
+.hfg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}@media (max-width:640px){.hfg{grid-template-columns:repeat(4,1fr)}}
+.hfg button{font:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:8px 4px 6px;display:grid;justify-items:center;gap:4px;cursor:pointer;color:var(--ink)}
+.hfg button:hover{border-color:var(--accent)}.hfg button span{font-size:11px;line-height:1.15;text-align:center;color:var(--muted)}
+.hfav-h{display:flex;gap:12px;align-items:center}.hfav-h>div{display:grid;gap:2px}.hfav-h b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:26px;text-transform:uppercase;line-height:1}
+.hfav-h .badge{width:48px;height:48px}
+.hfav-gs{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media (max-width:480px){.hfav-gs{grid-template-columns:1fr}}
+.hfav-g{border:1px solid var(--line);border-radius:4px;padding:8px 10px;display:grid;gap:2px}.hfav-g[data-game]{cursor:pointer}.hfav-g b{font-size:16px}.hfav-g span:last-child{font-size:13px;color:var(--muted)}
+.hfav-l{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px}.hfav-l a{color:var(--ink);font-weight:600}
+.hfav-l button{font:inherit;font-size:13px;margin-left:auto;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+</style>
 <!-- Google tag (gtag.js) -->
 <script>addEventListener('load',()=>setTimeout(()=>{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-VFD5Y2D5PC';document.head.appendChild(s)},1200))</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-VFD5Y2D5PC");</script>
@@ -1392,10 +1404,24 @@ function lastResults(){
   return`<section class="hb hb-res"><div class="hb-h"><h3>${PO_NAME[w]?(w==='SF'?'Semifinales':w==='CF'?'Cuartos de final':'Final'):'Semana '+w}</h3></div><div class="res-l">${gs.map(g=>{const wa=g.as>g.hs;
     return`<div class="res-g" data-game="${g.id}"><div class="${wa?'':'l'}"><span>${TEAMS[g.a].n}</span><b>${g.as}</b></div><div class="${wa?'l':''}"><span>${TEAMS[g.h].n}</span><b>${g.hs}</b></div></div>`}).join('')}</div></section>`;
 }
+function homeFav(rows){
+  if(!FAV||!TEAMS[FAV])return`<section class="hfav"><div class="hfav-t">★ Elige tu equipo</div><p class="sub">Tócalo una vez y lo verás primero en el inicio, la tabla y los juegos.</p><div class="hfg">${rows.map(r=>`<button type="button" data-setfav="${r.k}" aria-label="${TEAMS[r.k].n}">${abbr(r.k)}<span>${TEAMS[r.k].n}</span></button>`).join('')}</div></section>`;
+  const i=rows.findIndex(r=>r.k===FAV),r=rows[i],st=BASE_SC.teams[FAV],T=TEAMS[FAV],sl=SLUG[FAV];
+  const mine=ALLG().filter(g=>g.a===FAV||g.h===FAV),pl=mine.filter(isPlayed),last=pl[pl.length-1],next=mine.find(g=>!isPlayed(g));
+  const opp=g=>{const h=g.h===FAV;return`${h?'vs':'en'} ${TEAMS[h?g.a:g.h].n}`};
+  let ln='';
+  if(last){const me=last.a===FAV?last.as:last.hs,op=last.a===FAV?last.hs:last.as;ln+=`<div class="hfav-g" data-game="${last.id}"><span class="tvl">Último partido · ${wkLabel(last.w)}</span><b>${me>op?'Ganó':'Perdió'} ${me}-${op}</b><span>${opp(last)}</span></div>`}
+  if(next){const W=watch(next);ln+=`<div class="hfav-g" data-game="${next.id}"><span class="tvl">${next.live?'● En vivo':'Próximo partido'}</span><b>${opp(next)}</b><span>${next.d||'Por definir'}${next.t?' · '+next.t+' h':''}${W.tv?' · '+W.tv:''}</span></div>`}
+  else{const gp=Math.max(1,r.w+r.l),d=r.pf-r.pa;ln+=`<div class="hfav-g"><span class="tvl">Temporada regular 2026</span><b>${(r.pf/gp).toFixed(1)} puntos por juego</b><span>Permitió ${(r.pa/gp).toFixed(1)} · diferencia ${d>0?'+':''}${d}</span></div>`}
+  return`<section class="hfav on"><div class="hfav-h">${abbr(FAV)}<div><span class="hfav-t">★ Tu equipo</span><b>${T.n}</b><span class="sub" style="margin:0">${r.w}-${r.l} temporada regular · ${i+1}° lugar · ${statusText(st,FAV)}</span></div></div>
+  <div class="hfav-gs">${ln}</div>
+  <div class="hfav-l"><a href="/equipos/${sl}/">Página del equipo →</a><a href="/jugadores/${sl}/">Roster y perfiles →</a><a href="/equipos/comparar/?a=${FAV}">Compáralo con otro →</a><button type="button" data-favclear="1">Cambiar equipo</button></div></section>`;
+}
 function viewInicio(){
   const rows=standings({}),rk=Object.fromEntries(rows.map((r,i)=>[r.k,i+1])),R=Object.fromEntries(rows.map(r=>[r.k,r]));
   const g=heroGame();
   let h=`<h2 class="vh">Liga Mayor ONEFA 2026: tabla, juegos y playoffs</h2>`+(g?heroHTML(g,rk,R):'');
+  h+=homeFav(rows);
   h+=lastResults();
   h+=`<a class="nchamp" href="/nacional/"><span>Campeón de la Conferencia Nacional 2026</span><b>Leones Anáhuac Querétaro</b><small>Venció 24-21 en tiempo extra a Águilas UACH en la final · sube a los 14 Grandes en 2027</small><em>Ver la Nacional →</em></a>`;
   h+=`<div class="hgrid">
@@ -1434,6 +1460,8 @@ app.addEventListener('click',e=>{
   const tm=e.target.closest('[data-team]');if(tm&&!e.target.closest('[data-pick]')){openTeam(tm.dataset.team);return}
   const wk=e.target.closest('[data-week]');if(wk){week=wk.dataset.week;render();return}
   const pk=e.target.closest('[data-pick]');if(pk){const id=pk.dataset.pick,s=pk.dataset.side;if(picks[id]===s)delete picks[id];else picks[id]=s;savePicks();const y=window.scrollY;recalc();window.scrollTo(0,y);return}
+  {const sf=e.target.closest('[data-setfav]');if(sf){setFav(sf.dataset.setfav);render();return}}
+  if(e.target.closest('[data-favclear]')){setFav(FAV);const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(e.target.closest('[data-favpick]')){tab='equipos';window.scrollTo(0,0);render();return}
   if(e.target.id==='share-tabla'){shareTabla(e.target);return}
   if(e.target.id==='share-race'){shareRace(e.target);return}

@@ -785,6 +785,7 @@ def pages(P, J, local=None):
             h = h.replace(TS_CSS, J.CSS + TS_CSS, 1) if J.CSS not in h else h
             out.append((path, G.write(path, h)))
         print('estadísticas de equipos: fichas', patch_team_stats(V, R))
+        print('botón mi equipo', patch_team_fav())
     stats_json(P, J)
     return out
 
@@ -917,6 +918,34 @@ def patch_team_stats(V, R):
             h2 = h2[:i] + blk + h2[i:]
         h2 = re.sub(r'<style>\.(?:tsr|tshg)[^<]*</style>', '', h2)
         h2 = h2.replace('</head>', TS_CSS + '</head>', 1)
+        if h2 != h:
+            open(fp, 'w', encoding='utf-8').write(h2)
+            n += 1
+    return n
+
+
+FAV_BLK = ('<!--FAV--><style>.tfav{font:inherit;font-family:var(--display,"Barlow Condensed"),sans-serif;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;'
+           'background:var(--surface,transparent);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:8px 12px;cursor:pointer;margin:12px 0 0;display:block}'
+           '.tfav.on{color:var(--accent);border-color:var(--accent)}.hero>div{min-width:0}.hero h1{overflow-wrap:break-word}@media (max-width:480px){.hero h1{font-size:32px!important}}</style>'
+           '<button type="button" class="tfav" id="tfav" data-k="{k}">☆ Marcar como mi equipo</button>'
+           '<script>(function(){const b=document.getElementById("tfav"),k=b.dataset.k;const get=()=>{try{return localStorage.getItem("lmu-fav")}catch(e){return null}};'
+           'const paint=()=>{const on=get()===k;b.classList.toggle("on",on);b.textContent=on?"★ Es mi equipo":"☆ Marcar como mi equipo"};'
+           'b.addEventListener("click",()=>{try{get()===k?localStorage.removeItem("lmu-fav"):localStorage.setItem("lmu-fav",k)}catch(e){}paint()});paint()})()</script><!--/FAV-->')
+
+
+def patch_team_fav():
+    """Botón de 'Mi equipo' en la página de cada equipo (usa el mismo favorito que el inicio)."""
+    n = 0
+    for k, s in G.SLUG.items():
+        fp = os.path.join(SITE, 'equipos', s, 'index.html')
+        if not os.path.exists(fp):
+            continue
+        h = open(fp, encoding='utf-8').read()
+        h2 = re.sub(r'<!--FAV-->.*?<!--/FAV-->', '', h, flags=re.S)
+        i = h2.find('<div class="facts4')
+        if i < 0:
+            continue
+        h2 = h2[:i] + FAV_BLK.replace('{k}', k) + h2[i:]
         if h2 != h:
             open(fp, 'w', encoding='utf-8').write(h2)
             n += 1

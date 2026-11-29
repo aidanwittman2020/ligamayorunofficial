@@ -26,7 +26,7 @@ G.GID.update({'lideres': 1908116186, 'estrellas': 1355832789, 'nlideres': 104981
 
 # Tono de piel indicado por Aidan para el muñequito (equipo, número)
 SKIN_FIX = {('LAC', 3), ('MTY', 78), ('GDL', 2), ('CEM', 0)}
-SKIN_LIGHT = {('MTY', 21), ('TIG', 31)}   # Fernando Mayén y Ángel Gabriel Alvarado: tez clara (lo pidió Aidan)
+SKIN_LIGHT = {('MTY', 21), ('TIG', 31), ('GDL', 90)}   # Fernando Mayén, Ángel Gabriel Alvarado y Ander Wittman: tez clara (lo pidió Aidan)
 
 
 def skin_of(p):
@@ -419,9 +419,9 @@ CSS = '''<style>
 .ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--head);color:var(--head-ink);border-radius:4px;padding:16px;margin-top:6px}
 .ph .av{background:linear-gradient(#DDE7DF,#C7D8CB);border-radius:4px;padding:10px 8px 6px;display:grid;place-items:end center}
 .ph .sub2{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.ph .sub2 span{padding-left:1px}.ph .tl{display:inline-flex;align-items:center;gap:5px;text-decoration:none}.ph .tl img{width:24px;height:24px;image-rendering:pixelated}
-@media (max-width:420px){.ph .av svg{width:96px;height:auto}.ph h1{font-size:28px}}
+@media (max-width:420px){.ph .av svg{width:96px;height:auto}.ph h1{font-size:28px}.ph h1.lng{font-size:23px}}
 .ph .num{font-family:var(--display);font-size:54px;line-height:1;color:#3DBE73}
-.ph h1{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.02;text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+.ph h1{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.02;text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:break-word}
 .ph .sub2{opacity:.75;font-size:14px;margin-top:4px}
 .ph a{color:inherit}
 .pf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
@@ -588,7 +588,7 @@ def player_page(p, P):
     build = 'big' if p['pos'] in BIG else 'skill' if p['pos'] in SKILL else 'mid'
     av = AV.svg(p['n'], AV.uniform(p['liga'], p['team']), 112, seed=p['name'], pose=pose, build=build, skin=skin_of(p), pos=p['pos'] or '', title=f'Muñequito con el uniforme de {e(T["n"])}' + (f' y el número {p["n"]}' if p['n'] is not None else ''))
     head = (f'<div class="ph"><div class="av">{av}</div><div>{num}'
-            f'<h1>{e(p["name"])}</h1>{EX.badge(p.get("les"))}<div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24">{e(T["n"])}</a><span>{e(pos) if pos else "Jugador"} · {T["conf"]}</span></div></div></div>')
+            f'<h1{" class=lng" if max(len(x) for x in p["name"].split()) >= 10 else ""}>{e(p["name"])}</h1>{EX.badge(p.get("les"))}<div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24">{e(T["n"])}</a><span>{e(pos) if pos else "Jugador"} · {T["conf"]}</span></div></div></div>')
     tiles = [(age or '—', 'Edad', 'años' if age else ''), (h or '—', 'Estatura', ft(h) if h else ''), (w or '—', 'Peso', f'{round(int(w) * 2.2046)} lb' if w else ''), (e(p['pos'] or '—'), 'Posición', '')]
     body = nav + head + '<div class="pf">' + ''.join(f'<div><b>{v}</b>{f"<small>{s}</small>" if s else ""}<span>{l}</span></div>' for v, l, s in tiles) + '</div>'
     body += f'<div class="cta2 one"><a href="/jugadores/comparar/?a={p["url"]}"><b>Comparar con otro jugador</b><span>Sus números {YEAR} lado a lado con los de cualquier jugador</span></a></div>'
