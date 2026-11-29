@@ -52,6 +52,9 @@ jobs:
             git push
             echo "cambio=si" >> "$GITHUB_OUTPUT"
           fi
+      - name: Portada más ligera (código y estilos en archivos aparte; solo en lo publicado)
+        if: steps.guardar.outputs.cambio == 'si' || github.event_name != 'schedule'
+        run: python3 build/split.py
       - name: Preparar publicación
         if: steps.guardar.outputs.cambio == 'si' || github.event_name != 'schedule'
         uses: actions/configure-pages@v5

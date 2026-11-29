@@ -401,7 +401,7 @@ DR_CSS = ('<style>.drnav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}.
           '.dr5g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:8px}.dr5{border:1px solid var(--line);border-radius:6px;background:var(--surface,transparent);padding:10px 12px}.dr5 h3{margin:0 0 6px;font-size:17px}.dr5 ol{margin:0;padding:0;list-style:none}'
           '.dr5 li{display:grid;grid-template-columns:20px 1fr;gap:6px;padding:4px 0;border-top:1px solid var(--line);font-size:14px}.dr5 li>span{font-weight:800;color:var(--muted)}.dr5 li small{display:block;color:var(--muted);font-size:12px}.dr5 a{color:inherit}'
           '.drf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.drf button{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface,transparent);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}.drf button[aria-pressed=true]{background:var(--ink);color:var(--bg)}'
-          'table.drt td.team small{display:block;color:var(--muted)}table.drt td.team,table.drt th:first-child{text-align:left}</style>')
+          'table.drt td.team small{display:block;color:var(--muted)}.dtn{display:flex;align-items:center;gap:10px}.dav{flex:none;width:30px;height:30px;border-radius:4px;overflow:hidden;background:var(--chip)}.dav img,.dav svg{width:100%;height:100%;display:block}.dr5 .dav{width:28px;height:28px}table.drt td.team,table.drt th:first-child{text-align:left}</style>')
 
 
 def _key(x):
@@ -435,6 +435,9 @@ def draft_html(D, J):
     def name_(r, link=True):
         p = r['p']
         return f'<a href="{p["url"]}">{e(p["name"])}</a>' if p and link else e(p['name'] if p else r['x']['jugador'])
+    def av(r, size=30):
+        p = r['p'] or {'liga': r['x'].get('liga') or 'NAC', 'team': r['x']['equipo'], 'n': r['x'].get('numero'), 'name': r['x']['jugador'], 'pos': r['x'].get('pos', '')}
+        return f'<span class="dav">{avatar(p, J, size)}</span>'
     def tags(r, skip=()):
         t = ''
         if r['t15'] and 't15' not in skip: t += f'<span class="dtag">Top 15 #{r["t15"]}</span>'
@@ -461,7 +464,7 @@ def draft_html(D, J):
             li = ''
             for i, x in enumerate(r_['lista']):
                 r = R[_key(x)]
-                li += f'<li><span>{i + 1}</span><div>{name_(r)}{tags(r)}<small>{e(tname_(r))}</small></div></li>'
+                li += f'<li><span>{i + 1}</span><div class="dtn">{av(r, 28)}<div>{name_(r)}{tags(r)}<small>{e(tname_(r))}</small></div></div></li>'
             cards += f'<div class="dr5"><h3>{e(r_["titulo"])}</h3><ol>{li}</ol></div>'
         out += (f'<h2 id="top5" style="font-size:26px;margin-top:24px">Top 5 clase {YEAR} por posición</h2>'
                 f'<p class="gm-meta">Los mejores de la generación en cada posición según <a href="{e(D["fuente"][1])}" rel="noopener">{e(D["fuente"][0])}</a>.</p><div class="dr5g">{cards}</div>')
@@ -475,8 +478,9 @@ def draft_html(D, J):
         if status:
             st = '<td>' + ('Declarado' if r['decl'] else 'En la lista') + '</td>'
         t5 = ''.join(f'<span class="dtag o">Top 5 {e(t)} #{n}</span>' for t, n in r['t5'])
-        return (f'<tr data-pos="{e(pos_(r))}"><td class="team">{name_(r)}{tags(r, ("decl",))}{t5}<small>{e(tname_(r))}{" · #" + str(p["n"]) if p and p["n"] is not None else ""}'
-                f'{"" if p else " · sin perfil en el sitio"}</small></td><td><span class="abbr">{e(pos_(r))}</span></td><td class="num">{age or "—"}</td><td class="num">{h or "—"}</td><td class="num">{w or "—"}</td>{st}</tr>')
+        num = p['n'] if p else r['x'].get('numero')
+        return (f'<tr data-pos="{e(pos_(r))}"><td class="team"><div class="dtn">{av(r)}<div>{name_(r)}{tags(r, ("decl",))}{t5}<small>{e(tname_(r))}{" · #" + str(num) if num is not None else ""}'
+                f'{"" if p else " · sin perfil en el sitio"}</small></div></div></td><td><span class="abbr">{e(pos_(r))}</span></td><td class="num">{age or "—"}</td><td class="num">{h or "—"}</td><td class="num">{w or "—"}</td>{st}</tr>')
     decl = sorted([r for r in R.values() if r['decl']], key=sortk)
     out += (f'<h2 id="declarados" style="font-size:26px;margin-top:24px">Declarados elegibles ({len(decl)})</h2>'
             f'<p class="gm-meta">Jugadores que ya anunciaron oficialmente que entran al {DRAFT}, ordenados por posición.</p>'

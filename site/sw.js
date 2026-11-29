@@ -2,7 +2,7 @@
 // Pages: network first (always fresh), saved copy only when there is no connection.
 // Google Sheet data: network first, last copy as backup offline.
 // Images, icons and fonts: served from the saved copy, refreshed in background.
-const V = 'lmu-v2';
+const V = 'lmu-v3';
 const SHELL = ['/', '/historia/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -48,5 +48,6 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') return e.respondWith(networkFirst(req));
   if (u.host === 'docs.google.com' || u.host.endsWith('googleusercontent.com')) return e.respondWith(networkFirst(req));
   if (u.origin === location.origin && /\.(png|webmanifest)$/.test(u.pathname)) return e.respondWith(cacheFirst(req));
+  if (u.origin === location.origin && u.pathname.startsWith('/assets/')) return e.respondWith(cacheFirst(req)); // código y estilos con nombre por contenido
   if (/fonts\.(googleapis|gstatic)\.com/.test(u.host)) return e.respondWith(cacheFirst(req));
 });

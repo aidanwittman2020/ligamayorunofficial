@@ -761,7 +761,18 @@ def refresh_embedded(local):
     M0 = M
     # estadísticas por equipo
     try:
-        tr, tc = rows_of(fetch('tstats', local))
+        # una sola fuente: FBA Stats vía Modo Blitz (build/data/equipos_stats_2026.json), la misma de rankings y comparador de equipos
+        MBK = {'CETYS': 'CET', 'IPN AGS': 'AGU', 'IPN BURROS': 'BUR', 'CCM': 'CCM', 'CEM': 'CEM', 'GDL': 'GDL', 'MTY': 'MTY', 'PUE': 'PUE',
+               'UAMN': 'LAN', 'UANC': 'LAC', 'UANL': 'TIG', 'UDLAP': 'UDL', 'UNAM': 'PUM', 'UVM': 'UVM'}
+        TSJ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', f'equipos_stats_{YEAR}.json'), encoding='utf-8'))
+        MAPF = {'J': 'J', 'rush': 'YDS TIER', 'pass': 'YDS AIRE', 'tot': 'YDS TOT', 'ypg': 'YDS/J', 'fd': '1y10 TOT', 'to': 'BP TOT', 'rushA': 'PERM TIER',
+                'passA': 'PERM AIRE', 'totA': 'PERM TOT', 'yapg': 'PERM/J', 'pen': 'CAST', 'penY': 'YDS CAST'}
+        T = {MBK[t['team']]: {a: t[b] for a, b in MAPF.items()} for t in TSJ['teams'] if t['team'] in MBK}
+        cut = 'Semana 10'
+        if len(T) >= 10:
+            js = json.dumps(T, ensure_ascii=False)
+            M = re.sub(r"let TSTATS=\{.*?\}\},TSTATS_CUT='[^']*'", lambda m: f"let TSTATS={js},TSTATS_CUT='{cut}'", M, count=1, flags=re.S)
+        tr, tc = [], {}
         F = [('J', 'juegos'), ('rush', 'yds tierra'), ('pass', 'yds aire'), ('tot', 'yds totales'), ('ypg', 'yds por juego'), ('fd', 'primeros y diez'),
              ('to', 'perdidas de balon'), ('rushA', 'yds permitidas tierra'), ('passA', 'yds permitidas aire'), ('totA', 'yds permitidas'),
              ('yapg', 'yds permitidas por juego'), ('pen', 'castigos'), ('penY', 'yds de castigo')]

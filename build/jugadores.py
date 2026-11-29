@@ -748,6 +748,19 @@ def main():
     if new != sm:
         open(sp, 'w', encoding='utf-8').write(new)
     print(f'{len(P)} jugadores ({len(extra)} de la Nacional sin roster), {sum(c for _, c in out)} páginas cambiaron, {nt} páginas de equipo actualizadas')
+    # avatares que ya no usa ninguna página: se borran (la copia de las versiones viejas está guardada fuera del sitio)
+    used = set()
+    for d, _, files in os.walk(SITE):
+        for f in files:
+            if f.endswith(('.html', '.json')):
+                used.update(re.findall(r'/img/(?:av|mv)/[0-9a-f]+\.png', open(os.path.join(d, f), encoding='utf-8', errors='ignore').read()))
+    gone = 0
+    for sub in ('av', 'mv'):
+        dd = os.path.join(SITE, 'img', sub)
+        for f in os.listdir(dd) if os.path.isdir(dd) else []:
+            if f'/img/{sub}/{f}' not in used:
+                os.remove(os.path.join(dd, f)); gone += 1
+    print('avatares sin uso borrados:', gone)
 
 
 if __name__ == '__main__':
