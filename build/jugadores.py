@@ -62,9 +62,7 @@ def same(a, b):
 # ---------------------------------------------------------------- equipos
 NAC_HTML = open(os.path.join(SITE, 'nacional', 'index.html'), encoding='utf-8').read()
 NTEAMS = {t['k']: t for t in json.loads(re.search(r'let TEAMS=(\[.*?\]),CUT', NAC_HTML).group(1))}
-NSLUG = {'PAC': 'pumas-acatlan', 'PSA': 'potros-salvajes', 'FRA': 'frailes-ut', 'HAL': 'halcones-uv', 'BUH': 'buhos-guinda', 'TSA': 'toros-salvajes',
-         'PAN': 'panteras-siglo-21', 'LQR': 'leones-queretaro', 'TEC': 'tecos-uag', 'ULM': 'lobos-ulm', 'UIW': 'cardinals-uiw', 'ASU': 'red-wolves-asu',
-         'UAT': 'correcaminos-uat', 'UCH': 'aguilas-uach', 'ITS': 'potros-itson', 'UAC': 'lobos-uadec', 'UCJ': 'indios-uacj', 'UBC': 'cimarrones-uabc'}
+NSLUG = G.NSLUG
 NNAME = G.NFULL
 ROSTERS = json.loads(re.search(r'const ROSTERS=(\{.*?\});', G.MAIN).group(1))
 
@@ -73,7 +71,7 @@ def team(liga, k):
     if liga == '14G':
         return {'k': k, 'n': G.TEAMS[k]['n'], 'slug': G.SLUG[k], 'img': f'/img/{k}.png', 'url': f'/equipos/{G.SLUG[k]}/', 'conf': '14 Grandes'}
     t = NTEAMS.get(k, {'n': k, 's': ''})
-    return {'k': k, 'n': NNAME.get(k, t['n']), 'slug': NSLUG.get(k) or slug(f"{t['n']} {t['s']}"), 'img': f'/img/N_{k}.png', 'url': '/nacional/#equipos', 'conf': 'Conferencia Nacional', 'school': t.get('s', '')}
+    return {'k': k, 'n': NNAME.get(k, t['n']), 'slug': NSLUG.get(k) or slug(f"{t['n']} {t['s']}"), 'img': f'/img/N_{k}.png', 'url': G.nteam_path(k) if k in G.NSLUG else '/nacional/#equipos', 'conf': 'Conferencia Nacional', 'school': t.get('s', '')}
 
 
 # ---------------------------------------------------------------- jugadores

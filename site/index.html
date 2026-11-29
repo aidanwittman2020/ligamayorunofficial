@@ -941,25 +941,7 @@ function viewInfo(){
 
 function openTeam(k){
   // cada equipo tiene una sola página: la completa en /equipos/<slug>/
-  if(SLUG[k]){location.href='/equipos/'+SLUG[k]+'/';return}
-  currentTeam=k;currentGame=null;rosterF='Todos';rosterQ='';
-  const t=TEAMS[k],r=standings({}).find(x=>x.k===k),st=BASE_SC.teams[k],pos=standings({}).findIndex(x=>x.k===k)+1;
-  const gs=GAMES.filter(g=>g.a===k||g.h===k);
-  const line=g=>{const home=g.h===k,opp=home?g.a:g.h,pre=home?'vs':'en';
-    if(isPlayed(g)){const my=home?g.hs:g.as,ot=home?g.as:g.hs,W=my>ot?'G':'P';return`<div class="li"><span class="wk">${wkLabel(g.w)}</span>${pre} ${abbr(opp)}<span>${TEAMS[opp].n}</span><span class="res ${W}">${W} ${my}-${ot}</span></div>`}
-    return`<div class="li"><span class="wk">${wkLabel(g.w)}</span>${pre} ${abbr(opp)}<span>${TEAMS[opp].n}</span><span class="res" style="color:var(--muted);font-weight:500">${g.d}</span></div>`};
-  const d=r.pf-r.pa,sh=document.getElementById('sheet');
-  sh.innerHTML=`<div class="sheet-head"><div class="in"><button class="back" id="close">← Volver</button>${abbr(k)}
-    <h2>${t.n}</h2><div class="school">${t.f} · Grupo ${t.g}</div><div class="sh-act"><button class="favbtn${FAV===k?' on':''}" data-fav="${k}">${FAV===k?'★ Mi equipo':'☆ Marcar como mi equipo'}</button><a class="fullpage" href="/equipos/${SLUG[k]}/">Página completa →</a></div>
-    <div class="big num"><div><b>${r.w}-${r.l}</b><span>Récord</span></div><div><b>${pos}°</b><span>Lugar</span></div><div><b>${r.pf}</b><span>Pts a favor</span></div><div><b>${r.pa}</b><span>Pts en contra</span></div><div><b>${d>0?'+':''}${d}</b><span>Dif</span></div></div></div></div>
-    <div class="wrap" style="padding-bottom:40px">
-    <h3>¿Qué necesita?</h3><div class="card"><p style="margin-bottom:8px">${statusHTML(st,k)}</p><p class="need">${poStat(k)?poNeed(k):needText(k,st)}</p>${st.last>0.004?`<p style="color:var(--bad);font-size:13px">Termina en último lugar en ${Math.round(st.last*100)}% de los escenarios.</p>`:''}</div>
-    <h3>Resultados</h3><div class="list">${gs.filter(isPlayed).map(line).join('')}</div>
-    <h3>Próximos juegos</h3><div class="list">${gs.filter(g=>!isPlayed(g)).map(line).join('')||'<p class="sub">Terminó su temporada regular.</p>'}</div>
-    ${teamStatsBlock(k)}${teamExtra(k)}</div>`;
-  sh.hidden=false;sh.scrollTop=0;
-  document.getElementById('close').onclick=()=>{sh.hidden=true};
-  renderRoster(k);
+  if(SLUG[k])location.href='/equipos/'+SLUG[k]+'/';
 }
 
 const GROUPS={Todos:null,Ofensiva:['QB','RB','FB','WR','TE','OL'],Defensiva:['DL','DE','DT','LB','CB','S','FS','SS','DB'],Especiales:['K','P','PB','LS']};

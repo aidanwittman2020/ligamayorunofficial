@@ -561,7 +561,7 @@ def y2027_page(J):
     for k, v in sorted(((k, v) for k, v in G.TEAMS.items() if k != 'CET'), key=lambda kv: G.norm(kv[1]['n'])):
         bl = (G.INFO.get(k) or [''] * 6)[5]
         cards.append((v['n'], f'<a class="t27" href="/equipos/{G.SLUG[k]}/"><img src="/img/{k}.png" alt="" width="40" height="40"><div><b>{e(v["n"])}</b><p>{e(bl)}</p></div></a>'))
-    cards.append(('Leones Anáhuac Querétaro', '<a class="t27 new" href="/nacional/#equipos"><img src="/img/N_LQR.png" alt="" width="40" height="40"><div><b>Leones Anáhuac Querétaro <span class="xp">Nuevo</span></b>'
+    cards.append(('Leones Anáhuac Querétaro', '<a class="t27 new" href="/nacional/equipos/leones-queretaro/"><img src="/img/N_LQR.png" alt="" width="40" height="40"><div><b>Leones Anáhuac Querétaro <span class="xp">Nuevo</span></b>'
                   '<p>Campeones invictos de la Conferencia Nacional 2026: 8-0 en la temporada regular y 24-21 en tiempo extra a Águilas UACH en la final. Debutan en los 14 Grandes en 2027.</p></div></a>'))
     cards.sort(key=lambda c: G.norm(c[0]))
     body += ('<style>.t27g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}@media (max-width:640px){.t27g{grid-template-columns:1fr}}'
@@ -758,7 +758,7 @@ def hub_pages(P, J):
     body = nav + f'<h1 class="gm-h1">Equipos de la Liga Mayor ONEFA {YEAR}</h1><div class="cta2"><a href="/equipos/comparar/"><b>Comparar equipos</b><span>Ofensiva, defensiva y más</span></a><a href="/equipos/estadisticas/"><b>Rankings de equipos</b><span>Los 14 Grandes en cada categoría</span></a><a href="/jugadores/comparar/"><b>Comparar jugadores</b><span>Dos jugadores lado a lado</span></a></div><h2 style="font-size:26px;margin-top:14px">14 Grandes</h2><div class="tg">'
     body += ''.join(f'<a href="/equipos/{G.SLUG[k]}/"><img src="/img/{k}.png" alt="" width="30" height="30">{e(v["n"])}</a>' for k, v in t14) + '</div>'
     body += '<h2 style="font-size:26px;margin-top:18px">Conferencia Nacional</h2><div class="tg">' + ''.join(
-        f'<a href="/nacional/#equipos"><img src="/img/N_{k}.png" alt="" width="30" height="30">{e(n)}</a>' for k, n in sorted(G.NFULL.items(), key=lambda x: G.norm(x[1]))) + '</div>'
+        f'<a href="{G.nteam_path(k)}"><img src="/img/N_{k}.png" alt="" width="30" height="30">{e(n)}</a>' for k, n in sorted(G.NFULL.items(), key=lambda x: G.norm(x[1]))) + '</div>'
     out.append(('/equipos/', G.page(f'Equipos de la Liga Mayor ONEFA {YEAR}: 14 Grandes y Conferencia Nacional | Liga Mayor Unofficial',
                                     f'Todos los equipos de la Liga Mayor ONEFA {YEAR}: calendario, roster y estadísticas de los 14 Grandes y la Conferencia Nacional.', '/equipos/', J.CSS + body, [ld])))
     # alias que la gente escribe
