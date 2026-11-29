@@ -2960,12 +2960,26 @@
 "name": "José Manuel González Cerda",
 "pos": "LB"
 },
+"ITS-daniel-ivan-leyva": {
+"liga": "NAC",
+"team": "ITS",
+"n": null,
+"name": "Daniel Iván Leyva",
+"pos": ""
+},
 "ITS-jesus-gutierrez": {
 "liga": "NAC",
 "team": "ITS",
 "n": 3,
 "name": "Jesús Gutiérrez",
 "pos": "QB"
+},
+"ITS-joel-antonio-osuna": {
+"liga": "NAC",
+"team": "ITS",
+"n": null,
+"name": "Joel Antonio Osuna",
+"pos": ""
 },
 "ITS-juan-portillo": {
 "liga": "NAC",
@@ -3982,6 +3996,13 @@
 "name": "Claudio Bautista",
 "pos": "QB"
 },
+"LQR-emilio-montalvo": {
+"liga": "NAC",
+"team": "LQR",
+"n": null,
+"name": "Emilio Montalvo",
+"pos": ""
+},
 "LQR-jose-castillo": {
 "liga": "NAC",
 "team": "LQR",
@@ -3994,6 +4015,13 @@
 "team": "LQR",
 "n": 45,
 "name": "Manuel Farfán",
+"pos": ""
+},
+"LQR-santiago-romero": {
+"liga": "NAC",
+"team": "LQR",
+"n": null,
+"name": "Santiago Romero",
 "pos": ""
 },
 "MTY-alejandro-alvarez-ceballos": {
