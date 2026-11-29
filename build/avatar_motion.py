@@ -140,15 +140,19 @@ def render(pose, u, num, skin='#E3B08A'):
     deco = u.get('deco', 'stripe')
     ref = {z: np.median(L[Z == z]) for z in set(Z.ravel()) if z != '.'}
     # adorno del casco
+    y0, y1, x0, x1 = CFG[pose]['helmet']
     Hm = Z == 'H'
-    lab, n = ndimage.label(Hm)
     logo = np.zeros_like(Hm)
-    for i in range(1, n + 1):
-        ys, xs = np.where(lab == i)
-        if len(ys) < 3: continue
-        out_x = xs.min() if xs.mean() < W / 2 else xs.max()
-        for yy, xx in zip(ys, xs):
-            if yy >= ys.max() - 2 and abs(xx - out_x) <= 1: logo[yy, xx] = True
+    hcx = (x0 + x1) / 2
+    for left in (True, False):                          # logo = una mancha de 2x2 por lado, en lo más bajo del cuerno
+        ys, xs = np.where(Hm & ((np.arange(W)[None, :] < hcx) if left else (np.arange(W)[None, :] >= hcx)))
+        if not len(ys): continue
+        d = 1 if left else -1
+        ym = ys.max()
+        ox = xs[ys == ym].min() if left else xs[ys == ym].max()
+        for yy in (ym - 1, ym):
+            for xx in (ox, ox + d):
+                if 0 <= xx < W and Z[yy, xx] in ('S', 'H'): logo[yy, xx] = True
     y0, y1, x0, x1 = CFG[pose]['helmet']
     top = [x for x in range(W) if Z[y0 + 1, x] in ('S', 'H')]
     cx = (min(top) + max(top)) / 2 if top else W / 2
@@ -164,6 +168,8 @@ def render(pose, u, num, skin='#E3B08A'):
                 isd = (z == 'H' and deco in ('horn', 'horn_only')) or (deco == 'logo' and logo[y, x]) or \
                       (deco in ('stripe', 'horn') and x in scol and y < fy0 and z in ('S', 'H'))
                 c = col['hd'] if isd else sh(col['h'], k if z == 'S' else 1.0)
+            elif z == 'M' and y < fy0 - 1:                 # arriba de la frente no hay careta: es cuerno (borregos) o casco
+                c = col['hd'] if deco in ('horn', 'horn_only') else sh(col['h'], 1.0)
             elif z == 'M': c = col['hm']
             elif z == 'f': c = sh(sk, k)
             elif z == 'e': c = np.array([245, 245, 245])
@@ -274,7 +280,7 @@ def scene(pa, pb, scale=4):
     return img.resize((w * scale, h * scale), Image.NEAREST)
 
 
-MV_VERSION = 4
+MV_VERSION = 5
 POSE_MV = {}
 for k in ('OL', 'OT', 'OG', 'C', 'G', 'T'): POSE_MV[k] = 'line'
 for k in ('RB', 'FB', 'HB', 'PB', 'WR', 'TE', 'K', 'P', 'LS', 'KR'): POSE_MV[k] = 'rb'

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es-MX">
-<head><script>document.documentElement.className+=' js'</script><style>.js #app>.pre{display:none}</style>
+<head><script>document.documentElement.className+=' js'</script><style>.js #app>.pre{display:none}.cta2{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.cta2 a{flex:1 1 160px;text-align:center;padding:11px 14px;border-radius:8px;background:#0E1A12;color:#fff;font-weight:700;text-decoration:none;font-size:15px}.cta2 a:hover{background:#1F8F4E}</style>
 <!-- Google tag (gtag.js) -->
 <script>addEventListener('load',()=>setTimeout(()=>{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-VFD5Y2D5PC';document.head.appendChild(s)},1200))</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-VFD5Y2D5PC");</script>
@@ -905,7 +905,7 @@ function viewStats(){
 }
 function viewEquipos(){
   const st=standings({});
-  return`<h2>Equipos</h2><p class="sub">Los 14 Grandes · roster, cuerpo técnico, estadio y líderes de la temporada</p>
+  return`<h2>Equipos</h2><p class="sub">Los 14 Grandes · roster, cuerpo técnico, estadio y líderes de la temporada</p><div class="cta2"><a href="/equipos/comparar/">⚖ Comparar equipos</a><a href="/equipos/estadisticas/">📊 Rankings de equipos</a><a href="/jugadores/comparar/">⚖ Comparar jugadores</a></div>
   <div class="teamgrid">${st.map(r=>{const I=INFO[r.k];return`<button class="tcard" data-team="${r.k}">${abbr(r.k)}<b>${r.k===FAV?'★ ':''}${TEAMS[r.k].n}</b><span class="rec num">${r.w}-${r.l}</span><span class="meta2">${I?I[1]+' · HC '+I[3][0][0]:''}</span></button>`}).join('')}</div>
   <a class="histcard" href="https://ligamayorunofficial.com/historia/"><span class="hc-t">Historia de la Liga Mayor</span><span class="hc-s">Todos los campeones desde 1930, finales y la separación ONEFA–CONADEIP</span><span class="hc-n"><b>14</b> Borregos MTY · <b>8</b> Cóndores · <b>7</b> Tigres</span><span class="hc-a">Ver historia →</span></a>
   <p class="credit">Rosters y cuerpos técnicos: <b>Guía ONEFA 2026</b> de <a href="https://www.instagram.com/luciotrucios/" target="_blank" rel="noopener">Lucio Trucíos (@luciotrucios)</a>, con Rayo Negro.</p>`;
@@ -1225,7 +1225,7 @@ function teamStatsBlock(k){const t=TSTATS[k];if(!t||!t.J)return'';
   return`<h3>Estadísticas del equipo</h3><div class="card"><p class="sub" style="margin:0 0 4px">Promedios por partido · ${t.J} juegos · corte: ${TSTATS_CUT}</p>
   <div class="tsg"><div><h4>Ofensiva</h4><dl class="facts">${it('Yardas por juego',t.ypg.toFixed(1),tRank(k,'ypg'))}${it('Por tierra',pg(t.rush,t.J))}${it('Por aire',pg(t.pass,t.J))}${it('Primeros y diez',pg(t.fd,t.J))}</dl></div>
   <div><h4>Defensiva</h4><dl class="facts">${it('Yardas permitidas',t.yapg.toFixed(1),tRank(k,'yapg',true))}${it('Por tierra',pg(t.rushA,t.J))}${it('Por aire',pg(t.passA,t.J))}${it('Pérdidas de balón',t.to+' en total')}</dl></div></div>
-  <p class="sub" style="margin:8px 0 0">Estadísticas de Uriel González (FBA Stats).</p></div>`}
+  <p class="sub" style="margin:8px 0 0">Estadísticas de Uriel González (FBA Stats). <a href="/equipos/estadisticas/">Rankings de equipos →</a> · <a href="/equipos/comparar/?a=${k}">Compáralo con otro equipo →</a></p></div>`}
 function teamLeadersHTML(){const ks=Object.keys(TSTATS);if(ks.length<10)return'';
   const block=(id,t,u,f,asc,lbl)=>{const L=ks.slice().sort((a,b)=>asc?TSTATS[a][f]-TSTATS[b][f]:TSTATS[b][f]-TSTATS[a][f]).slice(0,5);const vals=L.map(k=>TSTATS[k][f]),mx=Math.max(...vals),mn=Math.min(...vals);
     return`<section class="lead" id="st-${id}"><div class="lead-h"><h3>${t}</h3><span class="tag2">${u}</span></div><ol class="ranks">${L.map((k,i)=>`<li class="rk${i===0?' top':''}" data-team="${k}"><span class="rn">${i+1}</span>${abbr(k)}<div class="who"><b>${TEAMS[k].n}</b><span class="loc">${TSTATS[k].J} juegos</span><span class="sbar"><i style="width:${Math.round((asc?mn/TSTATS[k][f]:TSTATS[k][f]/mx)*100)}%"></i></span></div><div class="vals"><div class="v1"><b class="num">${TSTATS[k][f].toFixed(1)}</b><span>${lbl}</span></div></div></li>`).join('')}</ol></section>`};
@@ -1401,13 +1401,13 @@ function viewInicio(){
   <section class="hb hb-t"><div class="hb-h"><h3>Tabla 14 Grandes</h3><a href="/#tabla" data-go="tabla">Completa →</a></div>${miniTabla(rows,14)}<p class="cutnote">Línea amarilla: corte a cuartos de final</p></section>
   <section class="hb hb-l"><div class="hb-h"><h3>Llave de playoffs</h3><a href="/#playoffs" data-go="playoffs">Ver llave →</a></div>${miniLlave()}</section>
   <div class="hcol"><section class="hb hb-d"><div class="hb-h"><h3>Líderes</h3><a href="/#stats" data-go="stats">Todos →</a></div>${miniLideres()}</section>
-  <section class="hb hb-x"><div class="hb-h"><h3>Explora</h3></div><a href="/#playoffs" data-go="playoffs">Qué necesita cada equipo →</a><a href="/historia/">Campeones desde 1978 →</a><a href="/nacional/">Conferencia Nacional →</a><a href="/jugadores/">Perfiles de jugadores →</a><a href="/jugadores/comparar/">Compara a dos jugadores →</a><a href="/equipo-ideal-2026/">Equipo ideal 2026 →</a><a href="/prospectos-2026/">Prospectos al Draft LFA 2027 →</a><a href="/2027/">Qué cambia en 2027 →</a></section></div>
+  <section class="hb hb-x"><div class="hb-h"><h3>Explora</h3></div><a href="/#playoffs" data-go="playoffs">Qué necesita cada equipo →</a><a href="/historia/">Campeones desde 1978 →</a><a href="/nacional/">Conferencia Nacional →</a><a href="/jugadores/">Perfiles de jugadores →</a><a href="/jugadores/comparar/">Compara a dos jugadores →</a><a href="/equipos/comparar/">Compara a dos equipos →</a><a href="/equipos/estadisticas/">Rankings de equipos →</a><a href="/equipo-ideal-2026/">Equipo ideal 2026 →</a><a href="/prospectos-2026/">Prospectos al Draft LFA 2027 →</a><a href="/2027/">Qué cambia en 2027 →</a></section></div>
   </div>`;
   return`<div class="home">${h}</div>`;
 }
 function viewMas(){
   const L=[['playoffs','Playoffs','Llave, simulador y qué necesita cada equipo']],L2=[['info','Acerca de','Fuentes de los datos y créditos']];
-  const E=[['/jugadores/','Jugadores','Perfiles con estatura, peso y estadísticas'],['/jugadores/comparar/','Comparar jugadores','Dos jugadores lado a lado'],['/equipo-ideal-2026/','Equipo ideal 2026','Los mejores por posición según FBA Stats'],['/prospectos-2026/','Prospectos','Los mejores prospectos rumbo al Draft LFA 2027'],['/2027/','Qué cambia en 2027','Quién sube y quién baja'],['/historia/','Historia','Campeones desde 1978']];
+  const E=[['/jugadores/','Jugadores','Perfiles con estatura, peso y estadísticas'],['/jugadores/comparar/','Comparar jugadores','Dos jugadores lado a lado'],['/equipos/comparar/','Comparar equipos','Dos equipos lado a lado'],['/equipos/estadisticas/','Estadísticas de equipos','Mejor ofensiva, defensiva y más'],['/equipo-ideal-2026/','Equipo ideal 2026','Los mejores por posición según FBA Stats'],['/prospectos-2026/','Prospectos','Los mejores prospectos rumbo al Draft LFA 2027'],['/2027/','Qué cambia en 2027','Quién sube y quién baja'],['/historia/','Historia','Campeones desde 1978']];
   return`<h2>Más</h2><div class="mas">${L.map(([t,n,d])=>`<a href="/#${t}" data-go="${t}"><b>${n}</b><span>${d}</span></a>`).join('')}${E.map(([u,n,d])=>`<a href="${u}"><b>${n}</b><span>${d}</span></a>`).join('')}${L2.map(([t,n,d])=>`<a href="/#${t}" data-go="${t}"><b>${n}</b><span>${d}</span></a>`).join('')}</div>`;
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();e.stopPropagation();autoTab=false;tab=a.dataset.go;try{history.replaceState(null,'','#'+tab)}catch(_){}window.scrollTo(0,0);if(tab==='playoffs'&&!simSC)recalc();else render()},true);

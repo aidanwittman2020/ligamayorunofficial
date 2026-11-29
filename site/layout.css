@@ -311,3 +311,5 @@ nav.btm{display:none}
 .yhist{display:grid;gap:2px;margin-top:6px;font-size:14px;color:var(--muted,#555)}.yhist b{color:var(--ink,#111)}
 
 .gst{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 4px}.gst th{padding:10px 12px;color:#fff;font-weight:700;font-size:14px}.gst th.a{text-align:right}.gst th.m{text-align:center;background:#6b6f72;width:36%}.gst th.h{text-align:left}.gst td{padding:9px 12px;border:0}.gst td.a{text-align:right;width:32%;font-variant-numeric:tabular-nums}.gst td.m{text-align:center}.gst td.h{text-align:left;width:32%;font-variant-numeric:tabular-nums}.gst tbody tr:nth-child(odd){background:var(--surface)}.gst tbody tr:nth-child(even){background:rgba(127,127,127,.12)}.gst td.w{font-weight:700}
+
+.cta2{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.cta2 a{flex:1 1 160px;text-align:center;padding:11px 14px;border-radius:8px;background:#0E1A12;color:#fff!important;font-weight:700;text-decoration:none;font-size:15px}.cta2 a:hover{background:#1F8F4E}

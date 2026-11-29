@@ -649,7 +649,7 @@ def hub_pages(P, J):
     # /equipos/
     nav, ld = G.crumbs([('Inicio', '/'), ('Equipos', None)])
     t14 = sorted(G.TEAMS.items(), key=lambda x: G.norm(x[1]['n']))
-    body = nav + f'<h1 class="gm-h1">Equipos de la Liga Mayor ONEFA {YEAR}</h1><h2 style="font-size:26px;margin-top:14px">14 Grandes</h2><div class="tg">'
+    body = nav + f'<h1 class="gm-h1">Equipos de la Liga Mayor ONEFA {YEAR}</h1><div class="cta2"><a href="/equipos/comparar/">⚖ Comparar equipos</a><a href="/equipos/estadisticas/">📊 Rankings de equipos</a><a href="/jugadores/comparar/">⚖ Comparar jugadores</a></div><h2 style="font-size:26px;margin-top:14px">14 Grandes</h2><div class="tg">'
     body += ''.join(f'<a href="/equipos/{G.SLUG[k]}/"><img src="/img/{k}.png" alt="" width="30" height="30">{e(v["n"])}</a>' for k, v in t14) + '</div>'
     body += '<h2 style="font-size:26px;margin-top:18px">Conferencia Nacional</h2><div class="tg">' + ''.join(
         f'<a href="/nacional/#equipos"><img src="/img/N_{k}.png" alt="" width="30" height="30">{e(n)}</a>' for k, n in sorted(G.NFULL.items(), key=lambda x: G.norm(x[1]))) + '</div>'
@@ -682,5 +682,178 @@ def pages(P, J, local=None):
         out.append((path, G.write(path, h)))
     for path, h in hub_pages(P, J):
         out.append((path, G.write(path, h)))
+    global J_CSS_HOLDER
+    J_CSS_HOLDER = J.CSS
+    V, R = team_stats(J, local)
+    if V:
+        for path, h in (team_rank_page(V, R), team_compare_page(V, R)):
+            h = h.replace(TS_CSS, J.CSS + TS_CSS, 1) if J.CSS not in h else h
+            out.append((path, G.write(path, h)))
+        print('estadísticas de equipos: fichas', patch_team_stats(V, R))
     stats_json(P, J)
     return out
+
+
+# ---------------------------------------------------------------- estadísticas de equipos (FBA Stats vía Modo Blitz)
+TEAM_GROUPS = [
+    ('Ofensiva', [('ppj', 'Puntos por juego', 1, 1), ('ydsj', 'Yardas por juego', 1, 1), ('tierj', 'Yardas por tierra por juego', 1, 1),
+                  ('airej', 'Yardas por aire por juego', 1, 1), ('ypp', 'Yardas por jugada', 1, 1), ('fd', 'Primeros downs', 1, 0)]),
+    ('Defensiva', [('papj', 'Puntos permitidos por juego', 0, 1), ('permj', 'Yardas permitidas por juego', 0, 1), ('ptierj', 'Yardas por tierra permitidas por juego', 0, 1),
+                   ('pairej', 'Yardas por aire permitidas por juego', 0, 1), ('fdp', 'Primeros downs permitidos', 0, 0)]),
+    ('Balón y disciplina', [('bp', 'Balones perdidos', 0, 0), ('castj', 'Castigos por juego', 0, 1), ('ycastj', 'Yardas de castigo por juego', 0, 1),
+                            ('dif', 'Diferencia de yardas por juego', 1, 1)]),
+]
+TEAM_SRC = 'FBA Stats (Uriel González) vía Modo Blitz; puntos: resultados de la temporada regular'
+
+
+def team_stats(J, local=None):
+    """{equipo: {métrica: valor}} y {equipo: {métrica: lugar}} de los 14 Grandes, temporada regular."""
+    fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', f'equipos_stats_{YEAR}.json')
+    if not os.path.exists(fp):
+        return {}, {}
+    D = json.load(open(fp, encoding='utf-8'))
+    pf, pa, gp = {}, {}, {}
+    try:
+        games, _ = G.load(local)
+        for g in games:
+            if g['fin'] and g['w'] not in ('CF', 'SF', 'F'):
+                for k, f, a in ((g['a'], g['as'], g['hs']), (g['h'], g['hs'], g['as'])):
+                    pf[k] = pf.get(k, 0) + f; pa[k] = pa.get(k, 0) + a; gp[k] = gp.get(k, 0) + 1
+    except BaseException as ex:
+        print('aviso puntos por equipo:', ex)
+    V = {}
+    for t in D['teams']:
+        k = J.MB_TEAM.get(t['team'])
+        if not k:
+            continue
+        j = t['J'] or 1
+        v = {'ydsj': t['YDS TOT'] / j, 'tierj': t['YDS TIER'] / j, 'airej': t['YDS AIRE'] / j, 'ypp': t['YDS TOT'] / max(1, t['JOF TOT']),
+             'fd': t['1y10 TOT'], 'permj': t['PERM TOT'] / j, 'ptierj': t['PERM TIER'] / j, 'pairej': t['PERM AIRE'] / j, 'fdp': t['1y10 PERM'],
+             'bp': t['BP TOT'], 'castj': t['CAST'] / j, 'ycastj': t['YDS CAST'] / j, 'dif': (t['YDS TOT'] - t['PERM TOT']) / j,
+             'raw': {'J': t['J'], 'YDS': t['YDS TOT'], 'PERM': t['PERM TOT'], 'INT': t['BP INT'], 'FUM': t['BP FUM'], 'CAST': t['CAST'], 'YCAST': t['YDS CAST']}}
+        if gp.get(k):
+            v['ppj'] = pf[k] / gp[k]; v['papj'] = pa[k] / gp[k]
+            v['raw'].update({'PF': pf[k], 'PA': pa[k], 'G': gp[k]})
+        V[k] = v
+    R = {k: {} for k in V}
+    for _, ms in TEAM_GROUPS:
+        for m, _, hi, _ in ms:
+            vals = [(V[k][m], k) for k in V if m in V[k]]
+            for val, k in vals:
+                R[k][m] = 1 + sum(1 for x, _ in vals if (x > val if hi else x < val) and abs(x - val) > 1e-9)
+    return V, R
+
+
+def tfmt(v, dec):
+    return f'{v:,.1f}' if dec else f'{int(round(v)):,}'
+
+
+def ordn(r):
+    return f'{r}º'
+
+
+def team_rank_page(V, R):
+    path = f'/equipos/estadisticas/'
+    nav, ld = G.crumbs([('Inicio', '/'), ('Equipos', '/equipos/'), ('Estadísticas', None)])
+    body = nav + f'<h1 class="gm-h1">Estadísticas de equipos {YEAR}: rankings de los 14 Grandes</h1>'
+    body += f'<p class="gm-meta">Temporada regular {YEAR}. Quién tuvo la mejor ofensiva, la mejor defensiva y quién cuidó más el balón. <a href="/equipos/comparar/">Compara a dos equipos →</a></p>'
+    best = lambda m: min((k for k in V if m in R[k]), key=lambda k: R[k][m]) if V else None
+    hl = [('Mejor ofensiva', 'ydsj', 'yds por juego', 1), ('Mejor defensiva', 'permj', 'yds permitidas por juego', 1), ('Más puntos', 'ppj', 'pts por juego', 1),
+          ('Menos balones perdidos', 'bp', 'balones perdidos', 0), ('Más disciplinado', 'castj', 'castigos por juego', 1)]
+    cards = ''
+    for t, m, u, dec in hl:
+        k = best(m)
+        if k:
+            cards += f'<a class="tsh" href="/equipos/{G.SLUG[k]}/"><span class="tsh-t">{t}</span><img src="/img/{k}.png" alt="" width="34" height="34"><b>{e(G.TEAMS[k]["n"])}</b><span class="tsh-v num">{tfmt(V[k][m], dec)} {u}</span></a>'
+    body += f'<div class="tshg">{cards}</div><div class="xig2">'
+    for gname, ms in TEAM_GROUPS:
+        for m, lbl, hi, dec in ms:
+            ks = sorted([k for k in V if m in V[k]], key=lambda k: (R[k][m], G.norm(G.TEAMS[k]['n'])))
+            rows = ''.join(f'<tr><td class="pos num">{R[k][m]}</td><td class="team"><a href="/equipos/{G.SLUG[k]}/"><img src="/img/{k}.png" alt="" width="20" height="20" style="vertical-align:-4px;margin-right:6px">{e(G.TEAMS[k]["n"])}</a></td><td class="num">{tfmt(V[k][m], dec)}</td></tr>' for k in ks)
+            body += f'<div><h2 style="font-size:20px;margin:10px 0 6px">{e(lbl)} <small style="font-size:12px;color:var(--muted);font-weight:500">{gname}{" · menos es mejor" if not hi else ""}</small></h2><div class="tbl-box"><table class="qs"><thead><tr><th>#</th><th>Equipo</th><th>{"Prom." if dec else "Total"}</th></tr></thead><tbody>{rows}</tbody></table></div></div>'
+    body += f'</div><p class="note">Fuente: {TEAM_SRC}. Yardas por jugada = yardas totales entre jugadas ofensivas. Balones perdidos = intercepciones lanzadas + fumbles perdidos.</p>'
+    return path, G.page(f'Estadísticas de equipos Liga Mayor ONEFA {YEAR}: mejor ofensiva y defensiva | Liga Mayor Unofficial',
+                        f'Rankings de equipos de los 14 Grandes {YEAR}: yardas y puntos por juego, defensiva, balones perdidos y castigos.', path, TS_CSS + body, [ld])
+
+
+TS_CSS = '<style>.tshg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:12px 0 16px}.tsh{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto auto;column-gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line,#d9ddd9);border-radius:8px;background:var(--card,#fff);color:inherit;text-decoration:none}.tsh:hover{border-color:#1f7a3e}.tsh-t{grid-column:1/3;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#667);font-weight:700}.tsh img{grid-row:2/4}.tsh b{font-size:15px;line-height:1.15}.tsh-v{font-size:13px;color:#1f7a3e;font-weight:700}.tsk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.tsc{padding:9px 11px;border:1px solid var(--line,#d9ddd9);border-radius:8px;background:var(--card,#fff)}.tsc span{display:block;font-size:11px;color:var(--muted,#667);text-transform:uppercase;letter-spacing:.05em;font-weight:700}.tsc b{display:block;font-size:22px;margin:2px 0}.tsc i{font-style:normal;font-size:12px;font-weight:700;color:var(--muted,#667)}.tsc i.top{color:#1f7a3e}.tsc i.low{color:#b3261e}.tsel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}.tsel select{width:100%;padding:12px;font-size:16px;border:1px solid var(--line,#d9ddd9);border-radius:6px;background:#fff}.tvs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:6px 0 10px}.tvs img{width:64px;height:64px}.tvs b{display:block;font-size:18px}.tvs .vs{font-weight:800;color:var(--muted,#667)}</style>'
+
+
+def team_cards_html(k, V, R, spa=False):
+    if k not in V:
+        return ''
+    cards = ''
+    for gname, ms in TEAM_GROUPS:
+        for m, lbl, hi, dec in ms:
+            if m not in V[k]:
+                continue
+            r = R[k][m]
+            cls = 'top' if r <= 3 else 'low' if r >= 12 else ''
+            cards += f'<div class="tsc"><span>{e(lbl)}</span><b class="num">{tfmt(V[k][m], dec)}</b><i class="{cls}">{ordn(r)} de {len(V)}</i></div>'
+    return cards
+
+
+def team_block(k, V, R):
+    c = team_cards_html(k, V, R)
+    if not c:
+        return ''
+    return (f'<!--TS--><h2 id="estadisticas" style="font-size:28px;margin-top:22px">Estadísticas del equipo</h2><p class="sub" style="margin:-2px 0 8px">Temporada regular {YEAR} y su lugar entre los 14 Grandes. '
+            f'<a href="/equipos/estadisticas/">Rankings →</a> · <a href="/equipos/comparar/?a={k}">Compáralo con otro equipo →</a></p><div class="tsk">{c}</div>'
+            f'<p class="note">Fuente: {TEAM_SRC}.</p><!--/TS-->')
+
+
+def patch_team_stats(V, R):
+    n = 0
+    for k, s in G.SLUG.items():
+        fp = os.path.join(SITE, 'equipos', s, 'index.html')
+        if not os.path.exists(fp) or k not in V:
+            continue
+        h = open(fp, encoding='utf-8').read()
+        h2 = re.sub(r'<!--TS-->.*?<!--/TS-->', '<div id="tstats"></div>', h, flags=re.S)
+        # el bloque viejo (se armaba en el navegador con la pestaña de la hoja) se cambia por el nuevo, fijo y con lugares
+        h2 = re.sub(r'<script>\s*\(function\(\)\{const K="[A-Z]+";let T=\{.*?</script>\n?', '', h2, count=1, flags=re.S)
+        blk = team_block(k, V, R)
+        if '<div id="tstats"></div>' in h2:
+            h2 = h2.replace('<div id="tstats"></div>', blk, 1)
+        else:
+            i = h2.find('<details class="fold">')
+            if i < 0:
+                continue
+            h2 = h2[:i] + blk + h2[i:]
+        if '<style>.tshg' not in h2:
+            h2 = h2.replace('</head>', TS_CSS + '</head>', 1)
+        if h2 != h:
+            open(fp, 'w', encoding='utf-8').write(h2)
+            n += 1
+    return n
+
+
+TEAM_CMP_JS = r'''<script>
+const E=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fm(v,d){return v==null?'—':d?v.toLocaleString('es-MX',{minimumFractionDigits:1,maximumFractionDigits:1}):Math.round(v).toLocaleString('es-MX')}
+function draw(){const a=document.getElementById('ta').value,b=document.getElementById('tb').value,A=TD[a],B=TD[b];
+ let h=`<div class="tvs"><a href="/equipos/${A.s}/"><img src="/img/${a}.png" alt=""><b>${E(A.n)}</b></a><span class="vs">VS</span><a href="/equipos/${B.s}/"><img src="/img/${b}.png" alt=""><b>${E(B.n)}</b></a></div><table class="cmpx"><tbody>`;
+ for(const[g,ms]of TG){h+=`<tr class="g"><td colspan="3">${g}</td></tr>`;for(const[m,l,hi,d]of ms){const x=A.v[m],y=B.v[m];const w=x!=null&&y!=null&&Math.abs(x-y)>1e-9?((x>y)===!!hi?0:1):-1;
+  h+=`<tr><td class="${w===0?'w':''}">${fm(x,d)} <small>${A.r[m]?A.r[m]+'º':''}</small></td><th>${E(l)}</th><td class="${w===1?'w':''}">${fm(y,d)} <small>${B.r[m]?B.r[m]+'º':''}</small></td></tr>`}}
+ document.getElementById('tc').innerHTML=h+`</tbody></table><p class="note">En verde, el mejor de los dos; el número chico es su lugar entre los 14 Grandes. Fuente: ${SRC}.</p>`;
+ try{history.replaceState(null,'','?a='+a+'&b='+b)}catch(e){}}
+const u=new URLSearchParams(location.search),ks=Object.keys(TD);
+['ta','tb'].forEach((id,i)=>{const s=document.getElementById(id);s.innerHTML=ks.map(k=>`<option value="${k}">${E(TD[k].n)}</option>`).join('');const q=u.get(i?'b':'a');s.value=TD[q]?q:(i?(q===ks[0]||(TD[u.get('a')]&&u.get('a')==='TIG')?'MTY':'TIG'):'MTY');s.addEventListener('change',draw)});
+if(document.getElementById('ta').value===document.getElementById('tb').value)document.getElementById('tb').value=ks.find(k=>k!==document.getElementById('ta').value);
+draw();
+</script>'''
+
+
+def team_compare_page(V, R):
+    path = '/equipos/comparar/'
+    nav, ld = G.crumbs([('Inicio', '/'), ('Equipos', '/equipos/'), ('Comparar', None)])
+    td = {k: {'n': G.TEAMS[k]['n'], 's': G.SLUG[k], 'v': {m: round(V[k][m], 2) for _, ms in TEAM_GROUPS for m, *_ in ms if m in V[k]}, 'r': R[k]} for k in sorted(V, key=lambda k: G.norm(G.TEAMS[k]['n']))}
+    tg = [[g, [[m, l, hi, dec] for m, l, hi, dec in ms]] for g, ms in TEAM_GROUPS]
+    body = nav + f'<h1 class="gm-h1">Compara a dos equipos</h1><p class="gm-meta">Los 14 Grandes, temporada regular {YEAR}: ofensiva, defensiva, balones perdidos y castigos lado a lado. <a href="/equipos/estadisticas/">Rankings de equipos →</a> · <a href="/jugadores/comparar/">Comparar jugadores →</a></p>'
+    body += '<div class="tsel"><select id="ta" aria-label="Equipo 1"></select><select id="tb" aria-label="Equipo 2"></select></div><div id="tc"></div>'
+    body += f'<script>const TD={json.dumps(td, ensure_ascii=False, separators=(",", ":"))},TG={json.dumps(tg, ensure_ascii=False, separators=(",", ":"))},SRC={json.dumps(TEAM_SRC, ensure_ascii=False)};</script>' + TEAM_CMP_JS
+    return path, G.page(f'Compara equipos de la Liga Mayor ONEFA {YEAR} | Liga Mayor Unofficial',
+                        f'Compara lado a lado las estadísticas de dos equipos de los 14 Grandes {YEAR}: yardas, puntos, defensiva, balones perdidos y castigos.', path, J_CSS_HOLDER + TS_CSS + body, [ld])
+
+
+J_CSS_HOLDER = ''
