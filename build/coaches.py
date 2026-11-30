@@ -32,7 +32,7 @@ CSS = '''<style>
 .cnote{font-size:12px;color:var(--muted);margin-top:10px}
 .ct{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);font-size:14px}
 .ct th,.ct td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ct th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.ct td{white-space:normal!important}.ct .cr{display:block;color:var(--muted);font-size:13px;margin-top:2px}.ct td:first-child{width:1%}
+.ct td{white-space:normal!important}.ct .cr{display:block;color:var(--muted);font-size:13px;margin-top:2px}.ct td:first-child{width:1%;white-space:nowrap!important;padding-right:18px;font-variant-numeric:tabular-nums}
 .pal{margin:6px 0 0;padding-left:20px;line-height:1.55}.pal li{margin:3px 0}
 </style>'''
 
