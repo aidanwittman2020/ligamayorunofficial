@@ -75,7 +75,7 @@ def avatar(c, size=112):
     u = AV.uniform(c['liga'], c['team'])
     h = sum(map(ord, c['name']))
     skin = AV.SKIN[h % len(AV.SKIN)]
-    return CA.img(u, skin, size, f'Muñequito de coach con los colores de {c["T"]["n"]}', hair=CA.HAIR[(h // 5) % len(CA.HAIR)])
+    return CA.img(u, skin, size, f'Muñequito de coach con los colores de {c["T"]["n"]}', hair=CA.HAIR[(h // 5) % len(CA.HAIR)], pose=(h // 7) % len(CA.POSES))
 
 
 def card(c):
@@ -88,7 +88,7 @@ def coach_page(c, C):
     B = c.get('bio') or {}
     full = B.get('nombre') or c['name']
     head = (f'<div class="ph"><div class="av">{avatar(c)}</div><div>'
-            f'<h1{" class=lng" if max(len(x) for x in full.split()) >= 10 else ""}>{e(full)}</h1><div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24">{e(T["n"])}</a>'
+            f'<h1{" class=lng" if max(len(x) for x in full.split()) >= 9 else ""}>{e(full)}</h1><div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24">{e(T["n"])}</a>'
             f'<span>{e(c["role"])} · {T["conf"]}</span></div></div></div>')
     tiles = [(e(role_short(c['role'])), 'Cargo 2026')] + ([(e(B['desde']), 'En el puesto desde')] if B.get('desde') else []) + [(e(T['conf']), 'Conferencia')]
     body = nav + head + '<div class="pf">' + ''.join(f'<div><b style="font-size:17px">{v}</b><span>{l}</span></div>' for v, l in tiles) + '</div>'

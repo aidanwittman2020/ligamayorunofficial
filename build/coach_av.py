@@ -3,7 +3,7 @@ que los jugadores (versión 2, con sombras). Diseño provisional del sitio."""
 import os, hashlib
 from PIL import Image
 
-VERSION = 2
+VERSION = 3
 M = """
 ...........KKKKKKKKKKKK...........
 .........KKhhhCCCCCCCCCKK.........
@@ -70,14 +70,56 @@ def render(u, skin='#E3B08A', hair='#2A1C14'):
     return im
 
 
-def img(u, skin, size=112, title='', hair='#2A1C14'):
-    key = hashlib.md5(repr((VERSION, sorted(u.items()), skin, hair)).encode()).hexdigest()[:12]
+SHEET = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'coach_sheet.png')
+# Cajas de los 12 muñequitos de la hoja (x0, y0, x1, y1), en orden de lectura.
+_RY = [(12, 328), (351, 662), (684, 1000)]
+_RX = [[(115, 372), (495, 712), (799, 1092), (1203, 1438)], [(49, 373), (444, 767), (859, 1078), (1197, 1449)], [(111, 360), (441, 768), (843, 1111), (1199, 1442)]]
+POSES = [(x0, y0, x1, y1) for (y0, y1), xs in zip(_RY, _RX) for (x0, x1) in xs]
+OUT = 128
+_sheet = None
+NAVY = (28, 45, 91)
+SKIN0 = (252, 172, 104)
+
+
+def _lum(c): return 0.299 * c[..., 0] + 0.587 * c[..., 1] + 0.114 * c[..., 2]
+
+
+def render_pose(u, skin, pose):
+    """Muñequito de la hoja del usuario: polo y gorra al color del equipo, piel al tono elegido."""
+    import numpy as np
+    global _sheet
+    if _sheet is None:
+        _sheet = Image.open(SHEET).convert('RGBA')
+    x0, y0, x1, y1 = POSES[pose % len(POSES)]
+    a = np.array(_sheet.crop((x0, y0, x1, y1))).astype(float)
+    rgb = a[..., :3]; r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    j = np.array(hx(u['j']), float)
+    if j.sum() > 650:  # polo blanco: usa un gris claro para que se vea la forma
+        j = np.array((236, 236, 232), float)
+    sk = np.array(hx(skin), float)
+    def tint(mask, base, new):
+        f = (_lum(rgb) / _lum(np.array(base, float)))[..., None]
+        dark = new * np.minimum(f, 1)
+        light = new + (255 - new) * np.clip(f - 1, 0, 1) * .6
+        out = np.where(f <= 1, dark, light)
+        rgb[mask] = np.clip(out, 0, 255)[mask]
+    navy = (b > r + 25) & (b > g + 10)
+    skinm = (r > g + 20) & (g > b + 15) & (r > 150)
+    tint(skinm, SKIN0, sk)
+    tint(navy, NAVY, j)
+    a[..., :3] = rgb
+    im = Image.fromarray(a.astype('uint8'), 'RGBA')
+    side = max(im.width, im.height) + 8
+    can = Image.new('RGBA', (side, side), (0, 0, 0, 0))
+    can.paste(im, ((side - im.width) // 2, side - im.height), im)
+    return can.resize((OUT, OUT), Image.LANCZOS)
+
+
+def img(u, skin, size=112, title='', hair='#2A1C14', pose=0):
+    key = hashlib.md5(repr((VERSION, sorted(u.items()), skin, pose)).encode()).hexdigest()[:12]
     rel = f'/img/av/c{key}.png'
     fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site', 'img', 'av', 'c' + key + '.png')
     if not os.path.exists(fp):
         os.makedirs(os.path.dirname(fp), exist_ok=True)
-        im = render(u, skin, hair)
-        can = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
-        can.paste(im, ((SIZE - W) // 2, SIZE - len(ROWS)), im)
-        can.save(fp, optimize=True)
-    return f'<img class="pxp" src="{rel}" width="{size}" height="{size}" alt="{title}" loading="lazy" style="image-rendering:pixelated">'
+        render_pose(u, skin, pose).save(fp, optimize=True)
+    return f'<img class="pxp" src="{rel}" width="{size}" height="{size}" alt="{title}" loading="lazy">'
