@@ -99,7 +99,7 @@ def coach_page(c, C):
     if B.get('carrera'):
         rows = ''.join(f'<tr><td style="white-space:nowrap">{e(a)}</td><td class="tm"><b>{e(t)}</b><span class="cr">{e(r)}</span></td></tr>' for a, t, r in B['carrera'])
         body += ('<h2 style="font-size:26px;margin-top:20px">Como coach</h2><div class="tbl-box"><table class="ct"><thead><tr><th>Años</th><th class="tm">Equipo y cargo</th></tr></thead>'
-                 f'<tbody>{rows}</tbody></table></div><p class="src">«—» = año sin confirmar en las fuentes.</p>')
+                 f'<tbody>{rows}</tbody></table></div><p class="src">«?» = año sin confirmar en las fuentes.</p>')
     if B.get('palmares'):
         body += '<h2 style="font-size:26px;margin-top:20px">Palmarés</h2><ul class="pal">' + ''.join(f'<li>{e(x)}</li>' for x in B['palmares']) + '</ul>'
     if B.get('jugador'):
