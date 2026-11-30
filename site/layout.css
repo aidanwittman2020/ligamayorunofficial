@@ -325,3 +325,14 @@ footer.sitefoot{max-width:640px;margin-left:auto;margin-right:auto;padding-left:
 @media (min-width:769px){header.top .lgsw{margin-left:-18px;padding:0 7px;font-size:12px}header.top .lgsw::after{display:none}}
 @media (max-width:768px){header.top .lgsw{order:0;min-height:24px;padding:0 7px;font-size:12px}}
 @media (min-width:769px) and (max-width:1180px){header.top .lgsw{margin-left:-6px}}
+
+/* Celular: logo + botón LFA en la primera línea; búsqueda y 14 Grandes / Nacional a todo lo ancho abajo */
+@media (max-width:768px){
+  header.top .in{align-items:center!important;row-gap:10px!important}
+  header.top .lgsw{margin-left:auto;align-self:center;min-height:32px;padding:0 12px;font-size:13px}
+  header.top .lgsw::after{font-size:16px}
+  header.top .confs{order:2!important;width:100%!important;margin-left:0!important;display:flex}
+  header.top .confs a{min-height:38px!important;font-size:13px!important}
+  header.top .confs a:not(.hsrch){flex:1;justify-content:center}
+  header.top .confs a.hsrch{flex:0 0 44px;justify-content:center}
+}
