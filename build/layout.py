@@ -8,7 +8,7 @@ import os
 import re
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-CSS_V = '24'
+CSS_V = '25'
 LINK = f'<link rel="stylesheet" href="/layout.css?v={CSS_V}" id="lay">'
 
 MENU_14 = [('Inicio', '/#inicio'), ('Tabla', '/#tabla'), ('Juegos', '/#juegos'), ('Playoffs', '/#playoffs'), ('Equipos', '/#equipos'),
@@ -16,11 +16,11 @@ MENU_14 = [('Inicio', '/#inicio'), ('Tabla', '/#tabla'), ('Juegos', '/#juegos'),
 MENU_NAC = [('Inicio', '/nacional/#inicio'), ('Tabla', '/nacional/#tabla'), ('Juegos', '/nacional/#juegos'), ('Playoffs', '/nacional/#playoffs'), ('Equipos', '/nacional/#equipos'),
             ('Líderes', '/nacional/#stats'), ('Jugadores', '/jugadores/'), ('Historia', '/historia/'), ('Más', '/nacional/#mas')]
 
-MENU_LFA = [('Inicio', '/lfa/'), ('Tabla', '/lfa/#tabla'), ('Juegos', '/lfa/#juegos'), ('Equipos', '/lfa/#equipos'), ('Draft', '/lfa/draft/'), ('De la ONEFA', '/lfa/de-la-onefa/'), ('Historia', '/lfa/historia/')]
+MENU_LFA = [('Inicio', '/lfa/'), ('Tabla', '/lfa/#tabla'), ('Juegos', '/lfa/#juegos'), ('Equipos', '/lfa/#equipos'), ('Draft', '/lfa/draft/'), ('De la ONEFA', '/lfa/de-la-onefa/'), ('Historia', '/lfa/historia/'), ('Más', '/lfa/mas/')]
 
 
 def lfa_on(path):
-    for pre, u in (('lfa/draft/', '/lfa/draft/'), ('lfa/equipos/', '/lfa/#equipos'), ('lfa/de-la-onefa/', '/lfa/de-la-onefa/'), ('lfa/historia/', '/lfa/historia/')):
+    for pre, u in (('lfa/draft/', '/lfa/draft/'), ('lfa/equipos/', '/lfa/#equipos'), ('lfa/de-la-onefa/', '/lfa/de-la-onefa/'), ('lfa/historia/', '/lfa/historia/'), ('lfa/mas/', '/lfa/mas/')):
         if path.startswith(pre):
             return u
     return '/lfa/'
@@ -64,9 +64,9 @@ ICONS = {'inicio': '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', 'tabla': '<path d
 def bottom(path):
     """Barra inferior del celular (la misma de la portada) para las páginas interiores."""
     if path.startswith('lfa/'):
-        on = {'/lfa/#equipos': 'equipos', '/lfa/draft/': 'stats', '/lfa/de-la-onefa/': 'onefa', '/lfa/historia/': 'hist'}.get(lfa_on(path), 'inicio')
-        items = [('inicio', 'Inicio', '/lfa/'), ('juegos', 'Juegos', '/lfa/#juegos'), ('equipos', 'Equipos', '/lfa/#equipos'),
-                 ('stats', 'Draft', '/lfa/draft/'), ('onefa', 'De la ONEFA', '/lfa/de-la-onefa/'), ('hist', 'Historia', '/lfa/historia/')]
+        on = {'/lfa/#equipos': 'equipos', '/lfa/draft/': 'stats', '/lfa/de-la-onefa/': 'mas', '/lfa/historia/': 'mas', '/lfa/mas/': 'mas'}.get(lfa_on(path), 'inicio')
+        items = [('inicio', 'Inicio', '/lfa/'), ('tabla', 'Tabla', '/lfa/#tabla'), ('juegos', 'Juegos', '/lfa/#juegos'), ('equipos', 'Equipos', '/lfa/#equipos'),
+                 ('stats', 'Draft', '/lfa/draft/'), ('mas', 'Más', '/lfa/mas/')]
         return ('<nav class="btm" aria-label="Secciones">' + ''.join(
             f'<a href="{u}"{" aria-current=\"page\"" if k == on else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>{t}</a>' for k, t, u in items) + '</nav>')
     nac = path.startswith('nacional/') or '/nacional/' in path
