@@ -73,6 +73,7 @@ CSS = '''<style>
 .tc dt{color:var(--muted)}.tc dd{margin:0}
 .tc.tbd{border-style:dashed;color:var(--muted)}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
+section.hero{display:block;margin:8px 0 22px}
 .htabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 50px);z-index:3;display:flex;overflow-x:auto;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--line);margin:14px 0 4px}.htabs::-webkit-scrollbar{display:none}
 .htabs a{flex:none;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:10px 12px;border-bottom:3px solid transparent}.htabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
 .hsec[hidden]{display:none}
@@ -86,24 +87,6 @@ table.hist td.r{text-align:center;font-family:var(--display);font-size:16px;whit
 table.hist .nob{width:28px;height:28px;border-radius:4px;background:var(--line);flex:none}table.hist .nt{font-size:12px;color:var(--muted);margin:2px 0 0 36px}table.hist td.ru{font-size:13px;color:var(--muted)}
 @media (max-width:760px){.tl{grid-template-columns:1fr}.tl li{grid-template-columns:1fr;gap:4px}.ficha div{grid-template-columns:1fr;gap:2px}}
 @media (max-width:480px){table.hist .hm{display:none}}
-.dh{border:1px solid var(--accent);border-radius:8px;background:var(--surface);overflow:hidden;margin:12px 0 22px}
-.dh-h{background:#0B1A10;color:#E8EFEA;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px;padding:14px 22px}
-.dh-h b{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:#3DBE73}.dh-h span{font-size:13px;opacity:.85}
-.dh-m{display:grid;justify-items:center;gap:12px;padding:28px 20px 24px;text-align:center}
-.dh-l{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--muted)}.dh-lv{font-family:var(--display);font-weight:800;font-size:22px;color:var(--bad);letter-spacing:.06em}
-.dh-n{display:flex;gap:10px}.dh-n div{background:var(--bg);border:1px solid var(--line);border-radius:6px;min-width:78px;padding:12px 6px 9px}
-.dh-n b{display:block;font-family:var(--display);font-weight:800;font-size:46px;line-height:1;font-variant-numeric:tabular-nums}.dh-n span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.dh-t{max-width:560px;margin:0;font-size:14px;color:var(--muted);line-height:1.5}
-.dh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 24px;background:var(--accent);color:var(--accent-ink,#fff);font-weight:700;font-size:15px;border-radius:4px;text-decoration:none}
-.dh-g{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}.dh-g>section{padding:20px 24px;min-width:0}.dh-g>section+section{border-left:1px solid var(--line)}
-.dh-g h4{font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px}
-.dh-p{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dh-p>*{display:grid;grid-template-columns:22px 28px 1fr auto;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;color:var(--ink);text-decoration:none;font-size:14px;min-width:0}
-.dh-p a:hover{border-color:var(--accent)}.dh-p .n{font-family:var(--display);font-weight:800;font-size:18px;text-align:right}.dh-p img{image-rendering:pixelated}.dh-p b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dh-p small{color:var(--muted);font-size:12px}
-.dh-f{font-size:12px;color:var(--muted);margin:10px 0 0}.dh .t10{margin:0}
-.mas{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;margin:8px 0 22px}.mas a{display:grid;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:48px}.mas a:hover{border-color:var(--accent)}
-.mas b{font-family:var(--display);font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.04em}.mas span{font-size:13px;color:var(--muted)}
-@media (max-width:760px){.dh-g{grid-template-columns:1fr}.dh-g>section+section{border-left:0;border-top:1px solid var(--line)}.dh-g>section{padding:16px}}
-@media (max-width:420px){.dh-n{gap:6px}.dh-n div{min-width:66px}.dh-n b{font-size:36px}.dh-p{grid-template-columns:1fr}.dh-h{padding:12px 16px}}
 @media (max-width:480px){.lt .hm{display:none}.lt th,.lt td{padding:8px 4px;font-size:13px}.lt .lch{width:28px;height:28px;font-size:12px}}
 </style>'''
 
@@ -178,8 +161,8 @@ img.lch{background:none!important;object-fit:contain}
 .tc{color:var(--ink);text-decoration:none}a.tc:hover{border-color:var(--accent)}
 .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:12px 0 0}
 .facts div{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px}.facts dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.facts dd{margin:2px 0 0;font-weight:700}
-.cd{display:flex;gap:8px;margin:10px 0}.cd div{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 12px;text-align:center;min-width:64px}
-.cd b{display:block;font-family:var(--display);font-size:28px}.cd span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dcd{display:flex;gap:8px;margin:10px 0}.dcd div{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 12px;text-align:center;min-width:64px}
+.dcd b{display:block;font-family:var(--display);font-size:28px}.dcd span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .org{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-weight:600}.org:hover{text-decoration:underline}.org img{width:20px;height:20px;object-fit:contain;flex:none}
 .ox{color:var(--muted);font-size:12px;font-weight:400}.lr td,.lr th,.ls td,.ls th{white-space:normal}.lr td.tm,.ls td.tm{min-width:0}.om{display:none;margin-top:3px;font-size:13px}.hf div:last-child{grid-column:1/-1}
 @media (max-width:600px){.lr .hp{display:none}.om{display:block}.lr td:first-child{width:26px}.ls td,.ls th{font-size:13px}}.lr td{vertical-align:middle}.hc{margin-top:2px}.hf dd{font-weight:600;font-size:14px}
@@ -312,25 +295,42 @@ def team_cards(teams, TN):
 
 
 def draft_hero(order, TN):
-    """Portada de /lfa/ mientras no pasa el Draft: contador, orden de selección y los mejores prospectos."""
-    picks = ''
-    for i, k in enumerate(order):
-        nm = 'Décimo equipo' if k == 'X10' else SHORT.get(k, tname(TN, k))
-        rec = 'expansión' if k in EXP or k == 'X10' else next((f'{r[1]}-{r[2]}' for r in PREV['table'] if r[0] == k), '')
-        inner = f'<span class="n">{i + 1}</span><img src="/img/lfa/{k}.png" width="28" height="28" alt=""><b>{e(nm)}</b><small>{rec}</small>'
-        picks += f'<a href="{team_path(k)}">{inner}</a>' if k in TSLUG else f'<div>{inner}</div>'
-    top, src = top10_html(5, False)
-    return (f'<section class="dh"><div class="dh-h"><b>Draft LFA {SEASON}</b><span>{e(DRAFT_DATE[1])} · en vivo por las redes de la LFA</span></div>'
-            '<div class="dh-m"><span class="dh-l">FALTAN</span><div class="dh-n" id="dcd">'
-            + ''.join(f'<div><b data-k="{k}">--</b><span>{t}</span></div>' for k, t in (('d', 'días'), ('h', 'horas'), ('m', 'min'), ('s', 'seg')))
-            + f'</div><p class="dh-t">Los 10 equipos eligen jugadores que terminaron su elegibilidad en la ONEFA. Los de expansión (Toros, Makos y el décimo equipo) eligen primero.</p>'
-            '<a class="dh-b" href="/lfa/draft/">Todo sobre el Draft</a></div>'
-            f'<div class="dh-g"><section><h4>Orden de selección (estimado)</h4><div class="dh-p">{picks}</div><p class="dh-f">Expansión primero; después la tabla {PREV["season"]} al revés. <a href="/lfa/draft/">Cómo se calcula</a></p></section>'
-            f'<section><h4>Los candidatos</h4>{top}<p class="dh-f">Top según <a href="{e(src[1])}" rel="noopener">{e(src[0])}</a>. <a href="/prospectos-2026/">Ver todos los prospectos →</a></p></section></div></section>'
-            '<script>(function(){const T=new Date("' + DRAFT_DATE[0] + '").getTime(),c=document.getElementById("dcd");if(!c)return;function f(){let s=Math.floor((T-Date.now())/1e3);'
-            'if(s<=0){c.innerHTML=s>-5*3600?\'<span class="dh-lv">● EL DRAFT ES HOY</span>\':\'<span class="dh-lv">EL DRAFT YA PASÓ</span>\';return}'
-            'const v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};c.querySelectorAll("[data-k]").forEach(b=>b.textContent=String(v[b.dataset.k]).padStart(2,"0"))}'
-            'f();setInterval(f,1000)})()</script>')
+    """Portada de /lfa/ antes del Draft. Usa las mismas piezas que el partido principal de Liga Mayor (hero, cd, ht, mt en layout.css)."""
+    first = next(k for k in order if k in TSLUG)
+    champ = order[-1]
+    rec = {r[0]: f'{r[1]}-{r[2]}' for r in PREV['table']}
+    def side(k, r, top, bot):
+        return (f'<a class="ht{" r" if r else ""}" href="{team_path(k)}" style="text-decoration:none;color:inherit"><img class="badge" src="/img/lfa/{k}.png" alt="" width="96" height="96" style="image-rendering:pixelated">'
+                f'<div><small>{top}</small><b>{e(tname(TN, k))}</b><small>{bot}</small></div></a>')
+    rows = ''.join(f'<tr><td>{i + 1}</td><td>{"Décimo equipo" if k == "X10" else (f"<a href=\"{team_path(k)}\" style=\"color:inherit;text-decoration:none\">{e(SHORT.get(k, k))}</a>")}</td>'
+                   f'<td>{"Exp." if k in EXP or k == "X10" else rec.get(k, "")}</td></tr>' for i, k in enumerate(order))
+    fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'draft_2027.json')
+    try:
+        D = json.load(open(fp, encoding='utf-8'))
+    except Exception:
+        D = {}
+    cand = ''
+    for i, x in enumerate(D.get('top15_cc', [])[:10]):
+        T = jteam(x.get('liga', '14G'), x['equipo'])
+        cand += f'<tr><td>{i + 1}</td><td>{e(x["jugador"])}</td><td>{e(x["pos"])}</td><td><a href="{T["url"]}" style="color:inherit;text-decoration:none" title="{e(T["n"])}">{e(x["equipo"])}</a></td></tr>'
+    src = D.get('fuente_top15') or ['Cover Cero', '']
+    r1 = ''.join(f'<tr><td>{p_}</td><td>{e(SHORT[k_])}</td><td>{e(n_)}</td></tr>' for p_, k_, n_, *_ in DRAFT)
+    return (f'<section class="hero" aria-label="Draft LFA {SEASON}"><div class="hero-h"><b>Draft LFA {SEASON}</b><span>lun 7 dic · 17:00 h · 10 equipos · jugadores que terminaron su elegibilidad en la ONEFA</span></div>'
+            f'<div class="hero-m" style="--ca:{COLOR.get(first, "#333")};--ch:{COLOR.get(champ, "#333")}">'
+            + side(first, False, 'Elige primero', 'Expansión 2027')
+            + f'<div class="hero-c"><div class="cd" data-start="{DRAFT_DATE[0]}"><span class="cd-l">FALTAN</span><div class="cd-n">'
+            + ''.join(f'<div><b data-cd="{k}">--</b><span>{t}</span></div>' for k, t in (('d', 'días'), ('h', 'horas'), ('m', 'min'), ('s', 'seg')))
+            + f'</div></div><a class="h-tv" href="/lfa/draft/">Todo sobre el Draft</a></div>'
+            + side(champ, True, f'Elige al final · campeón {PREV["season"]}', f'{rec.get(champ, "")} temp. regular') + '</div>'
+            f'<div class="hero-b"><section><h4>Orden de selección</h4><table class="mt"><thead><tr><th>#</th><th>Equipo</th><th>2026</th></tr></thead><tbody>{rows}</tbody></table>'
+            f'<p class="hnote">Estimado: expansión primero y después la tabla {PREV["season"]} al revés.</p></section>'
+            f'<section><h4>Los candidatos</h4><table class="mt"><thead><tr><th>#</th><th>Jugador</th><th>Pos</th><th>Equipo</th></tr></thead><tbody>{cand}</tbody></table>'
+            f'<p class="hnote">Top 10 de {e(src[0])}.</p><a class="hlink2" href="/prospectos-2026/">Ver todos los prospectos →</a></section>'
+            f'<section class="hk"><h4>Primera ronda {PREV["season"]}</h4><table class="mt"><thead><tr><th>#</th><th>Equipo</th><th>Jugador</th></tr></thead><tbody>{r1}</tbody></table>'
+            f'<a class="hlink2" href="/lfa/de-la-onefa/">De qué equipo de la ONEFA viene cada jugador →</a></section></div></section>'
+            '<script>(function(){function t(){document.querySelectorAll(".cd[data-start]").forEach(function(c){var T=new Date(c.dataset.start).getTime(),s=Math.floor((T-Date.now())/1e3);'
+            'if(s<=0){c.removeAttribute("data-start");c.innerHTML=s>-5*3600?\'<span class="cd-l lv">● EL DRAFT ES HOY</span>\':\'<span class="cd-l">EL DRAFT YA PASÓ</span>\';return}'
+            'var v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};c.querySelectorAll("[data-cd]").forEach(function(b){b.textContent=String(v[b.dataset.cd]).padStart(2,"0")})})}t();setInterval(t,1000)})()</script>')
 
 
 def draft_order():
@@ -348,8 +348,8 @@ def build(local):
     R = H.rosters(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'lfa_rosters_2026.txt'))
     TN = {t['clave']: t['equipo'] for t in teams}
     nav, ld_b = G.crumbs([('LFA Unofficial', None)])
-    body = f'<h1 class="gm-h1" style="font-size:22px;margin-top:14px">LFA {SEASON}: Liga de Fútbol Americano Profesional</h1>'
-    body += (f'<p class="gm-meta">Tabla, juegos y marcadores en vivo de la liga profesional de México, los {max(10, len(teams))} equipos de {SEASON} y los jugadores que llegan desde la ONEFA. '
+    body = f'<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">LFA {SEASON}: Liga de Fútbol Americano Profesional</h1><div style="height:8px"></div>'
+    body += (f'<p style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Tabla, juegos y marcadores en vivo de la liga profesional de México, los {max(10, len(teams))} equipos de {SEASON} y los jugadores que llegan desde la ONEFA. '
              f'La temporada {SEASON} arranca el {SEASON_START}; el Draft es el {DRAFT_DATE[1]}.</p>')
     order = draft_order()
     if datetime.datetime.now(datetime.timezone.utc) < datetime.datetime.fromisoformat(DRAFT_DATE[0]) + datetime.timedelta(days=1):
@@ -429,7 +429,7 @@ def build(local):
     # Draft
     nav, ld_b = G.crumbs([('LFA', '/lfa/'), (f'Draft {SEASON}', None)])
     b = nav + f'<h1 class="gm-h1">Draft LFA {SEASON}</h1><p class="gm-meta">{DRAFT_DATE[1]}. Los equipos de la LFA eligen a jugadores que terminaron su elegibilidad en la ONEFA.</p>'
-    b += '<div class="cd" id="cd"><div><b id="cd-d">–</b><span>días</span></div><div><b id="cd-h">–</b><span>horas</span></div><div><b id="cd-m">–</b><span>min</span></div></div>'
+    b += '<div class="dcd" id="cd"><div><b id="cd-d">–</b><span>días</span></div><div><b id="cd-h">–</b><span>horas</span></div><div><b id="cd-m">–</b><span>min</span></div></div>'
     li = ''
     for i, k in enumerate(order):
         nm = 'Décimo equipo (por anunciar)' if k == 'X10' else tname(TN, k)
