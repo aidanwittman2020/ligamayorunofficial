@@ -168,3 +168,19 @@ def rosters(path):
         n, name, pos, h, w, u, nat = (ln.split('|') + [''] * 7)[:7]
         R[cur].append({'n': n, 'name': name, 'pos': pos, 'h': h, 'w': w, 'u': u if u != '-' else '', 'nat': nat})
     return R
+
+
+# Línea del tiempo de la liga (pestaña Resumen de /lfa/historia/)
+TIMELINE = [
+    ('2015', 'La idea', 'Juan Carlos Vázquez, excomentarista de Fox Sports, junta con Edgar Zapata a un grupo de inversionistas para tener futbol americano profesional en la primavera, cuando no hay NFL, NCAA ni ONEFA.'),
+    ('2016', 'Primera temporada', 'Cuatro equipos de la CDMX (Eagles, Raptors, Mayas y Condors) en el estadio «Palillo» Martínez. Primer juego: 21 de febrero, Mayas 34-6 Raptors. Mayas gana el primer Tazón México.'),
+    ('2017', 'Llega el norte', 'Entran Dinos de Saltillo y Fundidores de Monterrey; la liga se divide en Norte y Centro. Mayas es bicampeón.'),
+    ('2018', 'Franquicias y CFL', 'Los equipos se venden como franquicias, el Tazón México se juega por primera vez en sede neutral (Estadio Azul) y la LFA firma una carta de intención con la CFL de Canadá.'),
+    ('2019', 'Más equipos', 'Llegan Osos Toluca y Artilleros de Puebla, y Alejandro Jaimes como comisionado. Condors gana su único título.'),
+    ('2020–2021', 'La pandemia', 'La temporada 2020 se suspende tras cinco semanas y la de 2021 no se juega. Desaparecen Mayas y Osos Toluca.'),
+    ('2022', 'Una sola tabla', 'Condors se muda a Querétaro como Gallos Negros, entran Reyes de Jalisco y Galgos de Tijuana. Seis equipos van a playoffs y Fundidores es campeón.'),
+    ('2023–2024', 'La era de Caudillos', 'Caudillos de Chihuahua llega desde la liga FAM y gana sus primeros 22 partidos: campeón invicto en 2023 y 2024.'),
+    ('2025', 'La LFA 2.0', 'El fondo estadounidense Global Sports Capital Partners (GSCP) anuncia una inversión de más de 100 millones de dólares en siete años y toma la operación de la liga. Mexicas gana 13-12 la final más cerrada de la historia.'),
+    ('2026', 'LFA-Finsus', 'Finsus se vuelve el patrocinador principal por tres años. Se juega con siete equipos y Caudillos gana su tercer título.'),
+    ('2027', 'Diez equipos', 'Llegan Toros Edomex y Makos de Cancún, y un décimo equipo por anunciar. Gonzalo Sevilla es el comisionado.'),
+]

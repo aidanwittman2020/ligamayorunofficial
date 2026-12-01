@@ -73,6 +73,19 @@ CSS = '''<style>
 .tc dt{color:var(--muted)}.tc dd{margin:0}
 .tc.tbd{border-style:dashed;color:var(--muted)}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
+.htabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 50px);z-index:3;display:flex;overflow-x:auto;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--line);margin:14px 0 4px}.htabs::-webkit-scrollbar{display:none}
+.htabs a{flex:none;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:10px 12px;border-bottom:3px solid transparent}.htabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.hsec[hidden]{display:none}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.tl li{display:grid;grid-template-columns:110px 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:12px}
+.tl .y{font-family:var(--display);font-weight:800;font-size:22px;color:var(--accent);line-height:1.1}.tl b{font-size:15px}.tl p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.ficha{margin:8px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:4px}.ficha div{display:grid;grid-template-columns:220px 1fr;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line)}.ficha div:last-child{border-bottom:0}
+.ficha dt{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}.ficha dd{margin:0;font-weight:600;line-height:1.45}
+table.hist{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line)}table.hist th{font-family:var(--display);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:center;padding:9px 8px;border-bottom:1px solid var(--line)}
+table.hist th.tl-l{text-align:left}table.hist td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle;text-align:left}table.hist td.pos{font-family:var(--display);font-weight:700;font-size:15px;color:var(--muted);text-align:center;width:56px}
+table.hist td.r{text-align:center;font-family:var(--display);font-size:16px;white-space:nowrap}table.hist .tname{display:flex;align-items:center;gap:8px;font-weight:600}table.hist .tname a{color:var(--ink);text-decoration:none}table.hist .tname a:hover{color:var(--accent)}
+table.hist .nob{width:28px;height:28px;border-radius:4px;background:var(--line);flex:none}table.hist .nt{font-size:12px;color:var(--muted);margin:2px 0 0 36px}table.hist td.ru{font-size:13px;color:var(--muted)}
+@media (max-width:760px){.tl{grid-template-columns:1fr}.tl li{grid-template-columns:1fr;gap:4px}.ficha div{grid-template-columns:1fr;gap:2px}}
+@media (max-width:480px){table.hist .hm{display:none}}
 .dh{border:1px solid var(--accent);border-radius:8px;background:var(--surface);overflow:hidden;margin:12px 0 22px}
 .dh-h{background:#0B1A10;color:#E8EFEA;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px;padding:14px 22px}
 .dh-h b{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:#3DBE73}.dh-h span{font-size:13px;opacity:.85}
@@ -259,7 +272,7 @@ def history_html(k):
     out = ''
     if T and (T.get('txt') or T.get('antes')):
         dl = [('Fundación', T['fundado']), ('Dueño', T['dueno'])] + ([('Antes', T['antes'])] if T.get('antes') else []) + [('Estadios', T['estadios'])]
-        out += '<h2 style="font-size:26px;margin-top:20px">Historia</h2><dl class="facts hf">' + ''.join(f'<div><dt>{a}</dt><dd>{e(v)}</dd></div>' for a, v in dl) + '</dl>'
+        out += '<h2 style="font-size:26px;margin-top:20px">Historia</h2><dl class="ficha">' + ''.join(f'<div><dt>{a}</dt><dd>{e(v)}</dd></div>' for a, v in dl) + '</dl>'
         out += ''.join(f'<p style="line-height:1.6">{e(x)}</p>' for x in T['txt'])
     S = H.SEASONS.get(k)
     if S:
@@ -444,20 +457,45 @@ def build(local):
     b = nav + '<h1 class="gm-h1">Más</h1><div class="mas">' + ''.join(f'<a href="{u}"><b>{e(t_)}</b><span>{e(d_)}</span></a>' for u, t_, d_ in M) + '</div>'
     b += '<p class="note">Sitio no oficial hecho por aficionados; no está afiliado a la LFA. ¿Ves un dato equivocado? <a href="/#info">Avísanos</a>.</p>'
     out.append(G.write('/lfa/mas/', page('Más de la LFA', 'Draft, jugadores de la ONEFA en la LFA, prospectos, historia y campeones del Tazón México.', '/lfa/mas/', b, [ld_b])))
-    # Historia de la liga
+    # Historia de la liga (mismo diseño que /historia/ de Liga Mayor: números, pestañas, línea del tiempo)
+    TK = {'Caudillos': 'CAU', 'Mexicas': 'MEX', 'Fundidores': 'OSO', 'Osos': 'OSO', 'Raptors': 'RAP', 'Dinos': 'DIN', 'Gallos Negros': 'GAL', 'Reyes': 'REY'}
+    def tm(n):
+        k_ = TK.get(n)
+        img = f'<img src="/img/lfa/{k_}.png" alt="" width="28" height="28" style="image-rendering:pixelated">' if k_ else '<span class="nob"></span>'
+        nm = f'<a href="{team_path(k_)}">{e(n)}</a>' if k_ else e(n)
+        return f'<div class="tname">{img}<span>{nm}</span></div>'
+    wins = {}
+    for _, _, c_, *_r in TAZON:
+        wins[c_] = wins.get(c_, 0) + 1
+    last = TAZON[-1]
     nav, ld_b = G.crumbs([('LFA', '/lfa/'), ('Historia', None)])
-    b = nav + '<h1 class="gm-h1">Historia de la LFA</h1><p class="gm-meta">La Liga de Fútbol Americano Profesional de México: cómo nació, sus campeones, récords y los equipos que ya no existen.</p>'
-    b += '<dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{e(v)}</dd></div>' for a, v in H.LEAGUE_FACTS) + '</dl>'
-    for t_, ps in H.LEAGUE:
-        b += f'<h2 style="font-size:26px;margin-top:20px">{e(t_)}</h2>' + ''.join(f'<p style="line-height:1.6">{e(x)}</p>' for x in ps)
-    tz = ''.join(f'<tr><td class="hm">{n}</td><td>{y}</td><td class="tm"><b>{e(c)}</b><div class="ox">{e(H.TAZON_COACH.get(y, ""))}</div></td><td>{s_ or "—"}</td><td class="tm">{e(r)}</td><td class="tm hm">{e(H.MVP.get(y, "—"))}</td></tr>' for n, y, c, s_, r, ci in reversed(TAZON))
-    b += (f'<h2 id="campeones" style="font-size:26px;margin-top:20px">Campeones</h2><div class="tbl-box"><table class="lt"><thead><tr><th class="hm">Tazón</th><th>Año</th><th class="tm">Campeón · head coach</th><th>Final</th><th class="tm">Rival</th><th class="tm hm">MVP del Tazón</th></tr></thead><tbody>{tz}</tbody></table></div>'
-          '<p class="note">2020: temporada suspendida tras cinco semanas por la pandemia. 2021: no se jugó.</p>')
-    b += '<h2 style="font-size:26px;margin-top:20px">Récords</h2><dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{e(v)}</dd></div>' for a, v in H.RECORDS) + '</dl>'
-    b += ('<h2 style="font-size:26px;margin-top:20px">Equipos que ya no están</h2><div class="tbl-box"><table class="lt"><thead><tr><th class="tm">Equipo</th><th>En la LFA</th><th class="tm">Qué pasó</th></tr></thead><tbody>'
-          + ''.join(f'<tr><td class="tm"><b>{e(a)}</b></td><td>{y}</td><td class="tm">{e(c)}</td></tr>' for a, y, c in H.GONE) + '</tbody></table></div>')
-    b += '<h2 style="font-size:22px;margin-top:20px">Los equipos de 2027</h2><div class="tcs">' + ''.join(f'<a class="tc" href="{team_path(x["clave"])}" style="display:flex;gap:8px;align-items:center">{chip(x["clave"])}<b>{e(x["equipo"])}</b></a>' for x in teams if x['clave'] in TSLUG) + '</div>'
+    b = nav + '<h1 class="gm-h1">Historia de la LFA</h1><p class="gm-meta">Todos los campeones del Tazón México, los récords de la liga, los equipos que ya no están y cómo llegó la LFA a diez equipos.</p>'
+    b += ('<nav class="htabs" aria-label="Secciones de la historia"><a href="#resumen" data-t="resumen">Resumen</a><a href="#campeones" data-t="campeones">Campeones</a>'
+          '<a href="#records" data-t="records">Récords</a><a href="#equipos" data-t="equipos">Equipos</a></nav>')
+    b += (f'<section class="hsec" id="h-resumen" aria-label="Resumen"><div class="facts4 num"><div><b>{len(TAZON)}</b><span>Tazones México jugados</span></div>'
+          f'<div><b>{max(wins.values())}</b><span>Títulos de Caudillos, el que más tiene</span></div><div><b>2016</b><span>Primera temporada</span></div>'
+          f'<div><b>{last[1]}</b><span>Último campeón: {e(last[2])}</span></div></div>'
+          '<h2 style="font-size:28px;margin-top:24px">Línea del tiempo</h2><ol class="tl">'
+          + ''.join(f'<li><span class="y">{e(y)}</span><div><b>{e(t_)}</b><p>{e(x)}</p></div></li>' for y, t_, x in H.TIMELINE) + '</ol>'
+          '<h2 style="font-size:28px;margin-top:24px">La liga hoy</h2><dl class="ficha">' + ''.join(f'<div><dt>{a_}</dt><dd>{e(v)}</dd></div>' for a_, v in H.LEAGUE_FACTS) + '</dl></section>')
+    tz = ''.join(f'<tr><td class="pos num">{y}</td><td class="team">{tm(c)}<div class="nt">Tazón {n} · {e(H.TAZON_COACH.get(y, ""))}</div></td><td class="r num"><b>{s_ or "—"}</b></td>'
+                 f'<td class="team hm">{tm(r)}</td><td class="ru hm">{e(H.MVP.get(y, "—"))}</td></tr>' for n, y, c, s_, r, ci in reversed(TAZON))
+    rank = sorted(wins.items(), key=lambda kv: (-kv[1], kv[0]))
+    b += ('<section class="hsec" id="h-campeones" aria-label="Campeones" hidden><div class="facts4 num">'
+          + ''.join(f'<div><b>{v}</b><span>{"Título" if v == 1 else "Títulos"} {e(k_)}</span></div>' for k_, v in rank[:4]) + '</div>'
+          '<h2 style="font-size:28px;margin-top:24px">Campeones del Tazón México</h2>'
+          f'<div class="tbl-box"><table class="hist"><thead><tr><th>Año</th><th class="tl-l">Campeón</th><th>Final</th><th class="tl-l hm">Rival</th><th class="tl-l hm">MVP del Tazón</th></tr></thead><tbody>{tz}</tbody></table></div>'
+          '<p class="note">2020: temporada suspendida tras cinco semanas por la pandemia. 2021: no se jugó. Debajo del campeón: número de Tazón y head coach.</p></section>')
+    b += ('<section class="hsec" id="h-records" aria-label="Récords" hidden><h2 style="font-size:28px;margin-top:18px">Récords de la LFA</h2><dl class="ficha">'
+          + ''.join(f'<div><dt>{a_}</dt><dd>{e(v)}</dd></div>' for a_, v in H.RECORDS) + '</dl></section>')
+    gone = ''.join(f'<li><span class="y">{e(y)}</span><div><b>{e(a_)}</b><p>{e(c)}</p></div></li>' for a_, y, c in H.GONE)
+    b += ('<section class="hsec" id="h-equipos" aria-label="Equipos" hidden><h2 style="font-size:28px;margin-top:18px">Los equipos de 2027</h2><div class="tcs">'
+          + ''.join(f'<a class="tc" href="{team_path(x["clave"])}" style="display:flex;gap:8px;align-items:center">{chip(x["clave"])}<b>{e(x["equipo"])}</b></a>' for x in teams if x['clave'] in TSLUG) + '</div>'
+          f'<h2 style="font-size:28px;margin-top:24px">Equipos que ya no están</h2><ol class="tl">{gone}</ol></section>')
     b += '<p class="note">Fuentes: ' + ', '.join(f'<a href="{u}" rel="noopener">{e(t_)}</a>' for t_, u in H.SOURCES) + ' y los artículos de cada equipo en Wikipedia. Sitio no oficial; no está afiliado a la LFA.</p>'
+    b += ("<script>(function(){var ids=['resumen','campeones','records','equipos'];function show(id,sc){if(ids.indexOf(id)<0)id='resumen';ids.forEach(function(k){var s=document.getElementById('h-'+k);if(s)s.hidden=(k!==id)});"
+          "document.querySelectorAll('.htabs a').forEach(function(a){a.setAttribute('aria-current',a.getAttribute('data-t')===id?'page':'false')});if(sc){var n=document.querySelector('.htabs');if(n)window.scrollTo(0,Math.max(0,n.offsetTop-60))}}"
+          "show((location.hash||'').slice(1),false);addEventListener('hashchange',function(){show((location.hash||'').slice(1),true)})})();</script>")
     out.append(G.write('/lfa/historia/', page('Historia de la LFA: campeones, récords y equipos', 'Historia de la Liga de Fútbol Americano Profesional de México: fundación en 2016, campeones del Tazón México, récords, equipos que desaparecieron, la inversión de GSCP y el patrocinio de Finsus.', '/lfa/historia/', b, [ld_b])))
     # exjugadores en la LFA dentro de las páginas de los equipos de la ONEFA
     alum = {}
