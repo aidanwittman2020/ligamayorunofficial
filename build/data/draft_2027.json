@@ -157,6 +157,41 @@
    "pos": "DL",
    "numero": 99,
    "fuente": "Cover Cero"
+  },
+  {
+   "liga": "14G",
+   "equipo": "CCM",
+   "jugador": "Carlo Confalonieri",
+   "pos": "WR",
+   "numero": 4
+  },
+  {
+   "liga": "14G",
+   "equipo": "TIG",
+   "jugador": "Jorge Piña",
+   "pos": "PB",
+   "numero": 89
+  },
+  {
+   "liga": "14G",
+   "equipo": "UDL",
+   "jugador": "Adrián Cantú",
+   "pos": "OL",
+   "numero": 72
+  },
+  {
+   "liga": "14G",
+   "equipo": "MTY",
+   "jugador": "Emilio Carrillo",
+   "pos": "LB",
+   "numero": 0
+  },
+  {
+   "liga": "14G",
+   "equipo": "TIG",
+   "jugador": "Juan Pablo Mandujano",
+   "pos": "LB",
+   "numero": 35
   }
  ],
  "rankings": [
