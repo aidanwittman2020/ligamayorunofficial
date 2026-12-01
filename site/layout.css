@@ -361,3 +361,11 @@ details.lgdd[open]>summary svg{transform:rotate(180deg)}
   header.top .confs a.hsrch{width:28px!important}
   details.lgdd>summary{width:28px;height:28px}
 }
+/* Celular: el menú de liga ocupa el ancho de la pantalla para que no se corte */
+@media (max-width:768px){
+  header.top .in{position:relative}
+  details.lgdd{position:static}
+  .lgmenu{left:12px;right:12px;min-width:0;top:calc(100% + 4px)}
+  .lgmenu b{font-size:13px}
+  header.top:has(details.lgdd[open]){position:relative;z-index:100}
+}
