@@ -344,3 +344,20 @@ details.lgdd[open]>summary svg{transform:rotate(180deg)}
   header.top .lgsw{display:none!important}
   details.lgdd{display:block;margin-left:2px;margin-right:auto}
 }
+
+/* Celular: logo, flechita, buscador y 14 Grandes / Nacional en una sola línea */
+@media (max-width:768px){
+  header.top .in{column-gap:8px!important;align-items:center!important}
+  header.top .brand{font-size:14px!important}
+  details.lgdd{margin-left:0;margin-right:auto}
+  details.lgdd>summary{width:30px;height:30px}
+  header.top .confs{order:0!important;width:auto!important;margin-left:0!important;flex-shrink:0}
+  header.top .confs a{min-height:32px!important;padding:0 9px!important;font-size:12px!important;letter-spacing:.03em!important}
+  header.top .confs a.hsrch{width:32px!important;padding:0!important;justify-content:center}
+}
+@media (max-width:374px){
+  header.top .brand{font-size:12.5px!important}
+  header.top .confs a{padding:0 7px!important;font-size:11px!important}
+  header.top .confs a.hsrch{width:28px!important}
+  details.lgdd>summary{width:28px;height:28px}
+}
