@@ -1,0 +1,364 @@
+# Rosters LFA 2026 (stats.lfa.mx/list/<equipo>/, consultado 1 dic 2026). numero|jugador|pos|estatura|peso|procedencia|nac
+##caudillos
+|Dawson Pierre|DB|1.88|94|Concordia|can
+1|Máximo Guillermo González Sánchez|DL|1.95|115|ITESM Monterrey|mex
+2|Tommy Roadley-Trohatos|DB|1.75|84|Vert & Or Sherbrooke|can
+3|Alejandro Jimenez Rodarte|LB|1.80|94|ÁGUILAS UACH|mex
+4|Alejandro Baliño Damián|LB|1.75|89|Águilas Blancas IPN|mex
+5|Leondre Darnell Crosby|LB|-|-|-|usa
+6|Jeremy Lamar Johnson|QB|||-|usa
+7|Naseim Sayf Zaidi Brantley|WR|1.88|94|Rutgers|usa
+8|Terryon Lionel Robinson|WR|1.83|90|Catamount Western Carolina|usa
+9|Keyon Jacobe Lesane Sr|WR|-|-|-|usa
+10|Daijon Marquez Carson|DB|1.83|86|Winston Salem State|usa
+11|Marco Antonio Antillon Chico|DL|-|-|-|mexico
+12|Sergio Daniel Ortiz Ortiz|QB|-|-|-|mexico
+13|Juwan Anthony Manigo|WR|||-|usa
+14|Gabriel Amavizca Ortíz|K, LB|||-|mexico
+15|Montez Dominic Wilson|DL|-|-|-|
+16|Cornelius Rishad Goode|DB|-|-|-|usa
+17|José Alejandro Limon Contreras|WR|1.70|82|Águilas UACH|mex
+18|Juwuan Tamier Mitchell|DB|1.85|110|Colorado|usa
+19|Rodrigo Cantú Ramirez|WR|1.70|82|Águilas UACH|mex
+21|Kelton Drew Davis|DB|1.80|99|Western Kentucky|usa
+22|Jorge Luis Revuelto González|DB|||-|mexico
+23|Alonso Meraz Tostado|DB|1.80|85|ITESM CEM|mex
+24|Sergio Alejandro Cantú Muñoz|DB, LB|1.77|86|ITESM Monterrey|mex
+25|Dishon Wardell Mcnairy|DB|1.88|92|Central Michigan|usa
+26|Julio Cesar Covarrubias Elizondo|RB|1.78|92|ITESM Monterrey|mex
+28|Francisco Gerardo Villaseñor Sáenz|RB|||-|mexico
+29|Jorge Alberto Rodríguez Guerra|RB|-|-|-|mexico
+31|Hugo Alberto Mata Loya|DB|-|-|-|mexico
+33|Benjamín Huez Santacruz|DL|1.89|103|Auténticos Tigres UANL|mex
+35|Cedric Labarrayan Emmons Jr|RB|1.83|100|Florida Atlantic|usa
+36|Jesús Adrián Juarez Dávila|LB|-|-|-|mexico
+39|Erick Alejandro Chavez Gonzalez|DB|-|-|-|mexico
+40|Rubén Antonio Muñoz Varela|DL|-|-|-|mexico
+41|Ricardo Moran Benita|DL|-|-|-|mexico
+50|Carlos Alberto Mercado Flores|OL|-|-|-|mexico
+51|Diego Alfredo Bedolla Flores|OL|-|-|-|mexico
+54|Alexis Sebastian Ramos Ribio|LB|1.90|100|Águilas UACH|
+55|Mario Jordy Jardines Frayle|OL|||-|mexico
+56|Erick Alonso Pérez Negron Rivera|OL|||-|mexico
+58|Naddir Jhazzel Hidalgo González|OL|||-|mexico
+72|Josué Antonio López Burgos|OL|-|-|-|mexico
+75|Luis Fernando Moreno Lozano|OL|-|-|-|mexico
+77|Everardo Olivarria Torres|OL|||-|mexico
+78|Eli Justin Fields|OL|-|-|-|usa
+84|Saúl Torres Bibiano|WR|1.81|84|ITESM Monterrey|mex
+89|Yohanna Ibrahim Ghaif An|DL|||-|usa
+90|José Adrian González González|DL|1.94|130|Eastern Michigan|mex
+93|Octavio Noé González Chapa|DL|1.93|112|Auténticos Tigres UANL|mex
+99|Tavis Dwayne Malakius|DL|1.88|134|Nevada Las Vegas|usa
+##dinos
+10|Sergio Alberto Resendiz Espinosa|QB|1.88|92|Auténticos Tigres UANL|mex
+16|Andres Moises Santana Dena|QB|1.77|80|Auténticos Tigres UANL|mex
+17|Erick Javier Niño De La Rosa|QB|1.77|78|Linces UVM|mex
+2|Chance Leon Bell|RB|1.80|85|San Diego State|usa
+23|José De Jesús Delgado Salazar|RB|1.77|98|Auténticos Tigres UANL|mex
+27|Joan Alejandro Medina Tábitas|RB|1.78|81|Auténticos Tigres UANL|mex
+32|Brandon Walter Calzoncit Hernandez|RB|1.73|86|Auténticos Tigres UANL|mexico
+33|Diego Alfonso Castillo Saucedo|DL, RB|1.84|96|Auténticos Tigres UANL|mex
+81|Diego Ivan Ruiz Murguia|RB|1.90|112|Lobos UAC|
+3|Gerardo Elías Álvarez Ovalle|WR|1.75|75|Lobos UAC|mex
+12|David Zorrilla Arango|WR|1.89|96|Bryant|usa
+13|Dior Jermaine Walker|WR|1.80|85|Hawaii|usa
+14|Isaac De Jesus Briones Alarcon|WR|1.79|88|Lobos UAC|
+18|Tykee Desean Ogle-Kellogg|WR|1.95|102|Texas San Antonio|usa
+82|Marco Vinicio Garcia Moreno|WR|1.89|80|Auténticos Tigres UANL|
+85|Jaylan Murphy -Greaves|WR|1.88|77|Concordia|
+86|Christian Taylor Carter|WR|-|-|-|usa
+80|Juan Arturo García Moreno|TE|1.93|117|Auténticos Tigres UANL|
+50|Enrique López Flores|OL|1.88|103|Lobos UAC|mex
+51|Collin St Christopher James Jr|OL|1.91|140|Texas San Antonio|usa
+54|Brian Alejandro Lezama De La Rosa|OL|1.95|137|Lobos UAC|
+55|Julio César Díaz Alvarado|OL|1.88|149|Linces UVM|
+56|Steven Zambrano Garcia|OL|1.97|140|ITESM Monterrey|
+71|Samuel Pearson|OL|-|-|-|mexico
+73|Jared Alejandro Sánchez Romero|OL|2.02|130|Lobos UAC|mex
+74|Ramiro Pruneda Zapata|OL|2.02|135|ITESM Monterrey|mex
+75|Carlos Mariano Bonilla Herrera|OL|1.90|136|Águilas Blancas IPN|mex
+77|Rodrigo Jurado Barbara|OL|1.90|136|Linces UVM|mex
+4|Jadarius Mario Ceasar|DL|1.95|135|Saint Mary's|usa
+44|Emmanuel Horacio Rodriguez Fernandez|DL, LB|1.80|106|Auténticos Tigres UANL|mex
+90|Andrew Salas Maldonado|DL|1.87|108|ITESM Monterrey|mex
+92|Cesar Brayan Perez Duran|DL|1.92|116|Águilas Blancas IPN|
+96|Nicholas Paul Dheilly|DL|1.95|102|Saskatchewan|
+97|Terry Lockett Jr|DL|1.91|133|James Madison|usa
+98|Guillermo Mendoza Velazquez|DL|-|-|-|mexico
+99|Robert James Porter Ii|DL|-|-|-|usa
+1|Vincent Charles Paige Sullivan|LB|1.88|102|Southern|usa
+7|Víctor Alejandro Sánchez Pulido|LB|1.82|85|Auténticos Tigres UANL|mex
+8|Itan Salas Maldonado|LB|1.73|80|Auténticos Tigres UANL|mex
+9|Luis Ricardo Maldonado Ramos|LB|1.80|92|Lobos UAC|mex
+11|Daniel Carrete Landeros|LB|1.88|107|Auténticos Tigres UANL|mex
+15|Guillermo Andrés Saldaña Moreno|LB|1.85|111|Lobos UAC|mex
+30|Patricio Isaías Garza Peña|DB, LB|1.85|87|Auténticos Tigres UANL|
+0|Donovan Damon Banks|DB|1.80|82|Tarleton State|usa
+5|Kenneth Geron Solomon Ii|DB|1.85|85|Tulsa|usa
+20|Andres Alejandro Castro Saucedo|DB|1.72|76|Lobos UAC|mex
+21|Khari Eddie Henley|DB|1.86|83|Central Methodist|usa
+24|Sergio Schiaffino Pérez|DB|1.77|80|ITESM Monterrey|mex
+28|Luis Eduardo Jaramillo Mosqueda|DB|1.88|86|Texas A&M Kingsville|mexico
+31|Cosme Adiel Lozano Hernández|DB|1.82|95|ITESM Monterrey|mex
+19|Gabriel Ballinas Pérez|K|1.78|97|Albany State University|
+42|Reynaldo Adolfo Blanco Palomo|K|1.75|78|Auténticos Tigres UANL|mex
+##gallos-negros
+0|Marquise Daevion Manning|DB|1.86|88|Brevard College|usa
+1|Jacobo Sánchez Arista|DL|1.96|116|ITESM CEM|mex
+2|Isaiah Fred Pierre|DB|1.77|83|Western New Mexico|usa
+3|José Emmanuel Cajiga Figueroa|LB|1.81|98|Águilas Blancas IPN|mex
+4|Alejandro Fernández Avilés|QB|1.80|90|Anáhuac Querétaro|mex
+4|Arlen Rashaad Williams|DL|1.85|98|Lowery Middle School|usa
+5|Guissepi Sheehy Damon|WR|1.80|88|Phoenix College|usa
+6|Lee-Parker Chancellor D|RB|1.82|102|Brevard College|usa
+7|Rod Sylvestre|DB|1.85|88|Central Florida|usa
+8|Derrick Andre Mcclendon|LB|1.78|94|Washburn|usa
+9|Salvador Cabrera Minutti|DB|1.85|93|UNAM Acatlán|mex
+10|William Jackson Montaño|DB|1.89|91|ITESM CEM|usa
+11|Alan Isaac Herrera Reyes|QB|1.82|90|Águilas Blancas IPN|mex
+12|Andrés Daniel Tovar Rocabado|WR|1.80|82|Anáhuac Cancún|mex
+13|Kobe Miranda|WR|1.85|90|American International|usa
+14|Julio César Obregón Soto|DB, LB|1.73|94|ITESM CEM|mex
+15|Alan Claverie Murra|DL|1.86|101|ITESM CEM|mex
+16|José Miguel Patiño Mejia|QB|1.85|105|Águilas Blancas IPN|
+17|Mauricio Gómez Castro|RB|1.65|92|UNAM Acatlán|mex
+18|Elijah Shalom Reed|WR|1.75|79|Swosu|usa
+19|Jean Franco García Victoria|DB|1.88|92|Anáhuac Querétaro|mex
+21|Jhon Heisman Gregory|DB|1.87|92|Ohio|usa
+22|Ricardo Contreras Amador|LB|1.74|94|Anáhuac Querétaro|mex
+23|Alí Daniel Flores González|RB|1.75|92|Aztecas UDLAP|mex
+24|Jonah Kurker|DL|1.88|120|Merrimack College|usa
+27|Andrik Ameth Villafán Fuentes|DB|1.79|74|Aztecas UDLAP|mex
+28|Francisco Rodríguez Pérez|K|1.75|91|Burros Blancos IPN|mex
+29|Diego Armando Román Osorio|LB|1.85|94|ITESM Querétaro|mex
+31|Jonatan Yael Robles Sierra|DB|1.79|80|Anáhuac Querétaro|mex
+32|Franco Maceda Chávez|RB|1.80|88|ITESM Querétaro|mex
+33|Emiliano Jiménez García|LB|1.77|87|ITESM Querétaro|mex
+42|Keenan Samuel Wolf|LB|1.85|104|Morehead State|usa
+43|Eduardo Hernández Méndez|RB|1.72|87|Anáhuac Querétaro|mex
+47|Gustavo Téllez Trejo|DL|1.89|125|Anáhuac México|mex
+49|Juan Abraham Garduño Ordáz|LB|1.75|106|Anáhuac Querétaro|mex
+51|Edgar Cavazos Ávila|OL|1.94|156|Auténticos Tigres UANL|mex
+55|Kyle Deangelo Demetrius Thomas|DL|1.92|131|Valdosa State|usa
+56|Christopher Daryen Hernández Morga|OL|1.90|130|UNAM CU|mex
+58|Orlando Avit Pérez Reyes|OL|1.86|135|UNAM CU|mex
+59|Roberto Eduardo Villalón Álvarez|OL|1.91|125|Aztecas UDLAP|mex
+61|Jordany Bruny|OL|1.88|137|Erskine College|usa
+64|Marco Aurelio Orozco Zavála|OL|1.80|100|Auténticos Tigres UANL|mex
+70|Allan Jahir Carrasco Ruíz|OL|1.94|115|Aztecas UDLAP|mex
+74|Matthew Bobby Johnson-Hall|OL|1.98|127|De Anza|usa
+75|Jorge Alberto Montoya Martínez|OL|1.86|138|ITESM Querétaro|mex
+78|Miguel Angel Arce Venegas|OL|1.90|125|ULM|mex
+80|Alejandro Cuevas Naranjo|WR|1.80|73|Búhos IPN|mex
+81|Edgar Josué Hernández Villegas|WR|1.73|76|Anáhuac Querétaro|mex
+90|Adrick Damián Béjar Rodríguez|DL|1.90|110|Anáhuac Querétaro|mex
+94|Octavio García Lara|DL|1.91|100|Anáhuac Querétaro|mex
+97|Mariano Alonso Hernández Prida|DL|1.87|108|UNAM CU|mex
+98|Humberto Bengochea Aranda|DL|1.90|110|Aztecas UDLAP|mex
+99|Omar Nazara Terrazas|DL|1.85|140|Anáhuac Querétaro|mex
+##mexicas
+0|Alan Muñiz Marquez|WR|1.80|79|Águilas Blancas IPN|mex
+1|José Pablo Sánchez Martínez|CB, DB|1.77|70|Águilas Blancas IPN|mex
+2|Isaiah Khalil Harris|WR|1.72|75|Kansas State|usa
+3|Tramel O’Bryant Logan Jr|DL|1.93|111|Louisville|usa
+4|Gerardo Ramírez Rodríguez|DB|1.73|80|UNAM CU|mex
+5|Cam’Ron Kelly|DB|1.88|95|Louisville|usa
+6|Caleb Nathaniel Hood|RB|1.83|100|North Carolina|usa
+7|Brett Issac Reyes Martínez|CB|1.76|80|UNAM CU|mex
+8|Raniera Euquan Dillworth|LB|1.86|91|North Carolina|usa
+9|Abraham Alejandro Tello Nava|WR|1.70|79|UNAM CU|mex
+10|Arath Rios Hernandez|RB|1.65|82|Linces UVM|mex
+11|Ezekiel Emanuel Lang|WR|1.93|93|Missouri Southern|usa
+12|Jaquavis Thornton|WR|1.85|84|ASA College in Miami|usa
+13|Brandon Lee Kyles|QB|1.88|91|Central State|usa
+14|Yael Enrique Bonilla Fabri|DB|1.83|108|Águilas Blancas IPN|mex
+15|Malik Leek Hornsby|WR|1.88|90|Arkansas State|usa
+16|Marco Antonio Camacho Palomera|WR|1.76|89|ITESM CEM|mex
+17|Emilio Méndez Hipólito|WR|1.76|85|Burros Blancos IPN|mex
+19|Edgar Alejandro Rincón Pérez|WR|1.85|80|Anáhuac México|mex
+23|Sergio Armando Robles Morales|K|1.90|81|UNAM CU|mex
+25|Makody Oneil Robertson|DL|1.90|147|Tarleton State|usa
+26|Luis Fernando Zárate Juárez|LB|1.80|92|Águilas Blancas IPN|mex
+28|Rafael De La Concha Garcia|CB, DB|1.75|72|ITESM CCM|mex
+30|Jordan Khalil White|DB|1.88|94|Northern Illinois|usa
+31|Diego Jaime Ruiz Pelayo|DL|1.79|90|Linces UVM|mex
+33|Irving Axel Robles Torres|DB|1.80|81|Burros Blancos IPN|mex
+36|Miguel Angel Gonzalez Mendoza|K|1.72|78|Linces UVM|
+39|Jaime García González|RB|1.70|85|Águilas Blancas IPN|mex
+42|Halid Kobey Djibril|LB|1.85|91|Washington State|usa
+45|Maximiliano Garcia Velazquez|DL|1.91|130|Anáhuac México|mex
+52|Alonso Guerrero Herrera|DL|1.89|135|UNAM CU|mex
+54|Samuel Flores Zavala|LB|1.83|92|UNAM CU|mex
+56|Edgar Andres Moreno Coronado|LB|1.85|96|ITESM CCM|mex
+57|Dilan Israel Hernández González|OL|1.92|132|UNAM CU|mex
+58|José Alberto Váldes Ruiz|OL|1.93|140|UNAM CU|mex
+66|Mauricio Romero Escobar|OL|1.87|135|UNAM CU|mex
+70|Oscar Gabriel Omaña García|DL|-|-|-|mexico
+71|Carlo Umberto Yannini Montiel|OL|1.93|130|UNAM CU|mex
+73|Diego Alexis Rodriguez Vega|OL|1.92|120|Anáhuac México|mex
+74|Marcos Javier Cortes Galeana|OL|1.90|130|UNAM CU|mex
+76|Luis Antonio Reyes Vargas|OL|1.84|115|Águilas Blancas IPN|mex
+77|Daniel Concepción Trejo|OL|1.97|123|Águilas Blancas IPN|mex
+84|Jonathan Castañeda Cárdenas|WR|1.90|114|ITESM CEM|mex
+85|Iñaki Colin Guazo|TE, WR|1.93|105|ITESM CCM|mex
+90|Dezmond O’Shea Tell|DL|1.85|134|Louisville|usa
+91|José Alberto Madriz Valderrama|DL|1.79|100|Águilas Blancas IPN|mex
+92|Fabian Eduardo Chio Méndez|DL|1.90|108|UNAM Acatlán|mex
+95|Daniel Antonio Murillo Díaz|DL|1.93|125|UNAM CU|mex
+99|Luis Adán Ochoa Juárez|DL|1.89|106|Águilas Blancas IPN|mex
+##osos
+0|Colby Gerard Burton|DB|1.80|86|Hawaii|usa
+1|Jamoi Hodge|LB|1.90|106|TCU|usa
+2|Torin Miles Justice|WR|1.91|91|SW Oklahoma State|usa
+3|Uriel Martínez Zapata|DL|1.89|105|Auténticos Tigres UANL|mex
+4|Tavarious Dequan Battiste|WR|1.82|86|McNeese State|usa
+6|Fernando Antonio Richarte Martínez|WR|1.80|80|Auténticos Tigres UANL|mex
+7|Jhonny Hudson|DL|1.92|134|Fresno State|usa
+8|Shelton Ross Eppler|QB|1.86|92|Northwestern State|usa
+9|Kelvin Michel Mcknight Jr|WR|1.75|86|Samford|usa
+10|Juan Powell|DB|1.80|86|Coastal Carolina|usa
+11|Patricio Quiroga Espinosa|QB|1.80|86|Auténticos Tigres UANL|mex
+13|Pedro Banda Pérez|WR|1.88|100|Auténticos Tigres UANL|mex
+14|Brian Rampon Hughes|DB|1.82|88|Bethel|mex
+16|Ridricus Fitten|DL|1.88|120|South Carolina|usa
+17|Edgar Javier Ortiz De León|DB|1.72|80|Auténticos Tigres UANL|mex
+18|Jesús Alberto Aguirre Muñoz|K|1.83|96|ITESM Monterrey|mex
+19|Eduardo Carrasco Zepeda|WR|1.70|78|ITESM Puebla|mex
+20|Axel Ariel Montini|RB|-|-|-|mexico
+21|Eduardo Martínez Álvarado|RB|1.74|93|Auténticos Tigres UANL|mex
+23|Javier Sánchez Soto|DB|1.74|82|Auténticos Tigres UANL|mex
+24|Ricardo Bladé Díaz|DB|1.80|77|Auténticos Tigres UANL|mex
+25|Emilio Castillón Palomino|LB|1.75|95|Auténticos Tigres UANL|mex
+27|Michael Whiterspoon|CB|1.85|87|East Carolina|usa
+28|Alan Reyes Grande|RB|1.71|82|Auténticos Tigres UANL|mex
+29|Edwyn De Jesús Cabello Salais|CB|1.75|80|Auténticos Tigres UANL|mex
+32|Juan Luis Lua|DB|1.83|86|U Mass|mex
+33|Damien Starling Williams|LB|1.85|100|Merrimack College|usa
+39|Thomas Gene Auger|WR|1.93|110|St John's|usa
+41|Elorm Kofi Lumor|LB|1.91|95|Towson|usa
+42|Juan Miguel Alamillo Montes|DB, LB|1.90|100|Lobos UAC|mex
+44|Timothy Howard Whitfield|RB|1.80|110|Langston|usa
+48|Sergio San Vicente Guerrero|LB|1.75|86|Auténticos Tigres UANL|mex
+51|David Garza Cardenas|DL, OL|1.81|108|Auténticos Tigres UANL|mex
+54|Pablo Alberto Treviño Alvarado|DL|1.80|100|Auténticos Tigres UANL|mex
+58|Emilio Pérez Aquiahuatl|OL|1.95|128|Aztecas UDLAP|mex
+62|Gerardo Marquez González|OL|1.87|125|Auténticos Tigres UANL|mex
+64|Adrian Delgado Canales|OL|1.85|140|Auténticos Tigres UANL|mex
+66|David Gabor Munguia Gyenes|OL|1.85|140|ITESM CEM|mex
+67|Johan Aldair Vázquez Torres|OL|1.88|130|Auténticos Tigres UANL|mex
+69|Saúl Alejandro Sauceda González|OL|1.85|140|Auténticos Tigres UANL|mex
+74|Tre’Quan Kendell Dorsey|OL|1.92|133|Saint Francis|usa
+75|César López Reyes|OL|2.01|130|Howard|mex
+76|Isaac Ricardo Cuevas Cervantes|OL|1.95|140|ITESM Monterrey|mex
+77|Clayton Johnston|OL|1.96|138|USC|usa
+80|Héctor Ramírez Beltrán|WR|1.75|83|ITESM Monterrey|mex
+85|Luis Miguel Pulido Morales|WR|1.84|92|ITESM Monterrey|mex
+88|Luis Angel Olvera Muñoz|K, WR|1.76|85|Auténticos Tigres UANL|mex
+90|Joan Daniel Lara González|DL|1.82|140|Auténticos Tigres UANL|mex
+93|Adrián Patricio Flores Guajardo|DL|1.90|115|ITESM Monterrey|mex
+97|Oscar Adrián Soto Garza|DL|1.87|105|ITESM Monterrey|mex
+98|Mason Anthony Narcisse|DL|1.88|135|Louisiana|usa
+99|Juan Alejandro Rodríguez Reyes|DL|1.86|106|Auténticos Tigres UANL|mex
+##raptors
+0|Antonio Chantavious Reed|DB|1.88|98|Nebraska|usa
+1|Jerod Evans|QB|1.90|105|Virginia Tech|usa
+1|Gustavo Pecechea López|WR|1.80|90|Burros Blancos IPN|mex
+2|Edgar White González|LB|1.75|93|Frailes Universidad del Tepeyac|mex
+3|Hugo Daniel Campos Escobedo|DB|1.80|85|UNAM CU|mex
+4|Luis Humberto López Tinoco|RB|1.80|95|Águilas Blancas IPN|mex
+6|Maximiliano Manliofabio Hernández Yáñez|WR|1.82|84|ITESM Toluca|mex
+7|Silas Graham Cruse|QB|2.01|106|Shaw|usa
+8|José Salvador Casillas Ferreira|DL|1.88|121|Linces UVM|mex
+9|Esteban Hidekel Solares Orozco|LB|1.80|100|UNAM CU|mex
+10|Héctor Alexis Rodríguez Ruíz|WR|1.77|78|Linces UVM|mex
+11|Mali Harris-Strayhom|WR|1.93|87|Fayetteville State|usa
+12|Iván Edmundo Carmona Hernández|DL|1.89|90|UNAM CU|mex
+13|Daniel Díaz Castañeda|WR|1.85|83|Linces UVM|mex
+15|Daniel Flores García|LB|1.80|93|Burros Blancos IPN|mex
+16|Iván Javier García Lara|WR|1.80|78|Linces UVM|
+17|Juan Francisco Espinosa Martínez|DL|1.87|160|UNAM CU|mex
+18|Johan Leonel López Guerrero|QB|1.78|97|UNAM Acatlán|mex
+19|Israel Jimenez Mendoza|QB|1.75|90|Águilas Blancas IPN|mex
+20|Jesús Emmanuel Alcalá Nava|RB|1.71|75|Águilas Blancas IPN|mex
+21|Damion Lee-Wanye Charity|DB|1.90|88|Ball State|usa
+22|John Wesley Kennedy Iii|WR|1.78|82|Georgia Southern|usa
+23|Donovan Calvin Woods|DB|1.81|84|North Carolina Pembroke|usa
+24|Jacob Connor Logan|WR|1.90|111|Nicholls State|usa
+24|César Mandujano Burgos|DB|1.83|91|Burros Blancos IPN|mex
+25|Omar Alejandro Cojolum Delgado|RB|1.81|100|Linces UVM|mex
+26|Kevin Brian Correa Viazcán|RB|1.82|90|Aztecas UDLAP|mex
+27|David Emanuel Ramirez Paredes|DB|1.76|90|UNAM CU|mex
+28|Raúl Uriel Silva Figueroa|LB|1.80|90|Burros Blancos IPN|mex
+29|Erick Jair Andrade León|DB|1.80|83|UNAM Acatlán|mex
+30|Juan Carlos Ibarra Fierro|RB|1.73|88|UNAM CU|mex
+31|Michael Roshon Brewer|DB|1.80|90|Shippensburg University|usa
+32|Antonius Leatris Hurd|DB|1.84|80|Anderson University|usa
+33|Emiliano González Perdomo|DL|1.85|113|UNAM CU|mex
+37|Manuel Eduardo Hernández Reyes|DB|1.88|96|Aztecas UDLAP|mex
+40|Jovanni Carrillo Larios|LB|1.86|110|Águilas Blancas IPN|mex
+42|Mateo Gaetan Vandamia|LB|-|-|-|mexico
+44|Karrheem Nkentrell Darrington|DB|1.85|88|Bethel|usa
+45|Marco Alejandro Aguiñaga Valdes|DL, LB|1.86|112|Burros Blancos IPN|mex
+50|Luis Enrique González Sánchez|OL|1.80|126|UNAM Acatlán|mex
+51|Shawn Lamont Robinson Jr|OL|1.90|114|Fayetteville State|usa
+54|Josué Torres González|OL|1.87|118|ITESM CEM|mex
+56|Ithuriel Melchor Salinas|OL|1.73|127|UNAM Acatlán|mex
+57|Osvaldo Martín Canchola Velázquez|LB|1.84|115|Burros Blancos IPN|mex
+61|Mario Rodríguez Vallejo|OL|1.86|155|Auténticos Tigres UANL|mex
+71|Aminael Ernesto Landa Tinajero|OL|1.90|125|Águilas Blancas IPN|mex
+72|Éhecatl Jerome García Omaña|DL|1.86|116|Águilas Blancas IPN|mex
+73|Efrén Samuel Tapia Islas|OL|1.85|125|Burros Blancos IPN|mex
+75|Josiah Gabriel Hunter|OL|1.96|147|Stephen F Austin|usa
+81|Kameron Tremell King|TE|1.91|107|Fayetteville State|usa
+88|Lasirton Dai´Shon Bryant|WR|1.80|84|Livingstone College|usa
+91|Alfredo Gachuz Lozada|K|1.78|100|ITESM CEM|mex
+98|Felipe Borjas Flores|DL|1.88|120|ITESM CEM|mex
+99|Isaac Raúl Irán Gil Hernández|DL|1.69|90|Universidad del Tepeyac Frailes|mex
+##reyes
+0|Michael Okamo Lufile|LB|1.88|111|Alcorn State|usa
+1|Devin Brian Heckstall|WR|1.98|97|Utah State|usa
+2|Axel Antonio Medina Padilla|QB|1.92|100|Burros Blancos IPN|mex
+3|Bikembe Denzell Kearney|DB|1.82|86|Winston Salem State|usa
+4|Majid Alejandro Esparza De La Torre|RB|1.75|88|ITESM GUADALAJARA|mex
+5|D’Angelo Durham|RB|1.85|94|McNee State|usa
+6|Rakweon Ramsey|DL|1.85|122|Missouri Baptist|usa
+7|Deron Marque Maxwell|DB|1.88|95|Bethune Cookman|usa
+8|Artie C Henry Iii|WR|1.83|80|San Diego Mesa|usa
+9|Abel Alejandro García Rosado|QB|1.81|95|Burros Blancos IPN|mex
+10|Ethan Ramses Gómez Jardon|DB|1.82|90|ITESM Guadalajara|mex
+11|Emilio Fernández Chávez|RB|1.73|75|Águilas Blancas IPN|mex
+12|José María Hernández Rivera|WR|1.80|85|ITESM Guadalajara|mex
+13|Brandon López Contreras|QB|1.86|108|Águilas Blancas IPN|mex
+14|Mauricio García Bernal|WR|1.80|79|Águilas Blancas IPN|mex
+15|Antonio Hernández Silva|WR|1.85|96|Tecos UAG|mex
+16|Víctor Manuel De Luna Woo|WR|1.75|80|ITESM Guadalajara|mex
+18|Rodrigo Eduardo Carbajal Sánchez|DB|1.82|90|ITESM Guadalajara|mex
+21|Joaquín Adrián Villarreal Guardiola|DB|1.82|91|ITESM Guadalajara|mex
+22|Andrés Edmundo Espinosa Gutiérrez|LB|1.80|105|ITESM Monterrey|mex
+23|Keantos Levonte Bates|DB|1.83|86|Bethel|usa
+24|Rodney Robinson|DB|1.78|82|Boise State|usa
+25|Bryan Austin Rice|LB|1.88|113|West Georgia|usa
+27|Carlos Andrés Cordero Barajas|DB|1.70|71|Leones Negros UDG|mex
+29|David Justin Hobbs|WR|1.82|102|Tulsa|usa
+33|Etzael Adonay Alvarado Aguirre|RB|1.83|105|Tecos UAG|mex
+42|Enrique Gerardo Yenny Romero|K|1.92|111|ITESM Toluca|mex
+51|Oliver Ortíz Rivera|OL|1.72|130|Tecos UAG|mex
+52|Brandon Omar Pérez Cerna|DL|1.88|110|UNAM CU|mex
+53|Iván Mejorada López|LB|1.75|105|Tecos UAG|mex
+55|Anthony Ryan Turrubiates Vega|OL|1.92|135|Sam Houston|mex
+59|Aldo Lefurare Valdez|OL|1.89|112|Fire GDL|mex
+62|Pablo Andrés González Valdez|OL|1.90|125|Tecos UAG|mex
+70|Armando Macías Barajas|OL|1.87|132|Águilas Blancas IPN|mex
+71|Ángel De Jesús García Anaya|DL|1.82|110|Tecos UAG|mex
+72|Roberto Frayre Soto|OL|1.94|128|ITESM Guadalajara|mex
+73|Javontez Armid Spraggins|OL|1.90|145|Tennessee|usa
+76|Gustavo Olivares Fonseca|OL|1.92|124|Búhos IPN|mex
+77|Ethan Scott Cardé|OL|2.03|133|Boise State|usa
+78|Raúl Espinoza Recinos|OL|1.88|160|ITESM Puebla|mex
+87|Brandon Vicente Niebla Luna|WR|1.79|80|Auténticos Tigres UANL|mex
+88|Ari Kaleb Werts|TE, WR|1.95|106|Georgia State|usa
+90|Bruno Valdéz Lucio|DL|1.88|120|Anáhuac México|mex
+91|Joseph Gerardo Cortéz Valadez|DL|1.87|120|ITESM Puebla|mex
+98|Gabriel Babajide Oladipo|DL|-|-|-|usa
+99|Weslee Latanoa Moeai|DL|-|-|-|usa

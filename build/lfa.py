@@ -16,6 +16,7 @@ import csv, io, json, os, re, sys, html, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate as G
 import lfa_logos
+import lfa_hist as H
 
 e = html.escape
 SEASON = 2027
@@ -44,8 +45,8 @@ PREV = {'season': 2026, 'note': 'Temporada regular 2026 (7 equipos). Desempate: 
         'playoffs': [['Semifinal', '30 may 2026', 'RAP', 23, 25, 'CAU'], ['Semifinal', '30 may 2026', 'DIN', 5, 33, 'OSO'],
                      ['Tazón México IX', '7 jun 2026', 'OSO', 12, 24, 'CAU']]}
 TAZON = [('I', 2016, 'Mayas', '29-13', 'Raptors', 'CDMX'), ('II', 2017, 'Mayas', '24-18', 'Dinos', 'CDMX'),
-         ('III', 2018, 'Mexicas', '', 'Raptors', 'CDMX'), ('IV', 2019, 'Condors', '20-16', 'Raptors', 'CDMX'),
-         ('V', 2022, 'Fundidores', '18-14', 'Gallos Negros', 'Tijuana'), ('VI', 2023, 'Caudillos', '19-0', 'Dinos', 'Chihuahua'),
+         ('III', 2018, 'Mexicas', '17-0', 'Raptors', 'CDMX'), ('IV', 2019, 'Condors', '20-16', 'Raptors', 'CDMX'),
+         ('V', 2022, 'Fundidores', '18-14', 'Gallos Negros', 'Tijuana'), ('VI', 2023, 'Caudillos', '10-0', 'Dinos', 'Chihuahua'),
          ('VII', 2024, 'Caudillos', '34-14', 'Raptors', 'Querétaro'), ('VIII', 2025, 'Mexicas', '13-12', 'Osos', 'Puebla'),
          ('IX', 2026, 'Caudillos', '24-12', 'Osos', 'Chihuahua')]
 DRAFT = [(1, 'REY', 'Joseph Cortés', 'DL', 'Borregos Puebla', 'borregos-puebla'), (2, 'GAL', 'Roberto Villalón', 'OL', 'Aztecas UDLAP', 'aztecas-udlap'),
@@ -150,6 +151,10 @@ img.lch{background:none!important;object-fit:contain}
 .facts div{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px}.facts dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.facts dd{margin:2px 0 0;font-weight:700}
 .cd{display:flex;gap:8px;margin:10px 0}.cd div{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 12px;text-align:center;min-width:64px}
 .cd b{display:block;font-family:var(--display);font-size:28px}.cd span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.org{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-weight:600}.org:hover{text-decoration:underline}.org img{width:20px;height:20px;object-fit:contain;flex:none}
+.ox{color:var(--muted);font-size:12px;font-weight:400}.lr td,.lr th,.ls td,.ls th{white-space:normal}.lr td.tm,.ls td.tm{min-width:0}.om{display:none;margin-top:3px;font-size:13px}.hf div:last-child{grid-column:1/-1}
+@media (max-width:600px){.lr .hp{display:none}.om{display:block}.lr td:first-child{width:26px}.ls td,.ls th{font-size:13px}}.lr td{vertical-align:middle}.hc{margin-top:2px}.hf dd{font-weight:600;font-size:14px}
+.t10{counter-reset:none;list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.t10 li{display:grid;grid-template-columns:30px 28px 1fr;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 10px}.t10 .n{font-family:var(--display);font-weight:800;font-size:20px;text-align:right}.t10 img{width:28px;height:28px;object-fit:contain}.t10 a{color:var(--ink);font-weight:700}.t10 small{display:block;color:var(--muted);font-size:12px}
 .dord li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.dord{list-style:none;padding:0;margin:8px 0 0}.dord .n{font-family:var(--display);font-weight:800;font-size:20px;width:28px;text-align:right}
 </style>"""
 
@@ -160,6 +165,92 @@ def tname(TN, k):
 
 def team_path(k):
     return f'/lfa/equipos/{TSLUG[k]}/'
+
+
+_J = None
+
+
+def top10_html():
+    fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'draft_2027.json')
+    try:
+        D = json.load(open(fp, encoding='utf-8'))
+    except Exception:
+        return ''
+    reg = {}
+    rp = os.path.join(G.SITE, 'jugadores', 'registro.csv')
+    if os.path.exists(rp):
+        for r in csv.DictReader(open(rp, encoding='utf-8')):
+            reg.setdefault((r['Equipo'], r['Numero']), []).append(r)
+    li = ''
+    for i, x in enumerate(D.get('top15_cc', [])[:10]):
+        T = jteam(x.get('liga', '14G'), x['equipo'])
+        url = ''
+        for r in reg.get((x['equipo'], str(x.get('numero', ''))), []):
+            if all(w in G.norm(r['Jugador']) for w in G.norm(x['jugador']).split()[-1:]):
+                url = r['Perfil'].replace(G.URL, '')
+        nm = f'<a href="{url}">{e(x["jugador"])}</a>' if url else f'<b>{e(x["jugador"])}</b>'
+        li += f'<li><span class="n">{i + 1}</span><img src="{T["img"]}" alt="" width="28" height="28"><span>{nm}<small>{e(x["pos"])} · {e(T["n"])}</small></span></li>'
+    src = D.get('fuente_top15') or ['Cover Cero', '']
+    return (f'<p class="gm-meta">Top 10 rumbo al Draft {SEASON} según <a href="{e(src[1])}" rel="noopener">{e(src[0])}</a>. Toca a un jugador para ver su perfil y sus números en la Liga Mayor.</p>'
+            f'<ol class="t10">{li}</ol>')
+
+
+
+
+def jteam(liga, k):
+    global _J
+    if _J is None:
+        import jugadores as J
+        _J = J
+    return _J.team(liga, k)
+
+
+def origin(u):
+    """Procedencia del roster de la LFA -> (html, (liga, clave) o None)"""
+    key = u.strip().lower()
+    if key in H.ORIGIN:
+        lg, k = H.ORIGIN[key]
+        T = jteam(lg, k)
+        return (f'<a class="org" href="{T["url"]}"><img src="{T["img"]}" alt="" width="20" height="20">{e(T["n"])}</a>', (lg, k))
+    if key in H.OLD:
+        return e(H.OLD[key]) + ' <span class="ox">(ya no está en la Liga Mayor)</span>', None
+    return (e(u) if u else '<span class="ox">—</span>'), None
+
+
+def roster_html(k, R):
+    P = R.get(k)
+    if not P:
+        return ''
+    P = sorted(P, key=lambda p: (int(p['n']) if p['n'].isdigit() else 999, p['name']))
+    rows, n_onefa = '', 0
+    for p in P:
+        oh, og = origin(p['u'])
+        n_onefa += 1 if og else 0
+        hw = ' · '.join(x for x in ((p['h'] + ' m') if p['h'] not in ('', '-') else '', (p['w'] + ' kg') if p['w'] not in ('', '-') else '') if x)
+        rows += (f'<tr><td>{e(p["n"])}</td><td class="tm"><b>{e(p["name"])}</b>{"<span class=ox> · extranjero</span>" if p["nat"] in ("usa", "can") else ""}<div class="om">{oh}</div></td>'
+                 f'<td>{e(p["pos"])}</td><td class="tm hp">{oh}</td><td class="hm">{hw or "—"}</td></tr>')
+    return (f'<h2 id="roster" style="font-size:26px;margin-top:20px">Roster {PREV["season"]}</h2>'
+            f'<p class="gm-meta">{len(P)} jugadores; {n_onefa} vienen de equipos que hoy juegan la Liga Mayor de la ONEFA (toca el equipo para ver su página). '
+            f'El roster {SEASON} se arma en el Draft del {DRAFT_DATE[1].split(",")[0]} y en la pretemporada.</p>'
+            f'<div class="tbl-box"><table class="lt lr"><thead><tr><th>#</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Procedencia</th><th class="hm">Est. · peso</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            '<p class="note">Roster oficial de la LFA (stats.lfa.mx). «Procedencia» es la universidad donde jugó antes de llegar a la liga.</p>')
+
+
+def history_html(k):
+    T = H.TEAM.get(k)
+    out = ''
+    if T and (T.get('txt') or T.get('antes')):
+        dl = [('Fundación', T['fundado']), ('Dueño', T['dueno'])] + ([('Antes', T['antes'])] if T.get('antes') else []) + [('Estadios', T['estadios'])]
+        out += '<h2 style="font-size:26px;margin-top:20px">Historia</h2><dl class="facts hf">' + ''.join(f'<div><dt>{a}</dt><dd>{e(v)}</dd></div>' for a, v in dl) + '</dl>'
+        out += ''.join(f'<p style="line-height:1.6">{e(x)}</p>' for x in T['txt'])
+    S = H.SEASONS.get(k)
+    if S:
+        rows = ''.join(f'<tr><td>{y}</td><td class="tm hm">{e(nm)}</td><td>{w}-{l}</td><td>{e(pl)}</td><td class="tm">{e(po) or "—"}<div class="ox hc">{e(hc) or ""}</div></td></tr>' for y, nm, hc, w, l, pl, po in reversed(S))
+        tw, tl = sum(x[3] for x in S), sum(x[4] for x in S)
+        out += (f'<h2 style="font-size:22px;margin-top:20px">Temporada por temporada</h2>'
+                f'<div class="tbl-box"><table class="lt ls"><thead><tr><th>Año</th><th class="tm hm">Nombre</th><th>G-P</th><th>Lugar</th><th class="tm">Playoffs · head coach</th></tr></thead><tbody>{rows}</tbody></table></div>'
+                f'<p class="note">Temporada regular en la LFA: {tw}-{tl}. En 2020 la temporada se suspendió tras cinco semanas por la pandemia y en 2021 no se jugó. «—» en lugar: sin dato confirmado.</p>')
+    return out
 
 
 def tazon_of(k):
@@ -201,12 +292,13 @@ def draft_order():
 def build(local):
     lfa_logos.main()
     teams, games = load(local)
+    R = H.rosters(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'lfa_rosters_2026.txt'))
     TN = {t['clave']: t['equipo'] for t in teams}
     nav, ld_b = G.crumbs([('LFA Unofficial', None)])
     body = nav + f'<h1 class="gm-h1">LFA {SEASON}: Liga de Fútbol Americano Profesional</h1>'
     body += (f'<p class="gm-meta">Tabla, juegos y marcadores en vivo de la liga profesional de México, los {max(10, len(teams))} equipos de {SEASON} y los jugadores que llegan desde la ONEFA. '
              f'La temporada {SEASON} arranca el {SEASON_START}; el Draft es el {DRAFT_DATE[1]}.</p>')
-    body += '<nav class="lnav" aria-label="Secciones de la LFA"><a href="#tabla">Tabla</a><a href="#juegos">Juegos</a><a href="#equipos">Equipos</a><a href="/lfa/draft/">Draft 2027</a><a href="#draft">De la ONEFA</a><a href="#historia">Tazón México</a></nav>'
+    body += '<nav class="lnav" aria-label="Secciones de la LFA"><a href="#tabla">Tabla</a><a href="#juegos">Juegos</a><a href="#equipos">Equipos</a><a href="/lfa/draft/">Draft 2027</a><a href="#draft">De la ONEFA</a><a href="#historia">Tazón México</a><a href="/lfa/historia/">Historia</a></nav>'
     body += (f'<div class="cta2 one" style="margin-top:10px"><a href="/lfa/draft/"><b>Draft LFA {SEASON}: {DRAFT_DATE[1]}</b><span>Orden de selección, equipos de expansión y los prospectos de la ONEFA</span></a></div>')
     rows = ''.join(f'<tr class="{"q" if i < 4 else ""}"><td>{i + 1}</td><td class="tm"><div>{chip(k)}{e(tname(TN, k))}</div></td><td>{w}-{l}</td><td>{pf}</td><td>{pa}</td><td class="hm">{"+" if pf - pa > 0 else ""}{pf - pa}</td></tr>'
                    for i, (k, w, l, pf, pa) in enumerate(PREV['table']))
@@ -218,7 +310,7 @@ def build(local):
              f'Los declarados al Draft {SEASON} están en <a href="/prospectos-2026/">Prospectos</a>.</p>'
              f'<div class="tbl-box"><table class="lt"><thead><tr><th class="hm">#</th><th class="tm">Equipo</th><th class="tm">Jugador · posición · equipo ONEFA</th></tr></thead><tbody>{dr}</tbody></table></div>')
     tz = ''.join(f'<tr><td class="hm">{n}</td><td>{y}</td><td class="tm"><b>{e(c)}</b></td><td>{s or "—"}</td><td class="tm">{e(r)}</td><td class="tm hm">{e(ci)}</td></tr>' for n, y, c, s, r, ci in reversed(TAZON))
-    body += (f'<h2 id="historia" style="font-size:28px;margin-top:22px">Campeones del Tazón México</h2><p class="gm-meta">Caudillos de Chihuahua es el equipo con más títulos (3). Fundidores es hoy Osos de Monterrey. No hubo temporada en 2020 ni 2021.</p>'
+    body += (f'<h2 id="historia" style="font-size:28px;margin-top:22px">Campeones del Tazón México</h2><p class="gm-meta">Caudillos de Chihuahua es el equipo con más títulos (3). Fundidores es hoy Osos de Monterrey. No hubo temporada en 2020 ni 2021. <a href="/lfa/historia/">Historia de la LFA y récords</a>.</p>'
              f'<div class="tbl-box"><table class="lt"><thead><tr><th class="hm">Tazón</th><th>Año</th><th class="tm">Campeón</th><th>Final</th><th class="tm">Rival</th><th class="tm hm">Sede</th></tr></thead><tbody>{tz}</tbody></table></div>')
     body += '<p class="note">Sitio no oficial hecho por aficionados; no está afiliado a la LFA. Fuentes: LFA, Wikipedia, Récord, ESPN, ClaroSports, Infobae y Por Esto. ¿Ves un dato equivocado? <a href="/#info">Avísanos</a>.</p>'
     js = (JS.replace('__COLOR__', json.dumps(COLOR)).replace('__PREV__', json.dumps(PREV, ensure_ascii=False))
@@ -258,6 +350,8 @@ def build(local):
             b += f'<p>Terminó en el lugar {pl} de 7 con récord de {r[1]}-{r[2]} ({r[3]} puntos a favor, {r[4]} en contra).' + (' ' + '; '.join(res) + '.' if res else ' No calificó a semifinales.') + '</p>'
         else:
             b += f'<p>No jugó en {PREV["season"]}: debuta en {SEASON}.</p>'
+        b += roster_html(k, R)
+        b += history_html(k)
         won, lost = tazon_of(k)
         if won or lost:
             b += '<h2 style="font-size:26px;margin-top:20px">Tazón México</h2><ul>' + ''.join(f'<li><b>Campeón</b> del Tazón México {n} ({y}){" · " + sc if sc else ""} ante {e(r)}</li>' for n, y, sc, r in won) \
@@ -276,7 +370,7 @@ def build(local):
         b += f'<h2 style="font-size:22px;margin-top:20px">Otros equipos de la LFA</h2><div class="tcs">{others}</div>'
         b += '<p class="note">El escudo es un diseño propio del sitio, no el logo oficial del equipo. Sitio no oficial; no está afiliado a la LFA.</p>'
         ldt = {'@context': 'https://schema.org', '@type': 'SportsTeam', 'name': t['equipo'], 'sport': 'Fútbol americano', 'memberOf': {'@type': 'SportsOrganization', 'name': 'LFA'}}
-        out.append(G.write(team_path(k), page(f'{t["equipo"]}: equipo de la LFA {SEASON}', f'{t["equipo"]} en la LFA {SEASON}: estadio, head coach, temporada {PREV["season"]}, Tazón México y Draft.', team_path(k), b, [ld_b, ldt])))
+        out.append(G.write(team_path(k), page(f'{t["equipo"]}: equipo de la LFA {SEASON}', f'{t["equipo"]} en la LFA {SEASON}: roster, historia, temporada por temporada, estadio, head coach, Tazón México y Draft.', team_path(k), b, [ld_b, ldt])))
     # Draft
     nav, ld_b = G.crumbs([('LFA', '/lfa/'), (f'Draft {SEASON}', None)])
     b = nav + f'<h1 class="gm-h1">Draft LFA {SEASON}</h1><p class="gm-meta">{DRAFT_DATE[1]}. Los equipos de la LFA eligen a jugadores que terminaron su elegibilidad en la ONEFA.</p>'
@@ -289,18 +383,64 @@ def build(local):
         li += f'<li><span class="n">{i + 1}</span><img class="lch" src="/img/lfa/{k}.png" width="32" height="32" alt="" style="image-rendering:pixelated"><span>{link}<span style="color:var(--muted);font-size:13px">{rec}</span></span></li>'
     b += (f'<h2 style="font-size:26px;margin-top:18px">Orden de selección (estimado)</h2><p class="gm-meta">La LFA confirmó que los tres equipos de expansión eligen primero; falta saber en qué orden. Después va la tabla {PREV["season"]} al revés: el peor récord elige antes y el campeón al final. '
           f'Mexicas y Gallos Negros empataron en 1-5, así que su orden puede cambiar. Lo actualizamos en cuanto la LFA publique el orden oficial.</p><ol class="dord">{li}</ol>')
-    b += (f'<h2 style="font-size:26px;margin-top:22px">Los prospectos de la ONEFA</h2><p class="gm-meta">Los jugadores declarados elegibles, los mejores por posición y el top 15 de Cover Cero están en una sola página, con su perfil y estadísticas de la Liga Mayor.</p>'
-          f'<div class="cta2 one"><a href="/prospectos-2026/"><b>Ver los prospectos al Draft {SEASON}</b><span>14 Grandes y Conferencia Nacional</span></a></div>')
+    b += f'<h2 style="font-size:26px;margin-top:22px">Los prospectos de la ONEFA</h2>' + top10_html()
+    b += (f'<p class="gm-meta" style="margin-top:12px">Los demás declarados, los mejores por posición y el top 15 completo están en la página de prospectos, con su perfil y estadísticas de la Liga Mayor.</p>'
+          f'<div class="cta2 one"><a href="/prospectos-2026/"><b>Ver todos los prospectos al Draft {SEASON}</b><span>14 Grandes y Conferencia Nacional</span></a></div>')
     b += f'<h2 style="font-size:22px;margin-top:22px">Primera ronda del Draft {PREV["season"]}</h2><div class="tbl-box"><table class="lt"><thead><tr><th class="hm">#</th><th class="tm">Equipo</th><th class="tm">Jugador · posición · equipo ONEFA</th></tr></thead><tbody>{dr}</tbody></table></div>'
     b += '<p class="note">Fuentes: Zócalo (fecha del Draft), Por Esto y Radio Davinci Cancún (equipos de expansión y orden). Sitio no oficial; no está afiliado a la LFA.</p>'
     b += ('<script>(function(){const T=new Date("' + DRAFT_DATE[0] + '").getTime();function f(){const d=Math.max(0,T-Date.now());'
           'const s=x=>document.getElementById(x);s("cd-d").textContent=Math.floor(d/864e5);s("cd-h").textContent=Math.floor(d/36e5)%24;s("cd-m").textContent=Math.floor(d/6e4)%60;'
           'if(d===0)document.getElementById("cd").hidden=true}f();setInterval(f,30000)})()</script>')
     out.append(G.write('/lfa/draft/', page(f'Draft LFA {SEASON}: fecha, orden de selección y prospectos', f'Draft de la LFA {SEASON}: {DRAFT_DATE[1]}. Orden de selección estimado con los equipos de expansión Toros y Makos, y los prospectos de la ONEFA.', '/lfa/draft/', b, [ld_b])))
+    # Historia de la liga
+    nav, ld_b = G.crumbs([('LFA', '/lfa/'), ('Historia', None)])
+    b = nav + '<h1 class="gm-h1">Historia de la LFA</h1><p class="gm-meta">La Liga de Fútbol Americano Profesional de México: cómo nació, sus campeones, récords y los equipos que ya no existen.</p>'
+    b += '<dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{e(v)}</dd></div>' for a, v in H.LEAGUE_FACTS) + '</dl>'
+    for t_, ps in H.LEAGUE:
+        b += f'<h2 style="font-size:26px;margin-top:20px">{e(t_)}</h2>' + ''.join(f'<p style="line-height:1.6">{e(x)}</p>' for x in ps)
+    tz = ''.join(f'<tr><td class="hm">{n}</td><td>{y}</td><td class="tm"><b>{e(c)}</b><div class="ox">{e(H.TAZON_COACH.get(y, ""))}</div></td><td>{s_ or "—"}</td><td class="tm">{e(r)}</td><td class="tm hm">{e(H.MVP.get(y, "—"))}</td></tr>' for n, y, c, s_, r, ci in reversed(TAZON))
+    b += (f'<h2 style="font-size:26px;margin-top:20px">Campeones</h2><div class="tbl-box"><table class="lt"><thead><tr><th class="hm">Tazón</th><th>Año</th><th class="tm">Campeón · head coach</th><th>Final</th><th class="tm">Rival</th><th class="tm hm">MVP del Tazón</th></tr></thead><tbody>{tz}</tbody></table></div>'
+          '<p class="note">2020: temporada suspendida tras cinco semanas por la pandemia. 2021: no se jugó.</p>')
+    b += '<h2 style="font-size:26px;margin-top:20px">Récords</h2><dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{e(v)}</dd></div>' for a, v in H.RECORDS) + '</dl>'
+    b += ('<h2 style="font-size:26px;margin-top:20px">Equipos que ya no están</h2><div class="tbl-box"><table class="lt"><thead><tr><th class="tm">Equipo</th><th>En la LFA</th><th class="tm">Qué pasó</th></tr></thead><tbody>'
+          + ''.join(f'<tr><td class="tm"><b>{e(a)}</b></td><td>{y}</td><td class="tm">{e(c)}</td></tr>' for a, y, c in H.GONE) + '</tbody></table></div>')
+    b += '<h2 style="font-size:22px;margin-top:20px">Los equipos de 2027</h2><div class="tcs">' + ''.join(f'<a class="tc" href="{team_path(x["clave"])}" style="display:flex;gap:8px;align-items:center">{chip(x["clave"])}<b>{e(x["equipo"])}</b></a>' for x in teams if x['clave'] in TSLUG) + '</div>'
+    b += '<p class="note">Fuentes: ' + ', '.join(f'<a href="{u}" rel="noopener">{e(t_)}</a>' for t_, u in H.SOURCES) + ' y los artículos de cada equipo en Wikipedia. Sitio no oficial; no está afiliado a la LFA.</p>'
+    out.append(G.write('/lfa/historia/', page('Historia de la LFA: campeones, récords y equipos', 'Historia de la Liga de Fútbol Americano Profesional de México: fundación en 2016, campeones del Tazón México, récords, equipos que desaparecieron, la inversión de GSCP y el patrocinio de Finsus.', '/lfa/historia/', b, [ld_b])))
+    # exjugadores en la LFA dentro de las páginas de los equipos de la ONEFA
+    alum = {}
+    for k_, P in R.items():
+        for p in P:
+            oh, og = origin(p['u'])
+            if og:
+                alum.setdefault(og, []).append((k_, p))
+    nal = 0
+    for (lg, k_), L in alum.items():
+        T = jteam(lg, k_)
+        fp = os.path.join(G.SITE, T['url'].strip('/'), 'index.html')
+        if not os.path.exists(fp):
+            continue
+        h = open(fp, encoding='utf-8').read()
+        h0 = re.sub(r'<!--LFA-ALUM-->.*?<!--/LFA-ALUM-->', '', h, flags=re.S)
+        L = sorted(L, key=lambda x: (SHORT[x[0]], x[1]['name']))
+        items = ''.join(f'<li><a href="{team_path(a)}"><img src="/img/lfa/{a}.png" alt="" width="22" height="22" style="image-rendering:pixelated;vertical-align:middle"> {e(SHORT[a])}</a> · <b>{e(p["name"])}</b> <span style="color:var(--muted)">{e(p["pos"])}</span></li>' for a, p in L)
+        sec = (f'<!--LFA-ALUM--><h2 style="font-size:28px;margin-top:22px">Exjugadores en la LFA</h2><div class="card"><p class="sub" style="margin:0 0 8px">{len(L)} jugadores que salieron de {e(T["n"])} estuvieron en un roster de la LFA {PREV["season"]}. '
+               f'<a href="/lfa/">LFA Unofficial</a></p><ul style="margin:0;padding-left:18px;line-height:1.7;columns:2 260px">{items}</ul>'
+               '<p style="font-size:12px;color:var(--muted);margin:8px 0 0">Rosters oficiales de la LFA (stats.lfa.mx).</p></div><!--/LFA-ALUM-->')
+        if '<!--HIST-->' in h0:
+            h1 = h0.replace('<!--HIST-->', sec + '<!--HIST-->', 1)
+        elif '<footer' in h0:
+            h1 = h0.replace('<footer', sec + '<footer', 1)
+        else:
+            continue
+        if h1 != h:
+            open(fp, 'w', encoding='utf-8').write(h1)
+            nal += 1
+    print('LFA: exjugadores en', nal, 'páginas de equipos de la ONEFA')
     sp = os.path.join(G.SITE, 'sitemap.xml')
     sm = open(sp, encoding='utf-8').read()
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'/lfa/[^<]*</loc>.*?</url>\n?', '', sm, flags=re.S)
-    urls = ['/lfa/', '/lfa/draft/'] + [team_path(t['clave']) for t in teams if t['clave'] in TSLUG]
+    urls = ['/lfa/', '/lfa/draft/', '/lfa/historia/'] + [team_path(t['clave']) for t in teams if t['clave'] in TSLUG]
     today = datetime.date.today().isoformat()
     sm = sm.replace('</urlset>', ''.join(f'<url><loc>{G.URL}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>')
     open(sp, 'w', encoding='utf-8').write(sm)
