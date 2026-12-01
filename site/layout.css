@@ -326,17 +326,6 @@ footer.sitefoot{max-width:640px;margin-left:auto;margin-right:auto;padding-left:
 @media (max-width:768px){header.top .lgsw{order:0;min-height:24px;padding:0 7px;font-size:12px}}
 @media (min-width:769px) and (max-width:1180px){header.top .lgsw{margin-left:-6px}}
 
-/* Celular: logo + botón LFA en la primera línea; búsqueda y 14 Grandes / Nacional a todo lo ancho abajo */
-@media (max-width:768px){
-  header.top .in{align-items:center!important;row-gap:10px!important}
-  header.top .lgsw{margin-left:auto;align-self:center;min-height:32px;padding:0 12px;font-size:13px}
-  header.top .lgsw::after{font-size:16px}
-  header.top .confs{order:2!important;width:100%!important;margin-left:0!important;display:flex}
-  header.top .confs a{min-height:38px!important;font-size:13px!important}
-  header.top .confs a:not(.hsrch){flex:1;justify-content:center}
-  header.top .confs a.hsrch{flex:0 0 44px;justify-content:center}
-}
-
 /* Menú de liga con flechita junto al logo (celular) */
 details.lgdd{display:none;position:relative}
 details.lgdd>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #3A413D;border-radius:4px;color:#3DBE73;cursor:pointer}
@@ -353,5 +342,5 @@ details.lgdd[open]>summary svg{transform:rotate(180deg)}
 .lgmenu svg{grid-row:1/span 2;grid-column:2;color:#3DBE73}
 @media (max-width:768px){
   header.top .lgsw{display:none!important}
-  details.lgdd{display:block;margin-right:auto;margin-left:2px}
+  details.lgdd{display:block;margin-left:2px;margin-right:auto}
 }
