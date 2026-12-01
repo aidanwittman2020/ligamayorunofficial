@@ -8,7 +8,7 @@ import os
 import re
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-CSS_V = '19'
+CSS_V = '20'
 LINK = f'<link rel="stylesheet" href="/layout.css?v={CSS_V}" id="lay">'
 
 MENU_14 = [('Inicio', '/#inicio'), ('Tabla', '/#tabla'), ('Juegos', '/#juegos'), ('Playoffs', '/#playoffs'), ('Equipos', '/#equipos'),
@@ -20,12 +20,19 @@ MENU_LFA = [('Inicio', '/lfa/'), ('Tabla', '/lfa/#tabla'), ('Juegos', '/lfa/#jue
 
 
 def lgsw(lfa):
-    """Pestañita junto al logo para cambiar entre Liga Mayor Unofficial y LFA Unofficial (mismo dominio)."""
-    return ('<a class="lgsw" href="/" title="Ir a Liga Mayor Unofficial (ONEFA)">Liga Mayor</a>' if lfa
-            else '<a class="lgsw" href="/lfa/" title="Ir a LFA Unofficial (liga profesional)">LFA</a>')
+    """Pestañita junto al logo (compu) y menú con flechita (celular) para cambiar entre Liga Mayor Unofficial y LFA Unofficial."""
+    tab = ('<a class="lgsw" href="/" title="Ir a Liga Mayor Unofficial (ONEFA)">Liga Mayor</a>' if lfa
+           else '<a class="lgsw" href="/lfa/" title="Ir a LFA Unofficial (liga profesional)">LFA</a>')
+    ck = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
+    dd = ('<details class="lgdd"><summary aria-label="Cambiar de liga" title="Cambiar de liga"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>'
+          '<div class="lgmenu">'
+          + (f'<a href="/"><b>Liga Mayor <span>Unofficial</span></b><small>ONEFA · 14 Grandes y Nacional</small></a><a href="/lfa/" class="on" aria-current="true"><b>LFA <span>Unofficial</span></b><small>Liga profesional</small>{ck}</a>' if lfa
+             else f'<a href="/" class="on" aria-current="true"><b>Liga Mayor <span>Unofficial</span></b><small>ONEFA · 14 Grandes y Nacional</small>{ck}</a><a href="/lfa/"><b>LFA <span>Unofficial</span></b><small>Liga profesional</small></a>')
+          + '</div></details>')
+    return tab + dd
 
 
-FIT_JS = '''<script id="fit-nav">(function(){const n=document.getElementById('topnav');if(!n)return;
+FIT_JS = '''<script id="fit-nav">document.addEventListener('click',e=>{document.querySelectorAll('details.lgdd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});(function(){const n=document.getElementById('topnav');if(!n)return;
 const hi=n.querySelector('a[href="/historia/"]');
 function fit(){n.style.gap='';if(hi)hi.style.display='';if(innerWidth<769)return;let g=parseFloat(getComputedStyle(n).columnGap)||28;
 while(n.scrollWidth>n.clientWidth+1&&g>12){g-=2;n.style.gap=g+'px'}

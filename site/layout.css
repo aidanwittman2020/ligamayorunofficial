@@ -336,3 +336,22 @@ footer.sitefoot{max-width:640px;margin-left:auto;margin-right:auto;padding-left:
   header.top .confs a:not(.hsrch){flex:1;justify-content:center}
   header.top .confs a.hsrch{flex:0 0 44px;justify-content:center}
 }
+
+/* Menú de liga con flechita junto al logo (celular) */
+details.lgdd{display:none;position:relative}
+details.lgdd>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #3A413D;border-radius:4px;color:#3DBE73;cursor:pointer}
+details.lgdd>summary::-webkit-details-marker{display:none}
+details.lgdd[open]>summary{background:#3DBE73;color:#06130B;border-color:#3DBE73}
+details.lgdd[open]>summary svg{transform:rotate(180deg)}
+.lgmenu{position:absolute;left:0;top:calc(100% + 8px);z-index:60;min-width:290px;background:#0F1411;border:1px solid #2E3631;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.45);padding:6px;display:grid;gap:4px}
+.lgmenu a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;padding:10px 12px;border-radius:4px;text-decoration:none;color:#F1F3F2}
+.lgmenu a:hover{background:#1A221D}
+.lgmenu a.on{background:#16261C}
+.lgmenu b{white-space:nowrap;font-family:"Silkscreen","Courier New",monospace;font-weight:400;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.lgmenu b span{color:#3DBE73}
+.lgmenu small{grid-column:1;font-size:12px;color:#9AA49E;margin-top:2px}
+.lgmenu svg{grid-row:1/span 2;grid-column:2;color:#3DBE73}
+@media (max-width:768px){
+  header.top .lgsw{display:none!important}
+  details.lgdd{display:block;margin-right:auto;margin-left:2px}
+}
