@@ -47,6 +47,19 @@ UNI_NAC = {
     'HAL': dict(h='#F4F4F2', hd='#1F55D0', hm='#1F55D0', j='#1F55D0', s='#1F55D0', ss='#F4F4F2', n='#F4F4F2', no=None, deco='logo', p='#1F55D0', g='#F4F4F2'),
 }
 
+# LFA: colores de los escudos del sitio (diseños propios)
+UNI_LFA = {
+    'CAU': dict(h='#C9A646', hd='#151515', hm='#151515', j='#151515', s='#151515', ss='#C9A646', n='#C9A646', no=None, deco='stripe', p='#C9A646', g='#151515'),
+    'DIN': dict(h='#151515', hd='#8E5CC4', hm='#151515', j='#5B2C83', s='#5B2C83', ss='#151515', n='#F4F4F2', no=None, deco='stripe', p='#151515', g='#5B2C83'),
+    'GAL': dict(h='#151515', hd='#1F4FC1', hm='#151515', j='#1F4FC1', s='#1F4FC1', ss='#151515', n='#F4F4F2', no='#151515', deco='stripe', p='#151515', g='#1F4FC1'),
+    'MEX': dict(h='#C9A646', hd='#B3202A', hm='#151515', j='#B3202A', s='#B3202A', ss='#C9A646', n='#C9A646', no=None, deco='stripe', p='#151515', g='#B3202A'),
+    'OSO': dict(h='#C8202A', hd='#151515', hm='#151515', j='#151515', s='#151515', ss='#C8202A', n='#C8202A', no='#F4F4F2', deco='stripe', p='#151515', g='#151515'),
+    'RAP': dict(h='#E0B43A', hd='#2E7D32', hm='#151515', j='#2E7D32', s='#2E7D32', ss='#E0B43A', n='#F4F4F2', no=None, deco='stripe', p='#F4F4F2', g='#2E7D32'),
+    'REY': dict(h='#E0B43A', hd='#1565C0', hm='#1565C0', j='#1565C0', s='#1565C0', ss='#E0B43A', n='#E0B43A', no=None, deco='stripe', p='#F4F4F2', g='#1565C0'),
+    'TOR': dict(h='#151515', hd='#A31F24', hm='#151515', j='#A31F24', s='#A31F24', ss='#151515', n='#F4F4F2', no=None, deco='stripe', p='#151515', g='#A31F24'),
+    'MAK': dict(h='#4FA3E0', hd='#0E3B66', hm='#0E3B66', j='#0E3B66', s='#0E3B66', ss='#4FA3E0', n='#F4F4F2', no=None, deco='stripe', p='#F4F4F2', g='#0E3B66'),
+}
+
 SKIN = ['#F2CBA8', '#E3B08A', '#CF9870', '#B57A52', '#9C6440']   # de tez clara a morena
 HAIR = ['#2A1C14', '#3B2A1E', '#1E1712']
 SKIN_DARK = '#6E4630'   # para los jugadores que Aidan indicó (ver SKIN_FIX en jugadores.py)
@@ -57,6 +70,8 @@ def uniform(liga, k):
         return UNI[k]
     if liga == 'NAC' and k in UNI_NAC:
         return UNI_NAC[k]
+    if liga == 'LFA' and k in UNI_LFA:
+        return UNI_LFA[k]
     c = NAC.get(k, '#444444')
     return dict(h=c, hd='#FFFFFF', hm='#9AA0A6', j=c, s=c, ss='#FFFFFF', n=NAC_NUM.get(k, '#FFFFFF'), no=None, deco='stripe')
 

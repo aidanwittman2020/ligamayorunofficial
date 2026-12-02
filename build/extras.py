@@ -629,7 +629,7 @@ def stats_json(P, J):
             mb['tdt'] = [tot]
         sk = J.skin_of(p) or AV.SKIN[zlib.crc32(p['name'].encode('utf-8')) % len(AV.SKIN)]
         mv = AM.sprite_file(AV.uniform(p['liga'], p['team']), p['n'], sk, p['pos'], SITE)
-        out.append([p['name'], p['team'], p['T']['n'], p['pos'], p['n'] if p['n'] is not None else '', int(age) if age else None, float(h) if h else None, int(w) if w else None, p['url'], mb, p['liga'], mv])
+        out.append([p['name'], p['team'], p['T']['n'], p['pos'], p['n'] if p['n'] is not None else '', int(age) if age else None, float(h) if h else None, int(w) if w else None, p['url'], mb, p['liga'], mv, p.get('antes') or []])
     AM.field_file(SITE)
     js = json.dumps({'keys': SKEYS, 'p': out}, ensure_ascii=False, separators=(',', ':'))
     fp = os.path.join(SITE, 'jugadores', 'stats.json')
@@ -673,7 +673,7 @@ function box(i){const q=document.getElementById('q'+i),r=document.getElementById
   const m=D.map(p=>[p,score(p,ws)]).filter(x=>x[1]<1e9).sort((a,b)=>a[1]-b[1]).slice(0,8).map(x=>x[0]);
   r.innerHTML=m.map((p,j)=>`<button type="button" data-j="${D.indexOf(p)}"><b>${E(p[0])}</b><small>${E(p[2])}${p[10]==='NAC'?' (Nacional)':''} · ${E(p[3])} #${p[4]}</small></button>`).join('')||'<p class="gm-meta">Sin resultados.</p>'});
  r.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;sel[i]=D[+b.dataset.j];q.value=sel[i][0];r.innerHTML='';draw()})}
-fetch('/jugadores/stats.json').then(r=>r.json()).then(j=>{D=j.p;[0,1].forEach(i=>{const q=document.getElementById('q'+i);if(q.value.trim().length>=2&&!new URLSearchParams(location.search).get(i?'b':'a'))q.dispatchEvent(new Event('input'))});const u=new URLSearchParams(location.search);[u.get('a'),u.get('b')].forEach((x,i)=>{const p=x&&D.find(p=>p[8]===x);if(p){sel[i]=p;document.getElementById('q'+i).value=p[0]}});draw()});
+fetch('/jugadores/stats.json').then(r=>r.json()).then(j=>{D=j.p;[0,1].forEach(i=>{const q=document.getElementById('q'+i);if(q.value.trim().length>=2&&!new URLSearchParams(location.search).get(i?'b':'a'))q.dispatchEvent(new Event('input'))});const u=new URLSearchParams(location.search);[u.get('a'),u.get('b')].forEach((x,i)=>{const p=x&&D.find(p=>p[8]===x||(p[12]||[]).includes(x));if(p){sel[i]=p;document.getElementById('q'+i).value=p[0]}});draw()});
 box(0);box(1);
 </script>'''
 

@@ -940,7 +940,7 @@ const pSlug=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLower
 function pFor(k,num,name){const R=ROSTERS[k];if(!R)return'';const tk=x=>new Set(pSlug(x).split('-'));const A=tk(name);
   const same=r=>{const B=tk(r[1]);let c=0;A.forEach(t=>{if(B.has(t))c++});return c>=Math.min(2,A.size)};
   let c=R.filter(r=>String(r[0])===String(num));let r=c.find(same)||(c.length===1?c[0]:null)||R.filter(same).length===1&&R.find(same);if(!r)return'';
-  const b=pSlug(r[1]),d=R.filter(x=>pSlug(x[1])===b).length>1;return`/jugadores/${SLUG[k]}/${b}${d?'-'+r[0]:''}/`}
+  const b=pSlug(r[1]),d=R.filter(x=>pSlug(x[1])===b).length>1;return(typeof PU!=='undefined'&&PU[k+'|'+r[0]+'|'+b])||`/jugadores/${SLUG[k]}/${b}${d?'-'+r[0]:''}/`}
 const pLink=(k,num,name)=>{const u=pFor(k,num,name);return u?`<a class="plink" href="${u}">${name}</a>`:name};
 
 
