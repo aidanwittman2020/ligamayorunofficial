@@ -255,7 +255,8 @@ def main():
             if rel in ('index.html', 'nacional/index.html'):
                 new = home_header(new, rel)
             else:
-                new = re.sub(r'<header class="top".*?</header>', lambda m: header(rel), new, count=1, flags=re.S)
+                hp_ = ('lfa/' + rel) if '<meta name="lmu-liga" content="lfa">' in new else rel
+                new = re.sub(r'<header class="top".*?</header>', lambda m: header(hp_), new, count=1, flags=re.S)
             new = re.sub(r'<script id="fit-nav">.*?</script>', '', new, flags=re.S)
             new = new.replace('</body>', FJ + '</body>', 1)
             new = re.sub(r'<p class="sub flinks">.*?</p>', '', new, flags=re.S)
@@ -266,7 +267,7 @@ def main():
                 new = new.replace('</body>', SHARE_JS + '</body>', 1)
             new = re.sub(r'<nav class="btm".*?</nav>', '', new, flags=re.S)
             if rel not in ('index.html', 'nacional/index.html') and '</body>' in new:
-                new = new.replace('</body>', bottom(rel) + '</body>', 1)
+                new = new.replace('</body>', bottom(('lfa/' + rel) if '<meta name="lmu-liga" content="lfa">' in new else rel) + '</body>', 1)
             if rel == 'nacional/index.html':
                 new = re.sub(r'<script id="lay-nac">.*?</script>', '', new, flags=re.S)
                 new = new.replace('</body>', NAC_JS + '</body>', 1)

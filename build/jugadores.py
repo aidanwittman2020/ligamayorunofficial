@@ -154,6 +154,9 @@ def assign_ids(P):
     # URL estable: /jugadores/<nombre>/ para siempre, aunque cambie de equipo o llegue a la LFA.
     # Se asigna una sola vez y se guarda en el registro; si dos jugadores se llaman igual, se les agrega su equipo de origen.
     taken = {r['url'] for r in reg.values() if r.get('url')}
+    lfp = os.path.join(DATA, 'ids_lfa.json')
+    if os.path.exists(lfp):
+        taken |= {r['url'] for r in json.load(open(lfp, encoding='utf-8')).values() if r.get('url')}
     names = {}
     for q in P:
         names[slug(q['name'])] = names.get(slug(q['name']), 0) + 1
@@ -691,6 +694,8 @@ def player_og(p, av_html, age, h, w):
 # Formato: {"TIG-jorge-pedro-pina-martinez": [{"year": 2027, "team_n": "Toros Edomex", "url": "/lfa/equipos/toros-edomex/", "img": "/img/lfa/TOR.png", "nota": "Draft 2027, 1.ª ronda, #1"}]}
 LFAJ_FILE = os.path.join(DATA, 'lfa_jugadores.json')
 LFAJ = json.load(open(LFAJ_FILE, encoding='utf-8')) if os.path.exists(LFAJ_FILE) else {}
+for _i, _L in (json.load(open(os.path.join(DATA, 'lfa_jugadores_auto.json'), encoding='utf-8')) if os.path.exists(os.path.join(DATA, 'lfa_jugadores_auto.json')) else {}).items():
+    LFAJ.setdefault(_i, []).extend(x for x in _L if x not in LFAJ.get(_i, []))
 
 
 def player_page(p, P):
