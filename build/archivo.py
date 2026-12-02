@@ -140,12 +140,35 @@ def sitemap():
         open(sp, 'w', encoding='utf-8').write(sm.replace('</urlset>', ''.join(add) + '</urlset>'))
 
 
+def relink():
+    """Las copias del archivo apuntan a la URL estable de cada jugador (la vieja, con equipo, solo redirige)."""
+    import json
+    fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'ids_jugadores.json')
+    if not os.path.exists(fp):
+        return
+    M = {a: r['url'] for r in json.load(open(fp, encoding='utf-8')).values() if r.get('url') for a in r.get('antes', [])}
+    if not M:
+        return
+    rx = re.compile(r'href="(/jugadores/[a-z0-9-]+/[a-z0-9-]+/)"')
+    for y in SEASONS:
+        for d, _, fs in os.walk(os.path.join(SITE, str(y))):
+            for f in fs:
+                if f != 'index.html':
+                    continue
+                q = os.path.join(d, f)
+                h = open(q, encoding='utf-8').read()
+                h2 = rx.sub(lambda m: f'href="{M.get(m.group(1), m.group(1))}"', h)
+                if h2 != h:
+                    open(q, 'w', encoding='utf-8').write(h2)
+
+
 def main():
     hoy = datetime.date.today()
     for y, S in SEASONS.items():
         if hoy >= S['listo'] and not os.path.exists(os.path.join(SITE, str(y), 'index.html')):
             freeze(y)
     live_nav()
+    relink()
     sitemap()
 
 

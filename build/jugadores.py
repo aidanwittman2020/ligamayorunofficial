@@ -108,12 +108,19 @@ def assign_urls(P):
         T = team(p['liga'], p['team'])
         base = f"/jugadores/{T['slug']}/{slug(p['name'])}/"
         dup = sum(1 for q in P if q['team'] == p['team'] and q['liga'] == p['liga'] and slug(q['name']) == slug(p['name']))
-        p['url'] = base if dup == 1 else base[:-1] + f"-{p['n']}/"
+        p['old'] = base if dup == 1 else base[:-1] + f"-{p['n']}/"
         p['T'] = T
-        seen[p['url']] = p
+        if 'id' not in p:
+            p['url'] = p['old']
+        seen[p['old']] = p
 
 
 IDS_FILE = os.path.join(DATA, 'ids_jugadores.json')
+
+
+def RESERVED(P=()):
+    """Nombres que no pueden ser URL de jugador porque ya son carpetas de /jugadores/ (rosters por equipo, comparador)."""
+    return {'comparar', 'registro', 'stats', 'buscar'} | {q['T']['slug'] for q in P if q.get('T')} | {G.SLUG[k] for k in G.SLUG} | set(G.NSLUG.values())
 
 
 def assign_ids(P):
@@ -138,8 +145,36 @@ def assign_ids(P):
                 k += 1
             nuevos += 1
         used.add(hit)
+        prev = reg.get(hit, {})
         reg[hit] = {'liga': p['liga'], 'team': p['team'], 'n': p['n'], 'name': p['name'], 'pos': p.get('pos') or ''}
+        for k_ in ('url', 'antes'):
+            if k_ in prev:
+                reg[hit][k_] = prev[k_]
         p['id'] = hit
+    # URL estable: /jugadores/<nombre>/ para siempre, aunque cambie de equipo o llegue a la LFA.
+    # Se asigna una sola vez y se guarda en el registro; si dos jugadores se llaman igual, se les agrega su equipo de origen.
+    taken = {r['url'] for r in reg.values() if r.get('url')}
+    names = {}
+    for q in P:
+        names[slug(q['name'])] = names.get(slug(q['name']), 0) + 1
+    reserved = RESERVED(P)
+    for q in P:
+        r = reg[q['id']]
+        if not r.get('url'):
+            b = slug(q['name'])
+            if names[b] > 1 or b in reserved or f'/jugadores/{b}/' in taken:
+                b = f"{b}-{q['T']['slug']}"
+            u, k = f'/jugadores/{b}/', 2
+            while u in taken:
+                u = f'/jugadores/{b}-{q["n"] if q["n"] is not None and k == 2 else k}/'
+                k += 1
+            r['url'] = u
+            taken.add(u)
+        # direcciones anteriores del jugador: se quedan como redirección
+        if q.get('old') and q['old'] != r['url'] and q['old'] not in r.setdefault('antes', []):
+            r['antes'].append(q['old'])
+        q['url'] = r['url']
+        q['antes'] = r.get('antes', [])
     json.dump(dict(sorted(reg.items())), open(IDS_FILE, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     return nuevos
 
@@ -652,6 +687,12 @@ def player_og(p, av_html, age, h, w):
     return rel
 
 
+# Jugadores de la ONEFA que ya están en la LFA (selecciones del Draft y fichajes): ID del jugador -> temporadas en la LFA.
+# Formato: {"TIG-jorge-pedro-pina-martinez": [{"year": 2027, "team_n": "Toros Edomex", "url": "/lfa/equipos/toros-edomex/", "img": "/img/lfa/TOR.png", "nota": "Draft 2027, 1.ª ronda, #1"}]}
+LFAJ_FILE = os.path.join(DATA, 'lfa_jugadores.json')
+LFAJ = json.load(open(LFAJ_FILE, encoding='utf-8')) if os.path.exists(LFAJ_FILE) else {}
+
+
 def player_page(p, P):
     T = p['T']
     age, h, w = phys(p)
@@ -713,9 +754,17 @@ def player_page(p, P):
     if ccx and str(YEAR) not in p['seasons']:
         hist = [(str(YEAR), {'liga': p['liga'], 'team': p['team'], 'cats': {}})] + hist
     hs = lambda y, s: ' · '.join(x for x in [summary(s), cc_summary(ccx) if y == str(YEAR) else ''] if x)
-    if hist:
-        body += '<h2 style="font-size:26px;margin-top:22px">Historial</h2><div class="tbl-box"><table class="qs"><thead><tr><th>Temporada</th><th>Equipo</th><th>Estadísticas</th></tr></thead><tbody>' + ''.join(
-            f'<tr><td>{y}</td><td>{e(team(s["liga"], s["team"])["n"])}</td><td>{e(hs(y, s)) or "—"}</td></tr>' for y, s in hist) + '</tbody></table></div>'
+    tray = [(y, team(s['liga'], s['team']), 'ONEFA' if s['liga'] == '14G' else 'ONEFA Nac.', hs(y, s) or '—') for y, s in hist]
+    if str(YEAR) not in [y for y, *_ in tray]:
+        tray.insert(0, (str(YEAR), T, 'ONEFA' if T['conf'] == '14 Grandes' else 'ONEFA Nac.', '—'))
+    for x in LFAJ.get(p['id'], []):
+        tray.insert(0, (str(x['year']), {'n': x['team_n'], 'url': x['url'], 'img': x['img']}, 'LFA', x.get('nota', '')))
+    if p.get('draft') and not LFAJ.get(p['id']):
+        tray.insert(0, (str(YEAR + 1), {'n': 'Draft LFA ' + str(YEAR + 1), 'url': '/lfa/draft/', 'img': ''}, 'LFA', 'Declarado al Draft'))
+    body += ('<h2 style="font-size:26px;margin-top:22px">Trayectoria</h2><div class="tbl-box"><table class="qs"><thead><tr><th>Año</th><th>Equipo</th><th>Liga</th><th>Estadísticas</th></tr></thead><tbody>' + ''.join(
+        f'<tr><td>{y}</td><td class="team"><a href="{t_["url"]}" style="display:inline-flex;gap:6px;align-items:center;color:inherit">'
+        + (f'<img src="{t_["img"]}" alt="" width="22" height="22" style="image-rendering:pixelated">' if t_.get('img') else '') + f'{e(t_["n"])}</a></td><td>{lg_}</td><td>{e(st_)}</td></tr>'
+        for y, t_, lg_, st_ in tray) + '</tbody></table></div>')
     mates = [q for q in P if q is not p and q['liga'] == p['liga'] and q['team'] == p['team'] and q['pos'] == p['pos']][:12]
     if mates:
         body += f'<h2 style="font-size:24px;margin-top:22px">Otros {e(p["pos"])} de {e(T["n"])}</h2><div class="pl2">' + ''.join(
@@ -843,6 +892,13 @@ def main():
     assign_urls(P)
     print(f'IDs de jugadores: {assign_ids(P)} nuevos')
     write_registry(P)
+    pu = {f"{p['team']}|{p['n']}|{slug(p['name'])}": p['url'] for p in P if p['liga'] == '14G' and p['n'] is not None}
+    for hp_ in ('index.html',):
+        fp_ = os.path.join(SITE, hp_)
+        h_ = open(fp_, encoding='utf-8').read()
+        h2_ = re.sub(r'const PU=\{.*?\};\n', '', h_, flags=re.S).replace('const pSlug=', 'const PU=' + json.dumps(pu, ensure_ascii=False, separators=(',', ':')) + ';\nconst pSlug=', 1)
+        if h2_ != h_:
+            open(fp_, 'w', encoding='utf-8').write(h2_)
     LES = EX.load_les(local)
     EX.apply_les(P, LES)
     EX.build_xs(P)
@@ -856,8 +912,16 @@ def main():
         for x in lst:
             x['p']['star'] = (x['p']['star'] + ' · ' if x['p']['star'] else '') + x['line']
     out = []
+    redir = []
     for p in P:
         out.append((p['url'], G.write(p['url'], player_page(p, P))))
+        for a in p.get('antes', []):
+            fp_ = os.path.join(SITE, a.strip('/'), 'index.html')
+            os.makedirs(os.path.dirname(fp_), exist_ok=True)
+            txt = EX.REDIRECT.format(u=URL + p['url'])
+            if not os.path.exists(fp_) or open(fp_, encoding='utf-8').read() != txt:
+                open(fp_, 'w', encoding='utf-8').write(txt)
+            redir.append(a)
     teams = []
     for key in dict.fromkeys((p['liga'], p['team']) for p in P):
         T = team(*key)
@@ -869,7 +933,7 @@ def main():
     out.append((path, G.write(path, h)))
     out += EX.pages(P, sys.modules[__name__], local)
     # limpiar perfiles que ya no existen
-    keep = {u for u, _ in out}
+    keep = {u for u, _ in out} | set(redir)
     root = os.path.join(SITE, 'jugadores')
     for d, _, files in os.walk(root, topdown=False):
         rel = '/' + os.path.relpath(d, SITE).replace(os.sep, '/') + '/'
