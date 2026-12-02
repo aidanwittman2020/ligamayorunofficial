@@ -419,9 +419,10 @@ header.top .in:has(.topnav){flex-wrap:wrap;row-gap:6px}
 .ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--head);color:var(--head-ink);border-radius:4px;padding:16px;margin-top:6px}
 .ph .av{background:linear-gradient(#DDE7DF,#C7D8CB);border-radius:4px;padding:10px 8px 6px;display:grid;place-items:end center}
 .ph .sub2{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.ph .sub2 span{padding-left:1px}.ph .tl{display:inline-flex;align-items:center;gap:5px;text-decoration:none}.ph .tl img{width:24px;height:24px;image-rendering:pixelated}
-@media (max-width:420px){.ph .av svg{width:96px;height:auto}.ph h1{font-size:28px}.ph h1.lng{font-size:23px}}
+@media (max-width:420px){.ph .av svg{width:96px;height:auto}}
 .ph .num{font-family:var(--display);font-size:54px;line-height:1;color:#3DBE73}
-.ph h1{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.02;text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:break-word}
+.ph h1{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.02;text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:none;font-size:min(34px,12.5cqi)}
+.ph>div:last-child{container-type:inline-size;min-width:0}.ph h1.lng{font-size:min(30px,10.5cqi)}
 .ph .sub2{opacity:.75;font-size:14px;margin-top:4px}
 .ph a{color:inherit}
 .pf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
@@ -487,7 +488,7 @@ function box(i){const q=document.getElementById('q'+i),r=document.getElementById
   const m=D.map(p=>[p,score(p,ws)]).filter(x=>x[1]<1e9).sort((a,b)=>a[1]-b[1]).slice(0,8).map(x=>x[0]);
   r.innerHTML=m.map((p,j)=>`<button type="button" data-j="${D.indexOf(p)}"><b>${E(p[0])}</b><small>${E(p[2])}${p[10]==='NAC'?' (Nacional)':''} · ${E(p[3])} #${p[4]}</small></button>`).join('')||'<p class="gm-meta">Sin resultados.</p>'});
  r.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;sel[i]=D[+b.dataset.j];q.value=sel[i][0];r.innerHTML='';draw()})}
-fetch('/jugadores/stats.json').then(r=>r.json()).then(j=>{D=j.p;[0,1].forEach(i=>{const q=document.getElementById('q'+i);if(q.value.trim().length>=2&&!new URLSearchParams(location.search).get(i?'b':'a'))q.dispatchEvent(new Event('input'))});const u=new URLSearchParams(location.search);[u.get('a'),u.get('b')].forEach((x,i)=>{const p=x&&D.find(p=>p[8]===x);if(p){sel[i]=p;document.getElementById('q'+i).value=p[0]}});draw()});
+fetch('/jugadores/stats.json').then(r=>r.json()).then(j=>{D=j.p;[0,1].forEach(i=>{const q=document.getElementById('q'+i);if(q.value.trim().length>=2&&!new URLSearchParams(location.search).get(i?'b':'a'))q.dispatchEvent(new Event('input'))});const u=new URLSearchParams(location.search);[u.get('a'),u.get('b')].forEach((x,i)=>{const p=x&&D.find(p=>p[8]===x||(p[12]||[]).includes(x));if(p){sel[i]=p;document.getElementById('q'+i).value=p[0]}});draw()});
 box(0);box(1);
 </script>
 </main>
