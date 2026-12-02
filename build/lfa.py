@@ -296,6 +296,19 @@ POSN = {'QB': 'Quarterback', 'RB': 'Corredor', 'FB': 'Fullback', 'WR': 'Receptor
 NATN = {'usa': 'Estados Unidos', 'can': 'Canadá', 'mex': 'México'}
 
 
+AGES = {}
+_ap = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'lfa_edades_2026.txt')
+if os.path.exists(_ap):
+    for _l in open(_ap, encoding='utf-8'):
+        if '|' in _l and not _l.startswith('#'):
+            _n, _a = _l.strip().rsplit('|', 1)
+            AGES[re.sub(r'[^a-z]', '', unicodedata.normalize('NFD', _n.lower()).encode('ascii', 'ignore').decode())] = _a
+
+
+def age_of(p):
+    return AGES.get(re.sub(r'[^a-z]', '', unicodedata.normalize('NFD', p['name'].lower()).encode('ascii', 'ignore').decode()))
+
+
 def lfa_player_page(p, k, TN, JCSS):
     """Perfil de jugador de la LFA: mismo diseño que el perfil de la ONEFA (muñequito, cifras y trayectoria)."""
     T = {'n': tname(TN, k), 'url': team_path(k), 'img': f'/img/lfa/{k}.png'}
@@ -309,10 +322,12 @@ def lfa_player_page(p, k, TN, JCSS):
     w_ = p['w'] if p['w'] not in ('', '-') else ''
     oh, og = origin(p['u'])
     head = (f'<div class="ph"><div class="av">{av}</div><div>' + (f'<div class="num">#{num}</div>' if num is not None else '')
-            + f'<h1{" class=lng" if max(len(x) for x in p["name"].split()) >= 10 else ""}>{e(p["name"])}</h1><div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24" style="image-rendering:pixelated">{e(T["n"])}</a><span>{e(pos)}</span></div></div></div>')
+            + f'<h1{" class=lng" if max(len(x) for x in p["name"].split()) >= 10 else ""}>{e(p["name"])}</h1><div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24" style="image-rendering:pixelated">{e(T["n"])}</a><span>{e(pos)}{" · " + e(NATN.get(p["nat"], "")) if p["nat"] in ("usa", "can") else ""}</span></div></div></div>')
     ftin = lambda h: (lambda i: f"{int(i // 12)}'{round(i % 12)}\"")(float(h) * 100 / 2.54)
-    tiles = [(h_ or '—', 'Estatura', ftin(h_) if h_ else ''), (w_ or '—', 'Peso', f'{round(float(w_) * 2.2046)} lb' if w_ else ''), (e(p['pos'] or '—'), 'Posición', ''),
+    ag = age_of(p)
+    tiles = [(ag or '—', 'Edad', 'años (2026)' if ag else ''), (h_ or '—', 'Estatura', ftin(h_) if h_ else ''), (w_ or '—', 'Peso', f'{round(float(w_) * 2.2046)} lb' if w_ else ''), (e(p['pos'] or '—'), 'Posición', ''),
              (e(NATN.get(p['nat'], '—')), 'Nacionalidad', '')]
+    tiles = tiles[:4] if ag else tiles[1:]
     body = nav + head + '<div class="pf">' + ''.join(f'<div><b>{v}</b>{f"<small>{s_}</small>" if s_ else ""}<span>{l}</span></div>' for v, l, s_ in tiles) + '</div>'
     body += f'<h2 style="font-size:26px;margin-top:22px">Temporada {PREV["season"]}</h2><p class="gm-meta">Roster de {e(T["n"])} en la LFA {PREV["season"]}. Las estadísticas individuales de la LFA aparecerán aquí.</p>'
     rows = [(str(PREV['season']), f'<a href="{T["url"]}" style="display:inline-flex;gap:6px;align-items:center;color:inherit"><img src="{T["img"]}" alt="" width="22" height="22" style="image-rendering:pixelated">{e(T["n"])}</a>', 'LFA')]

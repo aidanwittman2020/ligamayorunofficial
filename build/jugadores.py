@@ -536,9 +536,10 @@ CSS = '''<style>
 .ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--head);color:var(--head-ink);border-radius:4px;padding:16px;margin-top:6px}
 .ph .av{background:linear-gradient(#DDE7DF,#C7D8CB);border-radius:4px;padding:10px 8px 6px;display:grid;place-items:end center}
 .ph .sub2{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.ph .sub2 span{padding-left:1px}.ph .tl{display:inline-flex;align-items:center;gap:5px;text-decoration:none}.ph .tl img{width:24px;height:24px;image-rendering:pixelated}
-@media (max-width:420px){.ph .av svg{width:96px;height:auto}.ph h1{font-size:28px}.ph h1.lng{font-size:23px}}
+@media (max-width:420px){.ph .av svg{width:96px;height:auto}}
 .ph .num{font-family:var(--display);font-size:54px;line-height:1;color:#3DBE73}
-.ph h1{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.02;text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:break-word}
+.ph h1{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.02;text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:none;font-size:min(34px,12.5cqi)}
+.ph>div:last-child{container-type:inline-size;min-width:0}.ph h1.lng{font-size:min(30px,10.5cqi)}
 .ph .sub2{opacity:.75;font-size:14px;margin-top:4px}
 .ph a{color:inherit}
 .pf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
