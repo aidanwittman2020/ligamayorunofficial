@@ -39,6 +39,8 @@ jobs:
         run: python3 build/coaches.py
       - name: LFA Unofficial
         run: python3 build/lfa.py
+      - name: Archivo de temporadas
+        run: python3 build/archivo.py
       - name: Layout compartido
         run: python3 build/layout.py
       - name: Guardar cambios (solo si la hoja cambió)

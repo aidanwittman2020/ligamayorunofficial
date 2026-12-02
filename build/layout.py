@@ -56,7 +56,7 @@ def mas_groups(lg):
                 ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', '/#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/#contacto')])]
     b = '/nacional/' if lg == 'nac' else '/'
     return [('Temporada', [('Playoffs 2026', 'Llave y resultados', b + '#playoffs'), ('Qué cambia en 2027', 'Quién sube y quién baja', '/2027/')]),
-            ('Historia', [('Campeones desde 1978', 'Todas las finales', '/historia/'), ('Coaches', 'Head coaches y coordinadores', '/coaches/')]),
+            ('Historia', [('Temporada 2026', 'Archivo: campeón, tabla final y equipos', '/2026/'), ('Campeones desde 1978', 'Todas las finales', '/historia/'), ('Coaches', 'Head coaches y coordinadores', '/coaches/')]),
             ('LFA', [('Prospectos al Draft', 'Los mejores rumbo al Draft LFA 2027', '/prospectos-2026/')]),
             ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', b + '#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/#contacto')])]
 
@@ -165,6 +165,41 @@ FOOT_LINKS = ('<p class="sub flinks"><a href="/#info">Acerca de</a> · <a href="
               '<a href="/privacidad/">Aviso de privacidad</a></p>')
 
 
+TEAM_TABS = [('Estadísticas del equipo', 'estadisticas', 'Estadísticas'), ('Calendario', 'calendario', 'Calendario'), ('Cuerpo técnico', 'staff', 'Staff'),
+             ('Roster', 'roster', 'Roster'), ('Historia', 'historia', 'Historia')]
+TABS_CSS = ('<style id="ttabs-css">.ttabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;background:var(--bg);'
+            'border-bottom:1px solid var(--line);margin:16px 0 4px}.ttabs::-webkit-scrollbar{display:none}.ttabs a{flex:none;font-family:var(--display);font-weight:700;font-size:15px;'
+            'letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:10px 12px;border-bottom:3px solid transparent}'
+            '.ttabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}main h2[id]{scroll-margin-top:120px}'
+            '@media (min-width:769px){.ttabs{top:65px}}</style>')
+TABS_JS = ('<script id="ttabs-js">(function(){const n=document.querySelector(".ttabs");if(!n)return;const L=[...n.querySelectorAll("a")],S=L.map(a=>a.hash==="#resumen"?null:document.getElementById(a.hash.slice(1)));'
+           'function f(){let k=0;S.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<160)k=i});L.forEach((a,i)=>a.setAttribute("aria-current",i===k?"page":"false"));'
+           'const a=L[k];if(a&&(a.offsetLeft<n.scrollLeft||a.offsetLeft+a.offsetWidth>n.scrollLeft+n.clientWidth))n.scrollTo({left:a.offsetLeft-20,behavior:"smooth"})}'
+           'L[0].addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,behavior:"smooth"})});L.forEach(a=>a.addEventListener("click",()=>{const t=document.getElementById(a.hash.slice(1)),d=t&&t.closest("details");if(d)d.open=true}));addEventListener("scroll",f,{passive:true});f()})()</script>')
+
+
+def team_tabs(h):
+    """Página de equipo: barra de pestañas fija que salta a cada sección (Resumen · Estadísticas · Calendario · Staff · Roster · Historia)."""
+    h = re.sub(r'<nav class="htabs ttabs".*?</nav>', '', h, flags=re.S)
+    h = re.sub(r'<style id="ttabs-css">.*?</style>|<script id="ttabs-js">.*?</script>', '', h, flags=re.S)
+    tabs = []
+    for pre, i, t in TEAM_TABS:
+        m = re.search(r'<h2(?: id="[^"]*")?( style="[^"]*")?>' + re.escape(pre), h)
+        if not m:
+            continue
+        h = h[:m.start()] + f'<h2 id="{i}"{m.group(1) or ""}>' + h[m.start() + len(m.group(0)) - len(pre):]
+        tabs.append((m.start(), i, t))
+    if len(tabs) < 2:
+        return h
+    tabs.sort()
+    nav = TABS_CSS + '<nav class="htabs ttabs" aria-label="Secciones del equipo"><a href="#resumen" aria-current="page">Resumen</a>' + ''.join(f'<a href="#{i}">{t}</a>' for _, i, t in tabs) + '</nav>'
+    first = re.search(r'<h2 id="' + tabs[0][1] + '"', h)
+    # la barra va antes de la primera sección (después del encabezado y las cifras del equipo)
+    cut = h.rfind('<div', 0, first.start()) if False else first.start()
+    h = h[:cut] + nav + h[cut:]
+    return h.replace('</body>', TABS_JS + '</body>', 1)
+
+
 def home_header(h, rel):
     """Portadas (14 Grandes y Nacional): cambia el selector, el menú y los botones de la derecha sin tocar el resto."""
     lg = liga(rel) if rel != 'index.html' else '14'
@@ -215,6 +250,8 @@ def main():
             new = new.replace('<script async src="https://www.googletagmanager.com/gtag/js?id=G-VFD5Y2D5PC"></script>',
                               '<script>addEventListener(\'load\',()=>setTimeout(()=>{const s=document.createElement(\'script\');s.async=true;s.src=\'https://www.googletagmanager.com/gtag/js?id=G-VFD5Y2D5PC\';document.head.appendChild(s)},1200))</script>')
             new = new.replace('</head>', LINK + '</head>', 1)
+            if re.match(r'(2026/)?(nacional/)?equipos/[a-z0-9-]+/index\.html$', rel) and not re.match(r'(2026/)?(nacional/)?equipos/(comparar|estadisticas)/', rel):
+                new = team_tabs(new)
             if rel in ('index.html', 'nacional/index.html'):
                 new = home_header(new, rel)
             else:

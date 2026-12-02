@@ -748,8 +748,11 @@ def hub_pages(P, J):
     st = json.loads(m.group(1)) if m else []
     url = {(p['team'], p['n']): p['url'] for p in P if p['liga'] == '14G'}
     nav, ld = G.crumbs([('Inicio', '/'), ('Líderes', None)])
-    body = nav + f'<h1 class="gm-h1">Líderes estadísticos Liga Mayor ONEFA {YEAR}</h1><p class="gm-meta">14 Grandes · temporada regular{" · " + e(cut.group(1)) if cut else ""} · FBA Stats. <a href="/#stats">Ver todos los líderes →</a></p><div class="xig2">'
+    body = nav + f'<h1 class="gm-h1">Líderes estadísticos Liga Mayor ONEFA {YEAR}</h1><p class="gm-meta">14 Grandes · temporada regular{" · " + e(cut.group(1)) if cut else ""} · FBA Stats.</p>'
     LX = lx_data(P)
+    # mismo componente que la pestaña Líderes de la portada (tarjetas con barra que se llena); el CSS se copia de la portada
+    css = '<style>' + ''.join(l.strip() for l in M.split('\n') if re.match(r'\s*(\.badge\{|\.loc\{|\.credit-top|\.lead|\.tag2|\.ranks|\.rk|\.rn|\.who|\.sbar|\.vals|@media \(max-width:420px\)\{\.rk)', l)) + '.rk{cursor:default}.rk .who a{color:inherit}</style>'
+    body += css + '<div class="credit-top">Estadísticas de Uriel González (FBA Stats), compartidas por @statistics_football_mx.</div>'
     for c in st:
         rr = list(c['rows'][:5])
         if rr:
@@ -757,14 +760,27 @@ def hub_pages(P, J):
             for x in LX['more'].get(c['id'], []):
                 if x[3] == last and not any(y[1] == x[1] and str(y[2]) == str(x[2]) for y in rr):
                     rr.append(x)
-        rk = lambda i: (('T-' if sum(1 for y in rr if y[3] == rr[i][3]) > 1 else '') + str(1 + sum(1 for y in rr if y[3] > rr[i][3])))
-        ast = lambda r, j: '*' if c['cols'][j] == 'TD' and c['id'] in ('rb', 'wr') and f"{r[1]}|{r[2]}" in LX['tdt'] else ''
-        rows = ''.join(f'<tr><td class="pos num">{rk(i)}</td><td class="team">' + (f'<a href="{url[(r[1], r[2])]}">{e(r[0])}</a>' if (r[1], r[2]) in url else e(r[0])) +
-                       f'<small style="display:block;color:var(--muted)">{e(G.TEAMS.get(r[1], {"n": r[1]})["n"])}</small></td>' + ''.join(f'<td class="num">{int(v):,}{ast(r, j)}</td>' for j, v in enumerate(r[3:])) + '</tr>' for i, r in enumerate(rr))
-        if any(ast(r, j) for r in rr for j in range(len(c['cols']))):
-            rows += f'<tr><td colspan="{2 + len(c["cols"])}" style="font-size:12px;color:var(--muted)">* TD totales: FBA no separa tierra y recepción.</td></tr>'
-        body += f'<div><h2 style="font-size:20px;margin:10px 0 6px">{e(c["t"])}</h2><div class="tbl-box"><table class="qs"><thead><tr><th>#</th><th>Jugador</th>' + ''.join(f'<th>{e(x)}</th>' for x in c['cols']) + f'</tr></thead><tbody>{rows}</tbody></table></div></div>'
-    body += '</div><p class="sub" style="margin-top:12px"><a href="/nacional/#stats">Líderes de la Conferencia Nacional →</a> · <a href="/equipo-ideal-' + str(YEAR) + '/">Equipo ideal →</a></p>'
+        if not rr:
+            continue
+        mx = max(r[3] for r in rr) or 1
+        star = False
+        lis = ''
+        for i, r in enumerate(rr):
+            n_ = 1 + sum(1 for y in rr if y[3] > r[3])
+            rk = ('T-' if sum(1 for y in rr if y[3] == r[3]) > 1 else '') + str(n_)
+            T = G.TEAMS.get(r[1], {'n': r[1]})
+            who = f'<a href="{url[(r[1], r[2])]}">{e(r[0])}</a>' if (r[1], r[2]) in url else e(r[0])
+            vals = ''
+            for j, col in enumerate(c['cols']):
+                ast = col == 'TD' and c['id'] in ('rb', 'wr') and f"{r[1]}|{r[2]}" in LX['tdt']
+                star = star or ast
+                vals += f'<div class="{"v2" if j else "v1"}"><b class="num">{int(r[3 + j]):,}{"*" if ast else ""}</b><span>{e(col)}</span></div>'
+            lis += (f'<li class="rk{" top" if n_ == 1 else ""}"><span class="rn">{rk}</span><img class="badge" src="/img/{r[1]}.png" alt="" width="36" height="36">'
+                    f'<div class="who"><b>{who}</b><span class="loc">#{r[2]} · {e(T["n"])}</span><span class="sbar"><i style="width:{round(r[3] / mx * 100)}%"></i></span></div>'
+                    f'<div class="vals">{vals}</div></li>')
+        body += (f'<section class="lead" id="st-{c["id"]}"><div class="lead-h"><h2 style="font-size:22px;margin:0 0 8px">{e(c["t"])}</h2><span class="tag2">{e(c.get("u", ""))}</span></div><ol class="ranks">{lis}</ol>'
+                 + ('<p class="sub" style="margin:4px 0 0">* TD totales: FBA no separa los de tierra y los de recepción de este jugador.</p>' if star else '') + '</section>')
+    body += '<p class="sub" style="margin-top:16px"><a href="/#stats">Líderes completos y por equipo →</a> · <a href="/nacional/#stats">Líderes de la Conferencia Nacional →</a> · <a href="/equipo-ideal-' + str(YEAR) + '/">Equipo ideal →</a></p>'
     out.append(('/lideres/', G.page(f'Líderes estadísticos Liga Mayor ONEFA {YEAR}: pase, tierra, recepción y defensa | Liga Mayor Unofficial',
                                     f'Los líderes de la Liga Mayor ONEFA {YEAR} en yardas de pase, por tierra, recepción, tackles, sacks e intercepciones.', '/lideres/', J.CSS + body, [ld])))
     # /equipos/
