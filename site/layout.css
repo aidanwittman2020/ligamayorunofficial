@@ -369,3 +369,42 @@ details.lgdd[open]>summary svg{transform:rotate(180deg)}
   .lgmenu b{font-size:13px}
   header.top:has(details.lgdd[open]){position:relative;z-index:100}
 }
+
+/* Fase 1: selector único de liga y «Más» desplegable (mismo componente que el menú de la flechita) */
+header.top .confs>a:not(.hsrch){display:none!important}
+details.lgsel{display:block!important;position:relative;flex-shrink:0}
+details.lgsel>summary{width:auto!important;height:auto;min-height:30px;padding:0 6px 0 9px;gap:4px;border:1px solid #3DBE73;border-radius:3px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+@media (min-width:769px){details.lgsel{margin-left:-18px}header.top .in{gap:28px!important}}
+@media (min-width:769px) and (max-width:1180px){details.lgsel{margin-left:-14px}}
+header.top .topnav{overflow:visible!important}
+header.top .topnav details.mdd{display:block;position:relative}
+header.top .topnav details.mdd>summary{width:auto;height:auto;border:0;border-radius:0;color:inherit;gap:4px;padding:20px 0 17px;border-bottom:3px solid transparent;opacity:.85;font:inherit;letter-spacing:inherit;text-transform:inherit}
+header.top .topnav details.mdd>summary.on{opacity:1;border-bottom-color:#3DBE73}
+header.top .topnav details.mdd[open]>summary{background:none;color:#3DBE73;opacity:1}
+header.top .topnav details.mdd .lgmenu{left:auto;right:0;min-width:300px;text-transform:none;letter-spacing:normal}
+.lgmenu .lgh{margin:8px 12px 2px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9AA49E}
+.lgmenu .lgh:first-child{margin-top:4px}
+.lgmenu b{font-size:13px}
+header.top .confs a.myt{width:auto!important;padding:0 10px 0 6px!important;gap:6px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#F1F3F2;text-decoration:none}
+header.top .confs a.myt img{width:24px;height:24px;image-rendering:pixelated}
+header.top .confs{gap:8px!important}
+@media (max-width:768px){
+  header.top .confs a.myt span{display:none}
+  header.top .confs a.myt{padding:0 4px!important}
+  details.lgsel{margin-right:auto}
+  details.lgsel>summary{min-height:28px;font-size:12px;padding:0 4px 0 7px}
+  header.top:has(details.lgsel[open]){position:relative;z-index:100}
+}
+.flinks{margin:10px 0 0!important;font-size:12px}
+header.top .topnav .lgmenu a{display:grid;padding:10px 12px!important;border-bottom:0!important;opacity:1!important;color:#F1F3F2!important;white-space:normal}
+header.top .topnav .lgmenu a:hover{background:#1A221D}
+@media (min-width:769px) and (max-width:1020px){
+  header.top .brand>span,header.top .brand a>span{display:none}
+  header.top .in{gap:14px!important}
+  details.lgsel{margin-left:-4px}
+  header.top .topnav{font-size:14px!important;letter-spacing:.03em!important}
+  details.lgsel>summary{font-size:12px!important}
+  header.top .confs a.myt span{display:none}
+  header.top .confs a.myt{padding:0 6px!important}
+}
+@media (max-width:768px){details.lgsel{position:static}details.lgsel .lgmenu{left:12px;right:12px;min-width:0;top:calc(100% + 4px)}}

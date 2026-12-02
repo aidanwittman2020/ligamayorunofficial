@@ -447,6 +447,28 @@ def build(local):
           'const s=x=>document.getElementById(x);s("cd-d").textContent=Math.floor(d/864e5);s("cd-h").textContent=Math.floor(d/36e5)%24;s("cd-m").textContent=Math.floor(d/6e4)%60;'
           'if(d===0)document.getElementById("cd").hidden=true}f();setInterval(f,30000)})()</script>')
     out.append(G.write('/lfa/draft/', page(f'Draft LFA {SEASON}: fecha, orden de selección y prospectos', f'Draft de la LFA {SEASON}: {DRAFT_DATE[1]}. Orden de selección estimado con los equipos de expansión Toros y Makos, y los prospectos de la ONEFA.', '/lfa/draft/', b, [ld_b])))
+    # Estadísticas de la LFA: mientras no hay temporada 2027, rosters y origen de los jugadores
+    nav, ld_b = G.crumbs([('LFA', '/lfa/'), ('Estadísticas', None)])
+    b = nav + (f'<h1 class="gm-h1">Estadísticas LFA {SEASON}</h1><p class="gm-meta">Las estadísticas de {SEASON} aparecen aquí cuando arranque la temporada ({SEASON_START}). '
+               f'Mientras tanto: rosters {PREV["season"]}, de qué equipo de la ONEFA viene cada jugador y el Draft.</p>')
+    b += '<h2 style="font-size:26px;margin-top:14px">Jugadores</h2><div class="mas">' + ''.join(f'<a href="{u}"><b>{e(t_)}</b><span>{e(d_)}</span></a>' for t_, d_, u in [
+        ('De la ONEFA', 'De qué equipo de la Liga Mayor viene cada jugador', '/lfa/de-la-onefa/'), (f'Draft {SEASON}', 'Orden de selección y candidatos', '/lfa/draft/'),
+        ('Prospectos', 'Los mejores de la ONEFA rumbo al Draft', '/prospectos-2026/')]) + '</div>'
+    b += f'<h2 style="font-size:26px;margin-top:22px">Rosters {PREV["season"]}</h2><div class="mas">' + ''.join(
+        f'<a href="{team_path(k)}"><b>{e(tname(TN, k))}</b><span>{len(R.get(k, [])) or "Sin roster publicado"}{" jugadores" if R.get(k) else ""}</span></a>' for k in sorted(TSLUG, key=lambda k: tname(TN, k)))
+    b += '</div><p class="note">Rosters oficiales de la LFA (stats.lfa.mx). Sitio no oficial; no está afiliado a la LFA.</p>'
+    out.append(G.write('/lfa/estadisticas/', page(f'Estadísticas LFA {SEASON}: rosters, jugadores de la ONEFA y Draft', f'Rosters de la LFA, de qué equipo de la ONEFA viene cada jugador y el Draft {SEASON}.', '/lfa/estadisticas/', b, [ld_b])))
+    # buscador: los jugadores de la LFA también salen en /jugadores/?buscar
+    jp = os.path.join(G.SITE, 'jugadores', 'index.html')
+    if os.path.exists(jp):
+        jh = open(jp, encoding='utf-8').read()
+        jh = re.sub(r'const LFAJ=.*?;const J=', 'const J=', jh, flags=re.S).replace('.concat(LFAJ);const PG=', ';const PG=').replace('.concat(LFAP);', ';', 1)
+        LJ = [[p['name'], 'LFA · ' + SHORT[k], p['pos'], p['n'], team_path(k)] for k, P_ in R.items() for p in P_]
+        LP = [['Draft LFA ' + str(SEASON), 'LFA', 'draft lfa seleccion', '/lfa/draft/'], ['De la ONEFA a la LFA', 'LFA', 'lfa onefa exjugadores profesional', '/lfa/de-la-onefa/'],
+              ['Historia de la LFA', 'LFA', 'lfa historia tazon mexico campeones', '/lfa/historia/']] + [[tname(TN, k), 'Equipo · LFA', 'lfa equipo roster ' + tname(TN, k), team_path(k)] for k in TSLUG]
+        jh = jh.replace('<script>const J=', '<script>const LFAJ=' + json.dumps(LJ, ensure_ascii=False) + ',LFAP=' + json.dumps(LP, ensure_ascii=False) + ';const J=', 1)
+        jh = re.sub(r'(const J=\[.*?\]);const PG=(\[.*?\]);', lambda m_: m_.group(1) + '.concat(LFAJ);const PG=' + m_.group(2) + '.concat(LFAP);', jh, count=1, flags=re.S)
+        open(jp, 'w', encoding='utf-8').write(jh)
     # Más
     nav, ld_b = G.crumbs([('LFA', '/lfa/'), ('Más', None)])
     M = [('/lfa/draft/', f'Draft {SEASON}', 'Contador, orden de selección y candidatos'), ('/lfa/de-la-onefa/', 'De la ONEFA', 'De qué equipo de la Liga Mayor viene cada jugador de la LFA'),
@@ -553,7 +575,7 @@ def build(local):
     sp = os.path.join(G.SITE, 'sitemap.xml')
     sm = open(sp, encoding='utf-8').read()
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'/lfa/[^<]*</loc>.*?</url>\n?', '', sm, flags=re.S)
-    urls = ['/lfa/', '/lfa/draft/', '/lfa/de-la-onefa/', '/lfa/historia/', '/lfa/mas/'] + [team_path(t['clave']) for t in teams if t['clave'] in TSLUG]
+    urls = ['/lfa/', '/lfa/draft/', '/lfa/de-la-onefa/', '/lfa/historia/', '/lfa/mas/', '/lfa/estadisticas/'] + [team_path(t['clave']) for t in teams if t['clave'] in TSLUG]
     today = datetime.date.today().isoformat()
     sm = sm.replace('</urlset>', ''.join(f'<url><loc>{G.URL}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>')
     open(sp, 'w', encoding='utf-8').write(sm)

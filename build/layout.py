@@ -8,103 +8,179 @@ import os
 import re
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-CSS_V = '26'
+CSS_V = '27'
 LINK = f'<link rel="stylesheet" href="/layout.css?v={CSS_V}" id="lay">'
 
-MENU_14 = [('Inicio', '/#inicio'), ('Tabla', '/#tabla'), ('Juegos', '/#juegos'), ('Playoffs', '/#playoffs'), ('Equipos', '/#equipos'),
-           ('Líderes', '/#stats'), ('Jugadores', '/jugadores/'), ('Historia', '/historia/'), ('Más', '/#mas')]
-MENU_NAC = [('Inicio', '/nacional/#inicio'), ('Tabla', '/nacional/#tabla'), ('Juegos', '/nacional/#juegos'), ('Playoffs', '/nacional/#playoffs'), ('Equipos', '/nacional/#equipos'),
-            ('Líderes', '/nacional/#stats'), ('Jugadores', '/jugadores/'), ('Historia', '/historia/'), ('Más', '/nacional/#mas')]
+import datetime
 
-MENU_LFA = [('Inicio', '/lfa/'), ('Tabla', '/lfa/#tabla'), ('Juegos', '/lfa/#juegos'), ('Equipos', '/lfa/#equipos'), ('Draft', '/lfa/draft/'), ('De la ONEFA', '/lfa/de-la-onefa/'), ('Historia', '/lfa/historia/'), ('Más', '/lfa/mas/')]
+CARET = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
+SRCH = ('<a class="hsrch" href="/jugadores/?buscar" aria-label="Buscar jugador o sección" title="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" '
+        'stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>')
+
+# Ligas del selector único. Para agregar Intermedia o Juvenil basta con sumar una línea aquí.
+LIGAS = [('14', '/', '14 Grandes', 'Liga Mayor ONEFA'), ('nac', '/nacional/', 'Nacional', 'Liga Mayor ONEFA · Conferencia Nacional'), ('lfa', '/lfa/', 'LFA', 'Liga profesional')]
+BRAND = {'14': ('/', 'Liga Mayor'), 'nac': ('/nacional/', 'Liga Mayor'), 'lfa': ('/lfa/', 'LFA')}
 
 
-def lfa_on(path):
-    for pre, u in (('lfa/draft/', '/lfa/draft/'), ('lfa/equipos/', '/lfa/#equipos'), ('lfa/de-la-onefa/', '/lfa/de-la-onefa/'), ('lfa/historia/', '/lfa/historia/'), ('lfa/mas/', '/lfa/mas/')):
+def liga(path):
+    if path.startswith('lfa/'):
+        return 'lfa'
+    if path.startswith('nacional/') or '/nacional/' in path:
+        return 'nac'
+    return '14'
+
+
+def ctx_item(lg):
+    """La opción del menú que cambia según el momento de la temporada."""
+    hoy = datetime.date.today()
+    if lg == 'lfa':
+        return ('Draft', '/lfa/draft/') if hoy < datetime.date(2027, 2, 20) else ('Draft', '/lfa/draft/')
+    if hoy.month in (11,) and hoy.day <= 30:
+        return ('Playoffs', '/nacional/#playoffs' if lg == 'nac' else '/#playoffs')
+    return ('2027', '/2027/')
+
+
+def menu(lg):
+    if lg == 'lfa':
+        return [('Tabla', '/lfa/#tabla'), ('Juegos', '/lfa/#juegos'), ('Equipos', '/lfa/#equipos'), ('Estadísticas', '/lfa/estadisticas/')]
+    if lg == 'nac':
+        return [('Tabla', '/tabla/#nacional'), ('Juegos', '/nacional/#juegos'), ('Equipos', '/equipos/#nacional'), ('Estadísticas', '/estadisticas/#nacional')]
+    return [('Tabla', '/tabla/'), ('Juegos', '/juegos/2026/'), ('Equipos', '/equipos/'), ('Estadísticas', '/estadisticas/')]
+
+
+def mas_groups(lg):
+    if lg == 'lfa':
+        return [('Historia', [('Historia de la LFA', 'Récords y equipos que ya no están', '/lfa/historia/'), ('Tazón México', 'Todos los campeones', '/lfa/historia/#campeones')]),
+                ('Jugadores', [('De la ONEFA', 'De qué equipo viene cada jugador', '/lfa/de-la-onefa/'), ('Prospectos', 'Los mejores de la ONEFA rumbo al Draft', '/prospectos-2026/')]),
+                ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', '/#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/#contacto')])]
+    b = '/nacional/' if lg == 'nac' else '/'
+    return [('Temporada', [('Playoffs 2026', 'Llave y resultados', b + '#playoffs'), ('Qué cambia en 2027', 'Quién sube y quién baja', '/2027/')]),
+            ('Historia', [('Campeones desde 1978', 'Todas las finales', '/historia/'), ('Coaches', 'Head coaches y coordinadores', '/coaches/')]),
+            ('LFA', [('Prospectos al Draft', 'Los mejores rumbo al Draft LFA 2027', '/prospectos-2026/')]),
+            ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', b + '#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/#contacto')])]
+
+
+def active(path, lg):
+    """Qué opción del menú se marca en cada página."""
+    if lg == 'lfa':
+        for pre, t in (('lfa/equipos/', 'Equipos'), ('lfa/estadisticas/', 'Estadísticas'), ('lfa/de-la-onefa/', 'Estadísticas'), ('lfa/draft/', 'ctx'), ('lfa/historia/', 'Más'), ('lfa/mas/', 'Más')):
+            if path.startswith(pre):
+                return t
+        return ''
+    for pre, t in (('tabla/', 'Tabla'), ('juegos/', 'Juegos'), ('nacional/juegos/', 'Juegos'), ('equipos/estadisticas/', 'Estadísticas'), ('equipos/comparar/', 'Estadísticas'),
+                   ('nacional/estadisticas/', 'Estadísticas'), ('nacional/comparar/', 'Estadísticas'), ('equipos/', 'Equipos'), ('nacional/equipos/', 'Equipos'),
+                   ('estadisticas/', 'Estadísticas'), ('lideres/', 'Estadísticas'), ('jugadores/', 'Estadísticas'), ('equipo-ideal', 'Estadísticas'),
+                   ('historia/', 'Más'), ('coaches/', 'Más'), ('prospectos', 'Más'), ('2027/', 'ctx')):
         if path.startswith(pre):
-            return u
-    return '/lfa/'
+            return t
+    return ''
 
 
-def lgsw(lfa):
-    """Pestañita junto al logo (compu) y menú con flechita (celular) para cambiar entre Liga Mayor Unofficial y LFA Unofficial."""
-    tab = ('<a class="lgsw" href="/" title="Ir a Liga Mayor Unofficial (ONEFA)">Liga Mayor</a>' if lfa
-           else '<a class="lgsw" href="/lfa/" title="Ir a LFA Unofficial (liga profesional)">LFA</a>')
-    ck = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
-    dd = ('<details class="lgdd"><summary aria-label="Cambiar de liga" title="Cambiar de liga"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>'
-          '<div class="lgmenu">'
-          + (f'<a href="/"><b>Liga Mayor <span>Unofficial</span></b><small>ONEFA · 14 Grandes y Nacional</small></a><a href="/lfa/" class="on" aria-current="true"><b>LFA <span>Unofficial</span></b><small>Liga profesional</small>{ck}</a>' if lfa
-             else f'<a href="/" class="on" aria-current="true"><b>Liga Mayor <span>Unofficial</span></b><small>ONEFA · 14 Grandes y Nacional</small>{ck}</a><a href="/lfa/"><b>LFA <span>Unofficial</span></b><small>Liga profesional</small></a>')
-          + '</div></details>')
-    return tab + dd
+def selector(lg):
+    """Selector único de liga (14 Grandes · Nacional · LFA): el mismo menú desplegable en compu y celular."""
+    cur = next(x for x in LIGAS if x[0] == lg)
+    items = ''.join(f'<a href="{u}"{" class=\"on\" aria-current=\"true\"" if k == lg else ""}><b>{t}</b><small>{d}</small>{CHECK if k == lg else ""}</a>' for k, u, t, d in LIGAS)
+    return (f'<details class="lgdd lgsel"><summary aria-label="Cambiar de liga: {cur[2]}" title="Cambiar de liga"><span>{cur[2]}</span>{CARET}</summary>'
+            f'<div class="lgmenu">{items}</div></details>')
 
 
-FIT_JS = '''<script id="fit-nav">document.addEventListener('click',e=>{document.querySelectorAll('details.lgdd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});(function(){const n=document.getElementById('topnav');if(!n)return;
-const hi=n.querySelector('a[href="/historia/"]');
-function fit(){n.style.gap='';if(hi)hi.style.display='';if(innerWidth<769)return;let g=parseFloat(getComputedStyle(n).columnGap)||28;
-while(n.scrollWidth>n.clientWidth+1&&g>12){g-=2;n.style.gap=g+'px'}
-if(n.scrollWidth>n.clientWidth+1&&hi){hi.style.display='none';n.style.gap='';g=parseFloat(getComputedStyle(n).columnGap)||28;while(n.scrollWidth>n.clientWidth+1&&g>12){g-=2;n.style.gap=g+'px'}}}
-fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
-['pageswap','pagereveal'].forEach(t=>addEventListener(t,e=>{const v=e.viewTransition;if(v){v.ready.catch(()=>{});v.finished.catch(()=>{});v.updateCallbackDone&&v.updateCallbackDone.catch(()=>{})}}));</script>'''
+def mas_dd(lg, on):
+    g = ''.join(f'<p class="lgh">{t}</p>' + ''.join(f'<a href="{u}"><b>{x}</b><small>{d}</small></a>' for x, d, u in L) for t, L in mas_groups(lg))
+    return (f'<details class="lgdd mdd"><summary{" class=\"on\"" if on else ""}>Más{CARET}</summary><div class="lgmenu">{g}</div></details>')
+
+
+def topnav(path, lg):
+    on = active(path, lg)
+    ct, cu = ctx_item(lg)
+    ON = ' class="on"'
+    links = ''.join(f'<a href="{u}"{ON if t == on else ""}>{t}</a>' for t, u in menu(lg))
+    links += f'<a class="ctx{" on" if on == "ctx" else ""}" href="{cu}">{ct}</a>'
+    return f'<nav class="topnav" id="topnav" aria-label="Secciones">{links}{mas_dd(lg, on == "Más")}</nav>'
+
+
+def header(path):
+    lg = liga(path)
+    bu, bt = BRAND[lg]
+    app = ' data-app="1"' if lg == 'nac' else ''
+    dl = '' if lg == '14' else f' data-lg="{lg}"'
+    return (f'<header class="top"{app}{dl}><div class="in"><a class="brand" href="{bu}">{bt} <span>Unofficial</span></a>{selector(lg)}'
+            f'{topnav(path, lg)}<div class="confs">{SRCH}</div></div></header>')
+
+
+def team_map():
+    """Código → (página, escudo, nombre) para el acceso «Mi equipo», leído de /equipos/."""
+    fp = os.path.join(SITE, 'equipos', 'index.html')
+    if not os.path.exists(fp):
+        return {}, {}
+    h = open(fp, encoding='utf-8').read()
+    t14 = {k: [u, f'/img/{k}.png', n] for u, k, n in re.findall(r'<a href="(/equipos/[a-z0-9-]+/)"><img src="/img/([A-Z0-9]+)\.png"[^>]*>([^<]+)', h)}
+    tn = {k: [u, f'/img/N_{k}.png', n] for u, k, n in re.findall(r'<a href="(/nacional/equipos/[a-z0-9-]+/)"><img src="/img/N_([A-Z0-9]+)\.png"[^>]*>([^<]+)', h)}
+    return t14, tn
+
+
+def fit_js():
+    import json
+    t14, tn = team_map()
+    return ('<script id="fit-nav">document.addEventListener(\'click\',e=>{document.querySelectorAll(\'details.lgdd[open]\').forEach(d=>{if(!d.contains(e.target))d.open=false})});'
+            '(function(){const n=document.getElementById(\'topnav\');if(!n)return;const cx=n.querySelector(\'a.ctx\');'
+            'function fit(){n.style.gap=\'\';if(cx)cx.style.display=\'\';if(innerWidth<769)return;let g=parseFloat(getComputedStyle(n).columnGap)||28;'
+            'while(n.scrollWidth>n.clientWidth+1&&g>8){g-=1;n.style.gap=g+\'px\'}if(n.scrollWidth>n.clientWidth+1&&cx){cx.style.display=\'none\'}}'
+            'fit();addEventListener(\'resize\',fit);document.fonts&&document.fonts.ready.then(fit)})();'
+            '(function(){const T=' + json.dumps({'14': t14, 'nac': tn}, ensure_ascii=False) + ';const h=document.querySelector(\'header.top\');if(!h)return;const lg=h.dataset.lg||\'14\';if(lg===\'lfa\')return;'
+            'let k14=null,kn=null;try{k14=localStorage.getItem(\'lmu-fav\');kn=localStorage.getItem(\'lmu-fav-nac\')}catch(e){}'
+            'const t=lg===\'nac\'?(kn&&T.nac[kn])||(k14&&T[\'14\'][k14]):(k14&&T[\'14\'][k14])||(kn&&T.nac[kn]);if(!t)return;const c=h.querySelector(\'.confs\');if(!c||c.querySelector(\'.myt\'))return;'
+            'const a=document.createElement(\'a\');a.className=\'hsrch myt\';a.href=t[0];a.title=\'Mi equipo: \'+t[2];a.setAttribute(\'aria-label\',\'Mi equipo: \'+t[2]);'
+            'a.innerHTML=\'<img src="\'+t[1]+\'" alt="" width="24" height="24"><span>Mi equipo</span>\';c.insertBefore(a,c.firstChild)})();'
+            '[\'pageswap\',\'pagereveal\'].forEach(t=>addEventListener(t,e=>{const v=e.viewTransition;if(v){v.ready.catch(()=>{});v.finished.catch(()=>{});v.updateCallbackDone&&v.updateCallbackDone.catch(()=>{})}}));</script>')
+
 
 NAC_JS = '''<script id="lay-nac">(function(){const ok=['inicio','mas','tabla','juegos','equipos','stats','playoffs','info'];
-function sync(){const t=typeof tab!=='undefined'?tab:'';document.querySelectorAll('#topnav a').forEach(a=>{const h=a.getAttribute('href');a.classList.toggle('on',h==='/nacional/#'+t)})}
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ok.includes(h)){tab=h;autoTab=false;document.getElementById('sheet')&&(document.getElementById('sheet').hidden=true);render();scrollTo(0,0)}sync()});
-try{const r0=render;render=function(){r0.apply(this,arguments);sync()}}catch(e){}
-sync()})();</script>'''
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ok.includes(h)){tab=h;autoTab=false;document.getElementById('sheet')&&(document.getElementById('sheet').hidden=true);render();scrollTo(0,0)}})})();</script>'''
 
 
 ICONS = {'inicio': '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', 'tabla': '<path d="M4 6h16M4 12h16M4 18h16"/>',
          'juegos': '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
          'equipos': '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>', 'stats': '<path d="M5 20V11M12 20V5M19 20v-6"/>',
-         'onefa': '<circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/>', 'hist': '<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/>',
          'mas': '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'}
+STATS_LABEL = 'Estadísticas'
 
 
 def bottom(path):
-    """Barra inferior del celular (la misma de la portada) para las páginas interiores."""
-    if path.startswith('lfa/'):
-        on = {'/lfa/#equipos': 'equipos', '/lfa/draft/': 'stats', '/lfa/de-la-onefa/': 'mas', '/lfa/historia/': 'mas', '/lfa/mas/': 'mas'}.get(lfa_on(path), 'inicio')
-        items = [('inicio', 'Inicio', '/lfa/'), ('tabla', 'Tabla', '/lfa/#tabla'), ('juegos', 'Juegos', '/lfa/#juegos'), ('equipos', 'Equipos', '/lfa/#equipos'),
-                 ('stats', 'Draft', '/lfa/draft/'), ('mas', 'Más', '/lfa/mas/')]
-        return ('<nav class="btm" aria-label="Secciones">' + ''.join(
-            f'<a href="{u}"{" aria-current=\"page\"" if k == on else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>{t}</a>' for k, t, u in items) + '</nav>')
-    nac = path.startswith('nacional/') or '/nacional/' in path
-    base = '/nacional/' if nac else '/'
-    on = 'juegos' if path.startswith('juegos/') else 'equipos' if path.startswith('equipos/') else 'mas'
-    items = [('inicio', 'Inicio'), ('tabla', 'Tabla'), ('juegos', 'Juegos'), ('equipos', 'Equipos'), ('stats', 'Líderes'), ('mas', 'Más')]
-    return ('<nav class="btm" aria-label="Secciones">' + ''.join(
-        f'<a href="{base}#{k}"{" aria-current=\"page\"" if k == on else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>{t}</a>' for k, t in items) + '</nav>')
-
-
-def header(path):
-    if path.startswith('lfa/'):
-        on = lfa_on(path)
-        links = ''.join(f'<a href="{u}"{" class=\"on\"" if u == on else ""}>{t}</a>' for t, u in MENU_LFA)
-        return (f'<header class="top"><div class="in"><a class="brand" href="/lfa/">LFA <span>Unofficial</span></a>{lgsw(True)}'
-                f'<nav class="topnav" id="topnav" aria-label="Secciones de la LFA">{links}</nav></div></header>')
-    nac = path.startswith('nacional/') or '/nacional/' in path
-    menu = MENU_NAC if nac else MENU_14
-    if path.startswith('jugadores/'):
-        on = '/jugadores/'
-    elif path.startswith('historia/'):
-        on = '/historia/'
-    elif path.startswith('equipos/'):
-        on = '/#equipos'
-    elif path.startswith('juegos/'):
-        on = '/#juegos'
-    elif nac:
-        on = '/nacional/#inicio'
+    """Barra inferior del celular: la misma en Liga Mayor, Nacional y LFA (solo cambian las direcciones)."""
+    lg = liga(path)
+    if lg == 'lfa':
+        b, st, ms = '/lfa/', '/lfa/estadisticas/', '/lfa/mas/'
     else:
-        on = ''
-    ON = ' class="on"'
-    links = ''.join(f'<a href="{u}"{ON if u == on else ""}>{t}</a>' for t, u in menu)
-    srch = ('<a class="hsrch" href="/jugadores/?buscar" aria-label="Buscar jugador" title="Buscar jugador"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" '
-            'stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>')
-    confs = f'<div class="confs">{srch}<a href="/"{"" if nac else ON}>14 Grandes</a><a href="/nacional/"{ON if nac else ""}>Nacional</a></div>'
-    app = ' data-app="1"' if nac else ''
-    return (f'<header class="top"{app}><div class="in"><a class="brand" href="/">Liga Mayor <span>Unofficial</span></a>{lgsw(False)}'
-            f'<nav class="topnav" id="topnav" aria-label="Secciones">{links}</nav>{confs}</div></header>')
+        b = '/nacional/' if lg == 'nac' else '/'
+        st, ms = ('/estadisticas/#nacional' if lg == 'nac' else '/estadisticas/'), b + '#mas'
+    a = active(path, lg)
+    on = {'Equipos': 'equipos', 'Estadísticas': 'stats', 'Tabla': 'tabla', 'Juegos': 'juegos', 'Más': 'mas', 'ctx': 'mas'}.get(a, 'inicio' if path in ('lfa/index.html',) else 'mas')
+    items = [('inicio', 'Inicio', b), ('tabla', 'Tabla', b + '#tabla'), ('juegos', 'Juegos', b + '#juegos'), ('equipos', 'Equipos', b + '#equipos'), ('stats', STATS_LABEL, st), ('mas', 'Más', ms)]
+    return ('<nav class="btm" aria-label="Secciones">' + ''.join(
+        f'<a href="{u}"{" aria-current=\"page\"" if k == on else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>{t}</a>' for k, t, u in items) + '</nav>')
+
+
+FOOT_LINKS = ('<p class="sub flinks"><a href="/#info">Acerca de</a> · <a href="/#info">Fuentes y créditos</a> · <a href="/#contacto">Reportar un dato equivocado</a> · '
+              '<a href="/privacidad/">Aviso de privacidad</a></p>')
+
+
+def home_header(h, rel):
+    """Portadas (14 Grandes y Nacional): cambia el selector, el menú y los botones de la derecha sin tocar el resto."""
+    lg = liga(rel) if rel != 'index.html' else '14'
+    h = re.sub(r'<a class="lgsw".*?</a>', '', h, count=1, flags=re.S)
+    h = re.sub(r'<details class="lgdd[^"]*">.*?</details>(?!</nav>)', '', h, count=1, flags=re.S)
+    h = re.sub(r'<details class="lgdd lgsel">.*?</div></details>', '', h, flags=re.S)
+    m = re.search(r'<header class="top"[^>]*>.*?</header>', h, re.S)
+    if not m:
+        return h
+    hd = m.group(0)
+    if lg != '14':
+        hd = re.sub(r'<header class="top"([^>]*?)( data-lg="[^"]*")?>', lambda x: f'<header class="top"{x.group(1)} data-lg="{lg}">', hd, count=1)
+    hd = re.sub(r'(</h1>|<a class="brand"[^>]*>.*?</a>)', lambda x: x.group(1) + selector(lg), hd, count=1, flags=re.S)
+    hd = re.sub(r'<nav class="topnav" id="topnav"[^>]*>.*?</nav>(</details></nav>)?', lambda x: topnav(rel if rel != 'index.html' else '', lg), hd, count=1, flags=re.S)
+    hd = re.sub(r'<div class="confs">.*?</div>', f'<div class="confs">{SRCH}</div>', hd, count=1, flags=re.S)
+    return h.replace(m.group(0), hd, 1)
 
 
 SHARE_JS = ('<script id="share-bar">(function(){const m=document.querySelector(\'meta[property="og:image"]\');if(!m)return;const img=m.content;if(new URL(img).pathname==="/og.png")return;'
@@ -123,6 +199,7 @@ SHARE_JS = ('<script id="share-bar">(function(){const m=document.querySelector(\
 
 def main():
     n = 0
+    FJ = fit_js()
     for root, _, files in os.walk(SITE):
         for f in files:
             if not f.endswith('.html') or f.startswith('google'):
@@ -138,12 +215,15 @@ def main():
             new = new.replace('<script async src="https://www.googletagmanager.com/gtag/js?id=G-VFD5Y2D5PC"></script>',
                               '<script>addEventListener(\'load\',()=>setTimeout(()=>{const s=document.createElement(\'script\');s.async=true;s.src=\'https://www.googletagmanager.com/gtag/js?id=G-VFD5Y2D5PC\';document.head.appendChild(s)},1200))</script>')
             new = new.replace('</head>', LINK + '</head>', 1)
-            if rel != 'index.html':
+            if rel in ('index.html', 'nacional/index.html'):
+                new = home_header(new, rel)
+            else:
                 new = re.sub(r'<header class="top".*?</header>', lambda m: header(rel), new, count=1, flags=re.S)
-            elif 'class="lgsw"' not in new:
-                new = re.sub(r'(<header class="top">.*?</h1>)', lambda m: m.group(1) + lgsw(False), new, count=1, flags=re.S)
             new = re.sub(r'<script id="fit-nav">.*?</script>', '', new, flags=re.S)
-            new = new.replace('</body>', FIT_JS + '</body>', 1)
+            new = new.replace('</body>', FJ + '</body>', 1)
+            new = re.sub(r'<p class="sub flinks">.*?</p>', '', new, flags=re.S)
+            if '</footer>' in new:
+                new = new.replace('</footer>', FOOT_LINKS + '</footer>', 1)
             new = re.sub(r'<script id="share-bar">.*?</script><style id="share-css">.*?</style>', '', new, flags=re.S)
             if rel not in ('index.html', 'nacional/index.html'):
                 new = new.replace('</body>', SHARE_JS + '</body>', 1)

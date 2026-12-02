@@ -738,7 +738,7 @@ def hub_pages(P, J):
     body += f'<p class="gm-meta">{sub.group(1) if sub else ""}. <a href="/#tabla">Ver la tabla interactiva con racha y playoffs →</a></p>'
     body += '<h2 style="font-size:26px;margin-top:14px">14 Grandes</h2>' + (tbl.group(0) if tbl else '')
     if ntbl:
-        body += '<h2 style="font-size:26px;margin-top:22px">Conferencia Nacional</h2>' + ''.join(ntbl) + '<p class="sub"><a href="/nacional/#tabla">Tabla interactiva de la Nacional →</a></p>'
+        body += '<h2 id="nacional" style="font-size:26px;margin-top:22px;scroll-margin-top:70px">Conferencia Nacional</h2>' + ''.join(ntbl) + '<p class="sub"><a href="/nacional/#tabla">Tabla interactiva de la Nacional →</a></p>'
     out.append(('/tabla/', G.page(f'Tabla de posiciones Liga Mayor ONEFA {YEAR}: 14 Grandes y Conferencia Nacional | Liga Mayor Unofficial',
                                   f'Tabla de posiciones {YEAR} de la Liga Mayor ONEFA: 14 Grandes y Conferencia Nacional, con récord, puntos a favor y en contra.', '/tabla/', J.CSS + body, [ld])))
     # /lideres/
@@ -772,10 +772,34 @@ def hub_pages(P, J):
     t14 = sorted(G.TEAMS.items(), key=lambda x: G.norm(x[1]['n']))
     body = nav + f'<h1 class="gm-h1">Equipos de la Liga Mayor ONEFA {YEAR}</h1><div class="cta2"><a href="/equipos/comparar/"><b>Comparar equipos</b><span>Ofensiva, defensiva y más</span></a><a href="/equipos/estadisticas/"><b>Rankings de equipos</b><span>Los 14 Grandes en cada categoría</span></a><a href="/jugadores/comparar/"><b>Comparar jugadores</b><span>Dos jugadores lado a lado</span></a></div><h2 style="font-size:26px;margin-top:14px">14 Grandes</h2><div class="tg">'
     body += ''.join(f'<a href="/equipos/{G.SLUG[k]}/"><img src="/img/{k}.png" alt="" width="30" height="30">{e(v["n"])}</a>' for k, v in t14) + '</div>'
-    body += '<h2 style="font-size:26px;margin-top:18px">Conferencia Nacional</h2><div class="tg">' + ''.join(
+    body += '<h2 id="nacional" style="font-size:26px;margin-top:18px;scroll-margin-top:70px">Conferencia Nacional</h2><div class="tg">' + ''.join(
         f'<a href="{G.nteam_path(k)}"><img src="/img/N_{k}.png" alt="" width="30" height="30">{e(n)}</a>' for k, n in sorted(G.NFULL.items(), key=lambda x: G.norm(x[1]))) + '</div>'
     out.append(('/equipos/', G.page(f'Equipos de la Liga Mayor ONEFA {YEAR}: 14 Grandes y Conferencia Nacional | Liga Mayor Unofficial',
                                     f'Todos los equipos de la Liga Mayor ONEFA {YEAR}: calendario, roster y estadísticas de los 14 Grandes y la Conferencia Nacional.', '/equipos/', J.CSS + body, [ld])))
+    # /estadisticas/: todo lo de números en un solo lugar (mismo componente que «Más»)
+    def mas(L):
+        return '<div class="mas">' + ''.join(f'<a href="{u}"><b>{e(t)}</b><span>{e(d)}</span></a>' for t, d, u in L) + '</div>'
+    nav, ld = G.crumbs([('Inicio', '/'), ('Estadísticas', None)])
+    body = nav + f'<h1 class="gm-h1">Estadísticas Liga Mayor ONEFA {YEAR}</h1><p class="gm-meta">Líderes, perfiles de jugadores, rankings y comparadores de los 14 Grandes y la Conferencia Nacional.</p>'
+    body += '<h2 style="font-size:26px;margin-top:14px">14 Grandes</h2>' + mas([
+        ('Líderes', 'Pase, tierra, recepción y defensa', '/lideres/'), ('Jugadores', 'Perfiles con estatura, peso y estadísticas', '/jugadores/'),
+        ('Rankings de equipos', 'Mejor ofensiva, defensiva y disciplina', '/equipos/estadisticas/'), ('Comparar jugadores', 'Dos jugadores lado a lado', '/jugadores/comparar/'),
+        ('Comparar equipos', 'Dos equipos lado a lado', '/equipos/comparar/'), (f'Equipo ideal {YEAR}', 'Los mejores por posición', f'/equipo-ideal-{YEAR}/')])
+    body += '<h2 id="nacional" style="font-size:26px;margin-top:22px;scroll-margin-top:70px">Conferencia Nacional</h2>' + mas([
+        ('Líderes', 'Los mejores de la Nacional', '/nacional/#stats'), ('Rankings de equipos', 'Mejor ofensiva, defensiva y disciplina', '/nacional/estadisticas/'),
+        ('Comparar equipos', 'Dos equipos lado a lado', '/nacional/comparar/'), (f'Equipo ideal {YEAR}', 'Los mejores de la Nacional', f'/equipo-ideal-{YEAR}/nacional/')])
+    body += '<p class="note">Estadísticas individuales de Uriel González (FBA Stats). Tablas: @statistics_football_mx.</p>'
+    out.append(('/estadisticas/', G.page(f'Estadísticas Liga Mayor ONEFA {YEAR}: líderes, jugadores, rankings y comparadores | Liga Mayor Unofficial',
+                                         f'Todas las estadísticas de la Liga Mayor ONEFA {YEAR}: líderes, perfiles de jugadores, rankings de equipos, comparadores y equipo ideal.', '/estadisticas/', J.CSS + body, [ld])))
+    # /privacidad/
+    nav, ld = G.crumbs([('Inicio', '/'), ('Aviso de privacidad', None)])
+    body = nav + ('<h1 class="gm-h1">Aviso de privacidad</h1><p class="gm-meta">Última actualización: diciembre de 2026.</p><div class="card" style="line-height:1.6">'
+                  '<p><b>Quiénes somos.</b> Liga Mayor Unofficial (ligamayorunofficial.com) es un sitio no oficial hecho por aficionados. No está afiliado a la ONEFA, a la LFA ni a ninguna universidad.</p>'
+                  '<p><b>Qué datos usamos.</b> No pedimos registro. Usamos Google Analytics para saber cuántas personas visitan el sitio y qué páginas ven; Google recibe datos técnicos como tu navegador, tu ciudad aproximada y las páginas que abres, y puede usar cookies. Tu equipo favorito y tus picks se guardan solo en tu propio navegador (no los recibimos). Si votas en una encuesta o nos escribes por el formulario de contacto, recibimos lo que escribas a través de Google Forms.</p>'
+                  '<p><b>Para qué.</b> Para mejorar el sitio y contestar reportes de datos equivocados. No vendemos ni compartimos tus datos con nadie más.</p>'
+                  '<p><b>Tus derechos.</b> Puedes pedir que borremos cualquier mensaje que nos hayas enviado escribiéndonos en <a href="/#contacto">el formulario de contacto</a>. Para no ser medido por Google Analytics puedes usar el <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">complemento de inhabilitación de Google</a> o bloquear cookies en tu navegador.</p>'
+                  '<p><b>Cambios.</b> Si este aviso cambia, lo publicaremos en esta misma página.</p></div>')
+    out.append(('/privacidad/', G.page('Aviso de privacidad | Liga Mayor Unofficial', 'Qué datos usa Liga Mayor Unofficial y para qué.', '/privacidad/', J.CSS + body, [ld])))
     # alias que la gente escribe
     for a, u in ((f'juegos/{YEAR}/semifinal', f'/juegos/{YEAR}/semifinales/'), (f'juegos/{YEAR}/cuartos', f'/juegos/{YEAR}/cuartos-de-final/'),
                  ('lideres-2026', '/lideres/'), ('playoffs', '/#playoffs'), ('nacional/tabla', '/nacional/#tabla')):
