@@ -192,6 +192,35 @@
    "jugador": "Juan Pablo Mandujano",
    "pos": "LB",
    "numero": 35
+  },
+  {
+   "liga": "14G",
+   "equipo": "PUE",
+   "jugador": "Sebastián Arellano",
+   "pos": "WR",
+   "numero": 5
+  },
+  {
+   "liga": "14G",
+   "equipo": "AGU",
+   "jugador": "Edrei Ocaña",
+   "pos": "LB",
+   "numero": 22
+  },
+  {
+   "liga": "14G",
+   "equipo": "CEM",
+   "jugador": "Patricio Macías",
+   "pos": "RB",
+   "numero": 20,
+   "nota": "Le quedan dos años de elegibilidad en Liga Mayor; se declaró mientras busca una beca de maestría para seguir jugando en Liga Mayor."
+  },
+  {
+   "liga": "14G",
+   "equipo": "MTY",
+   "jugador": "Miguel Salazar",
+   "pos": "OL",
+   "numero": 74
   }
  ],
  "rankings": [

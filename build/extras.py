@@ -347,6 +347,8 @@ def load_draft(P):
         x['p'] = find(x, x.get('fuente') == 'Cover Cero') or (find(x) if x.get('fuente') != 'Cover Cero' else None)
         if x['p']:
             x['p']['draft'].append(f'Declarado elegible al {DRAFT}')
+            if x.get('nota'):
+                x['p']['draft'].append(x['nota'])
     for r in D['rankings']:
         for i, x in enumerate(r['lista']):
             x['p'] = find(x)
@@ -424,6 +426,7 @@ def draft_html(D, J):
         for a, v in kw.items():
             if a == 't5': r['t5'].append(v)
             elif v: r[a] = v
+        if x.get('nota'): r['nota'] = x['nota']
         return r
     for i, x in enumerate(t15): reg(x, t15=i + 1)
     for x in el: reg(x, decl=True)
@@ -444,6 +447,7 @@ def draft_html(D, J):
         t = ''
         if r['t15'] and 't15' not in skip: t += f'<span class="dtag">Top 15 #{r["t15"]}</span>'
         if r['decl'] and 'decl' not in skip: t += '<span class="dtag o">Declarado</span>'
+        if r.get('nota'): t += '<span class="dtag">Aún con elegibilidad</span>'
         return t
     n_decl = sum(1 for r in R.values() if r['decl'])
     out = ('<nav class="drnav" aria-label="Secciones">' + (f'<a href="#top15">Top 15</a>' if t15 else '') + ('<a href="#top5">Top 5 por posición</a>' if rk else '')
