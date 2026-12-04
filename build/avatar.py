@@ -57,6 +57,7 @@ UNI_LFA = {
     'RAP': dict(h='#E0B43A', hd='#2E7D32', hm='#151515', j='#2E7D32', s='#2E7D32', ss='#E0B43A', n='#F4F4F2', no=None, deco='stripe', p='#F4F4F2', g='#2E7D32'),
     'REY': dict(h='#E0B43A', hd='#1565C0', hm='#1565C0', j='#1565C0', s='#1565C0', ss='#E0B43A', n='#E0B43A', no=None, deco='stripe', p='#F4F4F2', g='#1565C0'),
     'TOR': dict(h='#151515', hd='#A31F24', hm='#151515', j='#A31F24', s='#A31F24', ss='#151515', n='#F4F4F2', no=None, deco='stripe', p='#151515', g='#A31F24'),
+    'PAN': dict(h='#1A1A1E', hd='#5FD068', hm='#1A1A1E', j='#3B1F5C', s='#3B1F5C', ss='#1A1A1E', n='#F4F4F2', no='#1A1A1E', deco='stripe', p='#1A1A1E', g='#3B1F5C'),
     'MAK': dict(h='#4FA3E0', hd='#0E3B66', hm='#0E3B66', j='#0E3B66', s='#0E3B66', ss='#4FA3E0', n='#F4F4F2', no=None, deco='stripe', p='#F4F4F2', g='#0E3B66'),
 }
 

@@ -97,6 +97,7 @@ TEAM = {
             'txt': ['Equipo de expansión para 2022, junto con los Galgos de Tijuana. Su primer head coach fue Ernesto Alfaro, bicampeón con Mayas, y su primer fichaje fue el pateador Gabriel Amavizca, que venía de los Hamilton Tiger-Cats de la CFL. Los colores, azul y oro, salen de la bandera y el escudo de Jalisco.',
                     'Llegaron a playoffs en sus dos primeras temporadas; en 2023 terminaron 7-3, ganaron el comodín a Galgos y perdieron la semifinal en Saltillo.']},
     'TOR': {'fundado': '11 de noviembre de 2026', 'dueno': 'Fernando Fonseca y Federico Arreola', 'antes': '', 'estadios': 'Por anunciar (Estado de México)', 'txt': []},
+    'PAN': {'fundado': 'diciembre de 2026', 'dueno': 'Por confirmar', 'antes': '', 'estadios': 'Por anunciar (primer tryout en el campo de los Redskins, Lomas Verdes)', 'txt': []},
     'MAK': {'fundado': '27 de noviembre de 2026', 'dueno': 'Rodrigo Chapur', 'antes': '', 'estadios': 'Coliseo Maya de la Universidad Anáhuac Cancún', 'txt': []},
 }
 
@@ -108,7 +109,7 @@ LEAGUE = [
                                 '2019 trajo a Osos Toluca y Artilleros de Puebla, y a Alejandro Jaimes como comisionado. La temporada 2020 se suspendió tras cinco semanas por la pandemia y la de 2021 no se jugó; en ese lapso desaparecieron Mayas y Osos Toluca.',
                                 'En 2022 Condors se mudó a Querétaro como Gallos Negros, entraron Reyes de Jalisco y Galgos de Tijuana, y la liga pasó a una sola tabla con seis equipos en playoffs. En 2023 llegaron Caudillos de Chihuahua, Reds y Jefes de Ciudad Juárez, que venían de la liga FAM.']),
     ('La LFA 2.0', ['En noviembre de 2025 el fondo estadounidense Global Sports Capital Partners (GSCP), de Michael MacDougall, anunció una inversión de más de 100 millones de dólares en siete años y tomó la operación diaria de la liga. En abril de 2026 Finsus se volvió el patrocinador principal por tres años, y la liga se llama LFA-Finsus (antes fue LFA Caliente).',
-                    'La temporada 2026 se jugó con siete equipos; Arcángeles de Puebla quedó fuera dos días antes del Draft. Para 2027 llegan Toros Edomex y Makos de Cancún.']),
+                    'La temporada 2026 se jugó con siete equipos; Arcángeles de Puebla quedó fuera dos días antes del Draft.']),
 ]
 LEAGUE_FACTS = [('Fundación', '2016 (primer partido: 21 de febrero de 2016)'), ('Fundador', 'Juan Carlos Vázquez'), ('Comisionado', 'Gonzalo Sevilla (antes, Alejandro Jaimes desde 2019)'),
                 ('Final', 'Tazón México'), ('Patrocinador', 'Finsus (LFA-Finsus)'), ('Operación', 'Global Sports Capital Partners (desde 2025)')]
@@ -182,5 +183,10 @@ TIMELINE = [
     ('2023–2024', 'La era de Caudillos', 'Caudillos de Chihuahua llega desde la liga FAM y gana sus primeros 22 partidos: campeón invicto en 2023 y 2024.'),
     ('2025', 'La LFA 2.0', 'El fondo estadounidense Global Sports Capital Partners (GSCP) anuncia una inversión de más de 100 millones de dólares en siete años y toma la operación de la liga. Mexicas gana 13-12 la final más cerrada de la historia.'),
     ('2026', 'LFA-Finsus', 'Finsus se vuelve el patrocinador principal por tres años. Se juega con siete equipos y Caudillos gana su tercer título.'),
-    ('2027', 'Diez equipos', 'Llegan Toros Edomex y Makos de Cancún, y un décimo equipo por anunciar. Gonzalo Sevilla es el comisionado.'),
+    ('2027', 'Diez equipos', 'Llegan Toros Edomex, Makos de Cancún y Panteras CDMX, y la liga vuelve a tener diez equipos. Gonzalo Sevilla es el comisionado.'),
 ]
+
+
+# Escudo (diseño propio) de cada equipo que ya no está en la liga
+GONE_LOGO = {'Mayas CDMX': 'MAY', 'Condors CDMX': 'CON', 'Artilleros de Puebla': 'ART', 'Osos de Toluca': 'OST', 'Pioneros de Querétaro': 'PIO',
+             'Galgos de Tijuana': 'GLG', 'Jefes de Ciudad Juárez': 'JEF', 'Reds CDMX': 'RED', 'Arcángeles de Puebla': 'ARC'}
