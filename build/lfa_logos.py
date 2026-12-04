@@ -219,7 +219,7 @@ KyYyYyYyYyYyYyYyyK
 """, {'b': '#FF4000', 'n': '#F1E3C8', 'm': '#F1E3C8'}),
 # Panteras CDMX (equipo 10) y equipos que ya no están en la liga (para Historia)
 # Panteras CDMX: cabeza de pantera negra, ojos verdes, fondo morado oscuro
-    'PAN': ('#39FF14', '#111111', """
+    'PAN': ('#141416', '#3BC43A', """
 ..................
 ..KK..........KK..
 .KppK........KppK.
@@ -238,7 +238,7 @@ KyYyYyYyYyYyYyYyyK
 ........KK........
 ..................
 ..................
-""", {'p': '#1A1A1E', 'g': '#39FF14', 'm': '#39FF14'}),
+""", {'p': '#34343A', 'g': '#4BE04A', 'm': '#3BC43A'}),
 # Mayas: pirámide escalonada dorada
     'MAY': ('#002747', '#F4F4F2', """
 ..................

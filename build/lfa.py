@@ -25,7 +25,7 @@ SEASON = 2027
 G.GID.update({'lfa_juegos': 702700001, 'lfa_equipos': 702700002})
 G.HEADER = G.HEADER.replace('<a class="on" href="/#tabla">', '<a href="/#tabla">').replace('<a href="/lfa/">', '<a class="on" href="/lfa/">', 1)
 
-COLOR = {'CAU': '#05263D', 'DIN': '#5B2C83', 'GAL': '#1F4FC1', 'MEX': '#B3202A', 'OSO': '#FF4000', 'RAP': '#2E7D32', 'REY': '#1565C0', 'TOR': '#A31F24', 'MAK': '#0E3B66', 'PAN': '#39FF14'}
+COLOR = {'CAU': '#05263D', 'DIN': '#5B2C83', 'GAL': '#1F4FC1', 'MEX': '#B3202A', 'OSO': '#FF4000', 'RAP': '#2E7D32', 'REY': '#1565C0', 'TOR': '#A31F24', 'MAK': '#0E3B66', 'PAN': '#2A2A2E'}
 SHORT = {'CAU': 'Caudillos', 'DIN': 'Dinos', 'GAL': 'Gallos Negros', 'MEX': 'Mexicas', 'OSO': 'Osos', 'RAP': 'Raptors', 'REY': 'Reyes', 'TOR': 'Toros', 'MAK': 'Makos', 'PAN': 'Panteras'}
 TSLUG = {'CAU': 'caudillos-chihuahua', 'DIN': 'dinos-saltillo', 'GAL': 'gallos-negros-queretaro', 'MEX': 'mexicas-cdmx', 'OSO': 'osos-monterrey',
          'RAP': 'raptors-valle-de-mexico', 'REY': 'reyes-jalisco', 'TOR': 'toros-edomex', 'MAK': 'makos-cancun', 'PAN': 'panteras-cdmx'}
