@@ -408,3 +408,14 @@ header.top .topnav .lgmenu a:hover{background:#1A221D}
   header.top .confs a.myt{padding:0 6px!important}
 }
 @media (max-width:768px){details.lgsel{position:static}details.lgsel .lgmenu{left:12px;right:12px;min-width:0;top:calc(100% + 4px)}}
+
+/* El encabezado (y sus menús «Más» y de liga) siempre queda por encima de las pestañas fijas de los equipos */
+header.top{z-index:30}
+@media (max-width:768px){header.top:has(details[open]){position:relative;z-index:100}}
+/* Opciones de los menús desplegables con la letra del menú (la pixelada no se leía bien en «14 Grandes») */
+.lgmenu b,header.top .topnav .lgmenu b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:17px;letter-spacing:.05em;text-transform:uppercase;line-height:1.15}
+/* Comparar jugadores en celular: nombres largos se acomodan en dos líneas y la tabla cabe en la pantalla (antes el 2.º jugador quedaba fuera) */
+.cmpx{table-layout:fixed}
+.cmpx thead th{width:38%;white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+.cmpx thead th:nth-child(2){width:24%}
+@media (max-width:520px){.cmpx thead th{font-size:14px;padding:6px 4px}}

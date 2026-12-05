@@ -25,7 +25,7 @@ SEASON = 2027
 G.GID.update({'lfa_juegos': 702700001, 'lfa_equipos': 702700002})
 G.HEADER = G.HEADER.replace('<a class="on" href="/#tabla">', '<a href="/#tabla">').replace('<a href="/lfa/">', '<a class="on" href="/lfa/">', 1)
 
-COLOR = {'CAU': '#05263D', 'DIN': '#5B2C83', 'GAL': '#1F4FC1', 'MEX': '#B3202A', 'OSO': '#FF4000', 'RAP': '#2E7D32', 'REY': '#1565C0', 'TOR': '#A31F24', 'MAK': '#0E3B66', 'PAN': '#2A2A2E'}
+COLOR = {'CAU': '#05263D', 'DIN': '#5B2C83', 'GAL': '#1F4FC1', 'MEX': '#B3202A', 'OSO': '#FF4000', 'RAP': '#2E7D32', 'REY': '#1565C0', 'TOR': '#A31F24', 'MAK': '#0E3B66', 'PAN': '#141416'}
 SHORT = {'CAU': 'Caudillos', 'DIN': 'Dinos', 'GAL': 'Gallos Negros', 'MEX': 'Mexicas', 'OSO': 'Osos', 'RAP': 'Raptors', 'REY': 'Reyes', 'TOR': 'Toros', 'MAK': 'Makos', 'PAN': 'Panteras'}
 TSLUG = {'CAU': 'caudillos-chihuahua', 'DIN': 'dinos-saltillo', 'GAL': 'gallos-negros-queretaro', 'MEX': 'mexicas-cdmx', 'OSO': 'osos-monterrey',
          'RAP': 'raptors-valle-de-mexico', 'REY': 'reyes-jalisco', 'TOR': 'toros-edomex', 'MAK': 'makos-cancun', 'PAN': 'panteras-cdmx'}
@@ -38,9 +38,10 @@ NOTE = {'OSO': 'Antes se llamaban Fundidores de Monterrey (campeones del Tazón 
         'TOR': 'Equipo de expansión presentado el 11 de noviembre de 2026. Sus dueños son Fernando Fonseca y Federico Arreola; su primer refuerzo es el liniero dominicano Bayron Matos, con experiencia en la NFL. Entrenará en Santa Fe y será local en el Estado de México.',
         'MAK': 'Equipo de expansión presentado el 27 de noviembre de 2026 en Cancún. Dueño: Rodrigo Chapur; gerente general: Rogelio Martínez. Jugará los sábados a las 19:00 en el Coliseo Maya de la Universidad Anáhuac Cancún. Su head coach, Jorge Jiménez Aréchiga, también dirige a los Leones Anáhuac Cancún de la ONEFA.'}
 EXP = ['TOR', 'MAK', 'PAN']  # expansión 2027
-NOTE['PAN'] = ('Décimo equipo de la LFA, con sede en la Ciudad de México. Se dio a conocer el 1 de diciembre de 2026, cuando el coach Raúl Rivera convocó a su primer tryout '
-               '(4 de diciembre, 18:30, en el campo de los Redskins en Lomas Verdes). En la convocatoria aparecen Raúl Rivera, Carlos Altamirano y Edmundo Reyes como parte del staff; '
-               'la LFA todavía no confirma quién será el head coach ni el estadio.')
+NOTE['PAN'] = ('Décimo equipo de la LFA y tercero de expansión para 2027, con sede en la Ciudad de México. La LFA lo presentó oficialmente el 5 de diciembre de 2026; '
+               'sus colores son negro, blanco y verde lima. Su head coach es Edmundo «Mundo» Reyes, exentrenador de Auténticos Tigres y con larga trayectoria en Borregos Monterrey, '
+               'que en 2022 llevó a los Parrilleros de Monterrey (FAM) a un récord de 6-2 y al subcampeonato; será su primera temporada como head coach en la LFA. '
+               'Su primer tryout fue el 4 de diciembre en el campo de los Redskins, en Lomas Verdes, con Raúl Rivera y Carlos Altamirano en el staff. Estadio: por anunciar.')
 DRAFT_DATE = ('2026-12-07T17:00:00-06:00', '7 de diciembre de 2026, 17:00 h (centro de México)')
 SEASON_START = '27 de febrero de 2027'
 COACH = {'MAK': '/coaches/jorge-jimenez-arechiga/'}

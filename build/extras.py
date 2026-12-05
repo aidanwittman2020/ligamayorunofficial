@@ -728,6 +728,84 @@ def _pre(fp):
     return h[a + 10:b] if a >= 0 and b > a else ''
 
 
+ST_JS = r"""<script>
+(function(){
+const E=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nz=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const g=(p,c,i)=>{const b=p[9][c];return b&&b[i]!=null?b[i]:null};
+const pg=(p,c,i)=>{const v=g(p,c,i),j=g(p,c,0);return v!=null&&j?v/j:null};
+// [etiqueta, explicación, valor, decimales, mínimo para promedios]
+const CATS={
+ pase:{t:'Pase',has:p=>p[9].passing,d:'yds',cols:[['G','Juegos',p=>g(p,'passing',0)],['Comp','Pases completos',p=>g(p,'passing',1)],['Int','Intentos',p=>g(p,'passing',2),0,null,'Intent.'],
+  ['%','Porcentaje de pases completos',p=>{const v=g(p,'passing',3);return v==null?null:v*100},1,[p=>g(p,'passing',2),30,'30 intentos']],['yds','Yardas',p=>g(p,'passing',4),0,null,'Yds'],
+  ['ypj','Yardas por juego',p=>pg(p,'passing',4),1,null,'Yds/J'],['TD','Touchdowns',p=>g(p,'passing',5)],['INT','Intercepciones lanzadas',p=>g(p,'passing',6)]]},
+ tierra:{t:'Tierra',has:p=>p[9].rushing,d:'yds',cols:[['G','Juegos',p=>g(p,'rushing',0)],['Aca','Acarreos',p=>g(p,'rushing',1)],['yds','Yardas',p=>g(p,'rushing',2),0,null,'Yds'],
+  ['Prom','Yardas por acarreo',p=>g(p,'rushing',3),1,[p=>g(p,'rushing',1),25,'25 acarreos']],['ypj','Yardas por juego',p=>pg(p,'rushing',2),1,null,'Yds/J'],['TD','Touchdowns por tierra',p=>g(p,'rushing',4)]]},
+ recepcion:{t:'Recepción',has:p=>p[9].receiving,d:'yds',cols:[['G','Juegos',p=>g(p,'receiving',0)],['Rec','Recepciones',p=>g(p,'receiving',1)],['yds','Yardas',p=>g(p,'receiving',2),0,null,'Yds'],
+  ['Prom','Yardas por recepción',p=>g(p,'receiving',3),1,[p=>g(p,'receiving',1),10,'10 recepciones']],['ypj','Yardas por juego',p=>pg(p,'receiving',2),1,null,'Yds/J'],['TD','Touchdowns por recepción',p=>g(p,'receiving',4)]]},
+ defensa:{t:'Defensa',has:p=>p[9].tackles||p[9].ints,d:'Tac',cols:[['G','Juegos',p=>g(p,'tackles',0)],['Tac','Tackles',p=>g(p,'tackles',1)],['tpj','Tackles por juego',p=>pg(p,'tackles',1),1,null,'Tac/J'],
+  ['Sacks','Sacks',p=>g(p,'tackles',2),1],['BR','Balones recuperados',p=>g(p,'tackles',3)],['INT','Intercepciones',p=>g(p,'ints',0)],['yint','Yardas de regreso de intercepción',p=>g(p,'ints',1),0,null,'Yds INT']]},
+ td:{t:'Anotaciones',has:p=>p[9].tdt&&p[9].tdt[0]>0,d:'TD',cols:[['TD','TD anotados (tierra + recepción)',p=>g(p,'tdt',0)],['tdt','TD por tierra',p=>g(p,'rushing',4),0,null,'TD tierra'],['tdr','TD por recepción',p=>g(p,'receiving',4),0,null,'TD rec.']]},
+ total:{t:'Yardas totales',has:p=>p[9].allpurpose,d:'tot',cols:[['tot','Yardas totales (tierra + recepción + regresos)',p=>g(p,'allpurpose',2),0,null,'Total'],['kr','Yardas en regreso de patadas',p=>g(p,'allpurpose',0),0,null,'Reg. patadas'],['pr','Yardas en regreso de despejes',p=>g(p,'allpurpose',1),0,null,'Reg. despejes']]},
+ pateo:{t:'Pateo',has:p=>p[9].kickers,d:'Pts',cols:[['Pts','Puntos',p=>g(p,'kickers',1)],['PAT','Puntos extra',p=>g(p,'kickers',0)],['GC','Goles de campo',p=>g(p,'kickers',2)]]}};
+const U=new URLSearchParams(location.search);
+const S={liga:U.get('liga')==='nac'?'NAC':'14G',cat:CATS[U.get('cat')]?U.get('cat'):'pase',col:U.get('orden')||'',dir:-1,team:U.get('equipo')||'',q:''};
+let D=null;const $=id=>document.getElementById(id);
+function chips(el,val){el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===val))}
+function teams(){const m=new Map();D.filter(p=>p[10]===S.liga).forEach(p=>m.set(p[1],p[2]));const t=$('ste');
+ t.innerHTML='<option value="">Todos los equipos</option>'+[...m].sort((a,b)=>a[1].localeCompare(b[1],'es')).map(([k,n])=>`<option value="${E(k)}">${E(n)}</option>`).join('');
+ if(!m.has(S.team))S.team='';t.value=S.team}
+function fmt(v,d){return v==null?'—':Number(v).toLocaleString('es-MX',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function draw(){const C=CATS[S.cat];const col=C.cols.find(c=>c[0]===S.col)||C.cols.find(c=>c[0]===C.d);S.col=col[0];
+ const q=nz(S.q.trim());let R=D.filter(p=>p[10]===S.liga&&C.has(p)&&(!S.team||p[1]===S.team)&&(!q||nz(p[0]).includes(q)));
+ const min=col[4];let out=0;if(min){const n=R.length;R=R.filter(p=>(min[0](p)||0)>=min[1]);out=n-R.length}
+ R.sort((a,b)=>{const x=col[2](a),y=col[2](b);if(x==null&&y==null)return a[0].localeCompare(b[0],'es');if(x==null)return 1;if(y==null)return -1;return (x-y)*S.dir||a[0].localeCompare(b[0],'es')});
+ const vals=R.map(p=>col[2](p));
+ const th=C.cols.map(c=>`<th class="num${c[0]===col[0]?' on':''}" aria-sort="${c[0]===col[0]?(S.dir<0?'descending':'ascending'):'none'}"><button type="button" data-c="${E(c[0])}" title="${E(c[1])}">${E(c[5]||c[0])}</button></th>`).join('');
+ const tr=R.map((p,i)=>{const v=vals[i];let k=vals.indexOf(v);const tie=v!=null&&(vals[k+1]===v);const rk=v==null?'':(tie?'T-':'')+(k+1);
+  return `<tr><td class="num rk">${rk}</td><td class="team"><div class="dtn"><img class="stb" src="/img/${p[10]==='NAC'?'N_':''}${E(p[1])}.png" alt="" width="28" height="28" loading="lazy"><div><a href="${E(p[8])}">${E(p[0])}</a><small>${E(p[2])} · ${E(p[3])}${p[4]!==''?' #'+E(p[4]):''}</small></div></div></td>`+
+  C.cols.map(c=>`<td class="num${c[0]===col[0]?' on':''}">${fmt(c[2](p),c[3])}</td>`).join('')+'</tr>'}).join('');
+ $('stt').innerHTML=`<thead><tr><th class="num">#</th><th>Jugador</th>${th}</tr></thead><tbody>${tr||`<tr><td colspan="${C.cols.length+2}" class="sub">Sin jugadores con ese filtro.</td></tr>`}</tbody>`;
+ $('stn').textContent=`${R.length} jugador${R.length===1?'':'es'} · ordenados por ${col[1].toLowerCase()}`+(min?` · mínimo ${min[2]}${out?` (${out} con menos no aparecen)`:''}`:'')+(S.liga==='NAC'?' · de la Nacional solo hay los líderes de cada categoría':'');
+ chips($('stl'),S.liga);chips($('stc'),S.cat);
+ const u=new URLSearchParams();if(S.liga==='NAC')u.set('liga','nac');if(S.cat!=='pase')u.set('cat',S.cat);if(S.col!==C.d)u.set('orden',S.col);if(S.team)u.set('equipo',S.team);
+ history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''))}
+$('stl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.liga=b.dataset.v;S.team='';teams();draw()});
+$('stc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cat=b.dataset.v;S.col='';S.dir=-1;draw()});
+$('stt').addEventListener('click',e=>{const b=e.target.closest('th button');if(!b)return;if(S.col===b.dataset.c)S.dir=-S.dir;else{S.col=b.dataset.c;S.dir=-1}draw()});
+$('ste').addEventListener('change',e=>{S.team=e.target.value;draw()});
+$('stq').addEventListener('input',e=>{S.q=e.target.value;draw()});
+fetch('/jugadores/stats.json').then(r=>r.json()).then(j=>{D=j.p;teams();draw()});
+})();
+</script>"""
+ST_CSS = ('<style>.stf{display:grid;grid-template-columns:1fr 240px;gap:8px;margin:4px 0 6px}@media (max-width:640px){.stf{grid-template-columns:1fr}}.stf .srch{margin:0}'
+          '.sttab th button{all:unset;cursor:pointer;white-space:nowrap}.sttab th.on button{color:var(--ink)}.sttab th.on button::after{content:" ▼";font-size:9px}.sttab th.on[aria-sort=ascending] button::after{content:" ▲"}'
+          '.sttab td,.sttab th{display:table-cell!important;border:0!important;border-bottom:1px solid var(--line)!important;background:transparent;padding:8px 8px;vertical-align:middle}'
+          '@media (max-width:640px){.sttab td.team{min-width:150px!important;max-width:170px}.sttab td,.sttab th{padding:7px 6px}.sttab td.team a{font-size:14px}}'
+          '.sttab td.on{font-weight:800;color:var(--ink)}.sttab td.rk{color:var(--muted);font-weight:700;width:32px}.sttab .stb{flex:none;image-rendering:pixelated}'
+          '.sttab td.team{position:sticky;left:0;background:var(--surface,var(--bg))!important;min-width:180px;z-index:1}.sttab td.team a{color:inherit;font-weight:700}.sttab td.team small{display:block;color:var(--muted);font-size:12px}'
+          '.sttab th:nth-child(2){text-align:left}#stn{margin:4px 0 8px}</style>')
+
+
+def stats_table_page():
+    """Estadísticas de jugadores con filtros (liga, categoría, equipo, nombre) y columnas que se ordenan, como las tablas de la NCAA."""
+    path = '/estadisticas/jugadores/'
+    nav, ld = G.crumbs([('Inicio', '/'), ('Estadísticas', '/estadisticas/'), ('Jugadores', None)])
+    cats = [('pase', 'Pase'), ('tierra', 'Tierra'), ('recepcion', 'Recepción'), ('defensa', 'Defensa'), ('td', 'Anotaciones'), ('total', 'Yardas totales'), ('pateo', 'Pateo')]
+    body = nav + f'<h1 class="gm-h1">Estadísticas de jugadores {YEAR}</h1><p class="gm-meta">Todos los jugadores de la temporada regular, no solo los líderes. Elige la categoría, filtra por equipo o busca un nombre, y toca cualquier columna para ordenar.</p>'
+    body += ('<div class="drf" id="stl"><button type="button" data-v="14G" aria-pressed="true">14 Grandes</button><button type="button" data-v="NAC" aria-pressed="false">Conferencia Nacional</button></div>'
+             '<div class="drf" id="stc">' + ''.join(f'<button type="button" data-v="{k}" aria-pressed="{str(k == "pase").lower()}">{t}</button>' for k, t in cats) + '</div>'
+             '<div class="stf"><input id="stq" class="srch" type="search" placeholder="Buscar jugador" aria-label="Buscar jugador" autocomplete="off">'
+             '<select id="ste" class="srch" aria-label="Equipo"><option value="">Todos los equipos</option></select></div>'
+             '<p class="sub" id="stn">Cargando…</p><div class="tbl-box"><table class="roster drt sttab" id="stt"></table></div>')
+    body += ('<p class="note">Estadísticas: Uriel González (FBA Stats); lo que FBA no publica viene de Cover Cero. Los promedios piden un mínimo de jugadas para que no gane alguien con un solo intento. '
+             'Si FBA no separa los TD por tierra y por recepción de un jugador, solo aparece el total en Anotaciones.</p>')
+    body += f'<p class="sub"><a href="/lideres/">Líderes →</a> · <a href="/jugadores/comparar/">Comparar jugadores →</a> · <a href="/equipos/estadisticas/">Rankings de equipos →</a></p>'
+    return path, G.page(f'Estadísticas de jugadores Liga Mayor ONEFA {YEAR}: pase, tierra, recepción y defensa | Liga Mayor Unofficial',
+                        f'Estadísticas individuales de todos los jugadores de la Liga Mayor ONEFA {YEAR}, con filtros por categoría y equipo: pase, tierra, recepción, defensa, anotaciones y pateo.',
+                        path, J_CSS_HOLDER + DR_CSS + ST_CSS + body + ST_JS, [ld])
+
+
 def hub_pages(P, J):
     """Páginas reales para lo que la gente escribe a mano (/tabla/, /lideres/, /equipos/) y un 404 propio."""
     out = []
@@ -784,7 +862,7 @@ def hub_pages(P, J):
                     f'<div class="vals">{vals}</div></li>')
         body += (f'<section class="lead" id="st-{c["id"]}"><div class="lead-h"><h2 style="font-size:22px;margin:0 0 8px">{e(c["t"])}</h2><span class="tag2">{e(c.get("u", ""))}</span></div><ol class="ranks">{lis}</ol>'
                  + ('<p class="sub" style="margin:4px 0 0">* TD totales: FBA no separa los de tierra y los de recepción de este jugador.</p>' if star else '') + '</section>')
-    body += '<p class="sub" style="margin-top:16px"><a href="/#stats">Líderes completos y por equipo →</a> · <a href="/nacional/#stats">Líderes de la Conferencia Nacional →</a> · <a href="/equipo-ideal-' + str(YEAR) + '/">Equipo ideal →</a></p>'
+    body += '<p class="sub" style="margin-top:16px"><a href="/estadisticas/jugadores/">Todas las estadísticas de jugadores, con filtros →</a> · <a href="/#stats">Líderes completos y por equipo →</a> · <a href="/nacional/#stats">Líderes de la Conferencia Nacional →</a> · <a href="/equipo-ideal-' + str(YEAR) + '/">Equipo ideal →</a></p>'
     out.append(('/lideres/', G.page(f'Líderes estadísticos Liga Mayor ONEFA {YEAR}: pase, tierra, recepción y defensa | Liga Mayor Unofficial',
                                     f'Los líderes de la Liga Mayor ONEFA {YEAR} en yardas de pase, por tierra, recepción, tackles, sacks e intercepciones.', '/lideres/', J.CSS + body, [ld])))
     # /equipos/
@@ -800,13 +878,13 @@ def hub_pages(P, J):
     def mas(L):
         return '<div class="mas">' + ''.join(f'<a href="{u}"><b>{e(t)}</b><span>{e(d)}</span></a>' for t, d, u in L) + '</div>'
     nav, ld = G.crumbs([('Inicio', '/'), ('Estadísticas', None)])
-    body = nav + f'<h1 class="gm-h1">Estadísticas Liga Mayor ONEFA {YEAR}</h1><p class="gm-meta">Líderes, perfiles de jugadores, rankings y comparadores de los 14 Grandes y la Conferencia Nacional.</p>'
+    body = nav + f'<h1 class="gm-h1">Estadísticas Liga Mayor ONEFA {YEAR}</h1><p class="gm-meta">Estadísticas de cada jugador, líderes, rankings y comparadores de los 14 Grandes y la Conferencia Nacional.</p>'
     body += '<h2 style="font-size:26px;margin-top:14px">14 Grandes</h2>' + mas([
-        ('Líderes', 'Pase, tierra, recepción y defensa', '/lideres/'), ('Jugadores', 'Perfiles con estatura, peso y estadísticas', '/jugadores/'),
+        ('Estadísticas de jugadores', 'Todos los jugadores, con filtros por categoría y equipo', '/estadisticas/jugadores/'), ('Líderes', 'Pase, tierra, recepción y defensa', '/lideres/'),
         ('Rankings de equipos', 'Mejor ofensiva, defensiva y disciplina', '/equipos/estadisticas/'), ('Comparar jugadores', 'Dos jugadores lado a lado', '/jugadores/comparar/'),
         ('Comparar equipos', 'Dos equipos lado a lado', '/equipos/comparar/'), (f'Equipo ideal {YEAR}', 'Los mejores por posición', f'/equipo-ideal-{YEAR}/')])
     body += '<h2 id="nacional" style="font-size:26px;margin-top:22px;scroll-margin-top:70px">Conferencia Nacional</h2>' + mas([
-        ('Líderes', 'Los mejores de la Nacional', '/nacional/#stats'), ('Rankings de equipos', 'Mejor ofensiva, defensiva y disciplina', '/nacional/estadisticas/'),
+        ('Estadísticas de jugadores', 'Los líderes de cada categoría, con filtros', '/estadisticas/jugadores/?liga=nac'), ('Líderes', 'Los mejores de la Nacional', '/nacional/#stats'), ('Rankings de equipos', 'Mejor ofensiva, defensiva y disciplina', '/nacional/estadisticas/'),
         ('Comparar equipos', 'Dos equipos lado a lado', '/nacional/comparar/'), (f'Equipo ideal {YEAR}', 'Los mejores de la Nacional', f'/equipo-ideal-{YEAR}/nacional/')])
     body += '<p class="note">Estadísticas individuales de Uriel González (FBA Stats). Tablas: @statistics_football_mx.</p>'
     out.append(('/estadisticas/', G.page(f'Estadísticas Liga Mayor ONEFA {YEAR}: líderes, jugadores, rankings y comparadores | Liga Mayor Unofficial',
@@ -849,6 +927,8 @@ def pages(P, J, local=None):
         out.append((path, G.write(path, h)))
     global J_CSS_HOLDER
     J_CSS_HOLDER = J.CSS
+    path, h = stats_table_page()
+    out.append((path, G.write(path, h)))
     V, R = team_stats(J, local)
     if V:
         for path, h in (team_rank_page(V, R), team_compare_page(V, R)):

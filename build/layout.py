@@ -8,7 +8,7 @@ import os
 import re
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-CSS_V = '27'
+CSS_V = '28'
 LINK = f'<link rel="stylesheet" href="/layout.css?v={CSS_V}" id="lay">'
 
 import datetime
@@ -56,7 +56,8 @@ def mas_groups(lg):
                 ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', '/#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/#contacto')])]
     b = '/nacional/' if lg == 'nac' else '/'
     return [('Temporada', [('Playoffs 2026', 'Llave y resultados', b + '#playoffs'), ('Qué cambia en 2027', 'Quién sube y quién baja', '/2027/')]),
-            ('Historia', [('Temporada 2026', 'Archivo: campeón, tabla final y equipos', '/2026/'), ('Campeones desde 1978', 'Todas las finales', '/historia/'), ('Coaches', 'Head coaches y coordinadores', '/coaches/')]),
+            ('Equipos', [('Coaches', 'Head coaches y coordinadores de cada equipo', '/coaches/')]),
+            ('Historia', [('Temporada 2026', 'Archivo: campeón, tabla final y equipos', '/2026/'), ('Campeones desde 1978', 'Todas las finales', '/historia/')]),
             ('LFA', [('Prospectos al Draft', 'Los mejores rumbo al Draft LFA 2027', '/prospectos-2026/')]),
             ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', b + '#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/#contacto')])]
 
@@ -158,7 +159,17 @@ def bottom(path):
     on = {'Equipos': 'equipos', 'Estadísticas': 'stats', 'Tabla': 'tabla', 'Juegos': 'juegos', 'Más': 'mas', 'ctx': 'mas'}.get(a, 'inicio' if path in ('lfa/index.html',) else 'mas')
     items = [('inicio', 'Inicio', b), ('tabla', 'Tabla', b + '#tabla'), ('juegos', 'Juegos', b + '#juegos'), ('equipos', 'Equipos', b + '#equipos'), ('stats', STATS_LABEL, st), ('mas', 'Más', ms)]
     return ('<nav class="btm" aria-label="Secciones">' + ''.join(
-        f'<a href="{u}"{" aria-current=\"page\"" if k == on else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>{t}</a>' for k, t, u in items) + '</nav>')
+        f'<a href="{u}"{" aria-current=\"page\"" if k == on else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>{t}</a>' for k, t, u in items) + '</nav>' + BTM_JS)
+
+
+# En páginas con secciones (p. ej. el inicio de la LFA), la barra marca en verde la sección en la que estás
+BTM_JS = ('<script id="btm-js">(function(){const n=document.querySelector("nav.btm");if(!n)return;const A=[...n.querySelectorAll("a")],'
+          'S=A.map(a=>{const u=new URL(a.href,location.href);return u.pathname===location.pathname&&u.hash?document.getElementById(u.hash.slice(1)):null});'
+          'if(!S.some(Boolean))return;const home=A.findIndex(a=>{const u=new URL(a.href,location.href);return u.pathname===location.pathname&&!u.hash});'
+          'const set=i=>A.forEach((a,j)=>a.setAttribute("aria-current",j===i?"page":"false"));'
+          'function f(){let k=home;S.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)k=i});if(k>=0)set(k)}'
+          'A.forEach((a,i)=>a.addEventListener("click",()=>{if(S[i]||i===home)setTimeout(()=>set(i),0)}));'
+          'let t;addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(f,80)},{passive:true});addEventListener("hashchange",f);f()})()</script>')
 
 
 FOOT_LINKS = ('<p class="sub flinks"><a href="/#info">Acerca de</a> · <a href="/#info">Fuentes y créditos</a> · <a href="/#contacto">Reportar un dato equivocado</a> · '
@@ -228,7 +239,7 @@ SHARE_JS = ('<script id="share-bar">(function(){const m=document.querySelector(\
             'box.querySelector("[data-s]").addEventListener("click",async()=>{try{if(navigator.share){let d={title:t,url:u};'
             'try{const r=await fetch(new URL(img).pathname);const bl=await r.blob();const fl=new File([bl],f,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[fl]}))d.files=[fl]}catch(e){}'
             'await navigator.share(d);return}await navigator.clipboard.writeText(u);const ok=box.querySelector(".shok");ok.hidden=false;setTimeout(()=>ok.hidden=true,2000)}catch(e){}})})()</script>'
-            '<style id="share-css">.shbar{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:12px 0 4px}.shbar .tfav{margin:0!important;display:inline-flex!important;align-items:center}@media (max-width:480px){.shbar .shw{display:none}.shbar{gap:6px;flex-wrap:nowrap}.shb,.shbar .tfav{padding:8px 9px!important;font-size:12.5px!important;letter-spacing:.03em!important;white-space:nowrap}.shb svg{width:14px;height:14px}}@media (max-width:400px){.shbar{flex-wrap:wrap}}.shb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-family:var(--display,"Barlow Condensed"),sans-serif;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;'
+            '<style id="share-css">.shbar{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:12px 0 4px}.shbar .tfav{margin:0!important;display:inline-flex!important;align-items:center;gap:.3em}@media (max-width:480px){.shbar .shw{display:none}.shbar{gap:6px;flex-wrap:nowrap}.shb,.shbar .tfav{padding:8px 9px!important;font-size:12.5px!important;letter-spacing:.03em!important;white-space:nowrap}.shb svg{width:14px;height:14px}}@media (max-width:400px){.shbar{flex-wrap:wrap}}.shb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-family:var(--display,"Barlow Condensed"),sans-serif;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;'
             'background:var(--surface,transparent);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 12px;cursor:pointer;text-decoration:none}.shb:hover{border-color:var(--accent)}.shok{font-size:13px;color:var(--accent);font-weight:700}</style>')
 
 
@@ -265,7 +276,7 @@ def main():
             new = re.sub(r'<script id="share-bar">.*?</script><style id="share-css">.*?</style>', '', new, flags=re.S)
             if rel not in ('index.html', 'nacional/index.html'):
                 new = new.replace('</body>', SHARE_JS + '</body>', 1)
-            new = re.sub(r'<nav class="btm".*?</nav>', '', new, flags=re.S)
+            new = re.sub(r'<nav class="btm".*?</nav>(<script id="btm-js">.*?</script>)?', '', new, flags=re.S)
             if rel not in ('index.html', 'nacional/index.html') and '</body>' in new:
                 new = new.replace('</body>', bottom(('lfa/' + rel) if '<meta name="lmu-liga" content="lfa">' in new else rel) + '</body>', 1)
             if rel == 'nacional/index.html':
