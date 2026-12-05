@@ -43,9 +43,9 @@ def ctx_item(lg):
 
 def menu(lg):
     if lg == 'lfa':
-        return [('Tabla', '/lfa/#tabla'), ('Juegos', '/lfa/#juegos'), ('Equipos', '/lfa/#equipos'), ('Estadísticas', '/lfa/estadisticas/')]
+        return [('Tabla', '/lfa/tabla/'), ('Juegos', '/lfa/juegos/'), ('Equipos', '/lfa/equipos/'), ('Estadísticas', '/lfa/estadisticas/')]
     if lg == 'nac':
-        return [('Tabla', '/tabla/#nacional'), ('Juegos', '/nacional/#juegos'), ('Equipos', '/equipos/#nacional'), ('Estadísticas', '/estadisticas/#nacional')]
+        return [('Tabla', '/nacional/tabla/'), ('Juegos', '/nacional/juegos/2026/'), ('Equipos', '/equipos/#nacional'), ('Estadísticas', '/estadisticas/#nacional')]
     return [('Tabla', '/tabla/'), ('Juegos', '/juegos/2026/'), ('Equipos', '/equipos/'), ('Estadísticas', '/estadisticas/')]
 
 
@@ -65,11 +65,11 @@ def mas_groups(lg):
 def active(path, lg):
     """Qué opción del menú se marca en cada página."""
     if lg == 'lfa':
-        for pre, t in (('lfa/equipos/', 'Equipos'), ('lfa/estadisticas/', 'Estadísticas'), ('lfa/de-la-onefa/', 'Estadísticas'), ('lfa/draft/', 'ctx'), ('lfa/historia/', 'Más'), ('lfa/mas/', 'Más')):
+        for pre, t in (('lfa/tabla/', 'Tabla'), ('lfa/juegos/', 'Juegos'), ('lfa/equipos/', 'Equipos'), ('lfa/estadisticas/', 'Estadísticas'), ('lfa/de-la-onefa/', 'Estadísticas'), ('lfa/draft/', 'ctx'), ('lfa/historia/', 'Más'), ('lfa/mas/', 'Más')):
             if path.startswith(pre):
                 return t
         return ''
-    for pre, t in (('tabla/', 'Tabla'), ('juegos/', 'Juegos'), ('nacional/juegos/', 'Juegos'), ('equipos/estadisticas/', 'Estadísticas'), ('equipos/comparar/', 'Estadísticas'),
+    for pre, t in (('tabla/', 'Tabla'), ('nacional/tabla/', 'Tabla'), ('juegos/', 'Juegos'), ('nacional/juegos/', 'Juegos'), ('equipos/estadisticas/', 'Estadísticas'), ('equipos/comparar/', 'Estadísticas'),
                    ('nacional/estadisticas/', 'Estadísticas'), ('nacional/comparar/', 'Estadísticas'), ('equipos/', 'Equipos'), ('nacional/equipos/', 'Equipos'),
                    ('estadisticas/', 'Estadísticas'), ('lideres/', 'Estadísticas'), ('jugadores/', 'Estadísticas'), ('equipo-ideal', 'Estadísticas'),
                    ('historia/', 'Más'), ('coaches/', 'Más'), ('prospectos', 'Más'), ('2027/', 'ctx')):
@@ -157,7 +157,8 @@ def bottom(path):
         st, ms = ('/estadisticas/#nacional' if lg == 'nac' else '/estadisticas/'), b + '#mas'
     a = active(path, lg)
     on = {'Equipos': 'equipos', 'Estadísticas': 'stats', 'Tabla': 'tabla', 'Juegos': 'juegos', 'Más': 'mas', 'ctx': 'mas'}.get(a, 'inicio' if path in ('lfa/index.html',) else 'mas')
-    items = [('inicio', 'Inicio', b), ('tabla', 'Tabla', b + '#tabla'), ('juegos', 'Juegos', b + '#juegos'), ('equipos', 'Equipos', b + '#equipos'), ('stats', STATS_LABEL, st), ('mas', 'Más', ms)]
+    tb, jb, eb = (('/lfa/tabla/', '/lfa/juegos/', '/lfa/equipos/') if lg == 'lfa' else (b + '#tabla', b + '#juegos', b + '#equipos'))
+    items = [('inicio', 'Inicio', b), ('tabla', 'Tabla', tb), ('juegos', 'Juegos', jb), ('equipos', 'Equipos', eb), ('stats', STATS_LABEL, st), ('mas', 'Más', ms)]
     return ('<nav class="btm" aria-label="Secciones">' + ''.join(
         f'<a href="{u}"{" aria-current=\"page\"" if k == on else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>{t}</a>' for k, t, u in items) + '</nav>' + BTM_JS)
 

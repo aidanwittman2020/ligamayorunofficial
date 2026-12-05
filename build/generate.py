@@ -674,7 +674,9 @@ def week_card(g, S):
     A, H = g['a'], g['h']
     aL = g['fin'] and g['as'] < g['hs']
     hL = g['fin'] and g['hs'] < g['as']
-    meta = 'Final' if g['fin'] else ('En vivo' if g['live'] else (f"{g['d']} · {g['t']} h" if g['t'] else g['d']))
+    tv = watch(g)[0]
+    when = f"{g['d']} · {g['t']} h" if g['t'] else g['d']
+    meta = ' · '.join(x for x in (('Final · ' + g['d']) if g['fin'] else ('En vivo' if g['live'] else when), tv and 'TV: ' + tv) if x)
     r = lambda k, sc, l: f'<div class="r{" l" if l else ""}">{badge(k, 26)}{e(TEAMS[k]["n"])}</div><div class="s">{sc if g["fin"] else ""}</div>'
     return f'<a class="wg" href="{game_path(g)}"><div class="m">{e(meta)}</div>{r(A, g["as"], aL)}{r(H, g["hs"], hL)}</a>'
 
@@ -738,7 +740,16 @@ def sitemap(paths):
         loc = URL + path
         lm = today if changed or loc not in old else old[loc]
         new.append(f'<url><loc>{loc}</loc><lastmod>{lm}</lastmod></url>')
-    out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(keep + new) + '\n</urlset>\n'
+    newlocs = {URL + path for path, _ in paths}
+    seen, uniq = set(), []
+    for u in keep:
+        m = re.search(r'<loc>([^<]+)</loc>', u)
+        loc = m.group(1) if m else u
+        if loc in newlocs or loc in seen:
+            continue
+        seen.add(loc)
+        uniq.append(u)
+    out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(uniq + new) + '\n</urlset>\n'
     if out != s:
         open(p, 'w', encoding='utf-8').write(out)
 
@@ -795,9 +806,14 @@ def patch_team_calendars(G):
             continue
         h = open(fp, encoding='utf-8').read()
         rows = ''
+        REGW = sorted({int(x['w']) for x in G if str(x['w']).isdigit()})
+        mine_w = {int(PEND_FROM if x['w'] == 'P' else x['w']) for x in G if k in (x['a'], x['h']) and (str(x['w']).isdigit() or x['w'] == 'P')}
+        byes = [w for w in REGW if w not in mine_w]
         for g in G:
             if k not in (g['a'], g['h']):
                 continue
+            while byes and (not str(g['w']).isdigit() or int(g['w']) > byes[0]):
+                rows += f'<tr class="bye"><td class="pos">S{byes.pop(0)}</td><td class="team" style="color:var(--muted)">Descanso</td><td class="r" style="color:var(--muted)">—</td></tr>'
             home = g['h'] == k
             o = g['a'] if home else g['h']
             lbl = RLBL.get(g['w'], 'S' + g['w'])
@@ -810,6 +826,7 @@ def patch_team_calendars(G):
                 res = f'<span style="color:var(--muted)">{e(d)} · {e(g["t"])} h</span>'
             rows += (f'<tr data-m="{g["w"]}-{g["a"]}-{g["h"]}"><td class="pos">{lbl}</td><td class="team"><div class="tname"><img class="badge" src="/img/{o}.png" alt="Escudo de {e(TEAMS[o]["n"])}" width="28" height="28" style="width:28px;height:28px">'
                      f'<span>{"vs" if home else "en"} <a href="/equipos/{SLUG[o]}/">{e(TEAMS[o]["n"])}</a></span></div></td><td class="r">{res}</td></tr>')
+        rows += ''.join(f'<tr class="bye"><td class="pos">S{w}</td><td class="team" style="color:var(--muted)">Descanso</td><td class="r" style="color:var(--muted)">—</td></tr>' for w in byes)
         new = re.sub(r'(<table class="sched">.*?<tbody>).*?(</tbody>)', lambda m: m.group(1) + rows + m.group(2), h, count=1, flags=re.S)
         new = new.replace("""document.querySelector('tr[data-gid="'+id+'"] td.r')""", """document.querySelector('tr[data-m="'+(r[SW]||'').trim().toUpperCase()+'-'+a+'-'+h+'"] td.r')""")
         if new != h:
@@ -1054,7 +1071,9 @@ def pre_main(G):
             reg.append((g['a'], g['h'], g['as'], g['hs']))
     rows = tie_sort(list(S.values()), reg)
     lw = max([int(g['w']) for g in G if g['fin'] and g['w'].isdigit()] or [0])
-    h = [f'<div class="pre"><h2>Tabla de posiciones</h2><p class="sub">Liga Mayor ONEFA {YEAR} · Conferencia de los 14 Grandes · tras la semana {lw}</p>',
+    regdone = all(g['fin'] for g in G if g['w'].isdigit() or g['w'] == 'P')
+    when = f'tabla final de temporada regular {YEAR}' if regdone and lw else f'tras la semana {lw}'
+    h = [f'<div class="pre"><h2>Tabla de posiciones</h2><p class="sub">Liga Mayor ONEFA {YEAR} · Conferencia de los 14 Grandes · {when}</p>',
          '<div class="tbl-box"><table><thead><tr><th>#</th><th>Equipo</th><th>G-P</th><th>PF</th><th>PC</th><th>Dif</th></tr></thead><tbody>']
     for i, r in enumerate(rows):
         d = r['pf'] - r['pa']
@@ -1198,7 +1217,13 @@ def nac_pages(local):
         if a in NFULL and h in NFULL and (w.isdigit() or w in NWK):
             A, H = num(v(r, jc, 'pts visitante')), num(v(r, jc, 'pts local'))
             fin = norm(v(r, jc, 'estado')) == 'final' and A is not None and H is not None
-            GS.append({'w': w, 'a': a, 'h': h, 'as': A if fin else None, 'hs': H if fin else None, 'fin': fin, 'd': v(r, jc, 'fecha'), 'det': v(r, jc, 'detalle')})
+            GS.append({'w': w, 'a': a, 'h': h, 'as': A if fin else None, 'hs': H if fin else None, 'fin': fin, 'd': v(r, jc, 'fecha'), 'det': v(r, jc, 'detalle'),
+                       't': re.sub(r'\s*hrs?\.?$', '', v(r, jc, 'hora'))})
+    try:
+        hub = nac_season_page(GS)
+        out.append((hub[0], write(*hub)))
+    except Exception as ex:
+        print('calendario de la Nacional: error', ex)
     try:
         out += nac_team_pages(GS, tr, tc, STAFF, paths, M, local)
     except Exception as ex:
@@ -1213,6 +1238,30 @@ def nac_pages(local):
 
 
 
+def nac_season_page(GS):
+    """/nacional/juegos/2026/: calendario y resultados de la Conferencia Nacional, con las mismas tarjetas que el de los 14 Grandes."""
+    path = f'/nacional/juegos/{YEAR}/'
+    order = lambda w: (0, int(w)) if str(w).isdigit() else (1, ['CF', 'SF', 'F'].index(w) if w in ('CF', 'SF', 'F') else 9)
+    weeks = sorted({g['w'] for g in GS}, key=order)
+    def card(g):
+        aL = g['fin'] and g['as'] < g['hs']
+        hL = g['fin'] and g['hs'] < g['as']
+        when = f"{g['d']} · {g['t']} h" if g.get('t') else g['d']
+        meta = ('Final · ' + g['d']) if g['fin'] else (when or 'Por definir')
+        if g['fin'] and re.search(r'tiempo extra|\bOT\b|\bTE\b', g.get('det') or '', re.I):
+            meta += ' · Tiempo extra'
+        r = lambda k, sc, l: f'<div class="r{" l" if l else ""}"><img src="/img/N_{k}.png" alt="" width="26" height="26">{e(NFULL[k])}</div><div class="s">{sc if g["fin"] else ""}</div>'
+        return f'<a class="wg" href="{nac_path(g["w"], g["a"], g["h"])}"><div class="m">{e(meta)}</div>{r(g["a"], g["as"], aL)}{r(g["h"], g["hs"], hL)}</a>'
+    title = f'Calendario y resultados Conferencia Nacional ONEFA {YEAR}'
+    desc = f'Calendario completo y resultados de la temporada {YEAR} de la Conferencia Nacional de la Liga Mayor ONEFA: temporada regular y playoffs.'
+    nav, bld = crumbs([('Inicio', '/'), ('Nacional', '/nacional/'), (f'Calendario {YEAR}', path)])
+    body = nav + f'<h1 class="gm-h1">Calendario y resultados {YEAR}</h1><p class="gm-meta">Liga Mayor ONEFA · Conferencia Nacional · temporada regular y playoffs</p>'
+    for w in weeks:
+        body += f'<h2 style="font-size:24px;margin-top:20px">{e(NRN.get(w, "Semana " + str(w)))}</h2><div class="wlist">' + ''.join(card(g) for g in GS if g['w'] == w) + '</div>'
+    body += '<p class="sub" style="margin-top:14px"><a href="/nacional/tabla/">Tabla de posiciones de la Nacional →</a> · <a href="/juegos/' + str(YEAR) + '/">Calendario de los 14 Grandes →</a></p>'
+    return path, page(title, desc, path, body, [bld])
+
+
 def prog_html(slug_):
     """Sección 'El programa' (fundación, ligas anteriores y momentos clave) desde build/data/programas.json."""
     try:
@@ -1223,7 +1272,7 @@ def prog_html(slug_):
     if not pg:
         return ''
     return ('<h3 style="margin:16px 0 6px;font-size:20px">El programa</h3>' + ''.join(f'<p>{e(t)}</p>' for t in pg['txt'])
-            + '<p class="sub" style="font-size:12px;margin-top:4px">Fuentes: ' + ' · '.join(f'<a href="{e(u)}" rel="noopener">{e(n)}</a>' for n, u in pg['src']) + '</p>')
+            + '<p class="sub" style="font-size:12px;margin-top:4px">Fuentes: ' + ' · '.join((f'<a href="{e(u)}" rel="noopener">{e(n)}</a>' if u else e(n)) for n, u in pg['src']) + '</p>')
 
 NHIST_ALIAS = {'Búhos IPN': 'BUH', 'Frailes UT': 'FRA', 'Potros Salvajes UAEMéx': 'PSA', 'Águilas UACH': 'UCH', 'Lobos UAdeC': 'UAC',
                'Pumas Acatlán': 'PAC', 'Leones Anáhuac Querétaro': 'LQR'}
@@ -1330,7 +1379,12 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
             body += ('<!--TS--><h2 style="font-size:28px;margin-top:22px">Estadísticas del equipo</h2><p class="sub" style="margin:-2px 0 8px">Temporada regular ' + str(YEAR) + f' ({J} juegos). Fuente: FBA Stats (Uriel González).</p>'
                      '<div class="facts4 num">' + ''.join(f'<div><b>{val}</b><span>{lb}</span></div>' for lb, val in rows) + '</div><!--/TS-->')
         cal = ''
+        NREGW = sorted({int(x['w']) for x in GS if str(x['w']).isdigit()})
+        nbyes = [w for w in NREGW if w not in {int(x['w']) for x in mine if str(x['w']).isdigit()}]
+        bye_row = lambda w: f'<tr class="bye"><td class="pos">S{w}</td><td class="team" style="color:var(--muted)">Descanso</td><td class="r num" style="color:var(--muted)">—</td></tr>'
         for g in mine:
+            while nbyes and (not str(g['w']).isdigit() or int(g['w']) > nbyes[0]):
+                cal += bye_row(nbyes.pop(0))
             home = g['h'] == k
             o = g['a'] if home else g['h']
             lbl = NRN.get(g['w'], f"S{g['w']}")
@@ -1342,6 +1396,7 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
                 res = e(g['d'] or 'Por definir')
             res = f'<a href="{gp}">{res}</a>' if gp else res
             cal += f'<tr><td class="pos">{e(lbl)}</td><td class="team"><a href="{nteam_path(o)}">{"vs" if home else "en"} {e(NFULL[o])}</a></td><td class="r num">{res}</td></tr>'
+        cal += ''.join(bye_row(w) for w in nbyes)
         body += (f'<h2 style="font-size:28px;margin-top:22px">Calendario y resultados {YEAR}</h2><div class="tbl-box"><table class="cal"><thead><tr><th>Sem</th><th>Rival</th><th>Resultado</th></tr></thead><tbody>{cal}</tbody></table></div>')
         NE = NEQ.get(k, {})
         y26 = f'<b>{YEAR}:</b> {t["w"]}-{t["l"]} en temporada regular ({pos}.º grupo {e(t["g"])})' + (' · ' + (lambda x: x[:1].lower() + x[1:])(re.sub(r'<[^>]+>', '', st).replace(f' {YEAR}', '').replace('. Sube a los 14 Grandes.', ' y sube a los 14 Grandes').rstrip('.')) if st else '') + '.'

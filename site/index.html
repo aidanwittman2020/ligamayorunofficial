@@ -817,7 +817,7 @@ function favCard(rows){
 function statusText(st,k){const ps=poStat(k);if(ps)return ps.t;return st.clinched?'Clasificado':st.out?'Eliminado':(st.pct*100>99.4?'>99%':st.pct*100<0.6?'<1%':Math.round(st.pct*100)+'%')+' playoffs'}
 function viewTabla(){
   const rows=standings({});
-  let h=favCard(rows)+`<h2>Tabla de posiciones</h2><p class="sub">Conferencia de los 14 Grandes · ${lastWeek()?'tras la semana '+lastWeek():'pretemporada'} · toca un equipo para ver su detalle</p>
+  let h=favCard(rows)+`<h2>Tabla de posiciones</h2><p class="sub">Conferencia de los 14 Grandes · ${lastWeek()>=10?'tabla final de temporada regular':lastWeek()?'tras la semana '+lastWeek():'pretemporada'} · toca un equipo para ver su detalle</p>
   <div class="tbl-box"><table><thead><tr><th>#</th><th>Equipo</th><th>G-P</th><th class="c-pc" title="Puntos en contra">PC</th><th class="c-dif">Dif</th><th class="c-st">Racha</th><th>Playoffs</th></tr></thead><tbody>`;
   rows.forEach((r,i)=>{
     const d=r.pf-r.pa;
@@ -827,7 +827,7 @@ function viewTabla(){
     if(i===12)h+=`<tr class="cut"><td colspan="7"><div class="cutline rel"><b>Descenso</b></div></td></tr>`;
   });
   h+=`</tbody></table></div>
-  <div class="legend"><span><b>PC</b> puntos en contra (2º criterio de desempate)</span><span><b>Dif</b> diferencia de puntos</span><span><b>Racha</b> incluye playoffs</span><span><b>Playoffs</b> ${PO_GAMES.length?'cómo le fue en la postemporada':'% de escenarios en que clasifica'}</span></div>
+  <div class="legend"><span><b>Desempate:</b> entre dos equipos, el duelo directo; con tres o más, o sin duelo directo, menos puntos en contra</span><span><b>PC</b> puntos en contra</span><span><b>Dif</b> diferencia de puntos</span><span><b>Racha</b> incluye playoffs</span><span><b>Playoffs</b> ${PO_GAMES.length?'cómo le fue en la postemporada':'% de escenarios en que clasifica'}</span></div>
   <button class="btn sharebtn" id="share-tabla">Compartir tabla</button><button class="btn sharebtn alt" id="share-race">Compartir carrera por playoffs</button>
   <h3>${PO_W.includes(curWeek())?'Playoffs · '+wkLong(curWeek()):'Esta semana · '+wkLong(curWeek())}</h3><div class="games">${ALLG().filter(g=>g.w===curWeek()).map(gameCard).join('')}</div>${PO_W.includes(curWeek())?'':byeBlock(curWeek())}`;
   return h;
@@ -1208,7 +1208,7 @@ function heroHTML(g,rk,R){
   const id='G-'+g.w+'-'+g.a+'-'+g.h;
   return`<section class="hero" aria-label="Partido principal"><div class="hero-h"><b>${wkLong(g.w)} · Liga Mayor 2026</b><span>${meta}</span></div>
   <div class="hero-m" style="--ca:${TCOL[g.a]||'#333'};--ch:${TCOL[g.h]||'#333'}">${side(g.a,false,false)}<div class="hero-c">${fin&&g.w==='F'?`<div class="h-champ">${TEAMS[g.as>g.hs?g.a:g.h].n}<small>Campeón 2026</small></div>`:''}${cdHTML(g)}${btn}${cal}</div>${side(g.h,true,true)}</div>
-  <div class="hero-b">${fin&&statsTable(g)?`<section><h4>Estadísticas del partido</h4>${statsTable(g,1)}</section>`:`<section><h4>Cara a cara</h4><div class="cmp">${cmp}</div><p class="hnote">Temporada regular</p></section>`}
+  <div class="hero-b">${fin&&statsTable(g)?`<section><h4>Estadísticas del partido</h4>${statsTable(g,1)}</section>`:`<section><h4>Cara a cara</h4><div class="cmp"><div class="cmp-r cmp-hd"><b><img src="/img/${g.a}.png" alt="" width="22" height="22">${g.a}</b><span></span><b><img src="/img/${g.h}.png" alt="" width="22" height="22">${g.h}</b></div>${cmp}</div><p class="hnote">Temporada regular</p></section>`}
   <section class="hk"><h4>Jugadores clave</h4><div class="kp">${kp}</div>${road}</section>
   <section><h4>¿Quién gana?</h4>${pollHTML(id,g.a,g.h,!fin)||''}<a class="hlink2" href="${gamePath(g)}">${fin?'Ver el partido completo':'Ver previa completa del partido'} →</a></section></div></section>`;
 }

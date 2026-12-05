@@ -813,16 +813,30 @@ def hub_pages(P, J):
     pre = _pre('index.html')
     tbl = re.search(r'<div class="tbl-box">.*?</table></div>', pre, re.S)
     npre = _pre('nacional/index.html')
-    ntbl = re.findall(r'<h4 class="br-round">[^<]*</h4><div class="tbl-box">.*?</table></div>', npre, re.S)
+    ntbl = re.findall(r'<h4 class="br-round">[^<]*</h4><div class="tbl-box"[^>]*>.*?</table></div>', npre, re.S)
+    TIE = '<p class="sub" style="margin-top:6px">Desempate: entre dos equipos, el duelo directo; con tres o más, o sin duelo directo, menos puntos en contra.</p>'
     sub = re.search(r'<p class="sub">([^<]*)</p>', pre)
     nav, ld = G.crumbs([('Inicio', '/'), ('Tabla', None)])
     body = nav + f'<h1 class="gm-h1">Tabla de posiciones Liga Mayor ONEFA {YEAR}</h1>'
     body += f'<p class="gm-meta">{sub.group(1) if sub else ""}. <a href="/#tabla">Ver la tabla interactiva con racha y playoffs →</a></p>'
-    body += '<h2 style="font-size:26px;margin-top:14px">14 Grandes</h2>' + (tbl.group(0) if tbl else '')
+    body += '<h2 style="font-size:26px;margin-top:14px">14 Grandes</h2>' + (tbl.group(0) if tbl else '') + TIE
     if ntbl:
-        body += '<h2 id="nacional" style="font-size:26px;margin-top:22px;scroll-margin-top:70px">Conferencia Nacional</h2>' + ''.join(ntbl) + '<p class="sub"><a href="/nacional/#tabla">Tabla interactiva de la Nacional →</a></p>'
+        body += '<h2 id="nacional" style="font-size:26px;margin-top:22px;scroll-margin-top:70px">Conferencia Nacional</h2>' + ''.join(ntbl) + '<p class="sub"><a href="/nacional/tabla/">Tabla y playoffs de la Nacional →</a></p>'
     out.append(('/tabla/', G.page(f'Tabla de posiciones Liga Mayor ONEFA {YEAR}: 14 Grandes y Conferencia Nacional | Liga Mayor Unofficial',
                                   f'Tabla de posiciones {YEAR} de la Liga Mayor ONEFA: 14 Grandes y Conferencia Nacional, con récord, puntos a favor y en contra.', '/tabla/', J.CSS + body, [ld])))
+    # /nacional/tabla/: tabla de los grupos y llave de playoffs de la Nacional (antes solo existía como /nacional/#tabla)
+    if ntbl:
+        nsub = re.search(r'<p class="sub">([^<]*)</p>', npre)
+        npo = re.search(r'<h3>Playoffs</h3><ul>.*?</ul>', npre, re.S)
+        nav, ld = G.crumbs([('Inicio', '/'), ('Nacional', '/nacional/'), ('Tabla', None)])
+        body = nav + f'<h1 class="gm-h1">Tabla de posiciones Conferencia Nacional {YEAR}</h1>'
+        body += f'<p class="gm-meta">{nsub.group(1) if nsub else ""}. <a href="/nacional/#tabla">Ver la tabla interactiva →</a></p>' + ''.join(ntbl)
+        if npo:
+            body += '<h2 style="font-size:26px;margin-top:22px">Playoffs</h2>' + npo.group(0).replace('<h3>Playoffs</h3>', '', 1)
+        body += f'<p class="sub" style="margin-top:14px"><a href="/nacional/juegos/{YEAR}/">Calendario y resultados →</a> · <a href="/tabla/">Tabla de los 14 Grandes →</a></p>'
+        out.append(('/nacional/tabla/', G.page(f'Tabla de posiciones Conferencia Nacional ONEFA {YEAR}: grupos Centro, Bajío y Norte | Liga Mayor Unofficial',
+                                              f'Tabla de posiciones {YEAR} de la Conferencia Nacional de la Liga Mayor ONEFA por grupo (Centro, Bajío y Norte) y la llave de playoffs.',
+                                              '/nacional/tabla/', J.CSS + body, [ld])))
     # /lideres/
     M = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
     m = re.search(r'let STATS=(\[.*?\]);\n', M, re.S)
@@ -900,7 +914,7 @@ def hub_pages(P, J):
     out.append(('/privacidad/', G.page('Aviso de privacidad | Liga Mayor Unofficial', 'Qué datos usa Liga Mayor Unofficial y para qué.', '/privacidad/', J.CSS + body, [ld])))
     # alias que la gente escribe
     for a, u in ((f'juegos/{YEAR}/semifinal', f'/juegos/{YEAR}/semifinales/'), (f'juegos/{YEAR}/cuartos', f'/juegos/{YEAR}/cuartos-de-final/'),
-                 ('lideres-2026', '/lideres/'), ('playoffs', '/#playoffs'), ('nacional/tabla', '/nacional/#tabla')):
+                 ('lideres-2026', '/lideres/'), ('playoffs', '/#playoffs')):
         fp = os.path.join(SITE, a, 'index.html')
         os.makedirs(os.path.dirname(fp), exist_ok=True)
         open(fp, 'w', encoding='utf-8').write(REDIRECT.format(u=u))

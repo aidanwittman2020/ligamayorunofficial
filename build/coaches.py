@@ -105,7 +105,7 @@ def coach_page(c, C):
     if B.get('jugador'):
         body += '<h2 style="font-size:22px;margin-top:20px">Como jugador</h2><ul class="pal">' + ''.join(f'<li>{e(x)}</li>' for x in B['jugador']) + '</ul>'
     if B.get('src'):
-        body += '<p class="src">Fuentes: ' + ', '.join(f'<a href="{e(u)}" rel="noopener">{e(t)}</a>' for t, u in B.get('src', [])) + '.</p>'
+        body += '<p class="src">Fuentes: ' + ', '.join((f'<a href="{e(u)}" rel="noopener">{e(t)}</a>' if u else e(t)) for t, u in B.get('src', [])) + '.</p>'
     if B.get('bio'):
         pass
     elif c['hc'] and c['liga'] == 'NAC':
