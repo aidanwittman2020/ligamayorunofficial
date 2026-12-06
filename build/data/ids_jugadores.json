@@ -2540,15 +2540,17 @@
 "/jugadores/borregos-cem/diego-abraham-cabrera-perez/"
 ]
 },
-"CEM-diego-castillo-peres": {
+"CEM-diego-castillo-perez": {
 "liga": "14G",
 "team": "CEM",
 "n": 5,
-"name": "Diego Castillo Péres",
+"name": "Diego Castillo Pérez",
 "pos": "DL",
-"url": "/jugadores/diego-castillo-peres/",
+"url": "/jugadores/diego-castillo-perez/",
 "antes": [
-"/jugadores/borregos-cem/diego-castillo-peres/"
+"/jugadores/borregos-cem/diego-castillo-peres/",
+"/jugadores/diego-castillo-peres/",
+"/jugadores/borregos-cem/diego-castillo-perez/"
 ]
 },
 "CEM-diego-eduardo-bolivar-morales": {
