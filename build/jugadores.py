@@ -96,6 +96,12 @@ def build_players(fis):
             n = int(r['Numero']) if r['Numero'].isdigit() else None
             if not any(q['liga'] == 'NAC' and q['team'] == r['Equipo'] and q['n'] == n and same(q['name'], r['Jugador']) for q in P):
                 P.append({'liga': 'NAC', 'team': r['Equipo'], 'n': n, 'name': r['Jugador'], 'pos': r['Pos']})
+    # prospectos al Draft que ya no están en un roster de la ONEFA (perfil propio; no salen en el roster de su equipo de origen)
+    xp = os.path.join(DATA, 'prospectos_extra.json')
+    if os.path.exists(xp):
+        for x in json.load(open(xp, encoding='utf-8'))['jugadores']:
+            if not any(q['liga'] == x['liga'] and q['team'] == x['team'] and same(q['name'], x['name']) for q in P):
+                P.append(dict(x, ex=True))
     # datos físicos (mismo orden que el roster: equipo + número + nombre)
     idx = {}
     for r in fis:
@@ -797,7 +803,7 @@ def player_page(p, P):
     T = p['T']
     age, h, w = phys(p)
     pos = POS.get(p['pos'], p['pos'])
-    nav, ld_b = G.crumbs([('Inicio', '/'), ('Jugadores', '/jugadores/'), (T['n'], T['roster']), (p['name'], None)])
+    nav, ld_b = G.crumbs([('Inicio', '/'), ('Jugadores', '/jugadores/'), (f'Prospectos Draft', f'/prospectos-{YEAR}/') if p.get('ex') else (T['n'], T['roster']), (p['name'], None)])
     num = f'<div class="num">#{p["n"]}</div>' if p['n'] is not None else ''
     POSES = {'QB': ('ball_up', 'ball_r', 'two_hands'), 'WR': ('ball_up', 'ball_r', 'ball_l', 'tuck'), 'TE': ('tuck', 'ball_r', 'ball_up'),
              'RB': ('tuck', 'ball_r', 'ball_l', 'two_hands'), 'FB': ('tuck', 'two_hands'), 'PB': ('tuck', 'ball_r'), 'HB': ('tuck', 'ball_r')}
@@ -808,10 +814,10 @@ def player_page(p, P):
     build = 'big' if p['pos'] in BIG else 'skill' if p['pos'] in SKILL else 'mid'
     av = AV.svg(p['n'], AV.uniform(p['liga'], p['team']), 112, seed=p['name'], pose=pose, build=build, skin=skin_of(p), pos=p['pos'] or '', title=f'Muñequito con el uniforme de {e(T["n"])}' + (f' y el número {p["n"]}' if p['n'] is not None else ''))
     head = (f'<div class="ph"><div class="av">{av}</div><div>{num}'
-            f'<h1{" class=lng" if max(len(x) for x in p["name"].split()) >= 10 else ""}>{e(p["name"])}</h1>{EX.badge(p.get("les"))}<div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24">{e(T["n"])}</a><span>{e(pos) if pos else "Jugador"} · {T["conf"]}</span></div></div></div>')
+            f'<h1{" class=lng" if max(len(x) for x in p["name"].split()) >= 10 else ""}>{e(p["name"])}</h1>{EX.badge(p.get("les"))}<div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24">{"Viene de " if p.get("ex") else ""}{e(T["n"])}</a><span>{e(pos) if pos else "Jugador"} · {T["conf"]}</span></div></div></div>')
     tiles = [(age or '—', 'Edad', 'años' if age else ''), (h or '—', 'Estatura', ft(h) if h else ''), (w or '—', 'Peso', f'{round(int(w) * 2.2046)} lb' if w else ''), (e(p['pos'] or '—'), 'Posición', '')]
     body = nav + head + '<div class="pf">' + ''.join(f'<div><b>{v}</b>{f"<small>{s}</small>" if s else ""}<span>{l}</span></div>' for v, l, s in tiles) + '</div>'
-    body += f'<div class="cta2 one"><a href="/jugadores/comparar/?a={p["url"]}"><b>Comparar con otro jugador</b><span>Sus números {YEAR} lado a lado con los de cualquier jugador</span></a></div>'
+    body += '' if p.get('ex') else f'<div class="cta2 one"><a href="/jugadores/comparar/?a={p["url"]}"><b>Comparar con otro jugador</b><span>Sus números {YEAR} lado a lado con los de cualquier jugador</span></a></div>'
     if p.get('les'):
         body += f'<div class="card injc" style="margin-top:10px"><b>{e(p["les"][0])}</b>{(" · " + e(p["les"][1])) if p["les"][1] else ""}</div>'
     if p.get('draft'):
@@ -873,14 +879,24 @@ def player_page(p, P):
         tray.insert(0, (str(x['year']), {'n': x['team_n'], 'url': x['url'], 'img': x['img']}, 'LFA', x.get('nota', '')))
     if p.get('draft') and not LFAJ.get(p['id']):
         tray.insert(0, (str(YEAR + 1), {'n': 'Draft LFA ' + str(YEAR + 1), 'url': '/lfa/draft/', 'img': ''}, 'LFA', 'Declarado al Draft'))
+    if p.get('ex'):   # prospecto que ya no está en un roster: sin temporada actual; trayectoria solo con lo que se sabe
+        body = body[:body.index(f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2>')]
+        tray = tray[:1] + [(y_, team(lg_, k_), 'ONEFA', '—') for y_, k_, lg_ in p.get('tray') or [('Último equipo', p['team'], p['liga'])]]
     body += ('<h2 style="font-size:26px;margin-top:22px">Trayectoria</h2><div class="tbl-box"><table class="qs"><thead><tr><th>Año</th><th>Equipo</th><th>Liga</th><th>Estadísticas</th></tr></thead><tbody>' + ''.join(
         f'<tr><td>{y}</td><td class="team"><a href="{t_["url"]}" style="display:inline-flex;gap:6px;align-items:center;color:inherit">'
         + (f'<img src="{t_["img"]}" alt="" width="22" height="22" style="image-rendering:pixelated">' if t_.get('img') else '') + f'{e(t_["n"])}</a></td><td>{lg_}</td><td>{e(st_)}</td></tr>'
         for y, t_, lg_, st_ in tray) + '</tbody></table></div>')
-    mates = [q for q in P if q is not p and q['liga'] == p['liga'] and q['team'] == p['team'] and q['pos'] == p['pos']][:12]
+    mates = [q for q in P if q is not p and q['liga'] == p['liga'] and q['team'] == p['team'] and q['pos'] == p['pos'] and not q.get('ex') and not p.get('ex')][:12]
     if mates:
         body += f'<h2 style="font-size:24px;margin-top:22px">Otros {e(p["pos"])} de {e(T["n"])}</h2><div class="pl2">' + ''.join(
             f'<a href="{q["url"]}"><span class="n">{q["n"] if q["n"] is not None else ""}</span><span>{e(q["name"])}</span><small>{e(q["pos"])}</small></a>' for q in mates) + '</div>'
+    if p.get('ex'):
+        body += f'<div class="more" style="margin-top:14px"><a href="/prospectos-{YEAR}/">Todos los prospectos al Draft →</a><a href="{T["url"]}">Página de {e(T["n"])} →</a><a href="/lfa/draft/">Draft LFA {YEAR + 1} →</a></div>'
+        body += f'<p class="note">{e(p.get("src", ""))}. ¿Ves un dato equivocado? <a href="/contacto/">Avísanos</a>.</p>'
+        title = f"{p['name']} · {pos}, prospecto al Draft LFA {YEAR + 1} | Liga Mayor Unofficial"
+        desc = f"{p['name']}: {pos} que viene de {T['n']}, declarado elegible al Draft LFA {YEAR + 1}."
+        return G.page(title, desc, p['url'], CSS + body, [ld_b, {'@context': 'https://schema.org', '@type': 'Person', 'name': p['name'], 'url': URL + p['url']}],
+                      og_type='profile', og_img=player_og(p, av, age, h, w))
     body += f'<div class="more" style="margin-top:14px"><a href="{T["roster"]}">Roster completo de {e(T["n"])} →</a><a href="{T["url"]}">Página de {e(T["n"])} →</a><a href="/jugadores/">Todos los jugadores →</a></div>'
     src = []
     if p['liga'] == '14G':
@@ -976,7 +992,7 @@ def patch_team_pages(P):
         if not os.path.exists(fp):
             continue
         h = open(fp, encoding='utf-8').read()
-        ps = [p for p in P if p['liga'] == '14G' and p['team'] == k]
+        ps = [p for p in P if p['liga'] == '14G' and p['team'] == k and not p.get('ex')]
         rows = ''
         for p in ps:
             age, ht, w = phys(p)
@@ -1054,7 +1070,7 @@ def main():
     for key in dict.fromkeys((p['liga'], p['team']) for p in P):
         T = team(*key)
         teams.append(T)
-        path, h = team_list_page(T, [p for p in P if (p['liga'], p['team']) == key])
+        path, h = team_list_page(T, [p for p in P if (p['liga'], p['team']) == key and not p.get('ex')])
         out.append((path, G.write(path, h)))
         old_r = f"/jugadores/{T['slug']}/"
         if path != old_r:  # el roster se mudó a la página del equipo: la dirección vieja redirige
@@ -1077,7 +1093,7 @@ def main():
             os.remove(os.path.join(d, 'index.html'))
         if os.path.isdir(d) and not os.listdir(d):
             os.rmdir(d)
-    nac = sorted({(p['team'], '' if p['n'] is None else str(p['n']), p['name'], p['pos']) for p in P if p['liga'] == 'NAC' and not p.get('fis')})
+    nac = sorted({(p['team'], '' if p['n'] is None else str(p['n']), p['name'], p['pos']) for p in P if p['liga'] == 'NAC' and not p.get('fis') and not p.get('ex')})
     with open(NACP_FILE, 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
         w.writerow(['Equipo', 'Numero', 'Jugador', 'Pos'])

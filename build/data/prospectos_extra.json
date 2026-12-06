@@ -1,0 +1,49 @@
+{
+ "_nota": "Prospectos al Draft que ya no están en un roster de la ONEFA: perfil propio, no salen en el roster de su equipo de origen.",
+ "jugadores": [
+  {
+   "liga": "14G",
+   "team": "UVM",
+   "n": null,
+   "name": "Eduardo Mayén Marín",
+   "pos": "RB",
+   "src": "Declaración al Draft: e-consulta (5 de diciembre de 2026). Trayectoria: Grada y Cover Cero (abril de 2025)",
+   "tray": [
+    [
+     "2025",
+     "UVM",
+     "14G"
+    ],
+    [
+     "Hasta 2024",
+     "PUE",
+     "14G"
+    ]
+   ]
+  },
+  {
+   "liga": "NAC",
+   "team": "HAL",
+   "n": null,
+   "name": "Koen Vanhaecke",
+   "pos": "RB",
+   "src": "Declaración al Draft: e-consulta (5 de diciembre de 2026). Equipo de origen: la misma nota"
+  },
+  {
+   "liga": "14G",
+   "team": "BUR",
+   "n": null,
+   "name": "Juan Ignacio Hernández Valtierra",
+   "pos": "RB",
+   "src": "Declaración al Draft: e-consulta (5 de diciembre de 2026). Equipo de origen: la misma nota"
+  },
+  {
+   "liga": "NAC",
+   "team": "PAC",
+   "n": null,
+   "name": "Roberto Rojas Carmona",
+   "pos": "RB",
+   "src": "Declaración al Draft: e-consulta (5 de diciembre de 2026). Equipo de origen: la misma nota"
+  }
+ ]
+}

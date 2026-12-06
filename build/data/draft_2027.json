@@ -241,7 +241,35 @@
   {
    "liga": "14G",
    "equipo": "UVM",
-   "jugador": "Eduardo Mayén",
+   "jugador": "Eduardo Mayén Marín",
+   "pos": "RB",
+   "fuente": "e-consulta"
+  },
+  {
+   "liga": "NAC",
+   "equipo": "HAL",
+   "jugador": "Koen Vanhaecke",
+   "pos": "RB",
+   "fuente": "e-consulta"
+  },
+  {
+   "liga": "14G",
+   "equipo": "BUR",
+   "jugador": "Juan Ignacio Hernández Valtierra",
+   "pos": "RB",
+   "fuente": "e-consulta"
+  },
+  {
+   "liga": "NAC",
+   "equipo": "PAC",
+   "jugador": "Roberto Rojas Carmona",
+   "pos": "RB",
+   "fuente": "e-consulta"
+  },
+  {
+   "liga": "NAC",
+   "equipo": "FRA",
+   "jugador": "Axel Carreño",
    "pos": "RB",
    "fuente": "e-consulta"
   }

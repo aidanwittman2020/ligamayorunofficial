@@ -1209,6 +1209,17 @@
 "/jugadores/burros-blancos/jose-miguel-espinoza-alvarez/"
 ]
 },
+"BUR-juan-ignacio-hernandez-valtierra": {
+"liga": "14G",
+"team": "BUR",
+"n": null,
+"name": "Juan Ignacio Hernández Valtierra",
+"pos": "RB",
+"url": "/jugadores/juan-ignacio-hernandez-valtierra/",
+"antes": [
+"/jugadores/burros-blancos/juan-ignacio-hernandez-valtierra/"
+]
+},
 "BUR-juan-pablo-garcia-rivera": {
 "liga": "14G",
 "team": "BUR",
@@ -4652,6 +4663,17 @@
 "/jugadores/halcones-uv/jose-manuel-gonzalez-cerda/"
 ]
 },
+"HAL-koen-vanhaecke": {
+"liga": "NAC",
+"team": "HAL",
+"n": null,
+"name": "Koen Vanhaecke",
+"pos": "RB",
+"url": "/jugadores/koen-vanhaecke/",
+"antes": [
+"/jugadores/halcones-uv/koen-vanhaecke/"
+]
+},
 "ITS-daniel-ivan-leyva": {
 "liga": "NAC",
 "team": "ITS",
@@ -7116,6 +7138,17 @@
 "url": "/jugadores/omar-gibran-valadez-diaz/",
 "antes": [
 "/jugadores/pumas-acatlan/omar-gibran-valadez-diaz/"
+]
+},
+"PAC-roberto-rojas-carmona": {
+"liga": "NAC",
+"team": "PAC",
+"n": null,
+"name": "Roberto Rojas Carmona",
+"pos": "RB",
+"url": "/jugadores/roberto-rojas-carmona/",
+"antes": [
+"/jugadores/pumas-acatlan/roberto-rojas-carmona/"
 ]
 },
 "PAC-sebastian-hernandez": {
@@ -11362,6 +11395,17 @@
 "url": "/jugadores/eduardo-armando-camacho-carrion/",
 "antes": [
 "/jugadores/linces-uvm/eduardo-armando-camacho-carrion/"
+]
+},
+"UVM-eduardo-mayen-marin": {
+"liga": "14G",
+"team": "UVM",
+"n": null,
+"name": "Eduardo Mayén Marín",
+"pos": "RB",
+"url": "/jugadores/eduardo-mayen-marin/",
+"antes": [
+"/jugadores/linces-uvm/eduardo-mayen-marin/"
 ]
 },
 "UVM-edwin-gael-ruiz-arellano": {
