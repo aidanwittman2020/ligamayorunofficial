@@ -31,7 +31,7 @@ SKIN_LIGHT = {('MTY', 21), ('TIG', 31), ('GDL', 90)}   # Fernando Mayén, Ángel
 
 def skin_of(p):
     k = (p['team'], p['n'])
-    return AV.SKIN_DARK if k in SKIN_FIX else (AV.SKIN[0] if k in SKIN_LIGHT else None)
+    return AV.SKIN_DARK if k in SKIN_FIX else (AV.SKIN[0] if k in SKIN_LIGHT or p.get('skin') == 'light' else None)
 
 POS = {'QB': 'Quarterback', 'RB': 'Corredor', 'FB': 'Fullback', 'WR': 'Receptor', 'TE': 'Ala cerrada', 'PB': 'H-back', 'HB': 'H-back',
        'OL': 'Línea ofensiva', 'DL': 'Línea defensiva', 'DE': 'Ala defensiva', 'DT': 'Tackle defensivo', 'NT': 'Nose tackle',

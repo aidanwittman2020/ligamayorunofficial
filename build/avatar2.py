@@ -138,6 +138,13 @@ def render(pose, u, num, skin='#E3B08A'):
                 out[y, x] = shade(arm, 1.0) if arm is not None else shade(sk, lum(c) / lum(skref))
             elif z == 'glove' and False:
                 out[y, x] = shade(gl, max(0.55, min(1.15, lum(c) / gref))) if lum(gl) >= 60 else gl
+    # sin número: el pecho queda liso (sin el relieve del número de la plantilla)
+    if num is None and nb:
+        y0, y1, x0, x1 = nb[0] - 1, nb[1] + 1, nb[2] - 1, nb[3] + 1
+        for y in range(max(0, y0), min(H, y1 + 1)):
+            for x in range(max(0, x0), min(W, x1 + 1)):
+                if Z[y, x] in ('jersey', 'num'):
+                    out[y, x] = j
     # mangas (hombreras) y su franja: jersey fuera del torso, en las filas de los hombros
     ss = hx(u.get('ss') or u['s'])
     if nb:
