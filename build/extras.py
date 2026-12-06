@@ -874,6 +874,7 @@ def hub_pages(P, J, local=None):
     body += '<h2 style="font-size:26px;margin-top:14px">14 Grandes</h2>' + (tbl.group(0) if tbl else '') + TIE
     if ntbl:
         body += '<h2 id="nacional" style="font-size:26px;margin-top:22px;scroll-margin-top:70px">Conferencia Nacional</h2>' + ''.join(ntbl) + '<p class="sub"><a href="/nacional/tabla/">Tabla y playoffs de la Nacional →</a></p>'
+    body += f'<p class="sub" style="margin-top:14px"><a href="/playoffs/">Playoffs →</a> · <a href="/juegos/{YEAR}/">Calendario y resultados →</a> · <a href="/lideres/">Líderes →</a></p>'
     out.append(('/tabla/', G.page(f'Tabla de posiciones Liga Mayor ONEFA {YEAR}: 14 Grandes y Conferencia Nacional | Liga Mayor Unofficial',
                                   f'Tabla de posiciones {YEAR} de la Liga Mayor ONEFA: 14 Grandes y Conferencia Nacional, con récord, puntos a favor y en contra.', '/tabla/', J.CSS + body, [ld])))
     # /nacional/tabla/: tabla de los grupos y llave de playoffs de la Nacional (antes solo existía como /nacional/#tabla)
@@ -885,7 +886,7 @@ def hub_pages(P, J, local=None):
         body += f'<p class="gm-meta">{nsub.group(1) if nsub else ""}. <a href="/nacional/#tabla">Ver la tabla interactiva →</a></p>' + ''.join(ntbl)
         if npo:
             body += '<h2 style="font-size:26px;margin-top:22px">Playoffs</h2>' + npo.group(0).replace('<h3>Playoffs</h3>', '', 1)
-        body += f'<p class="sub" style="margin-top:14px"><a href="/nacional/juegos/{YEAR}/">Calendario y resultados →</a> · <a href="/tabla/">Tabla de los 14 Grandes →</a></p>'
+        body += f'<p class="sub" style="margin-top:14px"><a href="/nacional/playoffs/">Playoffs →</a> · <a href="/nacional/juegos/{YEAR}/">Calendario y resultados →</a> · <a href="/nacional/lideres/">Líderes →</a></p>'
         out.append(('/nacional/tabla/', G.page(f'Tabla de posiciones Conferencia Nacional ONEFA {YEAR}: grupos Centro, Bajío y Norte | Liga Mayor Unofficial',
                                               f'Tabla de posiciones {YEAR} de la Conferencia Nacional de la Liga Mayor ONEFA por grupo (Centro, Bajío y Norte) y la llave de playoffs.',
                                               '/nacional/tabla/', J.CSS + body, [ld])))
@@ -984,6 +985,14 @@ def hub_pages(P, J, local=None):
         f'<a href="{G.nteam_path(k)}"><img src="/img/N_{k}.png" alt="" width="30" height="30">{e(n)}</a>' for k, n in sorted(G.NFULL.items(), key=lambda x: G.norm(x[1]))) + '</div>'
     out.append(('/equipos/', G.page(f'Equipos de la Liga Mayor ONEFA {YEAR}: 14 Grandes y Conferencia Nacional | Liga Mayor Unofficial',
                                     f'Todos los equipos de la Liga Mayor ONEFA {YEAR}: calendario, roster y estadísticas de los 14 Grandes y la Conferencia Nacional.', '/equipos/', J.CSS + body, [ld])))
+    # /nacional/equipos/: la lista de equipos de la Nacional en su propia página (igual que /lfa/equipos/)
+    nav, ld = G.crumbs([('Inicio', '/'), ('Nacional', '/nacional/'), ('Equipos', None)])
+    body = nav + (f'<h1 class="gm-h1">Equipos de la Conferencia Nacional {YEAR}</h1><p class="gm-meta">{len(G.NFULL)} equipos en tres grupos. Toca uno para ver su calendario, estadísticas, cuerpo técnico, roster e historia.</p>'
+                  '<div class="cta2"><a href="/nacional/estadisticas/"><b>Rankings de equipos</b><span>La Nacional en cada categoría</span></a><a href="/nacional/tabla/"><b>Tabla de posiciones</b><span>Grupos Centro, Bajío y Norte</span></a></div>'
+                  '<div class="tg">' + ''.join(f'<a href="{G.nteam_path(k)}"><img src="/img/N_{k}.png" alt="" width="30" height="30">{e(n)}</a>' for k, n in sorted(G.NFULL.items(), key=lambda x: G.norm(x[1]))) + '</div>'
+                  '<p class="sub" style="margin-top:14px"><a href="/equipos/">Equipos de los 14 Grandes →</a> · <a href="/lfa/equipos/">Equipos de la LFA →</a></p>')
+    out.append(('/nacional/equipos/', G.page(f'Equipos de la Conferencia Nacional ONEFA {YEAR} | Liga Mayor Unofficial',
+                                             f'Los equipos de la Conferencia Nacional de la Liga Mayor ONEFA {YEAR}: calendario, estadísticas, head coach, roster e historia de cada uno.', '/nacional/equipos/', J.CSS + body, [ld])))
     # /estadisticas/: todo lo de números en un solo lugar (mismo componente que «Más»)
     def mas(L):
         return '<div class="mas">' + ''.join(f'<a href="{u}"><b>{e(t)}</b><span>{e(d)}</span></a>' for t, d, u in L) + '</div>'
@@ -1202,7 +1211,7 @@ def team_rank_page(V, R, C=None):
     yr = C.get('year', YEAR)
     body = nav + f'<h1 class="gm-h1">Estadísticas de equipos {yr}: rankings de {ttl}</h1>'
     if C['conf'] == 'LFA':
-        body += f'<p class="gm-meta">Temporada regular {yr}. Quién anotó más, quién permitió menos y la diferencia de puntos. La LFA no publica yardas por equipo en sus resultados. <a href="/lfa/tabla/">Tabla {yr} →</a></p>'
+        body += f'<p class="gm-meta">Temporada {yr} completa, con playoffs. Quién tuvo la mejor ofensiva, la mejor defensiva y quién cuidó más el balón. <a href="/lfa/tabla/">Tabla {yr} →</a> · <a href="/lfa/estadisticas/jugadores/">Estadísticas de cada jugador →</a></p>'
     else:
         body += f'<p class="gm-meta">Temporada regular {YEAR}. Quién tuvo la mejor ofensiva, la mejor defensiva y quién cuidó más el balón. <a href="{C["cmp"]}">Compara a dos equipos →</a> · <a href="/estadisticas/jugadores/{"?liga=nac" if C["conf"] != "14 Grandes" else ""}">Estadísticas de cada jugador →</a></p>'
     best = lambda m: min((k for k in V if m in R[k]), key=lambda k: R[k][m]) if any(m in R[k] for k in V) else None

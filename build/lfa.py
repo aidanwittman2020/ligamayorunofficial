@@ -31,7 +31,7 @@ SHORT = {'CAU': 'Caudillos', 'DIN': 'Dinos', 'GAL': 'Gallos Negros', 'MEX': 'Mex
 TSLUG = {'CAU': 'caudillos-chihuahua', 'DIN': 'dinos-saltillo', 'GAL': 'gallos-negros-queretaro', 'MEX': 'mexicas-cdmx', 'OSO': 'osos-monterrey',
          'RAP': 'raptors-valle-de-mexico', 'REY': 'reyes-jalisco', 'TOR': 'toros-edomex', 'MAK': 'makos-cancun', 'PAN': 'panteras-cdmx'}
 # primera temporada en la LFA (solo las que tenemos confirmadas)
-DEBUT = {'RAP': 2016, 'MEX': 2016, 'DIN': 2017, 'REY': 2022, 'GAL': 2022, 'OSO': 2025, 'TOR': 2027, 'MAK': 2027, 'PAN': 2027}
+DEBUT = {'CAU': 2023, 'RAP': 2016, 'MEX': 2016, 'DIN': 2017, 'REY': 2022, 'GAL': 2022, 'OSO': 2025, 'TOR': 2027, 'MAK': 2027, 'PAN': 2027}
 # Tazón México: nombre con que aparece el equipo en TAZON
 TZN = {'CAU': ('Caudillos',), 'MEX': ('Mexicas',), 'OSO': ('Osos', 'Fundidores'), 'RAP': ('Raptors',), 'DIN': ('Dinos',), 'GAL': ('Gallos Negros',), 'REY': ('Reyes',)}
 NOTE = {'OSO': 'Antes se llamaban Fundidores de Monterrey (campeones del Tazón México V, 2022).',
@@ -304,7 +304,8 @@ def duelos_html(TN, keys, full=True):
           '<div class="weeks" role="tablist" id="lw26">' + ''.join(f'<button type="button" data-w26="{r}" aria-pressed="{str(r == last).lower()}">{lab(r)}</button>' for r in order) + '</div>')
     for r in order:
         h += (f'<div data-wk26="{r}"{"" if r == last else " hidden"}><p class="sub" style="margin:0 0 8px">{e(lfa_2026.RONDA.get(r, "Semana " + r))}</p>'
-              '<div class="lg" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">' + ''.join(res_card(TN, g) for g in lfa_2026.RES if g[0] == r) + '</div></div>')
+              '<div class="wlist">' + ''.join(lfa_week_card(TN, g, TV26.get((g[0], g[2], g[5]), '')) for g in lfa_2026.RES if g[0] == r) + '</div>'
+              f'<p class="sub" style="margin:6px 0 0"><a href="/lfa/juegos/{PREV["season"]}/{wslug(r)}/">Ver {e(lfa_2026.RONDA.get(r, "la semana " + r).lower() if r in lfa_2026.RONDA else "la semana " + r)} →</a></p></div>')
     h += ('<script>document.getElementById("lw26").addEventListener("click",e=>{const b=e.target.closest("[data-w26]");if(!b)return;const w=b.dataset.w26;'
           'document.querySelectorAll("[data-w26]").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll("[data-wk26]").forEach(x=>x.hidden=x.dataset.wk26!==w)})</script>')
     h += '<p class="sub" style="margin-top:14px"><a href="/lfa/lideres/">Líderes de la temporada 2026 →</a> · <a href="/lfa/estadisticas/">Estadísticas →</a></p>'
@@ -537,6 +538,219 @@ def stats_rows(SP, TN):
     return out
 
 
+def team_stats_lfa(SP, TN):
+    """Cifras por equipo (temporada completa con playoffs) para las tarjetas de «Estadísticas del equipo» y los rankings de la LFA."""
+    agg = {}
+    for p in SP:
+        a = agg.setdefault(p['k'], {'py': 0, 'ptd': 0, 'pi': 0, 'ry': 0, 'rtd': 0, 'sk': 0, 'int': 0, 'tac': 0})
+        s = p['s']
+        if 'P' in s:
+            a['py'] += s['P'][2]; a['ptd'] += s['P'][3]; a['pi'] += s['P'][4]
+        if 'R' in s:
+            a['ry'] += s['R'][1]; a['rtd'] += s['R'][2]
+        if 'D' in s:
+            a['sk'] += s['D'][2]; a['int'] += s['D'][4]
+    V = {}
+    for k, a in agg.items():
+        gs = [g for g in lfa_2026.RES if k in (g[2], g[5])]
+        if not gs:
+            continue
+        n = len(gs)
+        pf = sum(g[4] if g[5] == k else g[3] for g in gs)
+        pa = sum(g[3] if g[5] == k else g[4] for g in gs)
+        w = sum(1 for g in gs if (g[4] > g[3]) == (g[5] == k))
+        V[k] = {'ppj': pf / n, 'ypj': (a['py'] + a['ry']) / n, 'pyj': a['py'] / n, 'ryj': a['ry'] / n, 'papj': pa / n, 'sk': a['sk'], 'int': a['int'],
+                'difp': (pf - pa) / n, 'gan': w, 'pi': a['pi']}
+    GR = [('Ofensiva', [('ppj', 'Puntos por juego', 1, 1), ('ypj', 'Yardas por juego', 1, 1), ('pyj', 'Por aire por juego', 1, 1), ('ryj', 'Por tierra por juego', 1, 1)]),
+          ('Defensiva', [('papj', 'Puntos permitidos por juego', 0, 1), ('sk', 'Sacks', 1, 0), ('int', 'Intercepciones', 1, 0)]),
+          ('Balance', [('difp', 'Diferencia de puntos por juego', 1, 1), ('gan', 'Victorias', 1, 0), ('pi', 'Intercepciones lanzadas', 0, 0)])]
+    import extras as EX
+    C = {'groups': GR, 'src': f'estadísticas oficiales de la LFA (stats.lfa.mx), temporada {PREV["season"]} completa con playoffs', 'name': lambda k: tname(TN, k), 'url': team_path,
+         'img': lambda k: f'/img/lfa/{k}.png', 'scope': 'la LFA', 'rank': '/lfa/estadisticas/equipos/', 'cmp': '/lfa/tabla/', 'hub': ('LFA', '/lfa/'), 'pcmp': None,
+         'conf': 'LFA', 'year': PREV['season']}
+    return V, EX.rank_all(V, GR), C
+
+
+def team_stars(SP, k):
+    """Líderes del equipo con el mismo componente que los 14 Grandes (.stars)."""
+    ps = [p for p in SP if p['k'] == k]
+    num = lambda x: f'{int(x):,}' if float(x).is_integer() else f'{x:,.1f}'
+    R_ = [('Líder en pase', lambda p: p['s'].get('P', [0] * 7)[2], lambda p: f'{num(p["s"]["P"][2])} yds de pase · {num(p["s"]["P"][3])} TD'),
+          ('Líder por tierra', lambda p: p['s'].get('R', [0] * 4)[1], lambda p: f'{num(p["s"]["R"][1])} yds por tierra · {num(p["s"]["R"][2])} TD'),
+          ('Líder en recepción', lambda p: p['s'].get('C', [0] * 5)[2], lambda p: f'{num(p["s"]["C"][2])} yds · {num(p["s"]["C"][1])} recepciones · {num(p["s"]["C"][3])} TD'),
+          ('Líder en tackles', lambda p: sum(p['s'].get('D', [0] * 8)[:2]), lambda p: f'{num(sum(p["s"]["D"][:2]))} tackles · {num(p["s"]["D"][2])} sacks'),
+          ('Líder en sacks', lambda p: p['s'].get('D', [0] * 8)[2], lambda p: f'{num(p["s"]["D"][2])} sacks · {num(sum(p["s"]["D"][:2]))} tackles'),
+          ('Líder en intercepciones', lambda p: p['s'].get('D', [0] * 8)[4], lambda p: f'{num(p["s"]["D"][4])} intercepciones')]
+    cards = ''
+    for lbl, val, line in R_:
+        c = [p for p in ps if val(p) > 0]
+        if not c:
+            continue
+        b = max(c, key=val)
+        nm = f'<a href="{b["url"]}" style="color:inherit">{e(b["name"])}</a>' if b['url'].startswith('/jugadores/') else e(b['name'])
+        cards += (f'<div class="star"><span class="jn num">#{e(b["n"])}</span><div><b>{nm}</b><div class="loc">{lbl} · {e(b["pos"])}</div>'
+                  f'<div class="sl">{line(b)}</div></div></div>')
+    return f'<div class="stars">{cards}</div>' if cards else ''
+
+
+# ---------- Juegos 2026: páginas de semana y de partido con la misma plantilla que la Liga Mayor ----------
+PD_TXT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'lfa_partidos_2026.txt')
+TV26 = {}   # (ronda, visita, local) -> transmisión 2026, para las tarjetas de /lfa/juegos/
+WSL = {'SF': 'semifinales', 'F': 'final'}
+WLB = {'SF': 'Semifinales', 'F': 'Tazón México IX'}
+WCR = {'SF': 'Semifinales', 'F': 'Final'}
+
+
+def wslug(w):
+    return WSL.get(w, f'semana-{w}')
+
+
+def lfa_game_path(g):
+    return f'/lfa/juegos/{PREV["season"]}/{wslug(g[0])}/{TSLUG[g[2]]}-vs-{TSLUG[g[5]]}/'
+
+
+def load_partidos(GM):
+    """Estadísticas y líderes por partido (data/lfa_partidos_2026.txt), con la llave (ronda, visita, local) de lfa_2026.RES."""
+    wk = {g['id']: {'92': 'SF', '93': 'F'}.get(g['w'], g['w']) for g in GM}
+    tv = {(wk[g['id']], g['a'], g['h']): g['tv'] for g in GM}
+    out = {}
+    if os.path.exists(PD_TXT):
+        for ln in open(PD_TXT, encoding='utf-8'):
+            if ln.startswith('#') or not ln.strip():
+                continue
+            f = ln.strip().split('|')
+            h_, a_ = API_KEY.get(f[1], f[1]), API_KEY.get(f[3], f[3])
+            st = {h_: [float(x) for x in f[2].split(',')], a_: [float(x) for x in f[4].split(',')]}
+            L = {}
+            for blk in f[5:]:
+                k, rest = blk.split(':', 1)
+                k = API_KEY.get(k, k)
+                L[k] = {x.split(',')[0]: x.split(',')[1:] for x in rest.split(';') if x}
+            out[(wk.get(f[0]), a_, h_)] = {'st': st if any(sum(v) for v in st.values()) else None, 'L': L}
+    return out, tv
+
+
+def lfa_week_card(TN, g, tv=''):
+    r, d, a, sa, sh, h, st = g
+    meta = ' · '.join(x for x in ('Final · ' + d, tv and 'TV: ' + tv) if x)
+    row = lambda k, sc, l: f'<div class="r{" l" if l else ""}"><img src="/img/lfa/{k}.png" alt="" width="26" height="26" style="image-rendering:pixelated">{e(tname(TN, k))}</div><div class="s">{sc}</div>'
+    return f'<a class="wg" href="{lfa_game_path(g)}"><div class="m">{e(meta)}</div>{row(a, sa, sa < sh)}{row(h, sh, sh < sa)}</a>'
+
+
+def lfa_games_pages(TN, SP, GM, teams):
+    """/lfa/juegos/2026/, una página por semana y una por partido: El partido · Marcador por cuarto · Estadísticas · Líderes · Anotaciones · Más."""
+    out = []
+    PD, TV = load_partidos(GM)
+    byid = {p['id']: p for p in SP}
+    HC = {k: x[2] for k, v in H.SEASONS.items() for x in v if x[0] == PREV['season'] and x[2]}   # head coach de esa temporada
+    weeks = []
+    for g in lfa_2026.RES:
+        if g[0] not in weeks:
+            weeks.append(g[0])
+    yr = PREV['season']
+    rec = {}
+    for g in lfa_2026.RES:
+        if g[0].isdigit():
+            for k, w_ in ((g[2], g[3] > g[4]), (g[5], g[4] > g[3])):
+                rec.setdefault(k, [0, 0])[0 if w_ else 1] += 1
+    lab = lambda w: WLB.get(w, f'Semana {w}')
+    wn = lambda cur: '<nav class="wnav" aria-label="Semanas">' + ''.join(f'<a{" class=\"on\"" if x == cur else ""} href="/lfa/juegos/{yr}/{wslug(x)}/">{"S" + x if x.isdigit() else {"SF": "Semis", "F": "Final"}[x]}</a>' for x in weeks) + '</nav>'
+    # temporada
+    nav, bld = G.crumbs([('LFA', '/lfa/'), ('Juegos', '/lfa/juegos/'), (f'Calendario {yr}', None)])
+    b = nav + f'<h1 class="gm-h1">Calendario y resultados {yr}</h1><p class="gm-meta">LFA · temporada regular y playoffs</p>'
+    for w in weeks:
+        b += (f'<h2 style="font-size:24px;margin-top:20px"><a href="/lfa/juegos/{yr}/{wslug(w)}/" style="color:inherit;text-decoration:none">{e(lab(w))} →</a></h2><div class="wlist">'
+              + ''.join(lfa_week_card(TN, g, TV.get((g[0], g[2], g[5]), '')) for g in lfa_2026.RES if g[0] == w) + '</div>')
+    b += f'<p class="sub" style="margin-top:14px"><a href="/lfa/tabla/">Tabla de posiciones →</a> · <a href="/juegos/{G.YEAR}/">Calendario de los 14 Grandes →</a> · <a href="/nacional/juegos/{G.YEAR}/">Calendario de la Nacional →</a></p>'
+    out.append(G.write(f'/lfa/juegos/{yr}/', page(f'Calendario y resultados LFA {yr}', f'Calendario completo y resultados de la temporada {yr} de la LFA, semana por semana, con semifinales y Tazón México.', f'/lfa/juegos/{yr}/', b, [bld])))
+    for w in weeks:
+        gs = [g for g in lfa_2026.RES if g[0] == w]
+        path = f'/lfa/juegos/{yr}/{wslug(w)}/'
+        nav, bld = G.crumbs([('LFA', '/lfa/'), ('Juegos', '/lfa/juegos/'), (WCR.get(w, f'Semana {w}'), None)])
+        b = nav + f'<h1 class="gm-h1">LFA {yr} · {e(lab(w))}</h1><p class="gm-meta">Resultados y dónde se vieron los partidos de la LFA.</p>'
+        b += wn(w) + '<div class="wlist">' + ''.join(lfa_week_card(TN, g, TV.get((g[0], g[2], g[5]), '')) for g in gs) + '</div>'
+        b += '<p class="sub" style="margin-top:14px"><a href="/lfa/tabla/">Ver la tabla de posiciones →</a></p>'
+        out.append(G.write(path, page(f'Resultados LFA {yr} · {lab(w)}', f'Resultados de la {lab(w).lower()} de la LFA {yr}: ' + '; '.join(f'{SHORT[g[2]]} {g[3]}-{g[4]} {SHORT[g[5]]}' for g in gs) + '.', path, b, [bld])))
+        for g in gs:
+            out.append(G.write(lfa_game_path(g), lfa_game_page(TN, g, PD.get((g[0], g[2], g[5])), TV.get((g[0], g[2], g[5]), ''), byid, HC, rec)))
+    return out
+
+
+def lfa_game_page(TN, g, D, tv, byid, HC, rec):
+    r, d, a, sa, sh, h, venue = g
+    yr = PREV['season']
+    A, H = tname(TN, a), tname(TN, h)
+    wl = WLB.get(r, f'Semana {r}')
+    path = lfa_game_path(g)
+    win = A if sa > sh else H
+    nav, bld = G.crumbs([('LFA', '/lfa/'), (WCR.get(r, f'Semana {r}'), f'/lfa/juegos/{yr}/{wslug(r)}/'), (f'{SHORT[a]} vs {SHORT[h]}', None)])
+    b = nav
+    if r == 'F':
+        b += f'<div class="champb"><span>Campeón {yr} · LFA</span><b>{e(win)}</b></div>'
+    b += f'<h1 class="gm-h1">{e(A)} vs {e(H)}</h1><p class="gm-meta">LFA {yr} · {e(wl)}</p>'
+    rc = lambda k: f'{rec[k][0]}-{rec[k][1]}' if k in rec else ''
+    team = lambda k, lose, lbl: (f'<a class="gm-t{" lose" if lose else ""}" href="{team_path(k)}"><img src="/img/lfa/{k}.png" alt="Escudo de {e(tname(TN, k))}" width="64" height="64" style="image-rendering:pixelated">'
+                                 f'<b>{e(SHORT[k])}</b><small>{lbl}{" · " + rc(k) if rc(k) else ""}</small></a>')
+    b += f'<div class="gm-top">{team(a, sa < sh, "Visitante")}<div class="gm-sc">{sa}<span class="d">-</span>{sh}</div>{team(h, sh < sa, "Local")}<div class="gm-st">Final</div></div>'
+    mes = {'abr': 'abril', 'may': 'mayo', 'jun': 'junio'}
+    dd, mm = d.split()
+    facts = (f'<div><dt>Fecha</dt><dd>{int(dd)} de {mes.get(mm, mm)} de {yr}</dd></div><div><dt>Estadio</dt><dd>{e(venue)}</dd></div>'
+             f'<div><dt>Transmisión</dt><dd>{e(tv) if tv else "Sin información"}</dd></div>')
+    for k, lbl in ((a, 'Head coach visita'), (h, 'Head coach local')):
+        if HC.get(k):
+            facts += f'<div><dt>{lbl}</dt><dd>{e(HC[k])}</dd></div>'
+    b += f'<h2 style="font-size:26px;margin-top:22px">El partido</h2><div class="card"><dl class="facts">{facts}</dl></div>'
+    b += '<h2 style="font-size:26px;margin-top:22px">Marcador por cuarto</h2><p class="gm-meta">Sin información todavía: la LFA no publica el marcador por cuarto. ¿Lo tienes? <a href="/contacto/">Avísanos</a>.</p>'
+    ca, ch = G.ink_pair(COLOR.get(a, '#333')), G.ink_pair(COLOR.get(h, '#333'))
+    head = (f'<style>.gst.gld{{table-layout:fixed;width:100%}}.gst.gld td,.gst.gld th{{white-space:normal;overflow-wrap:anywhere}}.gst.gld .m{{width:124px;overflow-wrap:normal}}.gst.gld th.m{{font-size:13px}}</style><table class="gst gld"><thead><tr><th class="a" style="background:{ca[0]};color:{ca[1]}">{e(SHORT[a])}</th><th class="m">{{m}}</th>'
+            f'<th class="h" style="background:{ch[0]};color:{ch[1]}">{e(SHORT[h])}</th></tr></thead><tbody>')
+    st = (D or {}).get('st')
+    if st:
+        lbls = ['Yardas totales', 'Yardas por aire', 'Yardas por tierra', 'Jugadas', 'Primeros downs', 'Balones perdidos', 'Castigos', 'Yardas de castigo']
+        rows = ''
+        for i, lb in enumerate(lbls):
+            x, y = st[a][i], st[h][i]
+            better = (x < y) if i >= 5 else (x > y)
+            worse = (y < x) if i >= 5 else (y > x)
+            rows += f'<tr><td class="a{" w" if better else ""}">{int(x):,}</td><td class="m">{lb}</td><td class="h{" w" if worse else ""}">{int(y):,}</td></tr>'
+        b += '<h2 style="font-size:26px;margin-top:22px">Estadísticas del partido</h2>' + head.replace('{m}', 'Estadísticas') + rows + '</tbody></table><p class="note">Fuente: estadísticas oficiales de la LFA (stats.lfa.mx).</p>'
+    else:
+        b += '<h2 style="font-size:26px;margin-top:22px">Estadísticas del partido</h2>' + G.SIN_DATO
+    L = (D or {}).get('L') or {}
+    if L.get(a) or L.get(h):
+        def cell(k, cat):
+            v = (L.get(k) or {}).get(cat)
+            if not v:
+                return '—'
+            p = byid.get(v[0])
+            nm = p['short'] if p else f'#{v[0]}'
+            nm = f'<a href="{p["url"]}">{e(nm)}</a>' if p and p['url'].startswith('/jugadores/') else e(nm)
+            n = lambda x: f'{int(float(x)):,}' if float(x).is_integer() else x
+            line = {'P': lambda: f'{n(v[1])}/{n(v[2])}, {n(v[3])} yds' + (f', {n(v[4])} TD' if float(v[4]) else '') + (f', {n(v[5])} INT' if float(v[5]) else ''),
+                    'R': lambda: f'{n(v[1])} acarreos, {n(v[2])} yds' + (f', {n(v[3])} TD' if float(v[3]) else ''),
+                    'C': lambda: f'{n(v[1])} rec, {n(v[2])} yds' + (f', {n(v[3])} TD' if float(v[3]) else ''),
+                    'D': lambda: f'{n(v[1])} tackles' + (f', {n(v[2])} sacks' if float(v[2]) else '') + (f', {n(v[3])} INT' if float(v[3]) else '')}[cat]()
+            return f'{nm}<br><small style="color:var(--muted)">{e(line)}</small>'
+        b += ('<h2 style="font-size:26px;margin-top:22px">Líderes del partido</h2>' + head.replace('{m}', 'Líder')
+              + ''.join(f'<tr><td class="a">{cell(a, c)}</td><td class="m">{lb}</td><td class="h">{cell(h, c)}</td></tr>' for c, lb in (('P', 'Pase'), ('R', 'Tierra'), ('C', 'Recepción'), ('D', 'Tackles')))
+              + '</tbody></table><p class="note">Fuente: estadísticas oficiales de la LFA (stats.lfa.mx).</p>')
+    else:
+        b += '<h2 style="font-size:26px;margin-top:22px">Líderes del partido</h2>' + G.SIN_DATO
+    b += '<h2 style="font-size:26px;margin-top:22px">Anotaciones</h2>' + G.SIN_DATO
+    b += (f'<h2 style="font-size:26px;margin-top:22px">Más</h2><div class="more"><a href="/lfa/juegos/{yr}/{wslug(r)}/">{"Todos los partidos de la semana " + r if r.isdigit() else ("Las semifinales" if r == "SF" else "El Tazón México")} →</a>'
+          f'<a href="{team_path(a)}">Calendario de {e(A)} →</a><a href="{team_path(h)}">Calendario de {e(H)} →</a><a href="/lfa/tabla/">Tabla de posiciones de la LFA →</a></div>')
+    title = f'{A} {sa}-{sh} {H}: resultado {wl} · LFA {yr}'
+    desc = f'Resultado final: {A} {sa}, {H} {sh}. Ganó {win}. {wl} de la LFA {yr}, en {venue}.' + (f' Transmisión: {tv}.' if tv else '')
+    ev = {'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': f'{A} vs {H} · LFA {yr}', 'sport': 'Fútbol americano', 'description': desc, 'url': G.URL + path,
+          'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+          'homeTeam': {'@type': 'SportsTeam', 'name': H}, 'awayTeam': {'@type': 'SportsTeam', 'name': A},
+          'competitor': [{'@type': 'SportsTeam', 'name': A}, {'@type': 'SportsTeam', 'name': H}],
+          'performer': [{'@type': 'SportsTeam', 'name': A}, {'@type': 'SportsTeam', 'name': H}],
+          'organizer': {'@type': 'SportsOrganization', 'name': 'LFA'},
+          'location': {'@type': 'Place', 'name': venue, 'address': {'@type': 'PostalAddress', 'addressLocality': tname(TN, h), 'addressCountry': 'MX'}}}
+    return page(title, desc, path, b, [ev, bld])
+
+
 PBUILD = {'OL': 'big', 'DL': 'big', 'QB': 'skill', 'WR': 'skill', 'DB': 'skill', 'CB': 'skill', 'S': 'skill', 'K': 'skill', 'P': 'skill', 'LS': 'skill'}
 POSN = {'QB': 'Quarterback', 'RB': 'Corredor', 'FB': 'Fullback', 'WR': 'Receptor', 'TE': 'Ala cerrada', 'OL': 'Línea ofensiva', 'DL': 'Línea defensiva',
         'LB': 'Linebacker', 'DB': 'Back defensivo', 'CB': 'Esquinero', 'S': 'Safety', 'K': 'Pateador', 'P': 'Despejador', 'LS': 'Long snapper', 'PB': 'H-back'}
@@ -610,7 +824,7 @@ def roster_html(k, R):
         hw = ' · '.join(x for x in ((p['h'] + ' m') if p['h'] not in ('', '-') else '', (p['w'] + ' kg') if p['w'] not in ('', '-') else '') if x)
         rows += (f'<tr><td>{e(p["n"])}</td><td class="tm"><b>{f'<a href="{p["url"]}" style="color:inherit">{e(p["name"])}</a>' if p.get("url") else e(p["name"])}</b>{"<span class=ox> · extranjero</span>" if p["nat"] in ("usa", "can") else ""}<div class="om">{oh}</div></td>'
                  f'<td>{e(p["pos"])}</td><td class="tm hp">{oh}</td><td class="hm">{hw or "—"}</td></tr>')
-    return (f'<h2 id="roster" style="font-size:26px;margin-top:20px">Roster {PREV["season"]}</h2>'
+    return (f'<h2 id="roster" style="font-size:28px;margin-top:22px">Roster {PREV["season"]}</h2>'
             f'<p class="gm-meta">{len(P)} jugadores; {n_onefa} vienen de equipos que hoy juegan la Liga Mayor de la ONEFA (toca el equipo para ver su página). '
             f'El roster {SEASON} se arma en el Draft del {DRAFT_DATE[1].split(",")[0]} y en la pretemporada.</p>'
             f'<div class="tbl-box"><table class="lt lr"><thead><tr><th>#</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Procedencia</th><th class="hm">Est. · peso</th></tr></thead><tbody>{rows}</tbody></table></div>'
@@ -622,13 +836,15 @@ def history_html(k):
     out = ''
     if T and (T.get('txt') or T.get('antes')):
         dl = [('Fundación', T['fundado']), ('Dueño', T['dueno'])] + ([('Antes', T['antes'])] if T.get('antes') else []) + [('Estadios', T['estadios'])]
-        out += '<h2 style="font-size:26px;margin-top:20px">Historia</h2><dl class="ficha">' + ''.join(f'<div><dt>{a}</dt><dd>{e(v)}</dd></div>' for a, v in dl) + '</dl>'
+        out += '<h2 style="font-size:28px;margin-top:22px">Historia</h2><dl class="ficha">' + ''.join(f'<div><dt>{a}</dt><dd>{e(v)}</dd></div>' for a, v in dl) + '</dl>'
         out += ''.join(f'<p style="line-height:1.6">{e(x)}</p>' for x in T['txt'])
     S = H.SEASONS.get(k)
+    if S and not out:
+        out = '<h2 style="font-size:28px;margin-top:22px">Historia</h2>'
     if S:
         rows = ''.join(f'<tr><td>{y}</td><td class="tm hm">{e(nm)}</td><td>{w}-{l}</td><td>{e(pl)}</td><td class="tm">{e(po) or "—"}<div class="ox hc">{e(hc) or ""}</div></td></tr>' for y, nm, hc, w, l, pl, po in reversed(S))
         tw, tl = sum(x[3] for x in S), sum(x[4] for x in S)
-        out += (f'<h2 style="font-size:22px;margin-top:20px">Temporada por temporada</h2>'
+        out += (f'<h3 style="font-size:20px;margin:16px 0 6px">Temporada por temporada</h3>'
                 f'<div class="tbl-box"><table class="lt ls"><thead><tr><th>Año</th><th class="tm hm">Nombre</th><th>G-P</th><th>Lugar</th><th class="tm">Playoffs · head coach</th></tr></thead><tbody>{rows}</tbody></table></div>'
                 f'<p class="note">Temporada regular en la LFA: {tw}-{tl}. En 2020 la temporada se suspendió tras cinco semanas por la pandemia y en 2021 no se jugó. «—» en lugar: sin dato confirmado.</p>')
     return out
@@ -839,6 +1055,8 @@ def build(local):
     DP = load_draft(local)
     DPICKS[:] = DP
     assign_lfa(R, TN, DP)
+    _sp0, _gm0 = load_stats(R)
+    TV26.update(load_partidos(_gm0)[1])
     nav, ld_b = G.crumbs([('LFA Unofficial', None)])
     body = f'<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">LFA {SEASON}: Liga de Fútbol Americano Profesional</h1><div style="height:8px"></div>'
     body += (f'<p style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Tabla, juegos y marcadores en vivo de la liga profesional de México, los {max(10, len(teams))} equipos de {SEASON} y los jugadores que llegan desde la ONEFA. '
@@ -877,7 +1095,8 @@ def build(local):
     nav, ldt = G.crumbs([('LFA', '/lfa/'), ('Tabla', None)])
     b = (nav + f'<h1 class="gm-h1">Tabla de posiciones LFA {PREV["season"]}</h1><p class="gm-meta">{e(PREV["note"])} La tabla {SEASON} arranca con la temporada, el {SEASON_START}.</p>'
          f'<div class="tbl-box"><table class="lt"><thead><tr><th>#</th><th class="tm">Equipo</th><th>G-P</th><th>PF</th><th>PC</th><th class="hm">Dif</th></tr></thead><tbody>{rows}</tbody></table></div>'
-         '<p class="sub" style="margin-top:8px">Los cuatro primeros pasaron a semifinales. <a href="/lfa/historia/">Playoffs y campeones →</a> · <a href="/lfa/historia/">Campeones del Tazón México →</a></p>')
+         '<p class="sub" style="margin-top:8px">Los cuatro primeros pasaron a semifinales. <a href="/lfa/historia/">Campeones del Tazón México →</a></p>'
+         f'<p class="sub" style="margin-top:14px"><a href="/lfa/playoffs/">Playoffs →</a> · <a href="/lfa/juegos/{PREV["season"]}/">Calendario y resultados →</a> · <a href="/lfa/lideres/">Líderes →</a></p>')
     out.append(G.write('/lfa/tabla/', page(f'Tabla de posiciones LFA {PREV["season"]}', f'Tabla de posiciones final de la LFA {PREV["season"]}: récord, puntos a favor y en contra de los 7 equipos. La temporada {SEASON} arranca el {SEASON_START}.', '/lfa/tabla/', b, [ldt])))
     nav, ldt = G.crumbs([('LFA', '/lfa/'), ('Juegos', None)])
     def lcard(g):
@@ -935,7 +1154,11 @@ def build(local):
     b = (nav + f'<h1 class="gm-h1">Equipos de la LFA {SEASON}</h1><p class="gm-meta">Los 10 equipos de la temporada {SEASON}, con los de expansión Toros Edomex, Makos de Cancún y Panteras CDMX.</p>'
          f'<div class="tcs">{team_cards(teams, TN)}</div><p class="note">Toca un equipo para ver su página. Estadios y head coaches de 2026 salvo los cambios ya anunciados para {SEASON}. Los escudos son diseños propios del sitio, no los logos oficiales.</p>')
     out.append(G.write('/lfa/equipos/', page(f'Equipos de la LFA {SEASON}', f'Los 10 equipos de la LFA {SEASON}: ciudad, estadio y head coach de cada uno, con Toros Edomex, Makos de Cancún y Panteras CDMX.', '/lfa/equipos/', b, [ldt])))
-    # páginas de equipo
+    # páginas de equipo (mismo orden que en la Liga Mayor: Estadísticas · El equipo · Calendario · Cuerpo técnico · Líderes · Roster · Historia · Otros)
+    import extras as EX
+    SP, GM = load_stats(R)
+    TV, TR, CLT = team_stats_lfa(SP, TN)
+    out += lfa_games_pages(TN, SP, GM, teams)
     tb = {r[0]: (i + 1, r) for i, r in enumerate(PREV['table'])}
     order = draft_order()
     for t in teams:
@@ -950,30 +1173,87 @@ def build(local):
         if k in COACH:
             hc = f'<a href="{COACH[k]}">{hc}</a>'
         facts = [('Ciudad', e(t.get('ciudad') or '—')), ('Estadio', e(t.get('estadio') or '—')), ('Capacidad', cap), ('Head coach', hc), ('Primera temporada', str(DEBUT.get(k, '—')))]
-        b += '<dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{v}</dd></div>' for a, v in facts) + '</dl>'
-        if NOTE.get(k):
-            b += f'<p style="margin-top:12px;line-height:1.55">{e(NOTE[k])}</p>'
-        b += f'<h2 style="font-size:26px;margin-top:20px">Temporada {PREV["season"]}</h2>'
+        po = [x for x in PREV['playoffs'] if k in (x[2], x[5])]
         if k in tb:
             pl, r = tb[k]
-            po = [x for x in PREV['playoffs'] if k in (x[2], x[5])]
+            b += (f'<div class="facts4 num"><div><b>{r[1]}-{r[2]}</b><span>Récord {PREV["season"]}</span></div><div><b>{pl}°</b><span>Lugar de 7</span></div>'
+                  f'<div><b>{r[3]}</b><span>Pts a favor</span></div><div><b>{r[4]}</b><span>Pts en contra</span></div></div>')
+        # Estadísticas del equipo
+        b += EX.TS_CSS + '<!--TS--><h2 id="estadisticas" style="font-size:28px;margin-top:22px">Estadísticas del equipo</h2>'
+        if k in TV:
+            b += (f'<p class="sub" style="margin:-2px 0 8px">Temporada {PREV["season"]} completa (con playoffs) y su lugar entre los {len(TV)} equipos. '
+                  f'<a href="/lfa/estadisticas/equipos/">Rankings →</a> · <a href="/lfa/estadisticas/jugadores/?equipo={k}">Estadísticas de cada jugador →</a></p>'
+                  f'<div class="tsk">{EX.team_cards_html(k, TV, TR, C=CLT)}</div><p class="note">Fuente: {CLT["src"]}.</p>')
+        else:
+            b += f'<p class="gm-meta">Sin estadísticas todavía: debuta en la temporada {SEASON}.</p>'
+        b += '<!--/TS-->'
+        # El equipo
+        if k in tb:
             res = []
             for x in po:
                 won = (x[2] == k and x[3] > x[4]) or (x[5] == k and x[4] > x[3])
                 riv = x[5] if x[2] == k else x[2]
                 mine, his = (x[3], x[4]) if x[2] == k else (x[4], x[3])
-                res.append(f'{x[0]}: {"ganó" if won else "perdió"} {mine}-{his} ante {e(tname(TN, riv))}')
-            b += f'<p>Terminó en el lugar {pl} de 7 con récord de {r[1]}-{r[2]} ({r[3]} puntos a favor, {r[4]} en contra).' + (' ' + '; '.join(res) + '.' if res else ' No calificó a semifinales.') + '</p>'
+                res.append(f'{x[0].lower() if x[0] == "Semifinal" else x[0]}: {"ganó" if won else "perdió"} {mine}-{his} ante {e(tname(TN, riv))}')
+            y26 = f'<b>{PREV["season"]}:</b> {r[1]}-{r[2]} en temporada regular ({pl}.º de 7)' + (' · ' + '; '.join(res) if res else ' · no calificó a semifinales')
         else:
-            b += f'<p>No jugó en {PREV["season"]}: debuta en {SEASON}.</p>'
-        b += roster_html(k, R)
-        b += history_html(k)
+            y26 = f'<b>{SEASON}:</b> primera temporada en la LFA (equipo de expansión).'
+        b += (f'<h2 style="font-size:28px;margin-top:22px">El equipo</h2><div class="card"><p class="y26">{y26}</p>'
+              + (f'<p class="tblurb">{e(NOTE[k])}</p>' if NOTE.get(k) else '')
+              + '<dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{v}</dd></div>' for a, v in facts) + '</dl></div>')
+        # Calendario y resultados
+        b += f'<h2 id="calendario" style="font-size:28px;margin-top:22px">Calendario y resultados {PREV["season"] if k in tb else SEASON}</h2>'
+        if k in tb:
+            cal, played = '', {g[0] for g in lfa_2026.RES if k in (g[2], g[5])}
+            for wk in [str(i) for i in range(1, 8)] + ['SF', 'F']:
+                gs = [g for g in lfa_2026.RES if g[0] == wk and k in (g[2], g[5])]
+                lbl = {'SF': 'Semis', 'F': 'Final'}.get(wk, 'S' + wk)
+                if not gs:
+                    if wk.isdigit():
+                        cal += f'<tr class="descanso"><td class="pos">{lbl}</td><td class="team" style="color:var(--muted)">Descanso</td><td class="r num" style="color:var(--muted)">—</td></tr>'
+                    continue
+                g = gs[0]
+                home = g[5] == k
+                o = g[2] if home else g[5]
+                my, ot = (g[4], g[3]) if home else (g[3], g[4])
+                gp = lfa_game_path(g)
+                res_ = f'{"G" if my > ot else "P"} {my}-{ot}'
+                cal += (f'<tr><td class="pos">{lbl}</td><td class="team"><a href="{team_path(o)}">{"vs" if home else "en"} {e(tname(TN, o))}</a></td>'
+                        f'<td class="r num"><a href="{gp}">{res_}</a></td></tr>')
+            b += f'<div class="tbl-box"><table class="cal"><thead><tr><th>Sem</th><th>Rival</th><th>Resultado</th></tr></thead><tbody>{cal}</tbody></table></div>'
+        else:
+            b += f'<p class="gm-meta">La LFA todavía no publica el calendario {SEASON}. La temporada arranca el {SEASON_START}.</p>'
+        # Cuerpo técnico
+        b += '<h2 style="font-size:28px;margin-top:22px">Cuerpo técnico</h2>'
+        if t.get('head coach'):
+            nm_ = f'<a href="{COACH[k]}" style="color:inherit">{e(t["head coach"])}</a>' if k in COACH else e(t['head coach'])
+            b += (f'<div class="list"><div class="li"><b>{nm_}</b><span class="res" style="color:var(--muted);font-weight:500">Head coach</span></div></div>'
+                  '<p class="sub" style="margin-top:6px">Los coordinadores se agregan en cuanto la LFA o el equipo los confirmen.</p>')
+        else:
+            b += '<p class="gm-meta">Sin información todavía.</p>'
+        # Líderes de la temporada
+        b += '<h2 style="font-size:28px;margin-top:22px">Líderes de la temporada</h2>'
+        st_ = team_stars(SP, k)
+        if st_:
+            b += (f'<p class="sub" style="margin:-2px 0 8px">Los mejores del equipo en la temporada {PREV["season"]} (con playoffs): pase, tierra, recepción, tackles, sacks e intercepciones. '
+                  'Estadísticas oficiales de la LFA (stats.lfa.mx).</p>' + st_)
+        else:
+            b += f'<p class="gm-meta">Sin estadísticas todavía: debuta en la temporada {SEASON}.</p>'
+        # Roster
+        rh = roster_html(k, R)
+        b += rh or (f'<h2 id="roster" style="font-size:28px;margin-top:22px">Roster</h2><p class="gm-meta">Sin roster todavía: se arma en el <a href="/lfa/draft/">Draft</a> del '
+                    f'{DRAFT_DATE[1].split(",")[0]} y en la pretemporada.</p>')
+        # Historia (con Tazón México y Draft adentro)
+        hh = history_html(k)
+        if not hh:
+            hh = f'<h2 style="font-size:28px;margin-top:22px">Historia</h2><p class="gm-meta">Equipo de expansión: su primera temporada en la LFA es {SEASON}.</p>'
+        b += hh
         won, lost = tazon_of(k)
         if won or lost:
-            b += '<h2 style="font-size:26px;margin-top:20px">Tazón México</h2><ul>' + ''.join(f'<li><b>Campeón</b> del Tazón México {n} ({y}){" · " + sc if sc else ""} ante {e(r)}</li>' for n, y, sc, r in won) \
+            b += '<h3 style="font-size:20px;margin:16px 0 6px">Tazón México</h3><ul>' + ''.join(f'<li><b>Campeón</b> del Tazón México {n} ({y}){" · " + sc if sc else ""} ante {e(r)}</li>' for n, y, sc, r in won) \
                  + ''.join(f'<li>Finalista del Tazón México {n} ({y}){" · " + sc if sc else ""} ante {e(c)}</li>' for n, y, sc, c in lost) + '</ul>'
         d26 = [x for x in DRAFT if x[1] == k]
-        b += f'<h2 style="font-size:26px;margin-top:20px">Draft</h2>'
+        b += f'<h3 style="font-size:20px;margin:16px 0 6px">Draft</h3>'
         if d26:
             p_, _, n_, pos_, sc_, s_ = d26[0]
             b += f'<p>En el Draft 2026 eligió en el turno {p_} de la primera ronda a <b>{e(n_)}</b> ({pos_}), de <a href="/equipos/{s_}/">{e(sc_)}</a>.</p>'
@@ -984,14 +1264,14 @@ def build(local):
                   + ''.join(f' La {p} le llegó de {SHORT[VIA[p]]} en un cambio.' for p in picks if p in VIA)
                   + ''.join(f' Cedió la {p} ({(p - 1) // 10 + 1}.ª ronda) a {SHORT[DRAFT_ORDER[p - 1]]}.' for p, v in sorted(VIA.items()) if v == k) + '</p>')
             if k in NEEDS:
-                b += f'<h3 style="font-size:18px;margin:14px 0 6px">Lo que busca en el Draft</h3><div class="gm-meta" style="line-height:1.6">{needs_html(k)}</div><p class="note" style="margin-top:4px">Fuente: {NEED_SRC}.</p>'
+                b += f'<p style="margin:10px 0 4px"><b>Lo que busca en el Draft</b></p><div class="gm-meta" style="line-height:1.6">{needs_html(k)}</div><p class="note" style="margin-top:4px">Fuente: {NEED_SRC}.</p>'
         else:
             b += (f'<p>No tiene selecciones en el <a href="/lfa/draft/">Draft {SEASON}</a>: cedió sus turnos en cambios.'
                   + ''.join(f' La {p} ({(p - 1) // 10 + 1}.ª ronda) quedó en manos de {SHORT[DRAFT_ORDER[p - 1]]}.' for p, v in sorted(VIA.items()) if v == k) + '</p>')
             if k in NEEDS:
-                b += f'<h3 style="font-size:18px;margin:14px 0 6px">Lo que buscaba antes de ceder sus turnos</h3><div class="gm-meta" style="line-height:1.6">{needs_html(k)}</div><p class="note" style="margin-top:4px">Fuente: {NEED_SRC}.</p>'
+                b += f'<p style="margin:10px 0 4px"><b>Lo que buscaba antes de ceder sus turnos</b></p><div class="gm-meta" style="line-height:1.6">{needs_html(k)}</div><p class="note" style="margin-top:4px">Fuente: {NEED_SRC}.</p>'
         others = ''.join(f'<a class="tc" href="{team_path(x["clave"])}" style="display:flex;gap:8px;align-items:center">{chip(x["clave"])}<b>{e(x["equipo"])}</b></a>' for x in teams if x['clave'] != k and x['clave'] in TSLUG)
-        b += f'<h2 style="font-size:22px;margin-top:20px">Otros equipos de la LFA</h2><div class="tcs">{others}</div>'
+        b += f'<h2 style="font-size:28px;margin-top:22px">Otros equipos de la LFA</h2><div class="tcs">{others}</div>'
         b += '<p class="note">El escudo es un diseño propio del sitio, no el logo oficial del equipo. Sitio no oficial; no está afiliado a la LFA.</p>'
         ldt = {'@context': 'https://schema.org', '@type': 'SportsTeam', 'name': t['equipo'], 'sport': 'Fútbol americano', 'memberOf': {'@type': 'SportsOrganization', 'name': 'LFA'}}
         out.append(G.write(team_path(k), page(f'{t["equipo"]}: equipo de la LFA {SEASON}', f'{t["equipo"]} en la LFA {SEASON}: roster, historia, temporada por temporada, estadio, head coach, Tazón México y Draft.', team_path(k), b, [ld_b, ldt])))
@@ -1080,21 +1360,14 @@ def build(local):
     # Estadísticas de la LFA: mismo formato que /estadisticas/ de la Liga Mayor (tarjetas arriba, líderes abajo).
     # Rosters y jugadores de la ONEFA están en Más: no son estadísticas.
     import extras as EX
-    St_ = lfa_2026.standings()
-    V_ = {k: {'ppj': v[2] / (v[0] + v[1]), 'papj': v[3] / (v[0] + v[1]), 'difp': (v[2] - v[3]) / (v[0] + v[1]), 'gan': v[0]} for k, v in St_.items() if v[0] + v[1]}
-    GR_ = [('Ofensiva', [('ppj', 'Puntos por juego', 1, 1)]), ('Defensiva', [('papj', 'Puntos permitidos por juego', 0, 1)]),
-           ('Balance', [('difp', 'Diferencia de puntos por juego', 1, 1), ('gan', 'Victorias', 1, 0)])]
-    CL_ = {'groups': GR_, 'src': 'resultados oficiales de la LFA (stats.lfa.mx), temporada regular ' + str(PREV['season']), 'name': lambda k: tname(TN, k), 'url': team_path,
-           'img': lambda k: f'/img/lfa/{k}.png', 'scope': 'la LFA', 'rank': '/lfa/estadisticas/equipos/', 'cmp': '/lfa/tabla/', 'hub': ('LFA', '/lfa/'), 'pcmp': None,
-           'conf': 'LFA', 'year': PREV['season']}
-    pth_, h_ = EX.team_rank_page(V_, EX.rank_all(V_, GR_), CL_)
+    pth_, h_ = EX.team_rank_page(TV, TR, CLT)
     out.append(G.write(pth_, h_))
     nav, ld_b = G.crumbs([('LFA', '/lfa/'), ('Estadísticas', None)])
     b = nav + (f'<h1 class="gm-h1">Estadísticas LFA</h1><p class="gm-meta">Líderes, rankings de equipos y resultados de la temporada {PREV["season"]}. '
                f'Las estadísticas de {SEASON} aparecen aquí cuando arranque la temporada ({SEASON_START}).</p>')
     b += f'<h2 style="font-size:26px;margin-top:14px">Temporada {PREV["season"]}</h2><div class="mas">' + ''.join(f'<a href="{u}"><b>{e(t_)}</b><span>{e(d_)}</span></a>' for t_, d_, u in [
         ('Estadísticas de jugadores', 'Todos los jugadores, con filtros por categoría y equipo', '/lfa/estadisticas/jugadores/'),
-        ('Líderes', 'Pase, tierra, recepción y defensa', '/lfa/lideres/'), ('Rankings de equipos', 'Puntos a favor, en contra y diferencia', '/lfa/estadisticas/equipos/'),
+        ('Líderes', 'Pase, tierra, recepción y defensa', '/lfa/lideres/'), ('Rankings de equipos', 'Mejor ofensiva, defensiva y balance', '/lfa/estadisticas/equipos/'),
         ('Tabla', f'Posiciones de la temporada {PREV["season"]}', '/lfa/tabla/'), ('Resultados', 'Todos los partidos, semana por semana', '/lfa/juegos/'),
         ('Playoffs', 'Semifinales y Tazón México', '/lfa/playoffs/')]) + '</div>'
     # /lfa/lideres/: los líderes en su propia página (como /lideres/ y /nacional/lideres/)
@@ -1231,7 +1504,7 @@ def build(local):
     sp = os.path.join(G.SITE, 'sitemap.xml')
     sm = open(sp, encoding='utf-8').read()
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'/lfa/[^<]*</loc>.*?</url>\n?', '', sm, flags=re.S)
-    urls = ['/lfa/', '/lfa/tabla/', '/lfa/juegos/', '/lfa/playoffs/', '/lfa/estadisticas/equipos/', '/lfa/lideres/', '/lfa/estadisticas/jugadores/', '/lfa/equipos/', '/lfa/draft/', '/lfa/de-la-onefa/', '/lfa/historia/', '/lfa/mas/', '/lfa/estadisticas/'] + [team_path(t['clave']) for t in teams if t['clave'] in TSLUG]
+    urls = ['/lfa/', '/lfa/tabla/', '/lfa/juegos/', '/lfa/playoffs/', '/lfa/estadisticas/equipos/', '/lfa/lideres/', '/lfa/estadisticas/jugadores/', '/lfa/equipos/', '/lfa/draft/', '/lfa/de-la-onefa/', '/lfa/historia/', '/lfa/mas/', '/lfa/estadisticas/', f'/lfa/juegos/{PREV["season"]}/'] + [team_path(t['clave']) for t in teams if t['clave'] in TSLUG] + sorted({f'/lfa/juegos/{PREV["season"]}/{wslug(g[0])}/' for g in lfa_2026.RES}) + [lfa_game_path(g) for g in lfa_2026.RES]
     prof = sorted({p['url'] for P_ in R.values() for p in P_ if p.get('url') and not p.get('onefa')})
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'(' + '|'.join(re.escape(u) for u in prof) + r')</loc>.*?</url>\n?', '', sm, flags=re.S) if prof else sm
     urls += prof

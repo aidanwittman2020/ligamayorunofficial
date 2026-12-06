@@ -46,7 +46,7 @@ def menu(lg):
     if lg == 'lfa':
         return [('Tabla', '/lfa/tabla/'), ('Juegos', '/lfa/juegos/'), ('Equipos', '/lfa/equipos/'), ('Estadísticas', '/lfa/estadisticas/')]
     if lg == 'nac':
-        return [('Tabla', '/nacional/tabla/'), ('Juegos', '/nacional/juegos/2026/'), ('Equipos', '/equipos/#nacional'), ('Estadísticas', '/estadisticas/#nacional')]
+        return [('Tabla', '/nacional/tabla/'), ('Juegos', '/nacional/juegos/2026/'), ('Equipos', '/nacional/equipos/'), ('Estadísticas', '/estadisticas/#nacional')]
     return [('Tabla', '/tabla/'), ('Juegos', '/juegos/2026/'), ('Equipos', '/equipos/'), ('Estadísticas', '/estadisticas/')]
 
 
@@ -318,7 +318,7 @@ def main():
             new = new.replace('<script async src="https://www.googletagmanager.com/gtag/js?id=G-VFD5Y2D5PC"></script>',
                               '<script>addEventListener(\'load\',()=>setTimeout(()=>{const s=document.createElement(\'script\');s.async=true;s.src=\'https://www.googletagmanager.com/gtag/js?id=G-VFD5Y2D5PC\';document.head.appendChild(s)},1200))</script>')
             new = new.replace('</head>', LINK + '</head>', 1)
-            if re.match(r'(2026/)?(nacional/)?equipos/[a-z0-9-]+/index\.html$', rel) and not re.match(r'(2026/)?(nacional/)?equipos/(comparar|estadisticas)/', rel):
+            if re.match(r'(2026/)?(nacional/|lfa/)?equipos/[a-z0-9-]+/index\.html$', rel) and not re.match(r'(2026/)?(nacional/|lfa/)?equipos/(comparar|estadisticas)/', rel):
                 new = team_tabs(new)
             if rel in ('index.html', 'nacional/index.html'):
                 new = home_header(new, rel)
