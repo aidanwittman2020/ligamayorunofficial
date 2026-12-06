@@ -44,7 +44,7 @@ NOTE['PAN'] = ('Décimo equipo de la LFA y tercero de expansión para 2027, con 
                'que en 2022 llevó a los Parrilleros de Monterrey (FAM) a un récord de 6-2 y al subcampeonato; será su primera temporada como head coach en la LFA. '
                'Su primer tryout fue el 4 de diciembre en el campo de los Redskins, en Lomas Verdes, con Raúl Rivera y Carlos Altamirano en el staff. Estadio: por anunciar.')
 DRAFT_DATE = ('2026-12-07T17:00:00-06:00', '7 de diciembre de 2026, 17:00 h, hora del centro de México')
-# Equipos con una selección extra por cambios (ronda en la que tienen dos); Gallos Negros no tiene selecciones
+# Equipos con una selección extra por cambios (ronda en la que tienen dos)
 EXTRA = {'MEX': 1, 'CAU': 2, 'RAP': 3}
 # De dónde viene cada selección extra (número de selección → equipo que la cedió), según las publicaciones de la LFA
 # del 12, 16 y 26 de noviembre de 2026. Los cambios de las rondas 4 a 9 de esas publicaciones ya no aplican: el Draft quedó en 3 rondas.
@@ -648,7 +648,9 @@ def draft_hero(order, TN, here=False, onefa=0):
         k = d.get('k') or k
         tm_ = "Décimo equipo" if k == "X10" else f'<a href="{team_path(k)}" style="color:inherit;text-decoration:none">{e(SHORT.get(k, k))}</a>' if k in TSLUG else e(k)
         third = e(d['jugador']) if d.get('jugador') else ("Exp." if k in EXP or k == "X10" else rec.get(k, ""))
-        if extra_pick(i):
+        if i + 1 in VIA:
+            tm_ += f' <small style="color:var(--muted)">· vía {e(SHORT[VIA[i + 1]])}</small>'
+        elif extra_pick(i):
             tm_ += ' <small style="color:var(--muted)">· extra</small>'
         return f'<tr data-pick="{i + 1}"><td>{i + 1}</td><td class="dk">{tm_}</td><td class="dj">{third}</td></tr>'
     rows = ''.join(r1(i, k) for i, k in enumerate(order))
@@ -671,7 +673,7 @@ def draft_hero(order, TN, here=False, onefa=0):
             + f'</div></div><a class="h-tv" href="{"#selecciones" if here else "/lfa/draft/"}">{"Ver las selecciones" if here else "Todo sobre el Draft"}</a></div>'
             + side(champ, True, f'Elige al final · campeón {PREV["season"]}', f'{rec.get(champ, "")} temp. regular') + '</div>' + live_js() +
             f'<div class="hero-b"><section><h4>Orden de selección</h4><table class="mt"><thead><tr><th>#</th><th>Equipo</th><th>2026</th></tr></thead><tbody>{rows}</tbody></table>'
-            f'<p class="hnote">Orden oficial de la LFA · {ROUNDS} rondas, {len(DRAFT_ORDER)} selecciones. No es lineal: Toros, Makos y Panteras rotan el primer lugar en cada ronda. Mexicas tiene dos en la 1.ª ronda: la 8 le llegó de Dinos. Gallos Negros cedió sus turnos.</p></section>'
+            f'<p class="hnote">Orden oficial de la LFA · {ROUNDS} rondas, {len(DRAFT_ORDER)} selecciones. No es lineal: Toros, Makos y Panteras rotan el primer lugar en cada ronda. Mexicas tiene dos en la 1.ª ronda: la 8 le llegó de Dinos.</p></section>'
             f'<section><h4>Los candidatos</h4><table class="mt"><thead><tr><th>#</th><th>Jugador</th><th>Pos</th><th>Equipo</th></tr></thead><tbody>{cand}</tbody></table>'
             f'<p class="hnote">Top 10 de {e(src[0])}.</p><a class="hlink2" href="/prospectos-2026/">Ver todos los prospectos →</a></section>'
             f'<section class="hk"><h4>Primera ronda {PREV["season"]}</h4><table class="mt"><thead><tr><th>#</th><th>Equipo</th><th>Jugador</th></tr></thead><tbody>{r1}</tbody></table>'
@@ -682,8 +684,8 @@ def draft_hero(order, TN, here=False, onefa=0):
 
 
 # Orden oficial del Draft 2027 (publicado por la LFA en Instagram, 4 de diciembre de 2026): 3 rondas, 30 selecciones, ya con los canjes.
-DRAFT_ORDER = ['TOR', 'MAK', 'PAN', 'MEX', 'RAP', 'REY', 'OSO', 'MEX', 'DIN', 'CAU',
-               'MAK', 'PAN', 'TOR', 'MEX', 'RAP', 'REY', 'OSO', 'CAU', 'DIN', 'CAU',
+DRAFT_ORDER = ['TOR', 'MAK', 'PAN', 'MEX', 'GAL', 'REY', 'RAP', 'MEX', 'OSO', 'CAU',
+               'MAK', 'PAN', 'TOR', 'MEX', 'GAL', 'REY', 'RAP', 'CAU', 'OSO', 'CAU',
                'PAN', 'TOR', 'MAK', 'MEX', 'RAP', 'REY', 'RAP', 'DIN', 'OSO', 'CAU']
 ROUNDS = 3
 
@@ -826,12 +828,13 @@ def build(local):
         if picks:
             b += (f'<p>En el <a href="/lfa/draft/">Draft {SEASON}</a> ({DRAFT_DATE[1]}) tiene {len(picks)} {"selecciones" if len(picks) > 1 else "selección"}: '
                   + ', '.join(f'la {p} ({(p - 1) // 10 + 1}.ª ronda)' for p in picks) + '.'
-                  + ''.join(f' La {p} le llegó de {SHORT[VIA[p]]} en un cambio.' for p in picks if p in VIA) + '</p>')
+                  + ''.join(f' La {p} le llegó de {SHORT[VIA[p]]} en un cambio.' for p in picks if p in VIA)
+                  + ''.join(f' Cedió la {p} ({(p - 1) // 10 + 1}.ª ronda) a {SHORT[DRAFT_ORDER[p - 1]]}.' for p, v in sorted(VIA.items()) if v == k) + '</p>')
             if k in NEEDS:
                 b += f'<h3 style="font-size:18px;margin:14px 0 6px">Lo que busca en el Draft</h3><div class="gm-meta" style="line-height:1.6">{needs_html(k)}</div><p class="note" style="margin-top:4px">Fuente: {NEED_SRC}.</p>'
         else:
-            b += (f'<p>No tiene selecciones en el <a href="/lfa/draft/">Draft {SEASON}</a>: cedió sus turnos en cambios; su selección de 3.ª ronda (la 25) quedó en manos de Raptors. '
-                  'La LFA no ha detallado qué recibió Gallos a cambio.</p>')
+            b += (f'<p>No tiene selecciones en el <a href="/lfa/draft/">Draft {SEASON}</a>: cedió sus turnos en cambios.'
+                  + ''.join(f' La {p} ({(p - 1) // 10 + 1}.ª ronda) quedó en manos de {SHORT[DRAFT_ORDER[p - 1]]}.' for p, v in sorted(VIA.items()) if v == k) + '</p>')
             if k in NEEDS:
                 b += f'<h3 style="font-size:18px;margin:14px 0 6px">Lo que buscaba antes de ceder sus turnos</h3><div class="gm-meta" style="line-height:1.6">{needs_html(k)}</div><p class="note" style="margin-top:4px">Fuente: {NEED_SRC}.</p>'
         others = ''.join(f'<a class="tc" href="{team_path(x["clave"])}" style="display:flex;gap:8px;align-items:center">{chip(x["clave"])}<b>{e(x["equipo"])}</b></a>' for x in teams if x['clave'] != k and x['clave'] in TSLUG)
@@ -859,7 +862,7 @@ def build(local):
         trs += (f'<tr data-pick="{i + 1}"{" class=q" if jg else ""}><td>{i + 1}</td><td class="hm">{i // 10 + 1}</td><td class="tm">{tm_}</td>'
                 f'<td class="tm dj">{jl or "—"}</td><td class="dp">{e(d.get("pos", ""))}</td><td class="tm hp du">{e(d.get("onefa", ""))}</td></tr>')
     b += (f'<h2 id="selecciones" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Selecciones</h2><p class="gm-meta">Se llenan en vivo durante el Draft (<span id="dcount">{sum(1 for d in DPICKS if d["jugador"])}</span> de {len(DRAFT_ORDER)} hechas). '
-          f'Orden oficial publicado por la LFA: {ROUNDS} rondas, ya con los cambios. No es un orden lineal ni de serpiente: los tres equipos de expansión rotan al frente de cada ronda (1.ª: Toros, Makos, Panteras; 2.ª: Makos, Panteras, Toros; 3.ª: Panteras, Toros, Makos), por eso Toros tiene la 1, la 13 y la 22. Mexicas (1.ª ronda) y Caudillos (2.ª) tienen dos selecciones en esa ronda porque Dinos les cedió la suya (la 8 y la 18), y Raptors (3.ª) porque Gallos Negros le cedió la 25; Gallos Negros no tiene selecciones.</p>'
+          f'Orden oficial publicado por la LFA: {ROUNDS} rondas, ya con los cambios. No es un orden lineal ni de serpiente: los tres equipos de expansión rotan al frente de cada ronda (1.ª: Toros, Makos, Panteras; 2.ª: Makos, Panteras, Toros; 3.ª: Panteras, Toros, Makos), por eso Toros tiene la 1, la 13 y la 22. Mexicas (1.ª ronda) y Caudillos (2.ª) tienen dos selecciones en esa ronda porque Dinos les cedió la suya (la 8 y la 18), y Raptors (3.ª) porque Gallos Negros le cedió la 25. Dinos no elige en las dos primeras rondas: cedió esos turnos.</p>'
           f'<div class="tbl-box"><table class="lt lr"><thead><tr><th>#</th><th class="hm">Ronda</th><th class="tm">Equipo</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Equipo ONEFA</th></tr></thead><tbody>{trs}</tbody></table></div>')
     nr = ''.join(f'<div style="padding:12px 14px;border-top:1px solid var(--line)"><a href="{team_path(k)}" style="display:inline-flex;gap:8px;align-items:center;color:inherit;text-decoration:none;margin-bottom:6px">{chip(k)}<b>{e(SHORT[k])}</b></a>'
                  f'<div class="gm-meta" style="line-height:1.6;margin:0">{needs_html(k)}</div></div>'
@@ -867,7 +870,7 @@ def build(local):
     b += (f'<h2 id="necesidades" style="font-size:26px;margin-top:22px;scroll-margin-top:80px">Qué busca cada equipo</h2><p class="gm-meta">Prioridades que publicó la LFA para cada equipo: urgente, poner atención y puede esperar. '
           'Toros, Makos y Panteras no las publicaron.</p>'
           f'<div class="tbl-box" style="padding:0">{nr}</div>'
-          f'<p class="note">Fuente: {NEED_SRC}. Gallos Negros cedió después sus selecciones.</p>')
+          f'<p class="note">Fuente: {NEED_SRC}.</p>')
     b += f'<h2 style="font-size:26px;margin-top:22px">Los prospectos de la ONEFA</h2>' + top10_html()
     b += (f'<p class="gm-meta" style="margin-top:12px">Los demás declarados, los mejores por posición y el top 15 completo están en la página de prospectos, con su perfil y estadísticas de la Liga Mayor.</p>'
           f'<div class="cta2 one"><a href="/prospectos-2026/"><b>Ver todos los prospectos al Draft {SEASON}</b><span>14 Grandes y Conferencia Nacional</span></a></div>')
