@@ -425,3 +425,6 @@ header.top{z-index:30}
 .cmp-r.cmp-hd b{display:inline-flex;align-items:center;gap:6px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:14px;letter-spacing:.05em}
 .cmp-r.cmp-hd b:last-child{flex-direction:row-reverse}
 .cmp-r.cmp-hd img,.cmp-r.cmp-hd .nb{width:22px!important;height:22px!important;image-rendering:pixelated}
+
+/* Al llegar a /#contacto el menú fijo no tapa el título del formulario */
+#contacto{scroll-margin-top:84px}

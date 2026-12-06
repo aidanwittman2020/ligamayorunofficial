@@ -1210,7 +1210,7 @@ function heroHTML(g,rk,R){
   <div class="hero-m" style="--ca:${TCOL[g.a]||'#333'};--ch:${TCOL[g.h]||'#333'}">${side(g.a,false,false)}<div class="hero-c">${fin&&g.w==='F'?`<div class="h-champ">${TEAMS[g.as>g.hs?g.a:g.h].n}<small>Campeón 2026</small></div>`:''}${cdHTML(g)}${btn}${cal}</div>${side(g.h,true,true)}</div>
   <div class="hero-b">${fin&&statsTable(g)?`<section><h4>Estadísticas del partido</h4>${statsTable(g,1)}</section>`:`<section><h4>Cara a cara</h4><div class="cmp"><div class="cmp-r cmp-hd"><b><img src="/img/${g.a}.png" alt="" width="22" height="22">${g.a}</b><span></span><b><img src="/img/${g.h}.png" alt="" width="22" height="22">${g.h}</b></div>${cmp}</div><p class="hnote">Temporada regular</p></section>`}
   <section class="hk"><h4>Jugadores clave</h4><div class="kp">${kp}</div>${road}</section>
-  <section><h4>¿Quién gana?</h4>${pollHTML(id,g.a,g.h,!fin)||''}<a class="hlink2" href="${gamePath(g)}">${fin?'Ver el partido completo':'Ver previa completa del partido'} →</a></section></div></section>`;
+  <section><h4>${fin?'¿Quién creía la afición que ganaba?':'¿Quién gana?'}</h4>${pollHTML(id,g.a,g.h,!fin)||''}<a class="hlink2" href="${gamePath(g)}">${fin?'Ver el partido completo':'Ver previa completa del partido'} →</a></section></div></section>`;
 }
 function miniTabla(rows,n){
   return`<table class="mt"><thead><tr><th>#</th><th>Equipo</th><th>G-P</th><th>Dif</th></tr></thead><tbody>${rows.slice(0,n).map((r,i)=>{const d=r.pf-r.pa;
