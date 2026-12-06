@@ -956,18 +956,28 @@ def build(local):
         for p in P_:
             if p.get('url') and not p.get('onefa'):
                 out.append(G.write(p['url'], lfa_player_page(p, k, TN, J.CSS)))
-    # Estadísticas de la LFA: mientras no hay temporada 2027, rosters y origen de los jugadores
+    # Estadísticas de la LFA: mismo formato que /estadisticas/ de la Liga Mayor (tarjetas arriba, líderes abajo).
+    # Rosters y jugadores de la ONEFA están en Más: no son estadísticas.
+    import extras as EX
+    St_ = lfa_2026.standings()
+    V_ = {k: {'ppj': v[2] / (v[0] + v[1]), 'papj': v[3] / (v[0] + v[1]), 'difp': (v[2] - v[3]) / (v[0] + v[1]), 'gan': v[0]} for k, v in St_.items() if v[0] + v[1]}
+    GR_ = [('Ofensiva', [('ppj', 'Puntos por juego', 1, 1)]), ('Defensiva', [('papj', 'Puntos permitidos por juego', 0, 1)]),
+           ('Balance', [('difp', 'Diferencia de puntos por juego', 1, 1), ('gan', 'Victorias', 1, 0)])]
+    CL_ = {'groups': GR_, 'src': 'resultados oficiales de la LFA (stats.lfa.mx), temporada regular ' + str(PREV['season']), 'name': lambda k: tname(TN, k), 'url': team_path,
+           'img': lambda k: f'/img/lfa/{k}.png', 'scope': 'la LFA', 'rank': '/lfa/estadisticas/equipos/', 'cmp': '/lfa/tabla/', 'hub': ('LFA', '/lfa/'), 'pcmp': None,
+           'conf': 'LFA', 'year': PREV['season']}
+    pth_, h_ = EX.team_rank_page(V_, EX.rank_all(V_, GR_), CL_)
+    out.append(G.write(pth_, h_))
     nav, ld_b = G.crumbs([('LFA', '/lfa/'), ('Estadísticas', None)])
-    b = nav + (f'<h1 class="gm-h1">Estadísticas LFA {SEASON}</h1><p class="gm-meta">Las estadísticas de {SEASON} aparecen aquí cuando arranque la temporada ({SEASON_START}). '
-               f'Mientras tanto: los líderes de {PREV["season"]}, los rosters, de qué equipo de la ONEFA viene cada jugador y el Draft.</p>')
-    b += f'<h2 style="font-size:26px;margin-top:14px">Líderes {PREV["season"]}</h2>' + lideres_2026_html(TN)
-    b += '<h2 style="font-size:26px;margin-top:14px">Jugadores</h2><div class="mas">' + ''.join(f'<a href="{u}"><b>{e(t_)}</b><span>{e(d_)}</span></a>' for t_, d_, u in [
-        ('De la ONEFA', 'De qué equipo de la Liga Mayor viene cada jugador', '/lfa/de-la-onefa/'), (f'Draft {SEASON}', 'Orden de selección y candidatos', '/lfa/draft/'),
-        ('Prospectos', 'Los mejores de la ONEFA rumbo al Draft', '/prospectos-2026/')]) + '</div>'
-    b += f'<h2 style="font-size:26px;margin-top:22px">Rosters {PREV["season"]}</h2><div class="mas">' + ''.join(
-        f'<a href="{team_path(k)}"><b>{e(tname(TN, k))}</b><span>{len(R.get(k, [])) or "Sin roster publicado"}{" jugadores" if R.get(k) else ""}</span></a>' for k in sorted(TSLUG, key=lambda k: tname(TN, k)))
-    b += '</div><p class="note">Rosters oficiales de la LFA (stats.lfa.mx). Sitio no oficial; no está afiliado a la LFA.</p>'
-    out.append(G.write('/lfa/estadisticas/', page(f'Estadísticas LFA {SEASON}: rosters, jugadores de la ONEFA y Draft', f'Rosters de la LFA, de qué equipo de la ONEFA viene cada jugador y el Draft {SEASON}.', '/lfa/estadisticas/', b, [ld_b])))
+    b = nav + (f'<h1 class="gm-h1">Estadísticas LFA</h1><p class="gm-meta">Líderes, rankings de equipos y resultados de la temporada {PREV["season"]}. '
+               f'Las estadísticas de {SEASON} aparecen aquí cuando arranque la temporada ({SEASON_START}).</p>')
+    b += f'<h2 style="font-size:26px;margin-top:14px">Temporada {PREV["season"]}</h2><div class="mas">' + ''.join(f'<a href="{u}"><b>{e(t_)}</b><span>{e(d_)}</span></a>' for t_, d_, u in [
+        ('Líderes', 'Pase, tierra, recepción y defensa', '#lideres'), ('Rankings de equipos', 'Puntos a favor, en contra y diferencia', '/lfa/estadisticas/equipos/'),
+        ('Tabla', f'Posiciones de la temporada {PREV["season"]}', '/lfa/tabla/'), ('Resultados', 'Todos los partidos, semana por semana', '/lfa/juegos/'),
+        ('Playoffs', 'Semifinales y Tazón México', '/lfa/playoffs/')]) + '</div>'
+    b += f'<h2 id="lideres" style="font-size:26px;margin-top:22px;scroll-margin-top:80px">Líderes {PREV["season"]}</h2>' + lideres_2026_html(TN)
+    b += '<p class="note">Estadísticas oficiales de la LFA (stats.lfa.mx). Rosters y jugadores de la ONEFA en la LFA: <a href="/lfa/mas/">Más</a>. Sitio no oficial; no está afiliado a la LFA.</p>'
+    out.append(G.write('/lfa/estadisticas/', page(f'Estadísticas LFA: líderes, rankings de equipos y resultados', f'Estadísticas de la LFA: líderes {PREV["season"]}, rankings de equipos por puntos y resultados.', '/lfa/estadisticas/', b, [ld_b])))
     # buscador: los jugadores de la LFA también salen en /jugadores/?buscar
     jp = os.path.join(G.SITE, 'jugadores', 'index.html')
     if os.path.exists(jp):
@@ -982,7 +992,7 @@ def build(local):
     # Más
     nav, ld_b = G.crumbs([('LFA', '/lfa/'), ('Más', None)])
     M = [('/lfa/draft/', f'Draft {SEASON}', 'Contador, orden de selección y candidatos'), ('/lfa/playoffs/', 'Playoffs', 'Semifinales y Tazón México'), ('/lfa/de-la-onefa/', 'De la ONEFA', 'De qué equipo de la Liga Mayor viene cada jugador de la LFA'),
-         ('/prospectos-2026/', 'Prospectos', f'Los mejores de la ONEFA rumbo al Draft {SEASON}'), ('/lfa/historia/', 'Historia', 'Cómo nació la liga, récords y equipos que ya no existen'),
+         ('/prospectos-2026/', 'Prospectos', f'Los mejores de la ONEFA rumbo al Draft {SEASON}'), ('/lfa/equipos/', f'Rosters {PREV["season"]}', 'El roster de cada equipo'), ('/lfa/historia/', 'Historia', 'Cómo nació la liga, récords y equipos que ya no existen'),
          ('/lfa/historia/#campeones', 'Tazón México', 'Todos los campeones, con su coach y el MVP'), ('/lfa/#equipos', 'Equipos', f'Los 10 equipos de {SEASON}: estadio, coach, roster e historia'),
          ('/coaches/', 'Coaches de la ONEFA', 'Head coaches y coordinadores de la Liga Mayor'), ('/', 'Liga Mayor Unofficial', 'La ONEFA: 14 Grandes y Conferencia Nacional'),
          ('/#info', 'Acerca de', 'Fuentes de los datos y créditos')]
@@ -1093,7 +1103,7 @@ def build(local):
     sp = os.path.join(G.SITE, 'sitemap.xml')
     sm = open(sp, encoding='utf-8').read()
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'/lfa/[^<]*</loc>.*?</url>\n?', '', sm, flags=re.S)
-    urls = ['/lfa/', '/lfa/tabla/', '/lfa/juegos/', '/lfa/playoffs/', '/lfa/equipos/', '/lfa/draft/', '/lfa/de-la-onefa/', '/lfa/historia/', '/lfa/mas/', '/lfa/estadisticas/'] + [team_path(t['clave']) for t in teams if t['clave'] in TSLUG]
+    urls = ['/lfa/', '/lfa/tabla/', '/lfa/juegos/', '/lfa/playoffs/', '/lfa/estadisticas/equipos/', '/lfa/equipos/', '/lfa/draft/', '/lfa/de-la-onefa/', '/lfa/historia/', '/lfa/mas/', '/lfa/estadisticas/'] + [team_path(t['clave']) for t in teams if t['clave'] in TSLUG]
     prof = sorted({p['url'] for P_ in R.values() for p in P_ if p.get('url') and not p.get('onefa')})
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'(' + '|'.join(re.escape(u) for u in prof) + r')</loc>.*?</url>\n?', '', sm, flags=re.S) if prof else sm
     urls += prof

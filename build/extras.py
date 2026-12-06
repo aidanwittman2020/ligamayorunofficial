@@ -1197,13 +1197,19 @@ def team_rank_page(V, R, C=None):
     C = C or conf14()
     path = C['rank']
     nm, url, img = C['name'], C['url'], C['img']
-    nav, ld = G.crumbs([('Inicio', '/'), C['hub'], ('Estadísticas de equipos', None)])
-    ttl = 'los 14 Grandes' if C['conf'] == '14 Grandes' else 'la Conferencia Nacional'
-    body = nav + f'<h1 class="gm-h1">Estadísticas de equipos {YEAR}: rankings de {ttl}</h1>'
-    body += f'<p class="gm-meta">Temporada regular {YEAR}. Quién tuvo la mejor ofensiva, la mejor defensiva y quién cuidó más el balón. <a href="{C["cmp"]}">Compara a dos equipos →</a> · <a href="/estadisticas/jugadores/{"?liga=nac" if C["conf"] != "14 Grandes" else ""}">Estadísticas de cada jugador →</a></p>'
+    nav, ld = G.crumbs([('LFA', '/lfa/'), ('Estadísticas', '/lfa/estadisticas/'), ('Equipos', None)] if C['conf'] == 'LFA' else [('Inicio', '/'), C['hub'], ('Estadísticas de equipos', None)])
+    ttl = 'los 14 Grandes' if C['conf'] == '14 Grandes' else 'la LFA' if C['conf'] == 'LFA' else 'la Conferencia Nacional'
+    yr = C.get('year', YEAR)
+    body = nav + f'<h1 class="gm-h1">Estadísticas de equipos {yr}: rankings de {ttl}</h1>'
+    if C['conf'] == 'LFA':
+        body += f'<p class="gm-meta">Temporada regular {yr}. Quién anotó más, quién permitió menos y la diferencia de puntos. La LFA no publica yardas por equipo en sus resultados. <a href="/lfa/tabla/">Tabla {yr} →</a></p>'
+    else:
+        body += f'<p class="gm-meta">Temporada regular {YEAR}. Quién tuvo la mejor ofensiva, la mejor defensiva y quién cuidó más el balón. <a href="{C["cmp"]}">Compara a dos equipos →</a> · <a href="/estadisticas/jugadores/{"?liga=nac" if C["conf"] != "14 Grandes" else ""}">Estadísticas de cada jugador →</a></p>'
     best = lambda m: min((k for k in V if m in R[k]), key=lambda k: R[k][m]) if any(m in R[k] for k in V) else None
     hl = [('Mejor ofensiva', 'ydsj', 'yds por juego', 1), ('Mejor defensiva', 'permj', 'yds permitidas por juego', 1), ('Más puntos', 'ppj', 'pts por juego', 1),
           ('Menos balones perdidos', 'bp', 'balones perdidos', 0), ('Más disciplinado', 'castj', 'castigos por juego', 1)]
+    if C['conf'] == 'LFA':
+        hl = [('Más puntos', 'ppj', 'pts por juego', 1), ('Mejor defensiva', 'papj', 'pts permitidos por juego', 1), ('Mejor diferencia', 'difp', 'pts por juego', 1)]
     cards = ''
     for t, m, u, dec in hl:
         k = best(m)
@@ -1215,9 +1221,12 @@ def team_rank_page(V, R, C=None):
             ks = sorted([k for k in V if m in V[k]], key=lambda k: (R[k][m], G.norm(nm(k))))
             rows = ''.join(f'<tr><td class="pos num">{R[k][m]}</td><td class="team"><a href="{url(k)}"><img src="{img(k)}" alt="" width="20" height="20" style="vertical-align:-4px;margin-right:6px">{e(nm(k))}</a></td><td class="num">{tfmt(V[k][m], dec)}</td></tr>' for k in ks)
             body += f'<div><h2 style="font-size:20px;margin:10px 0 6px">{e(lbl)} <small style="font-size:12px;color:var(--muted);font-weight:500">{gname}{" · menos es mejor" if not hi else ""}</small></h2><div class="tbl-box"><table class="qs tsr"><thead><tr><th>#</th><th>Equipo</th><th>{"Prom." if dec else "Total"}</th></tr></thead><tbody>{rows}</tbody></table></div></div>'
-    extra = ' Yardas por jugada = yardas totales entre jugadas ofensivas.' if C['conf'] == '14 Grandes' else ' Balones perdidos = intercepciones lanzadas + fumbles perdidos. La Nacional no publica castigos ni jugadas por equipo.'
+    extra = ' Yardas por jugada = yardas totales entre jugadas ofensivas.' if C['conf'] == '14 Grandes' else '' if C['conf'] == 'LFA' else ' Balones perdidos = intercepciones lanzadas + fumbles perdidos. La Nacional no publica castigos ni jugadas por equipo.'
     body += f'</div><p class="note">Fuente: {C["src"]}.{extra}' + (' Balones perdidos = intercepciones lanzadas + fumbles perdidos.' if C['conf'] == '14 Grandes' else '') + '</p>'
     scope = '14 Grandes' if C['conf'] == '14 Grandes' else 'Conferencia Nacional'
+    if C['conf'] == 'LFA':
+        return path, G.page(f'Estadísticas de equipos LFA {yr}: mejor ofensiva y defensiva | LFA Unofficial',
+                            f'Rankings de equipos de la LFA {yr}: puntos a favor y en contra por juego y diferencia de puntos.', path, TS_CSS + body, [ld])
     return path, G.page(f'Estadísticas de equipos {scope} ONEFA {YEAR}: mejor ofensiva y defensiva | Liga Mayor Unofficial',
                         f'Rankings de equipos de {ttl} {YEAR}: yardas y puntos por juego, defensiva y balones perdidos.', path, TS_CSS + body, [ld])
 

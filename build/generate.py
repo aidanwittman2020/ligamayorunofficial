@@ -14,7 +14,7 @@ SITE = os.path.join(ROOT, 'site')
 URL = 'https://ligamayorunofficial.com'
 YEAR = 2026
 PUB = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQNVclYf7g5WHDSejO-E_1xVXBF-KC__RWAbeSLafpfFK-5fxjCE2JegKDDBVnqalEEV97cBnF1PMzU/pub?gid={}&single=true&output=csv'
-GID = {'ncortos': 1600000001, 'juegos': 1243915347, 'anotaciones': 1258472465, 'canales': 1868069815, 'ntabla': 1541467341, 'njuegos': 910175980,
+GID = {'pdetalle': 1600000002, 'ncortos': 1600000001, 'juegos': 1243915347, 'anotaciones': 1258472465, 'canales': 1868069815, 'ntabla': 1541467341, 'njuegos': 910175980,
        'lideres': 1908116186, 'estrellas': 1355832789, 'tstats': 1066629721, 'lesiones': 777000001}
 e = html.escape
 
@@ -425,7 +425,7 @@ def play_text(p):
     return e(p['k']), J
 
 
-def detail_html(g, P, bfn=None, nm=None):
+def detail_html(g, P, bfn=None, nm=None, Qd=None):
     bfn = bfn or badge
     nm = nm or (lambda k: SHORT.get(k, k))
     if not P:
@@ -753,8 +753,8 @@ def game_page(g, G, PL, S):
         body += f'<!--KP:{g["a"]}:{g["h"]}--><!--/KP-->'
         body += (f'<h2 style="font-size:26px;margin-top:22px">¿Quién gana?</h2><div class="card"><div class="poll" data-poll="G-{g["w"]}-{g["a"]}-{g["h"]}" data-a="{g["a"]}" data-h="{g["h"]}" data-open="1"'
                  f' data-na="{e(A["n"])}" data-nh="{e(H["n"])}"></div></div>' + POLL_JS)
-    body += gstats_html(g, SHORT.get(g['a'], g['a']), SHORT.get(g['h'], g['h']), TCOL.get(g['a'], '#333'), TCOL.get(g['h'], '#333'))
-    body += detail_html(g, PL.get((g['w'], g['a'], g['h']), []))
+    body += partido_html(g, PL.get((g['w'], g['a'], g['h']), []), detalle('14G', g['w'], g['a'], g['h']), SHORT.get(g['a'], g['a']), SHORT.get(g['h'], g['h']),
+                         TCOL.get(g['a'], '#333'), TCOL.get(g['h'], '#333'), 'Fuente: boletín de prensa ONEFA y FBA Stats.')
     if g['fin']:
         body += f'<p class="sub" style="margin-top:14px">{e(A["n"])} ({rec(g["a"])}) y {e(H["n"])} ({rec(g["h"])}) en la temporada {YEAR} de la Conferencia de los 14 Grandes. <a href="/#tabla">Ver la tabla de posiciones</a> y <a href="/playoffs/">la carrera por los playoffs</a>.</p>'
     body += f'<h2 style="font-size:26px;margin-top:22px">Más</h2><div class="more"><a href="/juegos/{YEAR}/{wk_slug(g["w"])}/">{e(more_wl(g['w']))} →</a><a href="/equipos/{SLUG[g["a"]]}/">Calendario de {e(A["n"])} →</a><a href="/equipos/{SLUG[g["h"]]}/">Calendario de {e(H["n"])} →</a><a href="/#tabla">Tabla de posiciones de la Liga Mayor {YEAR} →</a></div>'
@@ -1090,14 +1090,92 @@ def ink(hexc):
     return ink_pair(hexc)[1]
 
 
-def gstats_html(g, na, nh, ca, ch, src='Fuente: boletín de prensa ONEFA y FBA Stats.'):
-    gs = game_stats(g) if g['fin'] else []
-    if not gs:
+LOCAL_DIR = None
+_PD = None
+
+
+def detalle(liga, w, a, h, local=None):
+    """Renglón de la pestaña Partido_detalle (plantilla estándar de cada partido) o {}."""
+    global _PD
+    if _PD is None:
+        _PD = {}
+        try:
+            rr, cc = rows_of(fetch('pdetalle', local or LOCAL_DIR))
+            for r in rr:
+                v = {k: (r[i].strip() if i < len(r) else '') for k, i in cc.items()}
+                lg = 'NAC' if v.get('liga', '').lower().startswith('nac') else '14G'
+                _PD[(lg, v.get('semana', '').upper(), v.get('visitante', '').upper(), v.get('local', '').upper())] = v
+        except Exception as ex:
+            print('aviso: Partido_detalle:', ex)
+    return _PD.get((liga, str(w).upper(), a, h), {})
+
+
+SIN_DATO = '<p class="gm-meta">Sin información todavía. ¿La tienes? <a href="/contacto/">Avísanos</a>.</p>'
+
+
+def partido_html(g, P, D, na, nh, ca, ch, src, bfn=None, nm=None):
+    """Los cuatro bloques de siempre en cada partido terminado, en el mismo orden en las dos conferencias:
+    marcador por cuarto, estadísticas del partido, líderes del partido y anotaciones. Lo que no hay dice «Sin información todavía»."""
+    if not g['fin']:
+        return gstats_html(g, na, nh, ca, ch, src) + detail_html(g, P, bfn, nm)
+    nm = nm or (lambda k: SHORT.get(k, k))
+    h = ''
+    # 1) marcador por cuarto: Partido_detalle manda; si no, lo que se arma con las anotaciones
+    qk = ['1c', '2c', '3c', '4c', 'te']
+    qa = [num(D.get(f'{q} visitante', '')) for q in qk]
+    qh = [num(D.get(f'{q} local', '')) for q in qk]
+    if any(x is not None for x in qa[:4] + qh[:4]):
+        nQ = 5 if (qa[4] is not None or qh[4] is not None) else 4
+        row = lambda k, L, tot: f'<tr><td>{e(nm(k))}</td>' + ''.join(f'<td>{"" if L[i] is None else L[i]}</td>' for i in range(nQ)) + f'<td class="tot">{tot}</td></tr>'
+        h += ('<h2 style="font-size:26px;margin-top:22px">Marcador por cuarto</h2><table class="qs"><thead><tr><th>Equipo</th>' + ''.join(f'<th>{"TE" if i == 4 else str(i + 1) + "º"}</th>' for i in range(nQ))
+              + f'<th>Total</th></tr></thead><tbody>{row(g["a"], qa, g["as"])}{row(g["h"], qh, g["hs"])}</tbody></table>')
+    elif P:
+        dh = detail_html(g, P, bfn, nm)
+        h += dh[:dh.index('<h2 style="font-size:26px;margin-top:22px">Anotaciones</h2>')]
+    else:
+        h += '<h2 style="font-size:26px;margin-top:22px">Marcador por cuarto</h2>' + SIN_DATO
+    # 2) estadísticas del partido (las de siempre + primeros downs y posesión de Partido_detalle)
+    gs = gstats_html(g, na, nh, ca, ch, src, extra=[(lbl, num(D.get(f'{k} visitante', '')), num(D.get(f'{k} local', ''))) for k, lbl in (('primeros downs', 'Primeros downs'),)],
+                     extra_txt=[('Posesión', D.get('posesion visitante', ''), D.get('posesion local', ''))])
+    h += gs or ('<h2 style="font-size:26px;margin-top:22px">Estadísticas del partido</h2>' + SIN_DATO)
+    # 3) líderes del partido
+    def lid(lado):
+        out = []
+        for cat, lbl, f in (('pase', 'Pase', lambda: f"{D.get('pase yds ' + lado, '')} yds" + (f", {D.get('pase td ' + lado)} TD" if D.get('pase td ' + lado) else '')),
+                            ('tierra', 'Tierra', lambda: f"{D.get('tierra yds ' + lado, '')} yds" + (f", {D.get('tierra td ' + lado)} TD" if D.get('tierra td ' + lado) else '')),
+                            ('recepcion', 'Recepción', lambda: (f"{D.get('rec ' + lado)} rec, " if D.get('rec ' + lado) else '') + f"{D.get('recepcion yds ' + lado, '')} yds"),
+                            ('tackles', 'Tackles', lambda: f"{D.get('tackles num ' + lado, '')} tackles")):
+            out.append((lbl, D.get(f'{cat} {lado}', ''), f()))
+        return out
+    la, lh = lid('visitante'), lid('local')
+    if any(x[1] for x in la + lh):
+        tk = {'visitante': g['a'], 'local': g['h']}
+        cell = lambda lado, x: (lambda n_, u_: (f'<a href="{u_}">{e(n_)}</a>' if u_ else e(n_)) + f'<br><small style="color:var(--muted)">{e(x[2])}</small>')(*find_player(tk[lado], x[1])) if x[1] else '—'
+        h += ('<h2 style="font-size:26px;margin-top:22px">Líderes del partido</h2><table class="gst"><thead><tr>'
+              f'<th class="a" style="background:{ink_pair(ca)[0]};color:{ink_pair(ca)[1]}">{e(na)}</th><th class="m">Líder</th><th class="h" style="background:{ink_pair(ch)[0]};color:{ink_pair(ch)[1]}">{e(nh)}</th></tr></thead><tbody>'
+              + ''.join(f'<tr><td class="a">{cell("visitante", x)}</td><td class="m">{x[0]}</td><td class="h">{cell("local", y)}</td></tr>' for x, y in zip(la, lh))
+              + '</tbody></table>' + (f'<p class="note">Fuente: {e(D["fuente"])}.</p>' if D.get('fuente') else ''))
+    else:
+        h += '<h2 style="font-size:26px;margin-top:22px">Líderes del partido</h2>' + SIN_DATO
+    # 4) anotaciones
+    if P:
+        dh = detail_html(g, P, bfn, nm)
+        h += dh[dh.index('<h2 style="font-size:26px;margin-top:22px">Anotaciones</h2>'):]
+    else:
+        h += '<h2 style="font-size:26px;margin-top:22px">Anotaciones</h2>' + SIN_DATO
+    return h
+
+
+def gstats_html(g, na, nh, ca, ch, src='Fuente: boletín de prensa ONEFA y FBA Stats.', extra=(), extra_txt=()):
+    gs = (game_stats(g) if g['fin'] else []) + [x for x in extra if x[1] is not None and x[2] is not None]
+    xt = [x for x in extra_txt if x[1] and x[2]]
+    if not gs and not xt:
         return ''
     nb = lambda l: 'astigo' not in l and 'perdidos' not in l
     return ('<h2 style="font-size:26px;margin-top:22px">Estadísticas del partido</h2><table class="gst"><thead><tr>'
             f'<th class="a" style="background:{ink_pair(ca)[0]};color:{ink_pair(ca)[1]}">{e(na)}</th><th class="m">Estadísticas</th><th class="h" style="background:{ink_pair(ch)[0]};color:{ink_pair(ch)[1]}">{e(nh)}</th></tr></thead><tbody>'
             + ''.join(f'<tr><td class="a{" w" if nb(l) and va > vh else ""}">{va:g}</td><td class="m">{l}</td><td class="h{" w" if nb(l) and vh > va else ""}">{vh:g}</td></tr>' for l, va, vh in gs)
+            + ''.join(f'<tr><td class="a">{e(va)}</td><td class="m">{l}</td><td class="h">{e(vh)}</td></tr>' for l, va, vh in xt)
             + f'</tbody></table><p class="note">{src}</p>')
 
 
@@ -1779,8 +1857,8 @@ def nac_game_page(g, P, rec, STAFF, path):
     if not g['fin']:
         body += (f'<h2 style="font-size:26px;margin-top:22px">¿Quién gana?</h2><div class="card"><div class="poll" data-poll="N-{g["w"]}-{g["a"]}-{g["h"]}" data-a="{g["a"]}" data-h="{g["h"]}"'
                  f' data-na="{e(A)}" data-nh="{e(H)}"></div></div>' + POLL_JS)
-    body += gstats_html(g, g['a'], g['h'], NCOL.get(g['a'], '#333'), NCOL.get(g['h'], '#333'), 'Fuente: Uriel González (FBA Stats).')
-    body += detail_html(g, P, nbadge, lambda k: NFULL.get(k, k))
+    body += partido_html(g, P, detalle('NAC', g['w'], g['a'], g['h']), g['a'], g['h'], NCOL.get(g['a'], '#333'), NCOL.get(g['h'], '#333'),
+                         'Fuente: Uriel González (FBA Stats).', nbadge, lambda k: NFULL.get(k, k))
     body += (f'<h2 style="font-size:26px;margin-top:22px">Más</h2><div class="more"><a href="/nacional/">Conferencia Nacional →</a>'
              f'<a href="/nacional/tabla/">Tabla de posiciones de la Nacional →</a><a href="/">Conferencia de los 14 Grandes →</a></div>')
     ev = {'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': f"{A} vs {H} · Conferencia Nacional ONEFA {YEAR}", 'sport': 'Fútbol americano',
@@ -1802,7 +1880,9 @@ def nac_game_page(g, P, rec, STAFF, path):
 
 
 def main():
+    global LOCAL_DIR
     local = sys.argv[sys.argv.index('--local') + 1] if '--local' in sys.argv else None
+    LOCAL_DIR = local
     G, PL = load(local)
     S = standings(G)
     order = []
