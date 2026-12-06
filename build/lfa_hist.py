@@ -59,7 +59,7 @@ SEASONS = {
             (2023, 'Reyes', 'Ernesto Alfaro', 7, 3, '3°', 'Ganó el comodín 15-3 a Galgos; perdió 10-17 la semifinal ante Dinos'),
             (2024, 'Reyes', 'Carlos Rosado', 1, 7, '9°', ''),
             (2025, 'Reyes', '', 1, 7, '8°', ''),
-            (2026, 'Reyes', '', 2, 4, '5°', '')],
+            (2026, 'Reyes', 'Willy Valdovinos', 2, 4, '5°', '')],
 }
 
 # historia por equipo: datos y párrafos
