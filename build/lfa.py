@@ -629,8 +629,10 @@ def live_js():
 
 
 def extra_pick(i):
-    """La segunda selección de un equipo dentro de la misma ronda (la que llegó por un cambio)."""
+    """La segunda selección de un equipo dentro de la misma ronda (la que llegó por un cambio), si VIA no dice ya cuál fue."""
     k, r = DRAFT_ORDER[i], i // 10
+    if any(VIA.get(p) and DRAFT_ORDER[p - 1] == k for p in range(r * 10 + 1, r * 10 + 11)):
+        return False
     return EXTRA.get(k) == r + 1 and DRAFT_ORDER[r * 10:i].count(k) == 1
 
 
