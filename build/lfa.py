@@ -540,6 +540,33 @@ def team_cards(teams, TN):
 DPICKS = []
 
 
+DRAFT_UNTIL = '2026-12-08T06:00:00-06:00'   # el bloque del Draft sale del inicio de Liga Mayor la mañana siguiente
+
+
+def inject_home_draft(order, TN):
+    """Inicio de Liga Mayor (14 Grandes y Nacional) en temporada baja: arriba va el mismo bloque del Draft de /lfa/draft/ (cuenta regresiva y, ese día, las selecciones en vivo).
+    Se esconde solo después del Draft."""
+    try:
+        n = len(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'draft_2027.json'), encoding='utf-8')).get('elegibles', []))
+    except Exception:
+        n = 0
+    blk = draft_hero(order, TN, onefa=n)
+    hide = ('<script>(function(){var d=document.getElementById("lfa-dh");if(d&&Date.now()>new Date(d.dataset.until).getTime())d.hidden=true})()</script>')
+    for f in ('index.html', 'nacional/index.html'):
+        fp = os.path.join(G.SITE, f)
+        h = open(fp, encoding='utf-8').read()
+        cls = ' class="wrap" style="padding-bottom:0"' if f == 'index.html' else ' style="margin:6px 0 18px"'
+        new = f'<!--LFADH--><div id="lfa-dh" data-until="{DRAFT_UNTIL}"{cls}>{blk}</div>{hide}<!--/LFADH-->'
+        if '<!--LFADH-->' in h:
+            h2 = re.sub(r'<!--LFADH-->.*?<!--/LFADH-->', lambda m: new, h, flags=re.S)
+        elif f == 'index.html':
+            h2 = h.replace('<main class="wrap" id="app">', new + '<main class="wrap" id="app">', 1)
+        else:
+            h2 = h.replace('<div id="nac"><!--PRE-->', new + '<div id="nac"><!--PRE-->', 1)
+        if h2 != h:
+            open(fp, 'w', encoding='utf-8').write(h2)
+
+
 def live_js():
     """Draft en vivo: el navegador lee la pestaña Draft_2027 de la hoja de la LFA cada 30 s y llena las selecciones."""
     names = json.dumps({k: SHORT[k] for k in SHORT}, ensure_ascii=False)
@@ -563,7 +590,7 @@ def extra_pick(i):
     return EXTRA.get(k) == r + 1 and DRAFT_ORDER[r * 10:i].count(k) == 1
 
 
-def draft_hero(order, TN, here=False):
+def draft_hero(order, TN, here=False, onefa=0):
     """Portada de /lfa/ antes del Draft. Usa las mismas piezas que el partido principal de Liga Mayor (hero, cd, ht, mt en layout.css)."""
     first = next(k for k in order if k in TSLUG)
     champ = order[-1]
@@ -592,7 +619,7 @@ def draft_hero(order, TN, here=False):
         cand += f'<tr><td>{i + 1}</td><td>{e(x["jugador"])}</td><td>{e(x["pos"])}</td><td><a href="{T["url"]}" style="color:inherit;text-decoration:none" title="{e(T["n"])}">{e(x["equipo"])}</a></td></tr>'
     src = D.get('fuente_top15') or ['Cover Cero', '']
     r1 = ''.join(f'<tr><td>{p_}</td><td>{e(SHORT[k_])}</td><td>{e(n_)}</td></tr>' for p_, k_, n_, *_ in DRAFT)
-    return (f'<section class="hero" aria-label="Draft LFA {SEASON}"><div class="hero-h"><b>Draft LFA {SEASON}</b><span>lun 7 dic · 17:00 h · 10 equipos · jugadores que terminaron su elegibilidad en la ONEFA</span></div>'
+    return (f'<section class="hero" aria-label="Draft LFA {SEASON}"><div class="hero-h"><b>Draft LFA {SEASON}</b><span>lun 7 dic · 17:00 h · {f"{onefa} jugadores de la ONEFA declarados" if onefa else "10 equipos · jugadores que terminaron su elegibilidad en la ONEFA"}</span></div>'
             f'<div class="hero-m" style="--ca:{COLOR.get(first, "#333")};--ch:{COLOR.get(champ, "#333")}">'
             + side(first, False, 'Elige primero', 'Expansión 2027')
             + f'<div class="hero-c"><div class="cd" data-start="{DRAFT_DATE[0]}"><span class="cd-l" id="dlast">FALTAN</span><div class="cd-n">'
@@ -638,7 +665,14 @@ def build(local):
     order = draft_order()
     if datetime.datetime.now(datetime.timezone.utc) < datetime.datetime.fromisoformat(DRAFT_DATE[0]) + datetime.timedelta(days=1):
         body += draft_hero(order, TN)
+        inject_home_draft(order, TN)
     else:
+        for f in ('index.html', 'nacional/index.html'):   # pasado el Draft, el bloque sale del inicio de Liga Mayor
+            fp = os.path.join(G.SITE, f)
+            h = open(fp, encoding='utf-8').read()
+            h2 = re.sub(r'<!--LFADH-->.*?<!--/LFADH-->', '', h, flags=re.S)
+            if h2 != h:
+                open(fp, 'w', encoding='utf-8').write(h2)
         body += (f'<div class="cta2 one" style="margin-top:10px"><a href="/lfa/draft/"><b>Draft LFA {SEASON}</b><span>Orden de selección, equipos de expansión y los prospectos de la ONEFA</span></a></div>')
     rows = ''.join(f'<tr class="{"q" if i < 4 else ""}"><td>{i + 1}</td><td class="tm"><div>{chip(k)}{e(tname(TN, k))}</div></td><td>{w}-{l}</td><td>{pf}</td><td>{pa}</td><td class="hm">{"+" if pf - pa > 0 else ""}{pf - pa}</td></tr>'
                    for i, (k, w, l, pf, pa) in enumerate(PREV['table']))

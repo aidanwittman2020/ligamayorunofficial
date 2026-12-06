@@ -362,6 +362,74 @@ def cc_tables(cc, hide=None):
     return out
 
 
+def main_line(pos, mb, cc):
+    """Resumen de la temporada según la posición (QB pase; RB tierra + recepciones; WR/TE recepción; defensivos tackles, sacks e INT; K/P puntos).
+    Usa FBA (estadísticas completas) y, si FBA no trae la categoría, Cover Cero."""
+    mb, cc = mb or {}, cc or {}
+    I = lambda x: int(round(float(x))) if x not in (None, '') else None
+    st = {}
+    if 'passing' in mb:
+        v = mb['passing']; st['pass'] = (I(v.get('YDS')), I(v.get('TD')), I(v.get('INTC')))
+    elif 'passing' in cc:
+        v = cc['passing']; st['pass'] = (I(v[4]), I(v[6]), None)
+    if 'rushing' in mb:
+        v = mb['rushing']; st['rush'] = (I(v.get('YDS')), I(v.get('TD')))
+    elif 'rushing' in cc:
+        v = cc['rushing']; st['rush'] = (I(v[2]), I(v[4]))
+    if 'receiving' in mb:
+        v = mb['receiving']; st['rec'] = (I(v.get('REC')), I(v.get('YDS')), I(v.get('TD')))
+    elif 'receiving' in cc:
+        v = cc['receiving']; st['rec'] = (I(v[1]), I(v[2]), I(v[4]))
+    tk = sk = it = None
+    if 'tackles' in mb:
+        tk, sk = I(mb['tackles'].get('TAC')), mb['tackles'].get('SACKS')
+    if 'ints' in mb:
+        it = I(mb['ints'].get('INT'))
+    if 'defense' in cc:
+        v = cc['defense']
+        tk = tk if tk is not None else I(v[1]); sk = sk if sk is not None else v[4]; it = it if it is not None else I(v[6])
+    if tk is not None or it:
+        st['def'] = (tk, sk, it)
+    if 'kickers' in mb:
+        st['k'] = I(mb['kickers'].get('PTS'))
+    td = lambda n: f'{n} TD' if n is not None else ''
+    f = {'pass': lambda v: ' · '.join(x for x in (f'{v[0]:,} yds de pase' if v[0] is not None else '', td(v[1]), f'{v[2]} INT' if v[2] else '') if x),
+         'rush': lambda v: ' · '.join(x for x in (f'{v[0]:,} yds por tierra' if v[0] is not None else '', td(v[1])) if x),
+         'rec': lambda v: ' · '.join(x for x in (f'{v[0]} rec.' if v[0] is not None else '', f'{v[1]:,} yds' if v[1] is not None else '', td(v[2])) if x),
+         'def': lambda v: ' · '.join(x for x in (f'{v[0]} tackles' if v[0] is not None else '', f'{v[1]:g} sacks' if v[1] else '', f'{v[2]} INT' if v[2] else '') if x),
+         'k': lambda v: f'{v} pts'}
+    P = (pos or '').upper()
+    if P == 'QB':
+        order = ['pass', 'rush']
+    elif P in ('RB', 'FB', 'HB'):
+        order = ['rush', 'rec']
+    elif P in ('WR', 'TE', 'SB'):
+        order = ['rec', 'rush']
+    elif P in ('K', 'P', 'PK'):
+        order = ['k']
+    elif P in ('DL', 'DE', 'DT', 'NT', 'LB', 'ILB', 'OLB', 'MLB', 'DB', 'CB', 'S', 'FS', 'SS', 'LS'):
+        order = ['def']
+    else:
+        order = []
+    order += [k for k in ('pass', 'rush', 'rec', 'def', 'k') if k not in order]
+    keys = [k for k in order if k in st]
+    if not keys:
+        return ''
+    first = f[keys[0]](st[keys[0]])
+    rest = []
+    for k in keys[1:3]:
+        v = st[k]
+        if k == 'rec' and keys[0] == 'rush':
+            rest.append(f'{v[0]} rec.' if v[0] else '')       # RB: «377 yds por tierra · 4 TD · 8 rec.»
+        elif k == 'rush' and keys[0] in ('pass', 'rec') and v[0]:
+            rest.append(f'{v[0]:,} yds por tierra')
+        elif k == 'rec' and keys[0] == 'pass':
+            continue
+        elif k not in ('def', 'k') and keys[0] in ('def', 'k'):
+            continue
+    return ' · '.join(x for x in [first] + rest if x)
+
+
 def cc_summary(cc):
     parts = []
     if 'passing' in cc:
@@ -754,12 +822,17 @@ def player_page(p, P):
     if ccall:
         ttl = f'Más estadísticas {YEAR}' if (fcats or mb) else f'Estadísticas {YEAR}'
         body += f'<h3 style="font-size:20px;margin:18px 0 0">{ttl}</h3><p class="gm-meta">Temporada regular · Cover Cero, solo lo que FBA no publica.</p><div class="st">{cc_tables(ccall, hide)}</div>'
+    if not (cur and cur['cats']) and (mb or ccall) and main_line(p.get('pos'), mb, p.get('cc')):
+        # sin lugar entre los líderes: arriba va su estadística principal, para que la sección no empiece vacía
+        body = body.replace(f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2>',
+                            f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2><div class="card" style="margin-top:6px"><b>Resumen {YEAR}:</b> {e(main_line(p.get("pos"), mb, p.get("cc")))}</div>', 1)
     if not (cur and cur['cats']) and not p.get('star') and not ccall and not mb:
         body += f'<p class="gm-meta">Sin estadísticas individuales publicadas en {YEAR}.</p>'
     hist = sorted(p['seasons'].items(), reverse=True)
     if ccx and str(YEAR) not in p['seasons']:
         hist = [(str(YEAR), {'liga': p['liga'], 'team': p['team'], 'cats': {}})] + hist
-    hs = lambda y, s: ' · '.join(x for x in [summary(s), cc_summary(ccx) if y == str(YEAR) else ''] if x)
+    ml = main_line(p.get('pos'), mb, p.get('cc'))
+    hs = lambda y, s: (ml or ' · '.join(x for x in [summary(s), cc_summary(ccx)] if x)) if y == str(YEAR) else summary(s)
     tray = [(y, team(s['liga'], s['team']), 'ONEFA' if s['liga'] == '14G' else 'ONEFA Nac.', hs(y, s) or '—') for y, s in hist]
     if str(YEAR) not in [y for y, *_ in tray]:
         tray.insert(0, (str(YEAR), T, 'ONEFA' if T['conf'] == '14 Grandes' else 'ONEFA Nac.', '—'))

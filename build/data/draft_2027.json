@@ -19,7 +19,7 @@
   {
    "liga": "14G",
    "equipo": "BUR",
-   "jugador": "Aldo Herrera",
+   "jugador": "Aldo Herrera Pérez",
    "pos": "QB"
   },
   {
@@ -65,7 +65,7 @@
   {
    "liga": "14G",
    "equipo": "TIG",
-   "jugador": "Aldo Herrera",
+   "jugador": "Aldo Herrera Montoya",
    "pos": "WR",
    "numero": 3,
    "fuente": "Cover Cero"
@@ -275,7 +275,7 @@
     {
      "liga": "14G",
      "equipo": "TIG",
-     "jugador": "Aldo Herrera",
+     "jugador": "Aldo Herrera Montoya",
      "numero": 3
     },
     {
@@ -750,7 +750,7 @@
   {
    "liga": "14G",
    "equipo": "BUR",
-   "jugador": "Aldo Herrera",
+   "jugador": "Aldo Herrera Pérez",
    "pos": "QB",
    "numero": 5
   },
