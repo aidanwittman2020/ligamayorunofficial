@@ -614,7 +614,8 @@ def inject_home_draft(order, TN):
 def live_js():
     """Draft en vivo: el navegador lee la pestaña Draft_2027 de la hoja de la LFA cada 30 s y llena las selecciones."""
     names = json.dumps({k: SHORT[k] for k in SHORT}, ensure_ascii=False)
-    return ('<script>(function(){const U="' + GVIZ + 'Draft_2027",N=' + names + ',T0=new Date("' + DRAFT_DATE[0] + '").getTime();'
+    # ?prueba en la dirección: lee la pestaña Draft_prueba y consulta siempre (para ensayar sin tocar lo que ve el público)
+    return ('<script>(function(){const PR=/[?&]prueba\\b/.test(location.search);window.DRAFT_PRUEBA=PR;const U="' + GVIZ + '"+(PR?"Draft_prueba":"Draft_2027"),N=' + names + ',T0=new Date("' + DRAFT_DATE[0] + '").getTime();'
             'const E=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]));'
             'function P(t){return t.split(/\\r?\\n/).filter(l=>l.trim()).map(l=>{const o=[];let f="",q=false;for(let i=0;i<l.length;i++){const c=l[i];if(q){if(c==\'"\'){if(l[i+1]==\'"\'){f+=\'"\';i++}else q=false}else f+=c}else if(c==\'"\')q=true;else if(c==","){o.push(f);f=""}else f+=c}o.push(f);return o})}'
             'function go(){fetch(U+"&t="+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const R=P(t);if(!R.length)return;const h=R[0].map(x=>x.toLowerCase());'
@@ -622,10 +623,48 @@ def live_js():
             'R.slice(1).forEach(r=>{const p=r[iP],j=(r[iJ]||"").trim();if(!p)return;document.querySelectorAll(\'[data-pick="\'+p+\'"]\').forEach(tr=>{const k=(r[iK]||"").trim().toUpperCase();'
             'const dk=tr.querySelector(".dk");if(dk&&N[k]&&dk.dataset.k!==k){dk.dataset.k=k;dk.textContent=N[k]}if(!j)return;const dj=tr.querySelector(".dj");if(dj)dj.textContent=j;'
             'const dp=tr.querySelector(".dp");if(dp)dp.textContent=r[iO]||"";const du=tr.querySelector(".du");if(du)du.textContent=r[iU]||"";tr.classList.add("q")});'
-            'if(j){n++;last={p,k:(r[iK]||"").trim().toUpperCase(),j};LV.push({p:+p,k:last.k,j,u:r[iU]||""})}});window.DRAFT_LIVE=LV;try{dispatchEvent(new Event("draftlive"))}catch(_){}const L=document.getElementById("dlast");'
-            'if(L&&last){L.textContent="Última selección: #"+last.p+" "+(N[last.k]||last.k)+" · "+last.j;const cd=L.closest(".cd");if(cd)cd.querySelector(".cd-n")&&(cd.querySelector(".cd-n").style.display="none")}'
+            'if(j){n++;last={p,k:(r[iK]||"").trim().toUpperCase(),j,o:r[iO]||"",u:r[iU]||""};LV.push({p:+p,k:last.k,j,o:last.o,u:last.u})}});window.DRAFT_LIVE=LV;try{dispatchEvent(new Event("draftlive"))}catch(_){}const L=document.getElementById("dlast");'
+            'if(L&&last){L.textContent=(PR?"PRUEBA · ":"")+"Última selección · #"+last.p;const cd=L.closest(".cd"),cn=cd&&cd.querySelector(".cd-n");'
+            'if(cn){cn.style.gridTemplateColumns="1fr";cn.innerHTML=\'<div><b style="font-size:clamp(22px,5vw,34px);line-height:1.1">\'+E(last.j)+\'</b><span>\'+E([N[last.k]||last.k,last.o,last.u].filter(Boolean).join(" · "))+\'</span></div>\'}}'
             'const C=document.getElementById("dcount");if(C)C.textContent=n}).catch(()=>{})}'
-            'function st(){go();const now=Date.now();if(now>T0-36e5&&now<T0+12*36e5)setInterval(go,30000)}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",st):st()})()</script>')
+            'function st(){go();const now=Date.now();if(PR||(now>T0-36e5&&now<T0+12*36e5))setInterval(go,PR?15000:30000)}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",st):st()})()</script>')
+
+
+def draft_sections(TN):
+    """Bloques del Draft en vivo en /lfa/draft/: última selección, por equipo de la ONEFA y, al terminar, la clase de cada equipo.
+    Se dibujan aquí con lo que ya trae la hoja (para que la página funcione sin JavaScript) y DRAFT_JS los rehace en vivo."""
+    P_ = sorted([d for d in DPICKS if d.get('jugador')], key=lambda d: d['pick'])
+    last = ''
+    if P_:
+        d = P_[-1]
+        last = (f'<div class="champb"><span>Última selección · #{d["pick"]} · ronda {d["ronda"] or (d["pick"] - 1) // 10 + 1} · {e(SHORT.get(d["k"], d["k"]))}</span>'
+                f'<b>{e(d["jugador"])}</b><span style="margin-top:4px">{e(" · ".join(x for x in (d.get("pos"), d.get("onefa")) if x))}</span></div>')
+    esc = {}
+    for d in P_:
+        esc.setdefault(d.get('onefa') or 'Sin equipo', []).append(d)
+    erows = ''.join(f'<tr><td class="tm"><b>{e(u)}</b></td><td class="num">{len(L)}</td><td class="tm" style="white-space:normal">'
+                    + ', '.join((f'<a href="{d["url"]}">{e(d["jugador"])}</a>' if d.get('url') else e(d['jugador'])) + f' <small style="color:var(--muted)">#{d["pick"]}</small>' for d in L) + '</td></tr>'
+                    for u, L in sorted(esc.items(), key=lambda x: (-len(x[1]), x[0])))
+    res = ''
+    if P_ and len(P_) >= len(DRAFT_ORDER):
+        by = {}
+        for d in P_:
+            by.setdefault(d['k'], []).append(d)
+        res = ''.join(f'<tr><td class="tm"><span style="display:inline-flex;gap:6px;align-items:center">{chip(k)}<b>{e(SHORT.get(k, k))}</b></span></td><td class="tm" style="white-space:normal">'
+                      + '<br>'.join(f'#{d["pick"]} ' + (f'<a href="{d["url"]}">{e(d["jugador"])}</a>' if d.get('url') else e(d['jugador'])) + f' <small style="color:var(--muted)">{e(" · ".join(x for x in (d.get("pos"), d.get("onefa")) if x))}</small>' for d in L) + '</td></tr>'
+                      for k, L in sorted(by.items(), key=lambda x: DRAFT_ORDER.index(x[0]) if x[0] in DRAFT_ORDER else 99))
+    return (f'<div id="dl-last">{last}</div><div id="dl-share" class="shbar"{"" if last else ' style="display:none"'}><button type="button" class="shb" data-img="last">Descargar imagen</button><button type="button" class="shb" data-sh="last">Compartir</button></div>',
+            f'<section id="dl-esc"{"" if erows else " hidden"}><h2 style="font-size:26px;margin-top:22px">Por equipo de la ONEFA</h2><p class="gm-meta">Cuántos jugadores eligió la LFA de cada universidad.</p>'
+            f'<div class="tbl-box"><table class="lt"><thead><tr><th class="tm">Equipo de la ONEFA</th><th>Elegidos</th><th class="tm">Jugadores</th></tr></thead><tbody>{erows}</tbody></table></div></section>',
+            f'<section id="dl-res"{"" if res else " hidden"}><h2 style="font-size:26px;margin-top:22px">La clase de cada equipo</h2><p class="gm-meta">Resumen del Draft {SEASON}: a quién eligió cada equipo de la LFA.</p>'
+            f'<div class="tbl-box"><table class="lt"><thead><tr><th class="tm">Equipo</th><th class="tm">Selecciones</th></tr></thead><tbody>{res}</tbody></table></div></section>')
+
+
+def draft_js(TN):
+    """En vivo en /lfa/draft/: escucha el evento draftlive (live_js) y rehace los bloques; la imagen de cada selección se dibuja en el navegador."""
+    js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'draft_live.js'), encoding='utf-8').read()
+    js = js.replace('__N__', json.dumps(SHORT, ensure_ascii=False)).replace('__F__', json.dumps({k: tname(TN, k) for k in SHORT}, ensure_ascii=False)).replace('__TOT__', str(len(DRAFT_ORDER)))
+    return '<script>' + js + '</script>'
 
 
 def extra_pick(i):
@@ -865,6 +904,19 @@ def build(local):
     # Draft
     nav, ld_b = G.crumbs([('LFA', '/lfa/'), (f'Draft {SEASON}', None)])
     b = nav + f'<h1 class="gm-h1">Draft LFA {SEASON}</h1><p class="gm-meta">{DRAFT_DATE[1]}. Los equipos de la LFA eligen a jugadores que terminaron su elegibilidad en la ONEFA.</p>'
+    # nombres de la ONEFA para ligar en vivo cada selección con su perfil (se pide solo cuando ya hay selecciones)
+    try:
+        REG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'ids_jugadores.json'), encoding='utf-8'))
+        PLJ = [[v['name'], v['url'], (G.TEAMS.get(v['team'], {}).get('n') if v['liga'] == '14G' else G.NFULL.get(v['team'])) or v['team']] for v in REG.values()]
+        fpj = os.path.join(G.SITE, 'lfa', 'draft', 'jugadores.json')
+        os.makedirs(os.path.dirname(fpj), exist_ok=True)
+        js_ = json.dumps(PLJ, ensure_ascii=False, separators=(',', ':'))
+        if not os.path.exists(fpj) or open(fpj, encoding='utf-8').read() != js_:
+            open(fpj, 'w', encoding='utf-8').write(js_)
+    except Exception as ex:
+        print('aviso: jugadores.json del Draft:', ex)
+    s_last, s_esc, s_res = draft_sections(TN)
+    b += s_last
     b += draft_hero(order, TN, here=True)
     PK = {d['pick']: d for d in DPICKS}
     trs = ''
@@ -880,10 +932,11 @@ def build(local):
         jl = f'<a href="{d["url"]}">{e(jg)}</a>' if d.get('url') else e(jg)
 
         trs += (f'<tr data-pick="{i + 1}"{" class=q" if jg else ""}><td>{i + 1}</td><td class="hm">{i // 10 + 1}</td><td class="tm">{tm_}</td>'
-                f'<td class="tm dj">{jl or "—"}</td><td class="dp">{e(d.get("pos", ""))}</td><td class="tm hp du">{e(d.get("onefa", ""))}</td></tr>')
+                f'<td class="tm dj">{jl or "—"}</td><td class="dp">{e(d.get("pos", ""))}</td><td class="tm hp du">{e(d.get("onefa", ""))}</td><td class="dimg"></td></tr>')
     b += (f'<h2 id="selecciones" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Selecciones</h2><p class="gm-meta">Se llenan en vivo durante el Draft (<span id="dcount">{sum(1 for d in DPICKS if d["jugador"])}</span> de {len(DRAFT_ORDER)} hechas). '
           f'Orden oficial publicado por la LFA: {ROUNDS} rondas, ya con los cambios. No es un orden lineal ni de serpiente: los tres equipos de expansión rotan al frente de cada ronda (1.ª: Toros, Makos, Panteras; 2.ª: Makos, Panteras, Toros; 3.ª: Panteras, Toros, Makos), por eso Toros tiene la 1, la 13 y la 22. Mexicas (1.ª ronda) y Caudillos (2.ª) tienen dos selecciones en esa ronda porque Dinos les cedió la suya (la 8 y la 18), y Raptors (3.ª) porque Gallos Negros le cedió la 25. Dinos no elige en las dos primeras rondas: cedió esos turnos.</p>'
-          f'<div class="tbl-box"><table class="lt lr"><thead><tr><th>#</th><th class="hm">Ronda</th><th class="tm">Equipo</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Equipo ONEFA</th></tr></thead><tbody>{trs}</tbody></table></div>')
+          f'<div class="tbl-box"><table class="lt lr"><thead><tr><th>#</th><th class="hm">Ronda</th><th class="tm">Equipo</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Equipo ONEFA</th><th aria-label="Imagen"></th></tr></thead><tbody>{trs}</tbody></table></div>')
+    b += s_res + s_esc + draft_js(TN)
     nr = ''.join(f'<div style="padding:12px 14px;border-top:1px solid var(--line)"><a href="{team_path(k)}" style="display:inline-flex;gap:8px;align-items:center;color:inherit;text-decoration:none;margin-bottom:6px">{chip(k)}<b>{e(SHORT[k])}</b></a>'
                  f'<div class="gm-meta" style="line-height:1.6;margin:0">{needs_html(k)}</div></div>'
                  for k in sorted(NEEDS, key=lambda k: DRAFT_ORDER.index(k) if k in DRAFT_ORDER else 99))
