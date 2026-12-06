@@ -82,6 +82,23 @@ def team(liga, k):
 NACP_FILE = os.path.join(DATA, 'nacional_jugadores.csv')
 
 
+# Nombres de la Nacional que llegan sin acentos: se corrigen palabra por palabra (solo palabras que en español siempre llevan acento).
+ACENTOS = {w.lower().translate(str.maketrans('áéíóúÁÉÍÓÚ', 'aeiouAEIOU')): w for w in (
+    'Adrián Andrés César Fabián Germán Héctor Iván Jesús José Rubén Sebastián Víctor Ramón Raúl Martín Joaquín Julián Damián Agustín Efraín Tomás Nicolás Saúl Benjamín Óscar Ángel René Gibrán Néstor '
+    'Carreón Chávez Domínguez Durán Escárcega Gaytán González Gutiérrez Guillén Guzmán Hernández Jiménez Limón López Macías Marín Martínez Méndez Nájera Ordóñez Páez Pérez Ramírez Ríos Rodríguez '
+    'Sáenz Saldívar Sánchez Vázquez Villagrán Fernández Díaz García Álvarez Juárez Márquez Suárez Velázquez Núñez Ibáñez Gálvez Alarcón Calderón León Rincón Mejía Rendón Padrón Farfán Villalón '
+    'Muñiz Ordóñez Cortés Ruíz').split()}
+ACENTOS.pop('ruiz', None)   # Ruiz se escribe sin acento
+
+
+def acentos(name):
+    out = []
+    for w in name.split():
+        k = w.lower()
+        out.append(ACENTOS.get(k, w) if w[:1].isupper() or w.islower() else w)
+    return ' '.join(out)
+
+
 def build_players(fis):
     P = []
     for k, lst in ROSTERS.items():
@@ -89,13 +106,13 @@ def build_players(fis):
             P.append({'liga': '14G', 'team': k, 'n': n, 'name': name, 'pos': pos})
     for r in fis:
         if r['Liga'] == 'NAC':
-            P.append({'liga': 'NAC', 'team': r['Equipo'], 'n': int(r['Numero']) if r['Numero'].isdigit() else None, 'name': r['Nombre'], 'pos': r['Posicion']})
+            P.append({'liga': 'NAC', 'team': r['Equipo'], 'n': int(r['Numero']) if r['Numero'].isdigit() else None, 'name': acentos(r['Nombre']), 'pos': r['Posicion']})
     # jugadores de la Nacional que ya salieron en las estadísticas (se guardan para que su perfil no desaparezca)
     if os.path.exists(NACP_FILE):
         for r in csv.DictReader(open(NACP_FILE, encoding='utf-8')):
             n = int(r['Numero']) if r['Numero'].isdigit() else None
             if not any(q['liga'] == 'NAC' and q['team'] == r['Equipo'] and q['n'] == n and same(q['name'], r['Jugador']) for q in P):
-                P.append({'liga': 'NAC', 'team': r['Equipo'], 'n': n, 'name': r['Jugador'], 'pos': r['Pos']})
+                P.append({'liga': 'NAC', 'team': r['Equipo'], 'n': n, 'name': acentos(r['Jugador']), 'pos': r['Pos']})
     # prospectos al Draft que ya no están en un roster de la ONEFA (perfil propio; no salen en el roster de su equipo de origen)
     xp = os.path.join(DATA, 'prospectos_extra.json')
     if os.path.exists(xp):
@@ -107,7 +124,7 @@ def build_players(fis):
     for r in fis:
         idx.setdefault((r['Equipo'], int(r['Numero']) if r['Numero'].isdigit() else None), []).append(r)
     for p in P:
-        cand = [r for r in idx.get((p['team'], p['n']), []) if r['Nombre'] == p['name']]
+        cand = [r for r in idx.get((p['team'], p['n']), []) if r['Nombre'] == p['name'] or (p['liga'] == 'NAC' and acentos(r['Nombre']) == p['name'])]
         p['fis'] = cand[0] if cand else (p.get('fis') if p.get('ex') else None)
     return P
 
@@ -802,6 +819,18 @@ for _i, _L in (json.load(open(os.path.join(DATA, 'lfa_jugadores_auto.json'), enc
 
 
 def player_page(p, P):
+    """El perfil toma la liga del equipo del jugador: si es de la Nacional, selector, menú y colores de la Nacional."""
+    h = _player_page(p, P)
+    return liga_meta(h, 'nac' if p.get('liga') == 'NAC' else None)
+
+
+def liga_meta(h, lg):
+    if lg and '<meta name="lmu-liga"' not in h:
+        h = h.replace('</head>', f'<meta name="lmu-liga" content="{lg}"></head>', 1)
+    return h
+
+
+def _player_page(p, P):
     T = p['T']
     age, h, w = phys(p)
     pos = POS.get(p['pos'], p['pos'])

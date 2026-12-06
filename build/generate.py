@@ -14,7 +14,7 @@ SITE = os.path.join(ROOT, 'site')
 URL = 'https://ligamayorunofficial.com'
 YEAR = 2026
 PUB = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQNVclYf7g5WHDSejO-E_1xVXBF-KC__RWAbeSLafpfFK-5fxjCE2JegKDDBVnqalEEV97cBnF1PMzU/pub?gid={}&single=true&output=csv'
-GID = {'pdetalle': 1600000002, 'ncortos': 1600000001, 'juegos': 1243915347, 'anotaciones': 1258472465, 'canales': 1868069815, 'ntabla': 1541467341, 'njuegos': 910175980,
+GID = {'estadios': 1600000003, 'pdetalle': 1600000002, 'ncortos': 1600000001, 'juegos': 1243915347, 'anotaciones': 1258472465, 'canales': 1868069815, 'ntabla': 1541467341, 'njuegos': 910175980,
        'lideres': 1908116186, 'estrellas': 1355832789, 'tstats': 1066629721, 'lesiones': 777000001}
 e = html.escape
 
@@ -166,6 +166,35 @@ def fetch(name, local):
     req = urllib.request.Request(PUB.format(GID[name]), headers={'User-Agent': 'ligamayorunofficial-build'})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read().decode('utf-8')
+
+
+_EST = None
+
+
+def estadio(name):
+    """Un solo nombre por estadio en todo el sitio: pestaña Estadios de la hoja (Estadio + alias)."""
+    global _EST
+    if _EST is None:
+        _EST = {}
+        try:
+            for r in csv.DictReader(io.StringIO(fetch('estadios', LOCAL_DIR))):
+                k = (r.get('Estadio') or '').strip()
+                if k:
+                    for a in [k] + [(x or '').strip() for x in (r.get('Alias (separados por ;)') or '').split(';')]:
+                        if a:
+                            _EST[_nz(a)] = k
+        except Exception as ex:
+            print('aviso estadios:', ex)
+    n = (name or '').strip()
+    return _EST.get(_nz(n), n) if n else n
+
+
+def estadio_lugar(txt):
+    """«Estadio Olímpico UACH, Chih.» -> «Estadio Olímpico Universitario UACH, Chih.» (la Nacional trae el estado al final)."""
+    if not txt:
+        return txt
+    m = re.match(r'(.*?)(, [^,]{2,12})$', txt)
+    return (estadio(m.group(1)) + m.group(2)) if m and estadio(m.group(1)) != m.group(1) else estadio(txt)
 
 
 def rows_of(text):
@@ -705,7 +734,7 @@ def game_page(g, G, PL, S):
     path = game_path(g)
     wl = wk_label(g['w'])
     I = INFO.get(g['h'])
-    stadium = I[1] if I else ''
+    stadium = estadio(I[1]) if I else ''
     city = I[0] if I else ''
     tv, lk = watch(g)
     ld_date = parse_date(g['d'], g['t'], g['h'])
@@ -738,14 +767,18 @@ def game_page(g, G, PL, S):
     body += f'<h1 class="gm-h1">{e(A["n"])} vs {e(H["n"])}</h1>'
     body += f'<p class="gm-meta">Liga Mayor ONEFA {YEAR} · 14 Grandes · {e(wl)}{(" · " + e(g["det"])) if g["det"] and not g["live"] else ""}</p>'
     body += f'<div class="gm-top">{team(g["a"], A, aL, "Visitante")}{sc}{team(g["h"], H, hL, "Local")}<div class="gm-st{" live" if g["live"] else ""}" id="gm-st">{e(status)}</div></div>'
-    if not tv:
-        body += f'<div class="wb2"><div><span>Transmisión</span><b>Sin información</b></div></div>'
     if tv:
         lbl = 'Ver transmisión' if g['fin'] else 'Ver partido'
         body += f'<div class="wb2"><div><span>{"Se transmitió por" if g["fin"] else "Dónde ver"}</span><b>{e(tv)}</b></div>{f"<a href=\"{e(lk)}\" target=\"_blank\" rel=\"noopener\">{lbl} ▶</a>" if lk else ""}</div>'
     facts = f'<div><dt>Fecha</dt><dd>{e(long_date(g["d"]))}{" · " + e(g["t"]) + " h" if g["t"] else ""}</dd></div>'
     if stadium:
         facts += f'<div><dt>Estadio</dt><dd>{e(stadium)}</dd></div><div><dt>Sede</dt><dd>{e(city)}</dd></div>'
+    # misma ficha que la Nacional y la LFA: transmisión y head coaches
+    facts += f'<div><dt>Transmisión</dt><dd>{e(tv) if tv else "Sin información"}</dd></div>'
+    for k_, lbl_ in ((g['a'], 'Head coach visita'), (g['h'], 'Head coach local')):
+        hc_ = next((n_ for n_, r_ in (INFO.get(k_) or [None, None, None, []])[3] if r_.lower().startswith('head coach')), None) if INFO.get(k_) and len(INFO[k_]) > 3 else None
+        if hc_:
+            facts += f'<div><dt>{lbl_}</dt><dd>{e(hc_)}</dd></div>'
     body += f'<h2 style="font-size:26px;margin-top:22px">El partido</h2><div class="card"><dl class="facts">{facts}</dl>{cal_links(g, A, H, stadium, city, ld_date) if not g["fin"] and not g["live"] else ""}</div>'
     body += preview_html(g, G, S, A, H)
     if not g['fin']:
@@ -1814,7 +1847,7 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
                     '<a href="https://www.clarosports.com/futbol-americano/calendario-completo-onefa-2025/" rel="noopener">Claro Sports</a>.</small></span>')
         body += ('<h2 style="font-size:28px;margin-top:22px">El equipo</h2><div class="card"><p class="y26">' + y26 + hist + '</p>'
                  + (f'<p class="tblurb">{e(NE["txt"])}</p>' if NE.get('txt') else '')
-                 + ('<dl class="facts">' + (f'<div><dt>Head coach</dt><dd>{e(S[0])}</dd></div>' + (f'<div><dt>Estadio</dt><dd>{e(S[1])}</dd></div>' if S[1] else '') if S else '')
+                 + ('<dl class="facts">' + (f'<div><dt>Head coach</dt><dd>{e(S[0])}</dd></div>' + (f'<div><dt>Estadio</dt><dd>{e(estadio_lugar(S[1]))}</dd></div>' if S[1] else '') if S else '')
                     + f'<div><dt>Institución</dt><dd>{e(t["s"])}</dd></div></dl>') + '</div>')
         # mismo orden que los 14 Grandes y la LFA: El equipo · Calendario · Cuerpo técnico · Líderes · Roster · Historia
         body += cal_html
@@ -1871,7 +1904,7 @@ def nac_game_page(g, P, rec, STAFF, path):
     A, H = NFULL[g['a']], NFULL[g['h']]
     wl = NRN.get(g['w'], f"Semana {g['w']}")
     rc = lambda k: '-'.join(rec[k]) if k in rec and all(rec[k]) else ''
-    stadium = (STAFF.get(g['h']) or ('', ''))[1]
+    stadium = estadio_lugar((STAFF.get(g['h']) or ('', ''))[1])
     if g['fin']:
         win = A if g['as'] > g['hs'] else H
         title = f"{A} {g['as']}-{g['hs']} {H}: resultado {wl} · Conferencia Nacional ONEFA {YEAR}"

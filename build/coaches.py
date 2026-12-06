@@ -98,9 +98,9 @@ def coach_page(c, C):
     if B.get('bio'):
         body += '<div class="bio" style="margin-top:14px">' + ''.join(f'<p>{e(x)}</p>' for x in B['bio']) + '</div>'
     if B.get('carrera'):
-        rows = ''.join(f'<tr><td style="white-space:nowrap">{e(a)}</td><td class="tm"><b>{e(t)}</b><span class="cr">{e(r)}</span></td></tr>' for a, t, r in B['carrera'])
+        rows = ''.join(f'<tr><td style="white-space:nowrap">{e("—" if a.strip() in ("?", "") else a.replace("?", "—"))}</td><td class="tm"><b>{e(t)}</b><span class="cr">{e(r)}</span></td></tr>' for a, t, r in B['carrera'])
         body += ('<h2 style="font-size:26px;margin-top:20px">Como coach</h2><div class="tbl-box"><table class="ct"><thead><tr><th>Años</th><th class="tm">Equipo y cargo</th></tr></thead>'
-                 f'<tbody>{rows}</tbody></table></div><p class="src">«?» = año sin confirmar en las fuentes.</p>')
+                 f'<tbody>{rows}</tbody></table></div><p class="src">«—» = año sin confirmar en las fuentes.</p>')
     if B.get('palmares'):
         body += '<h2 style="font-size:26px;margin-top:20px">Palmarés</h2><ul class="pal">' + ''.join(f'<li>{e(x)}</li>' for x in B['palmares']) + '</ul>'
     if B.get('jugador'):
@@ -122,7 +122,8 @@ def coach_page(c, C):
     body += '<p class="cnote">El muñequito es un diseño provisional del sitio, no una foto. ¿Ves un dato equivocado? <a href="/contacto/">Avísanos</a>.</p>'
     desc = f'{full}, {c["role"].lower()} de {T["n"]} ({T["conf"]}): trayectoria, cuerpo técnico y equipo en la Liga Mayor ONEFA 2026.'
     ld = {'@context': 'https://schema.org', '@type': 'Person', 'name': full, 'jobTitle': c['role'], 'worksFor': {'@type': 'SportsTeam', 'name': T['n']}}
-    return G.page(f'{full}, {role_short(c["role"]).lower()} de {T["n"]} | Liga Mayor Unofficial', desc, c['url'], J.CSS + CSS + body, [ld_b, ld])
+    return J.liga_meta(G.page(f'{full}, {role_short(c["role"]).lower()} de {T["n"]} | Liga Mayor Unofficial', desc, c['url'], J.CSS + CSS + body, [ld_b, ld]),
+                       'nac' if c['liga'] == 'NAC' else None)
 
 
 def index_page(C):
@@ -136,6 +137,26 @@ def index_page(C):
     return G.page('Coaches de la Liga Mayor 2026: head coaches y coordinadores | Liga Mayor Unofficial',
                   'Head coaches y coordinadores ofensivos y defensivos de los 14 Grandes y la Conferencia Nacional de la Liga Mayor ONEFA 2026, con su trayectoria.',
                   '/coaches/', J.CSS + CSS + body, [ld_b])
+
+
+def link_game_pages(C):
+    """Ficha «El partido» (14 Grandes, Nacional y LFA): el head coach de cada equipo liga a su perfil."""
+    by = {}
+    for c in C:
+        by.setdefault(c['name'], c['url'])
+    n = 0
+    for base in ('juegos', os.path.join('nacional', 'juegos'), os.path.join('lfa', 'juegos')):
+        for d, _, fs in os.walk(os.path.join(G.SITE, base)):
+            if 'index.html' not in fs:
+                continue
+            fp = os.path.join(d, 'index.html')
+            h = open(fp, encoding='utf-8').read()
+            new = re.sub(r'<dt>(Head coach (?:visita|local))</dt><dd>([^<]+)</dd>',
+                         lambda m: f'<dt>{m.group(1)}</dt><dd><a href="{by[html.unescape(m.group(2))]}" style="color:inherit">{m.group(2)}</a></dd>' if html.unescape(m.group(2)) in by else m.group(0), h)
+            if new != h:
+                open(fp, 'w', encoding='utf-8').write(new)
+                n += 1
+    return n
 
 
 def link_team_pages(C):
@@ -178,7 +199,7 @@ def main():
                 os.remove(os.path.join(d, s, f))
             os.rmdir(os.path.join(d, s))
     sitemap(['/coaches/'] + [c['url'] for c in C])
-    print(f'coaches: {len(C)} perfiles ({sum(1 for c in C if c.get("bio"))} con trayectoria), {sum(1 for x in out if x)} páginas cambiaron, {link_team_pages(C)} páginas de equipo con link')
+    print(f'coaches: {len(C)} perfiles ({sum(1 for c in C if c.get("bio"))} con trayectoria), {sum(1 for x in out if x)} páginas cambiaron, {link_team_pages(C)} páginas de equipo con link, {link_game_pages(C)} partidos con link al head coach')
 
 
 if __name__ == '__main__':

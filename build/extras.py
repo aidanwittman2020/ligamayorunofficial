@@ -757,7 +757,7 @@ def suggestions(P, local):
 def compare_page(J, P=None, local=None):
     path = '/jugadores/comparar/'
     nav, ld_b = G.crumbs([('Inicio', '/'), ('Jugadores', '/jugadores/'), ('Comparar', None)])
-    body = nav + f'<h1 class="gm-h1">Compara a dos jugadores</h1><p class="gm-meta">Escribe dos nombres de los 14 Grandes o de la Conferencia Nacional y ve sus números {YEAR} lado a lado. De la Nacional solo hay números de los líderes de cada categoría.</p>'
+    body = nav + f'<h1 class="gm-h1">Compara a dos jugadores</h1><p class="gm-meta">Escribe dos nombres de los 14 Grandes o de la Conferencia Nacional y ve sus números {YEAR} lado a lado: temporada regular, sin playoffs. De la Nacional solo hay números de los líderes de cada categoría.</p>'
     body += ('<div class="cmpp"><div><input id="q0" class="srch" type="search" placeholder="Jugador 1" aria-label="Jugador 1" autocomplete="off"><div id="r0" class="cres"></div></div>'
              '<div><input id="q1" class="srch" type="search" placeholder="Jugador 2" aria-label="Jugador 2" autocomplete="off"><div id="r1" class="cres"></div></div></div>' + suggestions(P or [], local) + '<div id="cmp"></div>')
     body += '<p class="note">Estadísticas: Uriel González (FBA Stats). Edad, estatura y peso: rosters publicados por los equipos.</p>' + COMPARE_JS
@@ -846,6 +846,8 @@ def stats_table_page(ssr=None):
     cats = [('pase', 'Pase'), ('tierra', 'Tierra'), ('recepcion', 'Recepción'), ('defensa', 'Defensa'), ('td', 'Anotaciones'), ('total', 'Yardas totales'), ('pateo', 'Pateo')]
     body = nav + f'<h1 class="gm-h1">Estadísticas de jugadores {YEAR}</h1><p class="gm-meta">Todos los jugadores de la temporada regular, no solo los líderes. Elige la categoría, filtra por equipo o busca un nombre, y toca cualquier columna para ordenar.</p>'
     body += ('<div class="drf" id="stl"><button type="button" data-v="14G" aria-pressed="true">14 Grandes</button><button type="button" data-v="NAC" aria-pressed="false">Conferencia Nacional</button></div>'
+             '<div class="drf" id="sts"><button type="button" aria-pressed="true" disabled>Temporada regular</button>'
+             '<span class="sub" style="align-self:center;font-size:12.5px">Sin playoffs: FBA Stats publica solo la temporada regular.</span></div>'
              '<div class="drf" id="stc">' + ''.join(f'<button type="button" data-v="{k}" aria-pressed="{str(k == "pase").lower()}">{t}</button>' for k, t in cats) + '</div>'
              '<div class="stf"><input id="stq" class="srch" type="search" placeholder="Buscar jugador" aria-label="Buscar jugador" autocomplete="off">'
              '<select id="ste" class="srch" aria-label="Equipo"><option value="">Todos los equipos</option></select></div>'
@@ -1206,7 +1208,7 @@ def team_rank_page(V, R, C=None):
     C = C or conf14()
     path = C['rank']
     nm, url, img = C['name'], C['url'], C['img']
-    nav, ld = G.crumbs([('LFA', '/lfa/'), ('Estadísticas', '/lfa/estadisticas/'), ('Equipos', None)] if C['conf'] == 'LFA' else [('Inicio', '/'), C['hub'], ('Estadísticas de equipos', None)])
+    nav, ld = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Estadísticas', '/lfa/estadisticas/'), ('Equipos', None)] if C['conf'] == 'LFA' else [('Inicio', '/'), C['hub'], ('Estadísticas de equipos', None)])
     ttl = 'los 14 Grandes' if C['conf'] == '14 Grandes' else 'la LFA' if C['conf'] == 'LFA' else 'la Conferencia Nacional'
     yr = C.get('year', YEAR)
     body = nav + f'<h1 class="gm-h1">Estadísticas de equipos {yr}: rankings de {ttl}</h1>'

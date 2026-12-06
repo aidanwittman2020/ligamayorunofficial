@@ -24,6 +24,9 @@ LIGAS = [('14', '/', '14 Grandes', 'Liga Mayor ONEFA'), ('nac', '/nacional/', 'N
 BRAND = {'14': ('/', 'Liga Mayor'), 'nac': ('/nacional/', 'Liga Mayor'), 'lfa': ('/lfa/', 'LFA')}
 
 
+LPRE = {'lfa': 'lfa/', 'nac': 'nacional/'}   # <meta name="lmu-liga">: la página toma la liga de su equipo (perfiles y coaches)
+
+
 def liga(path):
     if path.startswith('lfa/'):
         return 'lfa'
@@ -74,7 +77,7 @@ def active(path, lg):
     for pre, t in (('tabla/', 'Tabla'), ('nacional/tabla/', 'Tabla'), ('juegos/', 'Juegos'), ('nacional/juegos/', 'Juegos'), ('equipos/estadisticas/', 'Estadísticas'), ('equipos/comparar/', 'Estadísticas'),
                    ('nacional/estadisticas/', 'Estadísticas'), ('nacional/comparar/', 'Estadísticas'), ('equipos/', 'Equipos'), ('nacional/equipos/', 'Equipos'),
                    ('estadisticas/', 'Estadísticas'), ('lideres/', 'Estadísticas'), ('nacional/lideres/', 'Estadísticas'), ('playoffs/', 'Más'), ('nacional/playoffs/', 'Más'), ('jugadores/', 'Estadísticas'), ('equipo-ideal', 'Estadísticas'),
-                   ('historia/', 'Más'), ('coaches/', 'Más'), ('prospectos', 'Más'), ('2027/', 'ctx')):
+                   ('historia/', 'Más'), ('coaches/', 'Más'), ('nacional/jugadores/', 'Estadísticas'), ('nacional/coaches/', 'Más'), ('prospectos', 'Más'), ('2027/', 'ctx')):
         if path.startswith(pre):
             return t
     return ''
@@ -323,7 +326,7 @@ def main():
             if rel in ('index.html', 'nacional/index.html'):
                 new = home_header(new, rel)
             else:
-                hp_ = ('lfa/' + rel) if '<meta name="lmu-liga" content="lfa">' in new else rel
+                hp_ = LPRE.get((re.search(r'<meta name="lmu-liga" content="(\w+)">', new) or [None, ''])[1], '') + rel
                 new = re.sub(r'<header class="top".*?</header>', lambda m: header(hp_), new, count=1, flags=re.S)
             new = re.sub(r'<script id="fit-nav">.*?</script>', '', new, flags=re.S)
             new = new.replace('</body>', FJ + '</body>', 1)
@@ -335,7 +338,7 @@ def main():
                 new = new.replace('</body>', SHARE_JS + '</body>', 1)
             new = re.sub(r'<nav class="btm".*?</nav>(<script id="btm-js">.*?</script>)?', '', new, flags=re.S)
             if rel not in ('index.html', 'nacional/index.html') and '</body>' in new:
-                new = new.replace('</body>', bottom(('lfa/' + rel) if '<meta name="lmu-liga" content="lfa">' in new else rel) + '</body>', 1)
+                new = new.replace('</body>', bottom(LPRE.get((re.search(r'<meta name="lmu-liga" content="(\w+)">', new) or [None, ''])[1], '') + rel) + '</body>', 1)
             if rel == 'nacional/index.html':
                 new = re.sub(r'<script id="lay-nac">.*?</script>', '', new, flags=re.S)
                 new = new.replace('</body>', NAC_JS + '</body>', 1)
