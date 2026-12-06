@@ -53,13 +53,13 @@ def mas_groups(lg):
     if lg == 'lfa':
         return [('Historia', [('Historia de la LFA', 'Récords y equipos que ya no están', '/lfa/historia/'), ('Tazón México', 'Todos los campeones', '/lfa/historia/#campeones')]),
                 ('Jugadores', [('De la ONEFA', 'De qué equipo viene cada jugador', '/lfa/de-la-onefa/'), ('Prospectos', 'Los mejores de la ONEFA rumbo al Draft', '/prospectos-2026/')]),
-                ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', '/#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/#contacto')])]
+                ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', '/#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')])]
     b = '/nacional/' if lg == 'nac' else '/'
     return [('Temporada', [('Playoffs 2026', 'Llave y resultados', b + '#playoffs'), ('Qué cambia en 2027', 'Quién sube y quién baja', '/2027/')]),
             ('Equipos', [('Coaches', 'Head coaches y coordinadores de cada equipo', '/coaches/')]),
             ('Historia', [('Temporada 2026', 'Archivo: campeón, tabla final y equipos', '/2026/'), ('Campeones desde 1978', 'Todas las finales', '/historia/')]),
             ('LFA', [('Prospectos al Draft', 'Los mejores rumbo al Draft LFA 2027', '/prospectos-2026/')]),
-            ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', b + '#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/#contacto')])]
+            ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', b + '#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')])]
 
 
 def active(path, lg):
@@ -173,7 +173,7 @@ BTM_JS = ('<script id="btm-js">(function(){const n=document.querySelector("nav.b
           'let t;addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(f,80)},{passive:true});addEventListener("hashchange",f);f()})()</script>')
 
 
-FOOT_LINKS = ('<p class="sub flinks"><a href="/#info">Acerca de</a> · <a href="/#info">Fuentes y créditos</a> · <a href="/#contacto">Reportar un dato equivocado</a> · '
+FOOT_LINKS = ('<p class="sub flinks"><a href="/#info">Acerca de</a> · <a href="/#info">Fuentes y créditos</a> · <a href="/contacto/">Reportar un dato equivocado</a> · '
               '<a href="/privacidad/">Aviso de privacidad</a></p>')
 
 

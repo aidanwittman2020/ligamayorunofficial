@@ -909,12 +909,36 @@ def hub_pages(P, J):
                   '<p><b>Quiénes somos.</b> Liga Mayor Unofficial (ligamayorunofficial.com) es un sitio no oficial hecho por aficionados. No está afiliado a la ONEFA, a la LFA ni a ninguna universidad.</p>'
                   '<p><b>Qué datos usamos.</b> No pedimos registro. Usamos Google Analytics para saber cuántas personas visitan el sitio y qué páginas ven; Google recibe datos técnicos como tu navegador, tu ciudad aproximada y las páginas que abres, y puede usar cookies. Tu equipo favorito y tus picks se guardan solo en tu propio navegador (no los recibimos). Si votas en una encuesta o nos escribes por el formulario de contacto, recibimos lo que escribas a través de Google Forms.</p>'
                   '<p><b>Para qué.</b> Para mejorar el sitio y contestar reportes de datos equivocados. No vendemos ni compartimos tus datos con nadie más.</p>'
-                  '<p><b>Tus derechos.</b> Puedes pedir que borremos cualquier mensaje que nos hayas enviado escribiéndonos en <a href="/#contacto">el formulario de contacto</a>. Para no ser medido por Google Analytics puedes usar el <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">complemento de inhabilitación de Google</a> o bloquear cookies en tu navegador.</p>'
+                  '<p><b>Tus derechos.</b> Puedes pedir que borremos cualquier mensaje que nos hayas enviado escribiéndonos en <a href="/contacto/">el formulario de contacto</a>. Para no ser medido por Google Analytics puedes usar el <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">complemento de inhabilitación de Google</a> o bloquear cookies en tu navegador.</p>'
                   '<p><b>Cambios.</b> Si este aviso cambia, lo publicaremos en esta misma página.</p></div>')
     out.append(('/privacidad/', G.page('Aviso de privacidad | Liga Mayor Unofficial', 'Qué datos usa Liga Mayor Unofficial y para qué.', '/privacidad/', J.CSS + body, [ld])))
+    # /contacto/: el formulario de comentarios en su propia página (el de la portada solo existía dentro de la pestaña Info)
+    nav, ld = G.crumbs([('Inicio', '/'), ('Contacto', None)])
+    FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd11nrsvIp35EkxxWk5X6vFYmnvsgFvLHU2iaB7ZTXnxWKbTA/'
+    body = (nav + '<h1 class="gm-h1">Reportar un dato o escribirnos</h1><p class="gm-meta">¿Viste un error, tienes un dato o una sugerencia para el sitio? Escríbenos, lo leemos todo. '
+            'Sirve para los 14 Grandes, la Conferencia Nacional y la LFA.</p>'
+            '<style>.cform{display:grid;gap:10px;max-width:640px}.cform label{display:grid;gap:4px;font-size:13px;font-weight:600}.cform small{font-weight:400;color:var(--muted)}'
+            '.cform input,.cform select,.cform textarea{font:inherit;font-weight:400;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;padding:9px 10px;width:100%;box-sizing:border-box}'
+            '.cform textarea{resize:vertical}.cf-send{width:100%;border:0;border-radius:4px;background:var(--accent);color:#fff;font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.06em;text-transform:uppercase;padding:12px;cursor:pointer}'
+            '.cf-send:disabled{opacity:.6}.cf-ok{color:var(--good,#1a7f37);font-weight:700;margin:4px 0 0}</style>'
+            '<form class="cform card" id="cform"><label>Liga<select name="liga"><option>14 Grandes</option><option>Conferencia Nacional</option><option>LFA</option><option>Otra / el sitio</option></select></label>'
+            '<label>Tipo<select name="tipo"><option>Dato o corrección</option><option>Comentario</option><option>Duda</option><option>Sugerencia</option></select></label>'
+            '<label>Mensaje<textarea name="msg" required rows="5" maxlength="2000" placeholder="Por ejemplo: en la página de Borregos CEM el marcador de la semana 3 fue 27-24"></textarea></label>'
+            '<label><span>Nombre <small>(opcional)</small></span><input name="nom" maxlength="80" autocomplete="name"></label>'
+            '<label><span>Correo o Instagram para responderte <small>(opcional)</small></span><input name="con" maxlength="120"></label>'
+            '<button class="cf-send" type="submit">Enviar</button><p class="cf-ok" hidden>¡Gracias! Lo recibimos.</p>'
+            f'<p class="sub" style="margin:8px 0 0">¿No se envía? <a href="{FORM}viewform" target="_blank" rel="noopener">Abre el formulario de Google aquí</a>.</p></form>'
+            '<p class="note">Lo que escribas llega a un formulario de Google que solo revisa quien hace el sitio. Más detalles en el <a href="/privacidad/">aviso de privacidad</a>.</p>'
+            '<script>(function(){const f=document.getElementById("cform");const ref=document.referrer&&document.referrer.indexOf(location.origin)===0?new URL(document.referrer).pathname:"";'
+            'if(/^\\/lfa\\//.test(ref))f.liga.value="LFA";else if(/^\\/nacional\\//.test(ref))f.liga.value="Conferencia Nacional";'
+            'f.addEventListener("submit",e=>{e.preventDefault();const d=new FormData(f),msg=(d.get("msg")||"").trim();if(!msg)return;const btn=f.querySelector(".cf-send");btn.disabled=true;btn.textContent="Enviando…";'
+            'const body=new URLSearchParams({"entry.645597009":d.get("nom")||"","entry.773639938":d.get("con")||"","entry.1850832842":d.get("tipo")||"Comentario","entry.22350162":msg+"\\n\\n[Liga: "+d.get("liga")+(ref?" · Página: "+ref:"")+"]"});'
+            f'fetch("{FORM}formResponse",{{method:"POST",mode:"no-cors",body}}).then(()=>{{f.reset();f.querySelector(".cf-ok").hidden=false;btn.textContent="Enviar otro";btn.disabled=false;try{{gtag("event","comentario",{{tipo:d.get("tipo")}})}}catch(e){{}}}})'
+            '.catch(()=>{btn.disabled=false;btn.textContent="Enviar";f.querySelector(".cf-ok").hidden=false;f.querySelector(".cf-ok").textContent="No se pudo enviar. Usa el enlace al formulario de Google."})})})();</script>')
+    out.append(('/contacto/', G.page('Contacto y reportar un dato | Liga Mayor Unofficial', 'Reporta un dato equivocado o escríbenos sobre la Liga Mayor ONEFA, la Conferencia Nacional o la LFA.', '/contacto/', J.CSS + body, [ld])))
     # alias que la gente escribe
     for a, u in ((f'juegos/{YEAR}/semifinal', f'/juegos/{YEAR}/semifinales/'), (f'juegos/{YEAR}/cuartos', f'/juegos/{YEAR}/cuartos-de-final/'),
-                 ('lideres-2026', '/lideres/'), ('playoffs', '/#playoffs')):
+                 ('lideres-2026', '/lideres/'), ('playoffs', '/#playoffs'), ('juegos', f'/juegos/{YEAR}/'), ('nacional/juegos', f'/nacional/juegos/{YEAR}/')):
         fp = os.path.join(SITE, a, 'index.html')
         os.makedirs(os.path.dirname(fp), exist_ok=True)
         open(fp, 'w', encoding='utf-8').write(REDIRECT.format(u=u))

@@ -787,7 +787,7 @@ def player_page(p, P):
     if p['seasons'] or p.get('mb'):
         src.append('estadísticas: Uriel González (FBA Stats), publicadas también por <a href="https://www.modoblitz.com/estadisticas-onefa" rel="noopener">Modo Blitz</a>')
     txt = "; ".join(src)
-    body += f'<p class="note">{txt[:1].upper() + txt[1:]}. ¿Ves un dato equivocado? <a href="/#contacto">Avísanos</a>.</p>'
+    body += f'<p class="note">{txt[:1].upper() + txt[1:]}. ¿Ves un dato equivocado? <a href="/contacto/">Avísanos</a>.</p>'
     title = f"{p['name']} · {pos} de {T['n']} | Liga Mayor Unofficial" if pos else f"{p['name']} · {T['n']} | Liga Mayor Unofficial"
     bits = [x for x in [pos and f'{pos} de {T["n"]}', p['n'] is not None and f'#{p["n"]}', age and f'{age} años', h and f'{h} m', w and f'{w} kg'] if x]
     desc = f"{p['name']}: " + ', '.join(bits) + f". Perfil, estadísticas y temporadas en la Liga Mayor ONEFA {YEAR}."

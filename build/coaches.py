@@ -118,7 +118,7 @@ def coach_page(c, C):
     if staff:
         body += f'<h2 style="font-size:22px;margin-top:20px">Cuerpo técnico de {e(T["n"])}</h2><div class="cstaff cgrid">' + ''.join(card(x) for x in staff) + '</div>'
     body += f'<div class="cta2 one" style="margin-top:14px"><a href="{T["url"]}"><b>Página de {e(T["n"])}</b><span>Calendario, roster, estadísticas e historia</span></a></div>'
-    body += '<p class="cnote">El muñequito es un diseño provisional del sitio, no una foto. ¿Ves un dato equivocado? <a href="/#info">Avísanos</a>.</p>'
+    body += '<p class="cnote">El muñequito es un diseño provisional del sitio, no una foto. ¿Ves un dato equivocado? <a href="/contacto/">Avísanos</a>.</p>'
     desc = f'{full}, {c["role"].lower()} de {T["n"]} ({T["conf"]}): trayectoria, cuerpo técnico y equipo en la Liga Mayor ONEFA 2026.'
     ld = {'@context': 'https://schema.org', '@type': 'Person', 'name': full, 'jobTitle': c['role'], 'worksFor': {'@type': 'SportsTeam', 'name': T['n']}}
     return G.page(f'{full}, {role_short(c["role"]).lower()} de {T["n"]} | Liga Mayor Unofficial', desc, c['url'], J.CSS + CSS + body, [ld_b, ld])
