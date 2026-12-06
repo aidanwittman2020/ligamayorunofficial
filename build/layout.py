@@ -8,7 +8,7 @@ import os
 import re
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-CSS_V = '29'
+CSS_V = '30'
 LINK = f'<link rel="stylesheet" href="/layout.css?v={CSS_V}" id="lay">'
 
 import datetime
@@ -37,7 +37,7 @@ def ctx_item(lg):
     if lg == 'lfa':
         return ('Draft', '/lfa/draft/') if hoy < datetime.date(2027, 2, 20) else ('Draft', '/lfa/draft/')
     if hoy.month in (11,) and hoy.day <= 30:
-        return ('Playoffs', '/nacional/#playoffs' if lg == 'nac' else '/#playoffs')
+        return ('Playoffs', '/nacional/playoffs/' if lg == 'nac' else '/playoffs/')
     return ('2027', '/2027/')
 
 
@@ -51,13 +51,14 @@ def menu(lg):
 
 def mas_groups(lg):
     if lg == 'lfa':
-        return [('Historia', [('Historia de la LFA', 'Récords y equipos que ya no están', '/lfa/historia/'), ('Tazón México', 'Todos los campeones', '/lfa/historia/#campeones')]),
+        return [('Temporada', [('Playoffs', 'Semifinales y Tazón México', '/lfa/playoffs/')]),
+                ('Historia', [('Historia de la LFA', 'Récords y equipos que ya no están', '/lfa/historia/'), ('Tazón México', 'Todos los campeones', '/lfa/historia/#campeones')]),
                 ('Jugadores', [('De la ONEFA', 'De qué equipo viene cada jugador', '/lfa/de-la-onefa/'), ('Prospectos', 'Los mejores de la ONEFA rumbo al Draft', '/prospectos-2026/')]),
                 ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', '/#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')])]
     b = '/nacional/' if lg == 'nac' else '/'
-    return [('Temporada', [('Playoffs 2026', 'Llave y resultados', b + '#playoffs'), ('Qué cambia en 2027', 'Quién sube y quién baja', '/2027/')]),
+    return [('Temporada', [('Playoffs 2026', 'Cuartos, semifinales y final', b + 'playoffs/'), ('Qué cambia en 2027', 'Quién sube y quién baja', '/2027/')]),
             ('Equipos', [('Coaches', 'Head coaches y coordinadores de cada equipo', '/coaches/')]),
-            ('Historia', [('Temporada 2026', 'Archivo: campeón, tabla final y equipos', '/2026/'), ('Campeones desde 1978', 'Todas las finales', '/historia/')]),
+            ('Historia', [('Temporada 2026', 'Archivo: campeón, tabla final y equipos', '/2026/'), ('Temporada 2025', 'Campeón y tabla final', '/2025/'), ('Campeones desde 1978', 'Todas las finales', '/historia/')]),
             ('LFA', [('Prospectos al Draft', 'Los mejores rumbo al Draft LFA 2027', '/prospectos-2026/')]),
             ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', b + '#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')])]
 
@@ -65,13 +66,13 @@ def mas_groups(lg):
 def active(path, lg):
     """Qué opción del menú se marca en cada página."""
     if lg == 'lfa':
-        for pre, t in (('lfa/tabla/', 'Tabla'), ('lfa/juegos/', 'Juegos'), ('lfa/equipos/', 'Equipos'), ('lfa/estadisticas/', 'Estadísticas'), ('lfa/de-la-onefa/', 'Estadísticas'), ('lfa/draft/', 'ctx'), ('lfa/historia/', 'Más'), ('lfa/mas/', 'Más')):
+        for pre, t in (('lfa/tabla/', 'Tabla'), ('lfa/juegos/', 'Juegos'), ('lfa/equipos/', 'Equipos'), ('lfa/estadisticas/', 'Estadísticas'), ('lfa/de-la-onefa/', 'Estadísticas'), ('lfa/draft/', 'ctx'), ('lfa/historia/', 'Más'), ('lfa/mas/', 'Más'), ('lfa/playoffs/', 'Más')):
             if path.startswith(pre):
                 return t
         return ''
     for pre, t in (('tabla/', 'Tabla'), ('nacional/tabla/', 'Tabla'), ('juegos/', 'Juegos'), ('nacional/juegos/', 'Juegos'), ('equipos/estadisticas/', 'Estadísticas'), ('equipos/comparar/', 'Estadísticas'),
                    ('nacional/estadisticas/', 'Estadísticas'), ('nacional/comparar/', 'Estadísticas'), ('equipos/', 'Equipos'), ('nacional/equipos/', 'Equipos'),
-                   ('estadisticas/', 'Estadísticas'), ('lideres/', 'Estadísticas'), ('jugadores/', 'Estadísticas'), ('equipo-ideal', 'Estadísticas'),
+                   ('estadisticas/', 'Estadísticas'), ('lideres/', 'Estadísticas'), ('nacional/lideres/', 'Estadísticas'), ('playoffs/', 'Más'), ('nacional/playoffs/', 'Más'), ('jugadores/', 'Estadísticas'), ('equipo-ideal', 'Estadísticas'),
                    ('historia/', 'Más'), ('coaches/', 'Más'), ('prospectos', 'Más'), ('2027/', 'ctx')):
         if path.startswith(pre):
             return t
@@ -115,8 +116,8 @@ def team_map():
     if not os.path.exists(fp):
         return {}, {}
     h = open(fp, encoding='utf-8').read()
-    t14 = {k: [u, f'/img/{k}.png', n] for u, k, n in re.findall(r'<a href="(/equipos/[a-z0-9-]+/)"><img src="/img/([A-Z0-9]+)\.png"[^>]*>([^<]+)', h)}
-    tn = {k: [u, f'/img/N_{k}.png', n] for u, k, n in re.findall(r'<a href="(/nacional/equipos/[a-z0-9-]+/)"><img src="/img/N_([A-Z0-9]+)\.png"[^>]*>([^<]+)', h)}
+    t14 = {k: [u, f'/img/{k}.png', n] for u, k, n in re.findall(r'<a href="(/equipos/[a-z0-9-]+/)"><img src="/img/([A-Z0-9]+)\.png(?:\?v=[0-9a-f]+)?"[^>]*>([^<]+)', h)}
+    tn = {k: [u, f'/img/N_{k}.png', n] for u, k, n in re.findall(r'<a href="(/nacional/equipos/[a-z0-9-]+/)"><img src="/img/N_([A-Z0-9]+)\.png(?:\?v=[0-9a-f]+)?"[^>]*>([^<]+)', h)}
     return t14, tn
 
 
@@ -245,6 +246,59 @@ SHARE_JS = ('<script id="share-bar">(function(){const m=document.querySelector(\
             'background:var(--surface,transparent);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 12px;cursor:pointer;text-decoration:none}.shb:hover{border-color:var(--accent)}.shok{font-size:13px;color:var(--accent);font-weight:700}</style>')
 
 
+# Escudos y caché: cada /img/XXX.png (y /img/lfa/XXX.png) se pide con ?v=<huella de sus pixeles>.
+# Si se rediseña un escudo, la huella cambia sola y el navegador (y el service worker) bajan el nuevo;
+# si no cambia, la dirección queda igual. La huella sale de los pixeles, no del archivo, para que volver a
+# guardar el mismo PNG no cambie nada.
+_ESC = None
+
+
+def escudos():
+    global _ESC
+    if _ESC is None:
+        import hashlib
+        _ESC = {}
+        try:
+            from PIL import Image
+        except Exception:
+            return _ESC
+        for sub in ('', 'lfa'):
+            d = os.path.join(SITE, 'img', sub)
+            for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+                if re.match(r'^[A-Za-z0-9_]+\.png$', f):
+                    try:
+                        im = Image.open(os.path.join(d, f)).convert('RGBA')
+                        _ESC[f'/img/{sub + "/" if sub else ""}{f}'] = hashlib.sha1(im.tobytes() + str(im.size).encode()).hexdigest()[:8]
+                    except Exception:
+                        pass
+    return _ESC
+
+
+def version_escudos(h):
+    E = escudos()
+    if not E:
+        return h
+    return re.sub(r'(/img/(?:lfa/)?[A-Za-z0-9_]+\.png)(?:\?v=[0-9a-f]+)?(?=["\')\s,&])', lambda m: m.group(1) + ('?v=' + E[m.group(1)] if m.group(1) in E else ''), h)
+
+
+def skip_link(h):
+    """«Saltar al contenido»: primer elemento que se enfoca con el teclado; lleva al <main> de la página."""
+    h = re.sub(r'<a class="skip" href="#[^"]*">Saltar al contenido</a>', '', h)
+    m = re.search(r'<main\b[^>]*>', h)
+    b = re.search(r'<body[^>]*>', h)
+    if not m or not b:
+        return h
+    tag = m.group(0)
+    idm = re.search(r'\bid="([^"]+)"', tag)
+    if idm:
+        mid = idm.group(1)
+    else:
+        mid = 'contenido'
+        h = h.replace(tag, tag[:-1] + ' id="contenido">', 1)
+    b = re.search(r'<body[^>]*>', h)
+    return h[:b.end()] + f'<a class="skip" href="#{mid}">Saltar al contenido</a>' + h[b.end():]
+
+
 def main():
     n = 0
     FJ = fit_js()
@@ -284,6 +338,8 @@ def main():
             if rel == 'nacional/index.html':
                 new = re.sub(r'<script id="lay-nac">.*?</script>', '', new, flags=re.S)
                 new = new.replace('</body>', NAC_JS + '</body>', 1)
+            new = skip_link(new)
+            new = version_escudos(new)
             if new != h:
                 open(fp, 'w', encoding='utf-8').write(new)
                 n += 1

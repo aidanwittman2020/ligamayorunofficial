@@ -851,7 +851,7 @@ def stats_table_page(ssr=None):
                         path, J_CSS_HOLDER + DR_CSS + ST_CSS + body + ST_JS, [ld])
 
 
-def hub_pages(P, J):
+def hub_pages(P, J, local=None):
     """Páginas reales para lo que la gente escribe a mano (/tabla/, /lideres/, /equipos/) y un 404 propio."""
     out = []
     # /tabla/
@@ -924,6 +924,46 @@ def hub_pages(P, J):
     body += '<p class="sub" style="margin-top:16px"><a href="/estadisticas/jugadores/">Todas las estadísticas de jugadores, con filtros →</a> · <a href="/#stats">Líderes completos y por equipo →</a> · <a href="/nacional/#stats">Líderes de la Conferencia Nacional →</a> · <a href="/equipo-ideal-' + str(YEAR) + '/">Equipo ideal →</a></p>'
     out.append(('/lideres/', G.page(f'Líderes estadísticos Liga Mayor ONEFA {YEAR}: pase, tierra, recepción y defensa | Liga Mayor Unofficial',
                                     f'Los líderes de la Liga Mayor ONEFA {YEAR} en yardas de pase, por tierra, recepción, tackles, sacks e intercepciones.', '/lideres/', J.CSS + body, [ld])))
+    # /nacional/lideres/: mismo componente, con la pestaña nlideres de la hoja (la que usa /nacional/#stats)
+    try:
+        lr, lc = G.rows_of(G.fetch('nlideres', local))
+    except Exception:
+        lr, lc = [], {}
+    if lr:
+        lv = lambda r, n: (r[lc[n]] if n in lc and lc[n] < len(r) else '').strip()
+        nu = lambda x: int(float(x.replace(',', ''))) if re.match(r'^-?[\d,]+(\.\d+)?$', x or '') else None
+        NC = [('QB', 'Pase', 'Yardas de pase', [('yds', 'YDS'), ('td', 'TD')]), ('RB', 'Tierra', 'Yardas por tierra', [('yds', 'YDS'), ('td', 'TD')]),
+              ('WR', 'Recepción', 'Yardas por recepción', [('yds', 'YDS'), ('rec', 'REC')]), ('YM', 'Total', 'Yardas totales', [('yds', 'YDS')]),
+              ('TK', 'Defensa', 'Tackles', [('tack', 'TAC')]), ('SK', 'Defensa', 'Sacks', [('sack', 'SACKS')]), ('IN', 'Defensa', 'Intercepciones', [('int', 'INT')]),
+              ('PT', 'Pateo', 'Puntos', [('pts', 'PTS')]), ('FG', 'Pateo', 'Goles de campo', [('fg', 'FG')])]
+        nurl = {(p['team'], str(p['n'])): p['url'] for p in P if p['liga'] == 'NAC'}
+        ncut = next((lv(r, 'jugador') for r in lr if lv(r, 'categoria').lower() == 'corte'), '')
+        nav, ld = G.crumbs([('Inicio', '/'), ('Nacional', '/nacional/'), ('Líderes', None)])
+        body = nav + f'<h1 class="gm-h1">Líderes estadísticos Conferencia Nacional {YEAR}</h1><p class="gm-meta">Liga Mayor ONEFA · Conferencia Nacional · temporada {YEAR}{" · corte: " + e(ncut) if ncut else ""} · FBA Stats.</p>' + css + '<div class="credit-top">Estadísticas de Uriel González (FBA Stats).</div>'
+        for cid, tag, t, cols in NC:
+            rr = [r for r in lr if lv(r, 'categoria').upper() == cid and lv(r, 'equipo').upper() in G.NFULL and nu(lv(r, cols[0][0])) is not None]
+            rr.sort(key=lambda r: (nu(lv(r, 'lugar')) or 99, -nu(lv(r, cols[0][0]))))
+            rr = rr[:5]
+            if not rr:
+                continue
+            mx = max(nu(lv(r, cols[0][0])) for r in rr) or 1
+            lis = ''
+            for r in rr:
+                k, v0 = lv(r, 'equipo').upper(), nu(lv(r, cols[0][0]))
+                n_ = 1 + sum(1 for y in rr if nu(lv(y, cols[0][0])) > v0)
+                rk = ('T-' if sum(1 for y in rr if nu(lv(y, cols[0][0])) == v0) > 1 else '') + str(n_)
+                num_ = lv(r, 'numero')
+                u = nurl.get((k, num_))
+                who = f'<a href="{u}">{e(lv(r, "jugador"))}</a>' if u else e(lv(r, 'jugador'))
+                vals = ''.join(f'<div class="{"v2" if j else "v1"}"><b class="num">{(nu(lv(r, c)) or 0):,}</b><span>{e(lab)}</span></div>' for j, (c, lab) in enumerate(cols))
+                lis += (f'<li class="rk{" top" if n_ == 1 else ""}"><span class="rn">{rk}</span><img class="badge" src="/img/N_{k}.png" alt="" width="36" height="36">'
+                        f'<div class="who"><b>{who}</b><span class="loc">{("#" + e(num_) + " · ") if num_ and num_ != "0" else ""}{e(G.NFULL[k])}</span><span class="sbar"><i style="width:{round(v0 / mx * 100)}%"></i></span></div>'
+                        f'<div class="vals">{vals}</div></li>')
+            body += f'<section class="lead" id="st-{cid.lower()}"><div class="lead-h"><h2 style="font-size:22px;margin:0 0 8px">{e(t)}</h2><span class="tag2">{e(tag)}</span></div><ol class="ranks">{lis}</ol></section>'
+        body += '<p class="sub" style="margin-top:16px"><a href="/estadisticas/jugadores/?liga=nac">Todas las estadísticas de la Nacional, con filtros →</a> · <a href="/nacional/#stats">Líderes en la portada de la Nacional →</a> · <a href="/lideres/">Líderes de los 14 Grandes →</a></p>'
+        out.append(('/nacional/lideres/', G.page(f'Líderes estadísticos Conferencia Nacional ONEFA {YEAR}: pase, tierra, recepción y defensa | Liga Mayor Unofficial',
+                                                 f'Los líderes de la Conferencia Nacional de la Liga Mayor ONEFA {YEAR} en yardas de pase, por tierra, recepción, tackles, sacks, intercepciones y puntos.',
+                                                 '/nacional/lideres/', J.CSS + body, [ld])))
     # /equipos/
     nav, ld = G.crumbs([('Inicio', '/'), ('Equipos', None)])
     t14 = sorted(G.TEAMS.items(), key=lambda x: G.norm(x[1]['n']))
@@ -943,7 +983,7 @@ def hub_pages(P, J):
         ('Rankings de equipos', 'Mejor ofensiva, defensiva y disciplina', '/equipos/estadisticas/'), ('Comparar jugadores', 'Dos jugadores lado a lado', '/jugadores/comparar/'),
         ('Comparar equipos', 'Dos equipos lado a lado', '/equipos/comparar/'), (f'Equipo ideal {YEAR}', 'Los mejores por posición', f'/equipo-ideal-{YEAR}/')])
     body += '<h2 id="nacional" style="font-size:26px;margin-top:22px;scroll-margin-top:70px">Conferencia Nacional</h2>' + mas([
-        ('Estadísticas de jugadores', 'Los líderes de cada categoría, con filtros', '/estadisticas/jugadores/?liga=nac'), ('Líderes', 'Los mejores de la Nacional', '/nacional/#stats'), ('Rankings de equipos', 'Mejor ofensiva, defensiva y disciplina', '/nacional/estadisticas/'),
+        ('Estadísticas de jugadores', 'Los líderes de cada categoría, con filtros', '/estadisticas/jugadores/?liga=nac'), ('Líderes', 'Pase, tierra, recepción y defensa', '/nacional/lideres/'), ('Rankings de equipos', 'Mejor ofensiva, defensiva y disciplina', '/nacional/estadisticas/'),
         ('Comparar equipos', 'Dos equipos lado a lado', '/nacional/comparar/'), (f'Equipo ideal {YEAR}', 'Los mejores de la Nacional', f'/equipo-ideal-{YEAR}/nacional/')])
     body += '<p class="note">Estadísticas individuales de Uriel González (FBA Stats). Tablas: @statistics_football_mx.</p>'
     out.append(('/estadisticas/', G.page(f'Estadísticas Liga Mayor ONEFA {YEAR}: líderes, jugadores, rankings y comparadores | Liga Mayor Unofficial',
@@ -984,7 +1024,7 @@ def hub_pages(P, J):
     out.append(('/contacto/', G.page('Contacto y reportar un dato | Liga Mayor Unofficial', 'Reporta un dato equivocado o escríbenos sobre la Liga Mayor ONEFA, la Conferencia Nacional o la LFA.', '/contacto/', J.CSS + body, [ld])))
     # alias que la gente escribe
     for a, u in ((f'juegos/{YEAR}/semifinal', f'/juegos/{YEAR}/semifinales/'), (f'juegos/{YEAR}/cuartos', f'/juegos/{YEAR}/cuartos-de-final/'),
-                 ('lideres-2026', '/lideres/'), ('playoffs', '/#playoffs'), ('juegos', f'/juegos/{YEAR}/'), ('nacional/juegos', f'/nacional/juegos/{YEAR}/')):
+                 ('lideres-2026', '/lideres/'), ('juegos', f'/juegos/{YEAR}/'), ('nacional/juegos', f'/nacional/juegos/{YEAR}/')):
         fp = os.path.join(SITE, a, 'index.html')
         os.makedirs(os.path.dirname(fp), exist_ok=True)
         open(fp, 'w', encoding='utf-8').write(REDIRECT.format(u=u))
@@ -1007,7 +1047,7 @@ def pages(P, J, local=None):
     open(fp, 'w', encoding='utf-8').write(REDIRECT.format(u=f'/prospectos-{YEAR}/'))
     for path, h in (ideal_page(P, J), ideal_page(P, J, 'NAC'), prospects_page(P, J, D), y2027_page(J), compare_page(J, P, local)):
         out.append((path, G.write(path, h)))
-    for path, h in hub_pages(P, J):
+    for path, h in hub_pages(P, J, local):
         out.append((path, G.write(path, h)))
     global J_CSS_HOLDER
     J_CSS_HOLDER = J.CSS

@@ -104,7 +104,7 @@ table.hist .nob{width:28px;height:28px;border-radius:4px;background:var(--line);
 def chip(k, name=''):
     if k in lfa_logos.LOGOS:
         return f'<img class="lch" src="/img/lfa/{k}.png" width="32" height="32" alt="" title="{e(name)}" style="image-rendering:pixelated">'
-    return f'<span class="lch" style="background:{COLOR.get(k, "#555")}" title="{e(name)}">{e(k)}</span>'
+    return f'<span class="lch" style="background:{G.ink_pair(COLOR.get(k, "#555"))[0]};color:{G.ink_pair(COLOR.get(k, "#555"))[1]}" title="{e(name)}">{e(k)}</span>'
 
 
 # Hoja propia de la LFA (separada de la de Liga Mayor): «LFA Unofficial · Datos» en el Drive de Aidan.
@@ -290,6 +290,15 @@ def duelos_html(TN, keys, full=True):
     return h
 
 
+def short_id(key):
+    """El mismo código corto que usa build/jugadores.py (4 letras/números, siempre igual para la misma clave)."""
+    n, a, out = zlib.crc32(key.encode('utf-8')), '23456789abcdefghjkmnpqrstuvwxyz', ''
+    for _ in range(4):
+        out += a[n % len(a)]
+        n //= len(a)
+    return out
+
+
 def tname(TN, k):
     return TN.get(k, SHORT.get(k, k))
 
@@ -390,13 +399,13 @@ def assign_lfa(R, TN, D=()):
             key = b if names[b] == 1 else f'{b}-{k.lower()}'
             r = reg.setdefault(key, {})
             if not r.get('url'):
-                u = b if b not in reserved else f'{b}-lfa'
-                u = f'/jugadores/{u}/'
-                if u in taken:
-                    u = f'/jugadores/{b}-{TSLUG.get(k, k.lower())}/'
+                # misma regla que en la ONEFA: el nombre; si choca, el nombre + un código corto fijo (sin equipo ni número)
+                u = f'/jugadores/{b}/'
+                if b in reserved or u in taken:
+                    u = f'/jugadores/{b}-{short_id("LFA-" + key)}/'
                 i = 2
                 while u in taken:
-                    u = f'/jugadores/{b}-{i}/'; i += 1
+                    u = f'/jugadores/{b}-{short_id("LFA-" + key + str(i))}/'; i += 1
                 r['url'] = u
                 taken.add(u)
             r['name'] = p['name']
@@ -729,6 +738,23 @@ def build(local):
     else:
         b += duelos_html(TN, [t['clave'] for t in teams])
     out.append(G.write('/lfa/juegos/', page(f'Juegos y resultados LFA {SEASON}', f'Juegos de la LFA {SEASON}: el calendario aún no está confirmado; los duelos a seguir y los cruces posibles entre los 10 equipos.', '/lfa/juegos/', b, [ldt])))
+    # /lfa/playoffs/: mismo patrón que /playoffs/ y /nacional/playoffs/; la LFA aún no publica el formato de {SEASON}, así que va la postemporada 2026
+    nav, ldt = G.crumbs([('LFA', '/lfa/'), ('Playoffs', None)])
+    po = [g for g in lfa_2026.RES if g[0] in ('SF', 'F')]
+    fin = [g for g in po if g[0] == 'F']
+    b = nav
+    if fin:
+        g = fin[0]
+        b += f'<div class="champb"><span>Campeón 2026 · {e(lfa_2026.RONDA["F"])}</span><b>{e(tname(TN, g[2] if g[3] > g[4] else g[5]))}</b></div>'
+    b += (f'<h1 class="gm-h1">Playoffs LFA</h1><p class="gm-meta">Semifinales y Tazón México. La LFA todavía no publica el formato de playoffs de {SEASON}, la primera temporada con 10 equipos; '
+          'en cuanto lo confirme, aquí aparece la llave.</p>')
+    for r in ('SF', 'F'):
+        gs = [g for g in po if g[0] == r]
+        if gs:
+            b += f'<h2 style="font-size:24px;margin-top:20px">{e(lfa_2026.RONDA.get(r, r))} 2026</h2><div class="lg" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">' + ''.join(res_card(TN, g) for g in gs) + '</div>'
+    b += '<p class="sub" style="margin-top:14px"><a href="/lfa/juegos/">Juegos y resultados →</a> · <a href="/lfa/historia/">Campeones del Tazón México →</a> · <a href="/playoffs/">Playoffs de los 14 Grandes →</a> · <a href="/nacional/playoffs/">Playoffs de la Nacional →</a></p>'
+    b += '<p class="note">Resultados: estadísticas oficiales de la LFA (stats.lfa.mx).</p>'
+    out.append(G.write('/lfa/playoffs/', page(f'Playoffs LFA: semifinales y Tazón México', f'Playoffs de la LFA: resultados de las semifinales y el Tazón México IX de 2026 ({tname(TN, fin[0][2] if fin[0][3] > fin[0][4] else fin[0][5])} campeón) y el formato de {SEASON} cuando se confirme.', '/lfa/playoffs/', b, [ldt])))
     nav, ldt = G.crumbs([('LFA', '/lfa/'), ('Equipos', None)])
     b = (nav + f'<h1 class="gm-h1">Equipos de la LFA {SEASON}</h1><p class="gm-meta">Los 10 equipos de la temporada {SEASON}, con los de expansión Toros Edomex, Makos de Cancún y Panteras CDMX.</p>'
          f'<div class="tcs">{team_cards(teams, TN)}</div><p class="note">Toca un equipo para ver su página. Estadios y head coaches de 2026 salvo los cambios ya anunciados para {SEASON}. Los escudos son diseños propios del sitio, no los logos oficiales.</p>')
@@ -845,7 +871,7 @@ def build(local):
         open(jp, 'w', encoding='utf-8').write(jh)
     # Más
     nav, ld_b = G.crumbs([('LFA', '/lfa/'), ('Más', None)])
-    M = [('/lfa/draft/', f'Draft {SEASON}', 'Contador, orden de selección y candidatos'), ('/lfa/de-la-onefa/', 'De la ONEFA', 'De qué equipo de la Liga Mayor viene cada jugador de la LFA'),
+    M = [('/lfa/draft/', f'Draft {SEASON}', 'Contador, orden de selección y candidatos'), ('/lfa/playoffs/', 'Playoffs', 'Semifinales y Tazón México'), ('/lfa/de-la-onefa/', 'De la ONEFA', 'De qué equipo de la Liga Mayor viene cada jugador de la LFA'),
          ('/prospectos-2026/', 'Prospectos', f'Los mejores de la ONEFA rumbo al Draft {SEASON}'), ('/lfa/historia/', 'Historia', 'Cómo nació la liga, récords y equipos que ya no existen'),
          ('/lfa/historia/#campeones', 'Tazón México', 'Todos los campeones, con su coach y el MVP'), ('/lfa/#equipos', 'Equipos', f'Los 10 equipos de {SEASON}: estadio, coach, roster e historia'),
          ('/coaches/', 'Coaches de la ONEFA', 'Head coaches y coordinadores de la Liga Mayor'), ('/', 'Liga Mayor Unofficial', 'La ONEFA: 14 Grandes y Conferencia Nacional'),
@@ -957,7 +983,7 @@ def build(local):
     sp = os.path.join(G.SITE, 'sitemap.xml')
     sm = open(sp, encoding='utf-8').read()
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'/lfa/[^<]*</loc>.*?</url>\n?', '', sm, flags=re.S)
-    urls = ['/lfa/', '/lfa/tabla/', '/lfa/juegos/', '/lfa/equipos/', '/lfa/draft/', '/lfa/de-la-onefa/', '/lfa/historia/', '/lfa/mas/', '/lfa/estadisticas/'] + [team_path(t['clave']) for t in teams if t['clave'] in TSLUG]
+    urls = ['/lfa/', '/lfa/tabla/', '/lfa/juegos/', '/lfa/playoffs/', '/lfa/equipos/', '/lfa/draft/', '/lfa/de-la-onefa/', '/lfa/historia/', '/lfa/mas/', '/lfa/estadisticas/'] + [team_path(t['clave']) for t in teams if t['clave'] in TSLUG]
     prof = sorted({p['url'] for P_ in R.values() for p in P_ if p.get('url') and not p.get('onefa')})
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'(' + '|'.join(re.escape(u) for u in prof) + r')</loc>.*?</url>\n?', '', sm, flags=re.S) if prof else sm
     urls += prof

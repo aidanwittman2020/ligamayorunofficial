@@ -19,7 +19,7 @@ H = open(os.path.join(SITE, 'historia', 'index.html'), encoding='utf-8').read()
 
 # ---------------------------------------------------------------- datos de la página de historia
 BADGE, SLUGOF = {}, {}
-for m in re.finditer(r'<div class="tname"><img class="badge" src="/img/([A-Z_]+)\.png"[^>]*>(?:<a href="/equipos/([a-z-]+)/">)?([^<]+)', H):
+for m in re.finditer(r'<div class="tname"><img class="badge" src="/img/([A-Z_]+)\.png(?:\?v=[0-9a-f]+)?"[^>]*>(?:<a href="/equipos/([a-z-]+)/">)?([^<]+)', H):
     BADGE.setdefault(m.group(3), m.group(1))
     if m.group(2):
         SLUGOF.setdefault(m.group(3), m.group(2))

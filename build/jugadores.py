@@ -69,9 +69,13 @@ ROSTERS = json.loads(re.search(r'const ROSTERS=(\{.*?\});', G.MAIN).group(1))
 
 def team(liga, k):
     if liga == '14G':
-        return {'k': k, 'n': G.TEAMS[k]['n'], 'slug': G.SLUG[k], 'img': f'/img/{k}.png', 'url': f'/equipos/{G.SLUG[k]}/', 'conf': '14 Grandes'}
+        return {'k': k, 'n': G.TEAMS[k]['n'], 'slug': G.SLUG[k], 'img': f'/img/{k}.png', 'url': f'/equipos/{G.SLUG[k]}/', 'conf': '14 Grandes', 'roster': f'/equipos/{G.SLUG[k]}/roster/'}
     t = NTEAMS.get(k, {'n': k, 's': ''})
-    return {'k': k, 'n': NNAME.get(k, t['n']), 'slug': NSLUG.get(k) or slug(f"{t['n']} {t['s']}"), 'img': f'/img/N_{k}.png', 'url': G.nteam_path(k) if k in G.NSLUG else '/nacional/#equipos', 'conf': 'Conferencia Nacional', 'school': t.get('s', '')}
+    sl = NSLUG.get(k) or slug(f"{t['n']} {t['s']}")
+    url = G.nteam_path(k) if k in G.NSLUG else '/nacional/#equipos'
+    # roster dentro de la página del equipo; si el equipo no tiene página, se queda en /jugadores/
+    return {'k': k, 'n': NNAME.get(k, t['n']), 'slug': sl, 'img': f'/img/N_{k}.png', 'url': url, 'conf': 'Conferencia Nacional', 'school': t.get('s', ''),
+            'roster': url + 'roster/' if k in G.NSLUG else f'/jugadores/{sl}/'}
 
 
 # ---------------------------------------------------------------- jugadores
@@ -118,6 +122,15 @@ def assign_urls(P):
 IDS_FILE = os.path.join(DATA, 'ids_jugadores.json')
 
 
+def short_id(key):
+    """Código de 4 letras/números, siempre el mismo para el mismo jugador (sale de su ID en el registro)."""
+    n, a, out = zlib.crc32(key.encode('utf-8')), '23456789abcdefghjkmnpqrstuvwxyz', ''
+    for _ in range(4):
+        out += a[n % len(a)]
+        n //= len(a)
+    return out
+
+
 def RESERVED(P=()):
     """Nombres que no pueden ser URL de jugador porque ya son carpetas de /jugadores/ (rosters por equipo, comparador)."""
     return {'comparar', 'registro', 'stats', 'buscar'} | {q['T']['slug'] for q in P if q.get('T')} | {G.SLUG[k] for k in G.SLUG} | set(G.NSLUG.values())
@@ -161,15 +174,28 @@ def assign_ids(P):
     for q in P:
         names[slug(q['name'])] = names.get(slug(q['name']), 0) + 1
     reserved = RESERVED(P)
+    tslugs = set(G.SLUG.values()) | set(G.NSLUG.values())
     for q in P:
         r = reg[q['id']]
+        # URLs viejas con equipo o número (de antes de esta regla): pasan al código corto y la anterior queda como redirección
+        if r.get('url') and any(re.search(rf'-{t}(?:-\d+)?/$', r['url']) for t in tslugs):
+            old = r['url']
+            b = re.sub(rf'-(?:{"|".join(map(re.escape, tslugs))})(?:-\d+)?/$', '', old[len('/jugadores/'):])
+            r['url'] = f'/jugadores/{b}-{short_id(q["id"])}/'
+            taken.discard(old)
+            if old not in r.setdefault('antes', []):
+                r['antes'].append(old)
+            taken.add(r['url'])
         if not r.get('url'):
+            # URL fija: el nombre; si ya existe (o choca con una carpeta), el nombre + un código corto que nunca cambia
+            # (no lleva equipo ni número, así sigue igual si el jugador cambia de equipo, de número o de liga)
             b = slug(q['name'])
-            if names[b] > 1 or b in reserved or f'/jugadores/{b}/' in taken:
-                b = f"{b}-{q['T']['slug']}"
-            u, k = f'/jugadores/{b}/', 2
+            u = f'/jugadores/{b}/'
+            if names[b] > 1 or b in reserved or u in taken:
+                u = f'/jugadores/{b}-{short_id(q["id"])}/'
+            k = 2
             while u in taken:
-                u = f'/jugadores/{b}-{q["n"] if q["n"] is not None and k == 2 else k}/'
+                u = f'/jugadores/{b}-{short_id(q["id"] + str(k))}/'
                 k += 1
             r['url'] = u
             taken.add(u)
@@ -771,7 +797,7 @@ def player_page(p, P):
     T = p['T']
     age, h, w = phys(p)
     pos = POS.get(p['pos'], p['pos'])
-    nav, ld_b = G.crumbs([('Inicio', '/'), ('Jugadores', '/jugadores/'), (T['n'], f"/jugadores/{T['slug']}/"), (p['name'], None)])
+    nav, ld_b = G.crumbs([('Inicio', '/'), ('Jugadores', '/jugadores/'), (T['n'], T['roster']), (p['name'], None)])
     num = f'<div class="num">#{p["n"]}</div>' if p['n'] is not None else ''
     POSES = {'QB': ('ball_up', 'ball_r', 'two_hands'), 'WR': ('ball_up', 'ball_r', 'ball_l', 'tuck'), 'TE': ('tuck', 'ball_r', 'ball_up'),
              'RB': ('tuck', 'ball_r', 'ball_l', 'two_hands'), 'FB': ('tuck', 'two_hands'), 'PB': ('tuck', 'ball_r'), 'HB': ('tuck', 'ball_r')}
@@ -855,7 +881,7 @@ def player_page(p, P):
     if mates:
         body += f'<h2 style="font-size:24px;margin-top:22px">Otros {e(p["pos"])} de {e(T["n"])}</h2><div class="pl2">' + ''.join(
             f'<a href="{q["url"]}"><span class="n">{q["n"] if q["n"] is not None else ""}</span><span>{e(q["name"])}</span><small>{e(q["pos"])}</small></a>' for q in mates) + '</div>'
-    body += f'<div class="more" style="margin-top:14px"><a href="/jugadores/{T["slug"]}/">Roster completo de {e(T["n"])} →</a><a href="{T["url"]}">Página de {e(T["n"])} →</a><a href="/jugadores/">Todos los jugadores →</a></div>'
+    body += f'<div class="more" style="margin-top:14px"><a href="{T["roster"]}">Roster completo de {e(T["n"])} →</a><a href="{T["url"]}">Página de {e(T["n"])} →</a><a href="/jugadores/">Todos los jugadores →</a></div>'
     src = []
     if p['liga'] == '14G':
         src.append('Nombre, número y posición: Guía ONEFA 2026 de Lucio Trucíos (@luciotrucios)')
@@ -881,8 +907,8 @@ def player_page(p, P):
 
 
 def team_list_page(T, ps):
-    nav, ld_b = G.crumbs([('Inicio', '/'), ('Jugadores', '/jugadores/'), (T['n'], None)])
-    path = f"/jugadores/{T['slug']}/"
+    nav, ld_b = G.crumbs([('Inicio', '/'), ('Equipos' if T['conf'] == '14 Grandes' else 'Nacional', '/equipos/' if T['conf'] == '14 Grandes' else '/nacional/'), (T['n'], T['url'] if T['url'].endswith('/') else None), ('Roster', None)])
+    path = T['roster']
     rows = ''
     for p in sorted(ps, key=lambda q: (q['n'] if q['n'] is not None else 999)):
         age, h, w = phys(p)
@@ -899,7 +925,7 @@ def team_list_page(T, ps):
 def index_page(P, teams):
     nav, ld_b = G.crumbs([('Inicio', '/'), ('Jugadores', None)])
     idx = [[p['name'], p['T']['n'], p['pos'], p['n'] if p['n'] is not None else '', p['url']] for p in P]
-    g = lambda conf: '<div class="tg">' + ''.join(f'<a href="/jugadores/{T["slug"]}/"><img src="{T["img"]}" alt="" width="30" height="30">{e(T["n"])}</a>' for T in teams if T['conf'] == conf) + '</div>'
+    g = lambda conf: '<div class="tg">' + ''.join(f'<a href="{T["roster"]}"><img src="{T["img"]}" alt="" width="30" height="30">{e(T["n"])}</a>' for T in teams if T['conf'] == conf) + '</div>'
     body = nav + f'<h1 class="gm-h1">Jugadores de la Liga Mayor {YEAR}</h1><p class="gm-meta">Perfil de {len(P)} jugadores de los 14 Grandes y la Conferencia Nacional: número, posición, edad, estatura, peso y estadísticas. <a href="/estadisticas/jugadores/">Ver las estadísticas de todos, con filtros →</a></p>'
     body += '<div class="cta2"><a href="/jugadores/comparar/"><b>Comparar jugadores</b><span>Dos jugadores lado a lado</span></a><a href="/equipos/comparar/"><b>Comparar equipos</b><span>Ofensiva, defensiva y más</span></a><a href="/equipos/estadisticas/"><b>Rankings de equipos</b><span>Los 14 Grandes en cada categoría</span></a></div><input id="q" class="srch" type="search" placeholder="Busca un jugador, equipo o sección (ej. equipo ideal)" aria-label="Buscar jugador"><div id="res" class="pl2"></div>'
     body += '<h2 style="font-size:26px;margin-top:18px">14 Grandes</h2>' + g('14 Grandes')
@@ -921,10 +947,14 @@ def index_page(P, teams):
              ['Equipo ideal 2026 · Nacional', 'Los mejores de la Conferencia Nacional', 'equipo ideal mejores all star once nacional', f'/equipo-ideal-{YEAR}/nacional/'],
              ['Comparar jugadores', 'Dos jugadores lado a lado', 'comparar comparador versus vs comparacion', '/jugadores/comparar/'],
              ['Qué cambia en 2027', 'Quién sube, quién baja y cuándo empieza', '2027 ascenso descenso sube baja proxima temporada cuando empieza inicia arranca fecha', '/2027/'],
-             ['Líderes', 'Líderes estadísticos', 'lideres estadisticas stats yardas touchdowns tackles', '/#stats'],
-             ['Playoffs', 'Llave y simulador', 'playoffs llave final semifinal cuartos postemporada', '/#playoffs'],
+             ['Líderes', 'Líderes estadísticos · 14 Grandes', 'lideres estadisticas stats yardas touchdowns tackles', '/lideres/'],
+             ['Líderes · Nacional', 'Líderes estadísticos · Conferencia Nacional', 'lideres estadisticas stats yardas touchdowns tackles nacional', '/nacional/lideres/'],
+             ['Playoffs', 'Cuartos, semifinales y final · 14 Grandes', 'playoffs llave final semifinal cuartos postemporada', '/playoffs/'],
+             ['Playoffs · Nacional', 'Cuartos, semifinales y final · Conferencia Nacional', 'playoffs llave final semifinal cuartos postemporada nacional', '/nacional/playoffs/'],
+             ['Playoffs · LFA', 'Semifinales y Tazón México', 'playoffs final semifinal tazon mexico postemporada lfa', '/lfa/playoffs/'],
              ['Conferencia Nacional', 'Tabla y juegos', 'nacional conferencia nacional ascenso', '/nacional/']]
-    PAGES += [[T['n'], f"Equipo · {T['conf']}", 'equipo roster calendario ' + T['n'], T['url'] if T['conf'] == '14 Grandes' else f"/jugadores/{T['slug']}/"] for T in teams]
+    PAGES += [[T['n'], f"Equipo · {T['conf']}", 'equipo roster calendario ' + T['n'], T['url'] if T['url'].endswith('/') else T['roster']] for T in teams]
+    PAGES += [[f"Roster {T['n']}", f"Jugadores · {T['conf']}", 'roster jugadores plantel ' + T['n'], T['roster']] for T in teams]
     body += ('<script>const J=' + json.dumps(idx, ensure_ascii=False) + ';const PG=' + json.dumps(PAGES, ensure_ascii=False) + ''';
 const nz=s=>String(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
 const q=document.getElementById('q'),res=document.getElementById('res');
@@ -955,8 +985,9 @@ def patch_team_pages(P):
         new = re.sub(r'<table class="roster">.*?</table>', lambda m: tbl, h, count=1, flags=re.S)
         new = new.replace('table.roster th:nth-child(3),table.roster td:nth-child(3){text-align:right}',
                           'table.roster th:nth-child(n+3),table.roster td:nth-child(n+3){text-align:right}table.roster td.team a{color:inherit}')
-        if '/jugadores/' + s + '/' not in new.split('<table class="roster">')[1]:
-            new = new.replace('</table></div></details>', '</table></div><p class="credit" style="margin-top:6px"><a href="/jugadores/' + s + '/">Ver perfiles de los jugadores →</a> Edad, estatura y peso: rosters publicados por los equipos.</p></details>', 1)
+        new = new.replace('href="/jugadores/' + s + '/"', 'href="/equipos/' + s + '/roster/"')
+        if '/equipos/' + s + '/roster/' not in new.split('<table class="roster">')[1]:
+            new = new.replace('</table></div></details>', '</table></div><p class="credit" style="margin-top:6px"><a href="/equipos/' + s + '/roster/">Ver perfiles de los jugadores →</a> Edad, estatura y peso: rosters publicados por los equipos.</p></details>', 1)
         if new != h:
             open(fp, 'w', encoding='utf-8').write(new)
             n += 1
@@ -1025,6 +1056,14 @@ def main():
         teams.append(T)
         path, h = team_list_page(T, [p for p in P if (p['liga'], p['team']) == key])
         out.append((path, G.write(path, h)))
+        old_r = f"/jugadores/{T['slug']}/"
+        if path != old_r:  # el roster se mudó a la página del equipo: la dirección vieja redirige
+            fp_ = os.path.join(SITE, old_r.strip('/'), 'index.html')
+            os.makedirs(os.path.dirname(fp_), exist_ok=True)
+            txt = EX.REDIRECT.format(u=URL + path)
+            if not os.path.exists(fp_) or open(fp_, encoding='utf-8').read() != txt:
+                open(fp_, 'w', encoding='utf-8').write(txt)
+            redir.append(old_r)
     teams.sort(key=lambda T: (T['conf'] != '14 Grandes', slug(T['n'])))
     path, h = index_page(P, teams)
     out.append((path, G.write(path, h)))

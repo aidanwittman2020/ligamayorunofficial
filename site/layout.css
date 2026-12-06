@@ -428,3 +428,7 @@ header.top{z-index:30}
 
 /* Al llegar a /#contacto el menú fijo no tapa el título del formulario */
 #contacto{scroll-margin-top:84px}
+
+/* accesibilidad: «Saltar al contenido», visible solo al navegar con teclado */
+.skip{position:absolute;left:8px;top:-60px;z-index:1000;background:var(--accent,#0B7A3B);color:var(--accent-ink,#fff);padding:10px 14px;border-radius:4px;font-weight:700;text-decoration:none}.skip:focus{top:8px;outline:3px solid #111;outline-offset:2px}
+main:focus{outline:none}

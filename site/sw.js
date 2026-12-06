@@ -2,7 +2,7 @@
 // Pages: network first (always fresh), saved copy only when there is no connection.
 // Google Sheet data: network first, last copy as backup offline.
 // Images, icons and fonts: served from the saved copy, refreshed in background.
-const V = 'lmu-v3';
+const V = 'lmu-v4';  // subir este número si cambia la lógica de caché; los escudos ya se piden con ?v=<huella> (build/layout.py)
 const SHELL = ['/', '/historia/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
