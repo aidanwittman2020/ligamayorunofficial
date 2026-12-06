@@ -905,14 +905,14 @@ def index_page(P, teams):
     body += '<h2 style="font-size:26px;margin-top:18px">14 Grandes</h2>' + g('14 Grandes')
     body += '<h2 style="font-size:26px;margin-top:18px">Conferencia Nacional</h2>' + g('Conferencia Nacional')
     body += '<p class="note">De la Conferencia Nacional solo hay perfil de los líderes estadísticos y de Águilas UACH, porque los demás equipos no publican roster.</p>'
-    PAGES = [['Calendario y resultados 2026', '14 Grandes', 'calendario juegos resultados partidos marcadores semanas', f'/juegos/{YEAR}/'],
-             ['Calendario y resultados · Nacional', 'Conferencia Nacional', 'calendario juegos resultados partidos marcadores nacional', f'/nacional/juegos/{YEAR}/'],
-             ['Juegos LFA', 'Duelos 2027 y resultados 2026', 'calendario juegos resultados partidos marcadores lfa profesional', '/lfa/juegos/'],
+    PAGES = [['Calendario y resultados 2026', '14 Grandes', 'calendario juegos resultados partidos marcadores semanas donde ver transmision tv canal', f'/juegos/{YEAR}/'],
+             ['Calendario y resultados · Nacional', 'Conferencia Nacional', 'calendario juegos resultados partidos marcadores nacional donde ver transmision tv canal', f'/nacional/juegos/{YEAR}/'],
+             ['Juegos LFA', 'Duelos 2027 y resultados 2026', 'calendario juegos resultados partidos marcadores lfa profesional donde ver transmision tv canal', '/lfa/juegos/'],
              ['Tabla de posiciones', '14 Grandes', 'tabla posiciones standings clasificacion', '/tabla/'],
              ['Tabla de posiciones · Nacional', 'Conferencia Nacional', 'tabla posiciones standings clasificacion nacional', '/nacional/tabla/'],
              ['Tabla de posiciones · LFA', 'Liga profesional', 'tabla posiciones standings clasificacion lfa', '/lfa/tabla/'],
              ['Estadísticas de jugadores', 'Todos los jugadores, con filtros', 'estadisticas stats yardas touchdowns tackles sacks lideres jugadores numeros', '/estadisticas/jugadores/'],
-             ['Draft LFA 2027', 'Orden de selección y candidatos', 'draft lfa seleccion selecciones picks', '/lfa/draft/'],
+             ['Draft LFA 2027', 'Orden de selección y candidatos', 'draft lfa seleccion selecciones picks donde ver transmision', '/lfa/draft/'],
              ['Prospectos Draft LFA 2027', 'Los jugadores de la ONEFA rumbo al Draft', 'prospectos draft lfa profesional veteranos', f'/prospectos-{YEAR}/'],
              ['Historia y campeones', 'Liga Mayor desde 1978', 'historia campeones finales titulos', '/historia/'],
              ['Historia de la LFA', 'Campeones del Tazón México', 'historia campeones finales titulos tazon lfa', '/lfa/historia/'],

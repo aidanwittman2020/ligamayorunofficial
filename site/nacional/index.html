@@ -580,13 +580,20 @@ function favStatus(k){const po=GAMES.filter(g=>RN[g.r]&&(g.a===k||g.h===k)).sort
   if(!gFin(last))return last.r==='F'?'Juega la Final':'En '+RN[last.r].toLowerCase();
   const won=(last.a===k?last.as:last.hs)>(last.a===k?last.hs:last.as);
   return won?(last.r==='F'?'🏆 Campeón 2026':'Avanzó de '+RN[last.r].toLowerCase()):'Eliminado en '+RN[last.r].toLowerCase()}
+function draftFav(k){const D=window.DRAFT_DECL,U=window.DRAFT_UNTIL;if(!D||!U||Date.now()>new Date(U).getTime())return'';const L=D[k]||[];if(!L.length)return'';
+  const nz=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(),X=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const LV=window.DRAFT_LIVE||[],NM=window.DRAFT_LFA||{},decl=L.some(x=>x[3]);
+  const li=L.map(([n,pos,rk])=>{const key=nz(n).split(' ').slice(0,2).join(' ');const pk=LV.find(x=>nz(x.j).includes(key));
+    return`<li><b>${X(n)}</b>${pos?' · '+X(pos):''}${pk?` → <b>${X(NM[pk.k]||pk.k)}</b>, pick #${pk.p}`:rk?` · #${rk} de los candidatos`:''}</li>`}).join('');
+  return`<div class="fc-next"><span class="tvl">${decl?'Tus jugadores en el Draft LFA':'Tus elegibles al Draft LFA'}</span><ul style="margin:4px 0 2px;padding-left:18px">${li}</ul><a href="/lfa/draft/">Ver el Draft →</a></div>`}
+let _dlN=-1;addEventListener('draftlive',()=>{const n=(window.DRAFT_LIVE||[]).length;if(n===_dlN)return;_dlN=n;if(true){const y=scrollY;try{render()}catch(_){}scrollTo(0,y)}});
 function favCard(Q){const t=FAV&&TEAMS.find(x=>x.k===FAV);
   if(!t)return`<button class="favhint" data-favpick="1">☆ Elige tu equipo favorito para verlo primero</button>`;
   const pos=(Q.by[t.g]||[]).findIndex(x=>x.k===FAV)+1,st=favStatus(FAV);
   const next=GAMES.filter(g=>!gFin(g)&&(g.a===FAV||g.h===FAV)).sort((x,y)=>gKey(x)-gKey(y))[0];
   let nx='<span class="sub" style="margin:0">Terminó su temporada</span>';
   if(next){const home=next.h===FAV,opp=home?next.a:next.h;nx=`<div class="fc-next"><span class="tvl">${gLive(next)?'● En vivo':'Próximo partido'} · ${esc(wkLng(next.r))}</span><b>${home?'vs':'en'} ${esc(tk(opp).n)}</b><span>${esc(next.d)}${next.t?' · '+esc(hr(next.t))+' h':''}</span></div>`}
-  return`<div class="favcard" data-team="${FAV}"><div class="fc-h">${nb(FAV)}<div><span class="tvl">★ Tu equipo</span><b>${esc(t.n)}</b><span class="sub" style="margin:0">${t.w}-${t.l} · ${pos}° grupo ${esc(t.g)}${st?' · '+esc(st):''}</span></div></div>${nx}</div>`}
+  return`<div class="favcard" data-team="${FAV}"><div class="fc-h">${nb(FAV)}<div><span class="tvl">★ Tu equipo</span><b>${esc(t.n)}</b><span class="sub" style="margin:0">${t.w}-${t.l} · ${pos}° grupo ${esc(t.g)}${st?' · '+esc(st):''}</span></div></div>${nx}${draftFav('N_'+FAV)}</div>`}
 
 function renderTicker(){const el=document.getElementById('ticker');if(!el)return;const rs=roundsC();if(!rs.length){el.innerHTML='';return}const cur=defWeek(rs);
   const gs=GAMES.filter(g=>g.r===cur).sort((x,y)=>gKey(x)-gKey(y));

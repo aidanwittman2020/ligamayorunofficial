@@ -612,7 +612,7 @@ def game_page(g, G, PL, S):
         status = 'Final'
         if g['w'] == 'F':
             title = f"{win} campeón {YEAR}: {A['n']} {g['as']}-{g['hs']} {H['n']} · Final Liga Mayor ONEFA"
-            desc = f"{win} es campeón de la Liga Mayor ONEFA {YEAR}. Final: {A['n']} {g['as']}, {H['n']} {g['hs']}" + (f" ({g['det']})" if g.get('det') else '') + '.'
+            desc = f"{win} es campeón de la Liga Mayor ONEFA {YEAR}. Final: {A['n']} {g['as']}, {H['n']} {g['hs']}" + (f" ({g['det'][:1].lower() + g['det'][1:]})" if g.get('det') else '') + '.'
     else:
         title = f"{A['n']} vs {H['n']}: horario y dónde ver · {wl} Liga Mayor ONEFA {YEAR}"
         desc = f"{A['n']} visita a {H['n']} el {long_date(g['d']).lower()}{' a las ' + g['t'] + ' h' if g['t'] else ''}{' en ' + stadium if stadium else ''}. {('Transmisión: ' + tv + '. ') if tv else ''}{wl} de la Liga Mayor ONEFA {YEAR}, 14 Grandes."
@@ -1350,7 +1350,7 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
                 st = (f'<b>Subcampeón {YEAR}</b>: perdió la final {my}-{ot} ante {e(o)}.' if g['w'] == 'F' else f'<b>Eliminado en {PO[g["w"]]}</b>: perdió {my}-{ot} contra {e(o)}.')
                 break
             if g['w'] == 'F':
-                st = f'<b>Campeón de la Conferencia Nacional {YEAR}</b>: ganó la final {my}-{ot} a {e(o)}' + (f' ({e(g["det"])})' if g.get('det') else '') + '. Sube a los 14 Grandes.'
+                st = f'<b>Campeón de la Conferencia Nacional {YEAR}</b>: ganó la final {my}-{ot} a {e(o)}' + (f' ({e(g["det"][:1].lower() + g["det"][1:])})' if g.get('det') else '') + '. Sube a los 14 Grandes.'
         if not po and any(g['w'] in PO for g in GS):
             st = 'No clasificó a playoffs.'
         nav, ld_b = crumbs([('Inicio', '/'), ('Nacional', '/nacional/'), ('Equipos', '/nacional/#equipos'), (n, None)])
@@ -1449,7 +1449,7 @@ def nac_game_page(g, P, rec, STAFF, path):
         desc = f"Resultado final: {A} {g['as']}, {H} {g['hs']}. Ganó {win}. {wl} de la Conferencia Nacional de la Liga Mayor ONEFA {YEAR}."
         if g['w'] == 'F':
             title = f"{win} campeón de la Conferencia Nacional {YEAR}: {A} {g['as']}-{g['hs']} {H}"
-            desc = f"{win} es campeón de la Conferencia Nacional ONEFA {YEAR}. Final: {A} {g['as']}, {H} {g['hs']}" + (f" ({g['det']})" if g['det'] else '') + '.'
+            desc = f"{win} es campeón de la Conferencia Nacional ONEFA {YEAR}. Final: {A} {g['as']}, {H} {g['hs']}" + (f" ({g['det'][:1].lower() + g['det'][1:]})" if g['det'] else '') + '.'
         status = 'Final'
     else:
         title = f"{A} vs {H}: horario · {wl} Conferencia Nacional ONEFA {YEAR}"

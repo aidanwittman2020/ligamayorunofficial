@@ -805,6 +805,13 @@ let FAV=null;try{FAV=localStorage.getItem('lmu-fav')||null}catch(e){}
 function setFav(k){FAV=FAV===k?null:k;try{FAV?localStorage.setItem('lmu-fav',FAV):localStorage.removeItem('lmu-fav')}catch(e){}}
 function watch(g){const d=CAN[g.h]||{};const tv=g.tv||d.tv||'';const lk=g.lk||(g.tv?'':d.lk)||'';return{tv,lk:/^https?:\/\//.test(lk)?lk:''}}
 
+function draftFav(k){const D=window.DRAFT_DECL,U=window.DRAFT_UNTIL;if(!D||!U||Date.now()>new Date(U).getTime())return'';const L=D[k]||[];if(!L.length)return'';
+  const nz=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(),X=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const LV=window.DRAFT_LIVE||[],NM=window.DRAFT_LFA||{},decl=L.some(x=>x[3]);
+  const li=L.map(([n,pos,rk])=>{const key=nz(n).split(' ').slice(0,2).join(' ');const pk=LV.find(x=>nz(x.j).includes(key));
+    return`<li><b>${X(n)}</b>${pos?' · '+X(pos):''}${pk?` → <b>${X(NM[pk.k]||pk.k)}</b>, pick #${pk.p}`:rk?` · #${rk} de los candidatos`:''}</li>`}).join('');
+  return`<div class="fc-next"><span class="tvl">${decl?'Tus jugadores en el Draft LFA':'Tus elegibles al Draft LFA'}</span><ul style="margin:4px 0 2px;padding-left:18px">${li}</ul><a href="/lfa/draft/">Ver el Draft →</a></div>`}
+let _dlN=-1;addEventListener('draftlive',()=>{const n=(window.DRAFT_LIVE||[]).length;if(n===_dlN)return;_dlN=n;if(typeof tab==='undefined'||['inicio','tabla'].includes(tab)){const y=scrollY;try{render()}catch(_){}scrollTo(0,y)}});
 function favCard(rows){
   if(!FAV||!TEAMS[FAV])return`<button class="favhint" data-favpick="1">☆ Elige tu equipo favorito para verlo primero</button>`;
   const i=rows.findIndex(r=>r.k===FAV),r=rows[i],st=BASE_SC.teams[FAV];
@@ -812,7 +819,7 @@ function favCard(rows){
   let nx='<span class="sub">Terminó su temporada regular</span>';
   if(next){const home=next.h===FAV,opp=home?next.a:next.h,W=watch(next);
     nx=`<div class="fc-next"><span class="tvl">${next.live?'En vivo':'Próximo partido'}</span><b>${home?'vs':'en'} ${TEAMS[opp].n}</b><span>${next.d} · ${next.t} h${W.tv?' · '+W.tv:''}</span>${W.lk?`<a class="tvb${next.live?' live':''}" href="${W.lk}" target="_blank" rel="noopener">${next.live?'Ver en vivo ▶':'Dónde ver ▶'}</a>`:''}</div>`}
-  return`<div class="favcard" data-team="${FAV}"><div class="fc-h">${abbr(FAV)}<div><span class="tvl">★ Tu equipo</span><b>${TEAMS[FAV].n}</b><span class="sub" style="margin:0">${r.w}-${r.l} · ${i+1}° lugar · ${statusText(st,FAV)}</span></div></div>${nx}</div>`;
+  return`<div class="favcard" data-team="${FAV}"><div class="fc-h">${abbr(FAV)}<div><span class="tvl">★ Tu equipo</span><b>${TEAMS[FAV].n}</b><span class="sub" style="margin:0">${r.w}-${r.l} · ${i+1}° lugar · ${statusText(st,FAV)}</span></div></div>${nx}${draftFav(FAV)}</div>`;
 }
 function statusText(st,k){const ps=poStat(k);if(ps)return ps.t;return st.clinched?'Clasificado':st.out?'Eliminado':(st.pct*100>99.4?'>99%':st.pct*100<0.6?'<1%':Math.round(st.pct*100)+'%')+' playoffs'}
 function viewTabla(){
@@ -1256,7 +1263,7 @@ function viewInicio(){
   h+=`<div class="hgrid">
   <section class="hb hb-t"><div class="hb-h"><h3>Tabla 14 Grandes</h3><a href="/#tabla" data-go="tabla">Completa →</a></div>${miniTabla(rows,14)}<p class="cutnote">Línea amarilla: corte a cuartos de final</p></section>
   <section class="hb hb-l"><div class="hb-h"><h3>Llave de playoffs</h3><a href="/#playoffs" data-go="playoffs">Ver llave →</a></div>${miniLlave()}</section>
-  <div class="hcol"><section class="hb hb-d"><div class="hb-h"><h3>Líderes</h3><a href="/#stats" data-go="stats">Todos →</a></div>${miniLideres()}</section>
+  <div class="hcol"><section class="hb hb-d"><div class="hb-h"><h3>Líderes</h3><a href="/estadisticas/jugadores/">Todas las estadísticas →</a></div>${miniLideres()}</section>
   <section class="hb hb-x"><div class="hb-h"><h3>Explora</h3></div><a href="/prospectos-2026/">Prospectos al Draft LFA 2027 →</a><a href="/2027/">Qué cambia en 2027 →</a><a href="/equipo-ideal-2026/">Equipo ideal 2026 →</a><a href="/historia/">Campeones desde 1978 →</a></section></div>
   </div>`;
   return`<div class="home">${h}</div>`;

@@ -551,6 +551,20 @@ def inject_home_draft(order, TN):
     except Exception:
         n = 0
     blk = draft_hero(order, TN, onefa=n)
+    try:
+        D = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'draft_2027.json'), encoding='utf-8'))
+    except Exception:
+        D = {}
+    top = [x['jugador'] for x in D.get('top15_cc', [])]
+    rank = lambda j: next((i + 1 for i, t in enumerate(top) if t.split()[:2] == j.split()[:2]), 0)
+    DECL = {}
+    for x in D.get('elegibles', []):          # declarados (14 Grandes)
+        DECL.setdefault(x['equipo'], []).append([x['jugador'], x.get('pos', ''), rank(x['jugador']), 1])
+    for x in D.get('elegibles_cc', []):       # de la Nacional solo hay la lista de elegibles
+        if x.get('liga') == 'NAC':
+            DECL.setdefault('N_' + x['equipo'], []).append([x['jugador'], x.get('pos', ''), 0, 0])
+    blk += ('<script>window.DRAFT_DECL=' + json.dumps(DECL, ensure_ascii=False) + ';window.DRAFT_UNTIL="' + DRAFT_UNTIL + '";window.DRAFT_LFA='
+            + json.dumps({k: SHORT[k] for k in SHORT}, ensure_ascii=False) + '</script>')
     hide = ('<script>(function(){var d=document.getElementById("lfa-dh");if(d&&Date.now()>new Date(d.dataset.until).getTime())d.hidden=true})()</script>')
     for f in ('index.html', 'nacional/index.html'):
         fp = os.path.join(G.SITE, f)
@@ -574,11 +588,11 @@ def live_js():
             'const E=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]));'
             'function P(t){return t.split(/\\r?\\n/).filter(l=>l.trim()).map(l=>{const o=[];let f="",q=false;for(let i=0;i<l.length;i++){const c=l[i];if(q){if(c==\'"\'){if(l[i+1]==\'"\'){f+=\'"\';i++}else q=false}else f+=c}else if(c==\'"\')q=true;else if(c==","){o.push(f);f=""}else f+=c}o.push(f);return o})}'
             'function go(){fetch(U+"&t="+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const R=P(t);if(!R.length)return;const h=R[0].map(x=>x.toLowerCase());'
-            'const c=n=>h.findIndex(x=>x.indexOf(n)===0);const iP=c("pick"),iK=c("clave"),iJ=c("jugador"),iO=c("posic"),iU=c("equipo onefa");let last=null,n=0;'
+            'const c=n=>h.findIndex(x=>x.indexOf(n)===0);const iP=c("pick"),iK=c("clave"),iJ=c("jugador"),iO=c("posic"),iU=c("equipo onefa");let last=null,n=0;const LV=[];'
             'R.slice(1).forEach(r=>{const p=r[iP],j=(r[iJ]||"").trim();if(!p)return;document.querySelectorAll(\'[data-pick="\'+p+\'"]\').forEach(tr=>{const k=(r[iK]||"").trim().toUpperCase();'
             'const dk=tr.querySelector(".dk");if(dk&&N[k]&&dk.dataset.k!==k){dk.dataset.k=k;dk.textContent=N[k]}if(!j)return;const dj=tr.querySelector(".dj");if(dj)dj.textContent=j;'
             'const dp=tr.querySelector(".dp");if(dp)dp.textContent=r[iO]||"";const du=tr.querySelector(".du");if(du)du.textContent=r[iU]||"";tr.classList.add("q")});'
-            'if(j){n++;last={p,k:(r[iK]||"").trim().toUpperCase(),j}}});const L=document.getElementById("dlast");'
+            'if(j){n++;last={p,k:(r[iK]||"").trim().toUpperCase(),j};LV.push({p:+p,k:last.k,j,u:r[iU]||""})}});window.DRAFT_LIVE=LV;try{dispatchEvent(new Event("draftlive"))}catch(_){}const L=document.getElementById("dlast");'
             'if(L&&last){L.textContent="Última selección: #"+last.p+" "+(N[last.k]||last.k)+" · "+last.j;const cd=L.closest(".cd");if(cd)cd.querySelector(".cd-n")&&(cd.querySelector(".cd-n").style.display="none")}'
             'const C=document.getElementById("dcount");if(C)C.textContent=n}).catch(()=>{})}'
             'function st(){go();const now=Date.now();if(now>T0-36e5&&now<T0+12*36e5)setInterval(go,30000)}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",st):st()})()</script>')
@@ -619,7 +633,7 @@ def draft_hero(order, TN, here=False, onefa=0):
         cand += f'<tr><td>{i + 1}</td><td>{e(x["jugador"])}</td><td>{e(x["pos"])}</td><td><a href="{T["url"]}" style="color:inherit;text-decoration:none" title="{e(T["n"])}">{e(x["equipo"])}</a></td></tr>'
     src = D.get('fuente_top15') or ['Cover Cero', '']
     r1 = ''.join(f'<tr><td>{p_}</td><td>{e(SHORT[k_])}</td><td>{e(n_)}</td></tr>' for p_, k_, n_, *_ in DRAFT)
-    return (f'<section class="hero" aria-label="Draft LFA {SEASON}"><div class="hero-h"><b>Draft LFA {SEASON}</b><span>lun 7 dic · 17:00 h · {f"{onefa} jugadores de la ONEFA declarados" if onefa else "10 equipos · jugadores que terminaron su elegibilidad en la ONEFA"}</span></div>'
+    return (f'<section class="hero" aria-label="Draft LFA {SEASON}"><div class="hero-h"><b>Draft LFA {SEASON}</b><span>lun 7 dic · 17:00 h · {f"{onefa} jugadores de la ONEFA declarados" if onefa else "10 equipos · jugadores que terminaron su elegibilidad en la ONEFA"} · Transmisión y sede: por confirmar</span></div>'
             f'<div class="hero-m" style="--ca:{COLOR.get(first, "#333")};--ch:{COLOR.get(champ, "#333")}">'
             + side(first, False, 'Elige primero', 'Expansión 2027')
             + f'<div class="hero-c"><div class="cd" data-start="{DRAFT_DATE[0]}"><span class="cd-l" id="dlast">FALTAN</span><div class="cd-n">'
