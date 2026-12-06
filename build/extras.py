@@ -653,7 +653,7 @@ def stats_ssr(out):
     g = lambda p, i: p[9]['passing'][i] if i < len(p[9]['passing']) else None
     R.sort(key=lambda p: (-(g(p, 4) if g(p, 4) is not None else -1e9), p[0]))
     fmt = lambda v, d=0: '—' if v is None else (f'{v:,.{d}f}')
-    short = lambda n: n if len(n.split()) < 3 else n.split()[0][0] + '. ' + ' '.join(n.split()[1:])
+    short = lambda n: n if len(n.split()) < 3 else n.split()[0][0] + '. ' + n.split()[-2]
     cols = [('G', 'Juegos', lambda p: g(p, 0), 0), ('Comp', 'Pases completos', lambda p: g(p, 1), 0), ('Intent.', 'Intentos', lambda p: g(p, 2), 0),
             ('%', 'Porcentaje de pases completos', lambda p: None if g(p, 3) is None else g(p, 3) * 100, 1), ('Yds', 'Yardas', lambda p: g(p, 4), 0),
             ('Yds/J', 'Yardas por juego', lambda p: g(p, 4) / g(p, 0) if g(p, 4) is not None and g(p, 0) else None, 1), ('TD', 'Touchdowns', lambda p: g(p, 5), 0),
@@ -784,7 +784,7 @@ const CATS={
  pateo:{t:'Pateo',has:p=>p[9].kickers,d:'Pts',cols:[['Pts','Puntos',p=>g(p,'kickers',1)],['PAT','Puntos extra',p=>g(p,'kickers',0)],['GC','Goles de campo',p=>g(p,'kickers',2)]]}};
 const U=new URLSearchParams(location.search);
 const S={liga:U.get('liga')==='nac'?'NAC':'14G',cat:CATS[U.get('cat')]?U.get('cat'):'pase',col:U.get('orden')||'',dir:-1,team:U.get('equipo')||'',q:''};
-const SHORT=n=>{const w=String(n).split(' ');return w.length<3?n:w[0][0]+'. '+w.slice(1).join(' ')};
+const SHORT=n=>{const w=String(n).split(' ');return w.length<3?n:w[0][0]+'. '+w[w.length-2]};
 let D=null;const $=id=>document.getElementById(id);
 function chips(el,val){el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===val))}
 function teams(){const m=new Map();D.filter(p=>p[10]===S.liga).forEach(p=>m.set(p[1],p[2]));const t=$('ste');
