@@ -54,7 +54,7 @@ SEASONS = {
             (2023, 'Raptors', 'Guillermo Gutiérrez', 4, 6, '7°', ''),
             (2024, 'Raptors', 'Horacio García', 5, 3, '3°', 'Ganó 24-17 la semifinal a Mexicas; perdió 14-34 ante Caudillos en el Tazón México VII'),
             (2025, 'Raptors', 'Horacio García', 3, 5, '—', ''),
-            (2026, 'Raptors', 'Horacio García', 3, 3, '4°', 'Semifinal: perdió 23-25 ante Caudillos')],
+            (2026, 'Raptors', 'Horacio García', 3, 3, '4°', 'Semifinal: perdió 22-25 ante Caudillos')],
     'REY': [(2022, 'Reyes', 'Ernesto Alfaro', 3, 3, '5°', 'Comodín: perdió 6-26 ante Raptors'),
             (2023, 'Reyes', 'Ernesto Alfaro', 7, 3, '3°', 'Ganó el comodín 15-3 a Galgos; perdió 10-17 la semifinal ante Dinos'),
             (2024, 'Reyes', 'Carlos Rosado', 1, 7, '9°', ''),
