@@ -511,6 +511,8 @@ def load_mb():
         if f[1] not in MB_TEAM:
             continue
         v = {c: (float(x) if x not in ('', 'None') else None) for c, x in zip(cols, f[3:])}
+        if 'PCT' in v and v.get('COMP') is not None and v.get('INT'):
+            v['PCT'] = v['COMP'] / v['INT']   # el archivo trae el % redondeado a dos decimales (0.59); se recalcula exacto
         out.append({'cat': 'tackles' if cat == 'sacks' else cat, 'n': int(f[0]), 'team': MB_TEAM[f[1]], 'name': f[2], 'v': v})
     return out
 
@@ -1037,6 +1039,14 @@ def main():
     print(f"Cover Cero: {attach_cc(P, cc)}/{len(cc)} renglones ligados a un perfil")
     assign_urls(P)
     print(f'IDs de jugadores: {assign_ids(P)} nuevos')
+    # nombre corto (tabla de estadísticas en celular): regla automática + correcciones a mano de la pestaña Nombres_cortos
+    try:
+        nr, nc = G.rows_of(G.fetch('ncortos', local))
+    except Exception:
+        nr, nc = [], {}
+    man = {r[nc['id']].strip(): r[nc['nombre corto']].strip() for r in nr if 'id' in nc and 'nombre corto' in nc and len(r) > max(nc['id'], nc['nombre corto']) and r[nc['nombre corto']].strip()}
+    for p in P:
+        p['short'] = G.nombre_corto(p['name'], man.get(p.get('id', '')))
     write_registry(P)
     pu = {f"{p['team']}|{p['n']}|{slug(p['name'])}": p['url'] for p in P if p['liga'] == '14G' and p['n'] is not None}
     for hp_ in ('index.html',):

@@ -640,7 +640,7 @@ def stats_json(P, J):
             mb['tdt'] = [tot]
         sk = J.skin_of(p) or AV.SKIN[zlib.crc32(p['name'].encode('utf-8')) % len(AV.SKIN)]
         mv = AM.sprite_file(AV.uniform(p['liga'], p['team']), p['n'], sk, p['pos'], SITE)
-        out.append([p['name'], p['team'], p['T']['n'], p['pos'], p['n'] if p['n'] is not None else '', int(age) if age else None, float(h) if h else None, int(w) if w else None, p['url'], mb, p['liga'], mv, p.get('antes') or []])
+        out.append([p['name'], p['team'], p['T']['n'], p['pos'], p['n'] if p['n'] is not None else '', int(age) if age else None, float(h) if h else None, int(w) if w else None, p['url'], mb, p['liga'], mv, p.get('antes') or [], p.get('short') or p['name']])
     AM.field_file(SITE)
     js = json.dumps({'keys': SKEYS, 'p': out}, ensure_ascii=False, separators=(',', ':'))
     fp = os.path.join(SITE, 'jugadores', 'stats.json')
@@ -655,7 +655,6 @@ def stats_ssr(out):
     g = lambda p, i: p[9]['passing'][i] if i < len(p[9]['passing']) else None
     R.sort(key=lambda p: (-(g(p, 4) if g(p, 4) is not None else -1e9), p[0]))
     fmt = lambda v, d=0: '—' if v is None else (f'{v:,.{d}f}')
-    short = lambda n: n if len(n.split()) < 3 else n.split()[0][0] + '. ' + n.split()[-2]
     cols = [('G', 'Juegos', lambda p: g(p, 0), 0), ('Comp', 'Pases completos', lambda p: g(p, 1), 0), ('Intent.', 'Intentos', lambda p: g(p, 2), 0),
             ('%', 'Porcentaje de pases completos', lambda p: None if g(p, 3) is None else g(p, 3) * 100, 1), ('Yds', 'Yardas', lambda p: g(p, 4), 0),
             ('Yds/J', 'Yardas por juego', lambda p: g(p, 4) / g(p, 0) if g(p, 4) is not None and g(p, 0) else None, 1), ('TD', 'Touchdowns', lambda p: g(p, 5), 0),
@@ -669,7 +668,7 @@ def stats_ssr(out):
         v = vals[i]; k = vals.index(v)
         rk = '' if v is None else ('T-' if k + 1 < len(vals) and vals[k + 1] == v else '') + str(k + 1)
         tr += (f'<tr><td class="num rk">{rk}</td><td class="team"><div class="dtn"><img class="stb" src="/img/{e(p[1])}.png" alt="" width="28" height="28" loading="lazy"><div>'
-               f'<a href="{e(p[8])}" title="{e(p[0])}"><span class="fn">{e(p[0])}</span><span class="sn">{e(short(p[0]))}</span></a>'
+               f'<a href="{e(p[8])}" title="{e(p[0])}"><span class="fn">{e(p[0])}</span><span class="sn">{e(p[13] if len(p) > 13 else p[0])}</span></a>'
                f'<small><span class="fn">{e(p[2])}</span><span class="sn">{e(p[1])}</span> · {e(p[3])}{" #" + str(p[4]) if p[4] != "" else ""}</small></div></div></td>'
                + ''.join(f'<td class="num{" on" if kk == "yds" else ""}">{fmt(f(p), d)}</td>' for kk, (lab, t, f, d) in zip(keys, cols)) + '</tr>')
     table = f'<thead><tr><th class="num">#</th><th>Jugador</th>{th}</tr></thead><tbody>{tr}</tbody>'
@@ -786,7 +785,7 @@ const CATS={
  pateo:{t:'Pateo',has:p=>p[9].kickers,d:'Pts',cols:[['Pts','Puntos',p=>g(p,'kickers',1)],['PAT','Puntos extra',p=>g(p,'kickers',0)],['GC','Goles de campo',p=>g(p,'kickers',2)]]}};
 const U=new URLSearchParams(location.search);
 const S={liga:U.get('liga')==='nac'?'NAC':'14G',cat:CATS[U.get('cat')]?U.get('cat'):'pase',col:U.get('orden')||'',dir:-1,team:U.get('equipo')||'',q:''};
-const SHORT=n=>{const w=String(n).split(' ');return w.length<3?n:w[0][0]+'. '+w[w.length-2]};
+const SHORT=p=>p[13]||p[0];
 let D=null;const $=id=>document.getElementById(id);
 function chips(el,val){el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===val))}
 function teams(){const m=new Map();D.filter(p=>p[10]===S.liga).forEach(p=>m.set(p[1],p[2]));const t=$('ste');
@@ -806,7 +805,7 @@ function draw(){
  const th=C.cols.map(c=>`<th class="num${c[0]===col[0]?' on':''}" aria-sort="${c[0]===col[0]?(S.dir<0?'descending':'ascending'):'none'}"><button type="button" data-c="${E(c[0])}" title="${E(c[1])}">${E(c[5]||c[0])}</button></th>`).join('');
  const tr=R.map((p,i)=>{const v=vals[i];let k=vals.indexOf(v);const tie=v!=null&&(vals[k+1]===v);const rk=v==null?'':(tie?'T-':'')+(k+1);
   const sep=v==null&&(i===0||vals[i-1]!=null)?`<tr class="stsep"><td colspan="${C.cols.length+2}">Sin ${E(col[1].toLowerCase())} registrados</td></tr>`:'';
-  return sep+`<tr><td class="num rk">${rk}</td><td class="team"><div class="dtn"><img class="stb" src="/img/${p[10]==='NAC'?'N_':''}${E(p[1])}.png" alt="" width="28" height="28" loading="lazy"><div><a href="${E(p[8])}" title="${E(p[0])}"><span class="fn">${E(p[0])}</span><span class="sn">${E(SHORT(p[0]))}</span></a><small><span class="fn">${E(p[2])}</span><span class="sn">${E(p[1])}</span> · ${E(p[3])}${p[4]!==''?' #'+E(p[4]):''}</small></div></div></td>`+
+  return sep+`<tr><td class="num rk">${rk}</td><td class="team"><div class="dtn"><img class="stb" src="/img/${p[10]==='NAC'?'N_':''}${E(p[1])}.png" alt="" width="28" height="28" loading="lazy"><div><a href="${E(p[8])}" title="${E(p[0])}"><span class="fn">${E(p[0])}</span><span class="sn">${E(SHORT(p))}</span></a><small><span class="fn">${E(p[2])}</span><span class="sn">${E(p[1])}</span> · ${E(p[3])}${p[4]!==''?' #'+E(p[4]):''}</small></div></div></td>`+
   C.cols.map(c=>`<td class="num${c[0]===col[0]?' on':''}">${fmt(c[2](p),c[3])}</td>`).join('')+'</tr>'}).join('');
  $('stt').innerHTML=`<thead><tr><th class="num">#</th><th>Jugador</th>${th}</tr></thead><tbody>${tr||`<tr><td colspan="${C.cols.length+2}" class="sub">Sin jugadores con ese filtro.</td></tr>`}</tbody>`;
  $('stn').textContent=`${R.length} jugador${R.length===1?'':'es'} · ordenados por ${col[1].toLowerCase()}`+(min?` · mínimo ${min[2]}${out?` (${out} con menos no aparecen)`:''}`:'')+(S.liga==='NAC'?' · de la Nacional solo hay los líderes de cada categoría'+(S.cat==='pateo'?'; «Puntos» son los puntos totales que publica la Nacional (pateo y touchdowns), sin desglose de goles de campo':''):'');

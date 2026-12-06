@@ -14,7 +14,7 @@ SITE = os.path.join(ROOT, 'site')
 URL = 'https://ligamayorunofficial.com'
 YEAR = 2026
 PUB = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQNVclYf7g5WHDSejO-E_1xVXBF-KC__RWAbeSLafpfFK-5fxjCE2JegKDDBVnqalEEV97cBnF1PMzU/pub?gid={}&single=true&output=csv'
-GID = {'juegos': 1243915347, 'anotaciones': 1258472465, 'canales': 1868069815, 'ntabla': 1541467341, 'njuegos': 910175980,
+GID = {'ncortos': 1600000001, 'juegos': 1243915347, 'anotaciones': 1258472465, 'canales': 1868069815, 'ntabla': 1541467341, 'njuegos': 910175980,
        'lideres': 1908116186, 'estrellas': 1355832789, 'tstats': 1066629721, 'lesiones': 777000001}
 e = html.escape
 
@@ -97,6 +97,31 @@ EXTRA_CSS = '''<style>
 
 def norm(x):
     return unicodedata.normalize('NFD', str(x or '').strip().lower()).encode('ascii', 'ignore').decode()
+
+
+PARTICULAS = {'de', 'del', 'la', 'las', 'los', 'san', 'mc', 'y', 'da', 'di', 'van', 'von', 'le'}
+
+
+def unidades_nombre(name):
+    """Palabras del nombre, con las partículas pegadas a la palabra siguiente: «Issac Zacarías De La Rosa» → [Issac, Zacarías, De La Rosa]."""
+    out, buf = [], []
+    for w in str(name).split():
+        buf.append(w)
+        if w.lower() not in PARTICULAS:
+            out.append(' '.join(buf))
+            buf = []
+    if buf:
+        out.append(' '.join(buf))
+    return out
+
+
+def nombre_corto(name, manual=None):
+    """«J. Chaib»: inicial + primer apellido (la penúltima unidad del nombre). Con 2 unidades o menos, el nombre completo.
+    manual: lo que diga la pestaña Nombres_cortos de la hoja para ese jugador (gana siempre)."""
+    if manual:
+        return manual
+    u = unidades_nombre(name)
+    return name if len(u) < 3 else u[0][0] + '. ' + u[-2]
 
 
 def fetch(name, local):
