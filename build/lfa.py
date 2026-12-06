@@ -854,13 +854,13 @@ def build(local):
         k = DRAFT_ORDER[i]
         d = PK.get(i + 1, {})
         k = d.get('k') or k
-        tm_ = f'<span style="display:inline-flex;gap:6px;align-items:center">{chip(k) if k in COLOR or k == "X10" else ""}<span class="dk">{e(SHORT.get(k, "Décimo equipo" if k == "X10" else k))}</span></span>'
+        sub_ = f'vía {SHORT[VIA[i + 1]]}' if i + 1 in VIA else ('extra por cambio' if extra_pick(i) else '')
+        tm_ = (f'<span style="display:inline-flex;gap:6px;align-items:center">{chip(k) if k in COLOR or k == "X10" else ""}<span style="display:flex;flex-direction:column;line-height:1.25">'
+               f'<span class="dk">{e(SHORT.get(k, "Décimo equipo" if k == "X10" else k))}</span>'
+               + (f'<small style="color:var(--muted);font-size:12px">{e(sub_)}</small>' if sub_ else '') + '</span></span>')
         jg = d.get('jugador', '')
         jl = f'<a href="{d["url"]}">{e(jg)}</a>' if d.get('url') else e(jg)
-        if i + 1 in VIA:
-            tm_ += f' <small style="color:var(--muted)">· vía {e(SHORT[VIA[i + 1]])}</small>'
-        elif extra_pick(i):
-            tm_ += ' <small style="color:var(--muted)">· extra por cambio</small>'
+
         trs += (f'<tr data-pick="{i + 1}"{" class=q" if jg else ""}><td>{i + 1}</td><td class="hm">{i // 10 + 1}</td><td class="tm">{tm_}</td>'
                 f'<td class="tm dj">{jl or "—"}</td><td class="dp">{e(d.get("pos", ""))}</td><td class="tm hp du">{e(d.get("onefa", ""))}</td></tr>')
     b += (f'<h2 id="selecciones" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Selecciones</h2><p class="gm-meta">Se llenan en vivo durante el Draft (<span id="dcount">{sum(1 for d in DPICKS if d["jugador"])}</span> de {len(DRAFT_ORDER)} hechas). '
@@ -877,7 +877,7 @@ def build(local):
     b += (f'<p class="gm-meta" style="margin-top:12px">Los demás declarados, los mejores por posición y el top 15 completo están en la página de prospectos, con su perfil y estadísticas de la Liga Mayor.</p>'
           f'<div class="cta2 one"><a href="/prospectos-2026/"><b>Ver todos los prospectos al Draft {SEASON}</b><span>14 Grandes y Conferencia Nacional</span></a></div>')
     b += f'<h2 style="font-size:22px;margin-top:22px">Primera ronda del Draft {PREV["season"]}</h2><div class="tbl-box"><table class="lt"><thead><tr><th class="hm">#</th><th class="tm">Equipo</th><th class="tm">Jugador · posición · equipo ONEFA</th></tr></thead><tbody>{dr}</tbody></table></div>'
-    b += '<p class="note">Fuentes: Zócalo (fecha del Draft), Por Esto y Radio Davinci Cancún (equipos de expansión y orden). Sitio no oficial; no está afiliado a la LFA.</p>'
+    b += '<p class="note">Fuentes: orden de selección publicado por la LFA en Facebook (4 de diciembre de 2026); Zócalo (fecha del Draft); Por Esto y Radio Davinci Cancún (equipos de expansión). Sitio no oficial; no está afiliado a la LFA.</p>'
     out.append(G.write('/lfa/draft/', page(f'Draft LFA {SEASON}: fecha, orden de selección y prospectos', f'Draft de la LFA {SEASON}: {DRAFT_DATE[1]}. Orden oficial de 3 rondas con los equipos de expansión Toros, Makos y Panteras, y los prospectos de la ONEFA.', '/lfa/draft/', b, [ld_b])))
     # perfiles de jugadores de la LFA (los que ya tenían perfil de la ONEFA conservan ese)
     import jugadores as J
