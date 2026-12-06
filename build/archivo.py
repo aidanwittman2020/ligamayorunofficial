@@ -113,7 +113,10 @@ def hub(y, P):
 
 
 # Temporadas anteriores al sitio: solo lo que hay con fuente (historial_equipos.json), sin copias congeladas.
-PAST = {2025: {'final': '/historia/finales/2025/', 'sig': 2026}}
+PAST = {2025: {'final': '/historia/finales/2025/', 'sig': 2026,
+               # equipos de ese año que ya no están en los 14 Grandes (no tienen historial propio): Pumas Acatlán bajó a la Nacional.
+               # 1-8 sale de cuadrar la tabla (14 equipos × 9 juegos = 63-63) y Claro Sports confirma que ganó un juego y descendió.
+               'extra': [(14, 'PAC', '1-8', 'descendió a la Conferencia Nacional')]}}
 
 
 def past(y):
@@ -130,13 +133,14 @@ def past(y):
             rows.append((int(m.group(3)), k, f'{m.group(1)}-{m.group(2)}', m.group(4)))
         elif 'Nacional' in t and 'campeón' in t:
             nac = k
+    rows += PAST[y].get('extra', [])
     rows.sort()
     if not rows:
         return
     champ = next((r for r in rows if r[3].startswith('campeón')), None)
     fm = re.search(r'(\d+-\d+) a (.+)$', champ[3]) if champ else None
     nav, ld = G.crumbs([('Inicio', '/'), ('Historia', '/historia/'), (f'Temporada {y}', None)])
-    tn = lambda k: G.TEAMS[k]['n'] if k in G.TEAMS else k
+    tn = lambda k: G.TEAMS[k]['n'] if k in G.TEAMS else G.NFULL.get(k, k)
     b = nav + f'<h1 class="gm-h1">Temporada {y} de la Liga Mayor ONEFA</h1><p class="gm-meta">Así terminó la temporada {y} de los 14 Grandes: campeón, tabla final y hasta dónde llegó cada equipo. <a href="/{PAST[y]["sig"]}/">Temporada {PAST[y]["sig"]} →</a></p>'
     b += '<div class="facts4">'
     if champ:
@@ -153,6 +157,8 @@ def past(y):
     b += (f'<h2 style="font-size:26px;margin-top:20px">Tabla final</h2><div class="tbl-box"><table><thead><tr><th>#</th><th>Equipo</th><th>G-P</th></tr></thead>'
           f'<tbody>{tr}</tbody></table></div>')
     b += f'<div class="more" style="margin-top:14px"><a href="{PAST[y]["final"]}">La final {y} →</a><a href="/historia/">Campeones desde 1978 →</a><a href="/{PAST[y]["sig"]}/">Temporada {PAST[y]["sig"]} →</a></div>'
+    if PAST[y].get('extra'):
+        src = src + [('Claro Sports (descenso de Pumas Acatlán)', 'https://www.clarosports.com/futbol-americano/inicio-temporada-onefa-2026/')]
     if src:
         b += '<p class="note">Fuente: ' + ' · '.join(f'<a href="{e(u)}" rel="noopener">{e(n)}</a>' for n, u in src) + '. Estadísticas individuales y páginas de equipo de ese año: no hay copia en el sitio.</p>'
     G.write(f'/{y}/', G.page(f'Temporada {y} Liga Mayor ONEFA: campeón, final y tabla final | Liga Mayor Unofficial',
