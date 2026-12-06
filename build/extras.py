@@ -346,7 +346,7 @@ def load_draft(P):
     for x in D['elegibles']:
         x['p'] = find(x, x.get('fuente') == 'Cover Cero') or (find(x) if x.get('fuente') != 'Cover Cero' else None)
         if x['p']:
-            x['p']['draft'].append(f'Declarado elegible al {DRAFT}' + (' (lo anunció la LFA)' if x.get('fuente') == 'LFA' else ''))
+            x['p']['draft'].append(f'Declarado elegible al {DRAFT}' + {'LFA': ' (lo anunció la LFA)', 'e-consulta': ' (e-consulta)', 'sitio': ' '}.get(x.get('fuente'), ''))
             if x.get('nota'):
                 x['p']['draft'].append(x['nota'])
     for r in D['rankings']:

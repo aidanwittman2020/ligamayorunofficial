@@ -229,6 +229,21 @@
    "pos": "RB",
    "numero": 2,
    "fuente": "LFA"
+  },
+  {
+   "liga": "14G",
+   "equipo": "TIG",
+   "jugador": "Jabes Adolfo Díaz",
+   "pos": "OL",
+   "numero": 78,
+   "fuente": "sitio"
+  },
+  {
+   "liga": "14G",
+   "equipo": "UVM",
+   "jugador": "Eduardo Mayén",
+   "pos": "RB",
+   "fuente": "e-consulta"
   }
  ],
  "rankings": [
