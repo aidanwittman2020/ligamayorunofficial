@@ -813,7 +813,7 @@ def patch_team_calendars(G):
             if k not in (g['a'], g['h']):
                 continue
             while byes and (not str(g['w']).isdigit() or int(g['w']) > byes[0]):
-                rows += f'<tr class="bye"><td class="pos">S{byes.pop(0)}</td><td class="team" style="color:var(--muted)">Descanso</td><td class="r" style="color:var(--muted)">—</td></tr>'
+                rows += f'<tr class="descanso"><td class="pos">S{byes.pop(0)}</td><td class="team" style="color:var(--muted)">Descanso</td><td class="r" style="color:var(--muted)">—</td></tr>'
             home = g['h'] == k
             o = g['a'] if home else g['h']
             lbl = RLBL.get(g['w'], 'S' + g['w'])
@@ -826,7 +826,7 @@ def patch_team_calendars(G):
                 res = f'<span style="color:var(--muted)">{e(d)} · {e(g["t"])} h</span>'
             rows += (f'<tr data-m="{g["w"]}-{g["a"]}-{g["h"]}"><td class="pos">{lbl}</td><td class="team"><div class="tname"><img class="badge" src="/img/{o}.png" alt="Escudo de {e(TEAMS[o]["n"])}" width="28" height="28" style="width:28px;height:28px">'
                      f'<span>{"vs" if home else "en"} <a href="/equipos/{SLUG[o]}/">{e(TEAMS[o]["n"])}</a></span></div></td><td class="r">{res}</td></tr>')
-        rows += ''.join(f'<tr class="bye"><td class="pos">S{w}</td><td class="team" style="color:var(--muted)">Descanso</td><td class="r" style="color:var(--muted)">—</td></tr>' for w in byes)
+        rows += ''.join(f'<tr class="descanso"><td class="pos">S{w}</td><td class="team" style="color:var(--muted)">Descanso</td><td class="r" style="color:var(--muted)">—</td></tr>' for w in byes)
         new = re.sub(r'(<table class="sched">.*?<tbody>).*?(</tbody>)', lambda m: m.group(1) + rows + m.group(2), h, count=1, flags=re.S)
         new = new.replace("""document.querySelector('tr[data-gid="'+id+'"] td.r')""", """document.querySelector('tr[data-m="'+(r[SW]||'').trim().toUpperCase()+'-'+a+'-'+h+'"] td.r')""")
         if new != h:
@@ -1381,7 +1381,7 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
         cal = ''
         NREGW = sorted({int(x['w']) for x in GS if str(x['w']).isdigit()})
         nbyes = [w for w in NREGW if w not in {int(x['w']) for x in mine if str(x['w']).isdigit()}]
-        bye_row = lambda w: f'<tr class="bye"><td class="pos">S{w}</td><td class="team" style="color:var(--muted)">Descanso</td><td class="r num" style="color:var(--muted)">—</td></tr>'
+        bye_row = lambda w: f'<tr class="descanso"><td class="pos">S{w}</td><td class="team" style="color:var(--muted)">Descanso</td><td class="r num" style="color:var(--muted)">—</td></tr>'
         for g in mine:
             while nbyes and (not str(g['w']).isdigit() or int(g['w']) > nbyes[0]):
                 cal += bye_row(nbyes.pop(0))
