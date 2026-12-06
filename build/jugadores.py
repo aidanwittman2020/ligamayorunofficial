@@ -850,12 +850,23 @@ def player_page(p, P):
     if 'ints' in mb:
         hide['defense'] |= {'INT', 'JJ'}
     ccall = {k: v for k, v in (p.get('cc') or {}).items() if not (k in ('passing', 'rushing', 'receiving') and k in mb) and not (k == 'defense' and 'tackles' in mb)}
+    # yardas: FBA (tabla de yardas totales) es la fuente principal; si Cover Cero da otra cifra, esa categoría de Cover Cero no se muestra
+    ap_ = (mb.get('allpurpose') or {}) if isinstance(mb.get('allpurpose'), dict) else {}
+    difs = []
+    for c_, k_, t_ in (('rushing', 'RUSH', 'por tierra'), ('receiving', 'REC', 'por recepción')):
+        if c_ in ccall and ap_.get(k_) is not None:
+            cy = ccall[c_][CC_COLS[c_][1].index('YDS')]
+            if cy is not None and cy != ap_[k_]:
+                difs.append(f'yardas {t_}: FBA {int(ap_[k_]):,}, Cover Cero {int(cy):,}')
+                ccall.pop(c_)
     if 'defense' in ccall and not [i for i in CC_SHOW['defense'] if CC_COLS['defense'][1][i] not in hide['defense'] and CC_COLS['defense'][1][i] != 'JJ']:
         ccall.pop('defense')
     ccx = {k: v for k, v in ccall.items() if not tapado[k]}
     if ccall:
         ttl = f'Más estadísticas {YEAR}' if (fcats or mb) else f'Estadísticas {YEAR}'
         body += f'<h3 style="font-size:20px;margin:18px 0 0">{ttl}</h3><p class="gm-meta">Temporada regular · Cover Cero, solo lo que FBA no publica.</p><div class="st">{cc_tables(ccall, hide)}</div>'
+    if difs:
+        body += f'<p class="note">Las yardas salen de FBA Stats, la misma fuente de «Yardas totales», para que todo cuadre. Cover Cero da otra cifra ({"; ".join(difs)}), por eso aquí no se muestra su tabla.</p>'
     if not (cur and cur['cats']) and (mb or ccall) and main_line(p.get('pos'), mb, p.get('cc')):
         # sin lugar entre los líderes: arriba va su estadística principal, para que la sección no empiece vacía
         body = body.replace(f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2>',

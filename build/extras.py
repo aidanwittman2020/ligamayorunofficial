@@ -53,10 +53,17 @@ def build_xs(P):
             at = lambda v, i: fnum(v[i]) if v and i < len(v) else None
             if 'passing' not in x and cc.get('passing'):
                 v = cc['passing']; x['passing'] = {'YDS': at(v, 4), 'TD': at(v, 6), 'INT': at(v, 7)}
-            if 'rushing' not in x and cc.get('rushing'):
-                v = cc['rushing']; x['rushing'] = {'ACA': at(v, 1), 'YDS': at(v, 2), 'TD': at(v, 4)}
-            if 'receiving' not in x and cc.get('receiving'):
-                v = cc['receiving']; x['receiving'] = {'REC': at(v, 1), 'YDS': at(v, 2), 'TD': at(v, 4)}
+            ap = x.get('allpurpose') or {}
+            # yardas: FBA (yardas totales) es la fuente principal; Cover Cero solo completa si da la misma cifra
+            for c_, k_, n_ in (('rushing', 'RUSH', 'ACA'), ('receiving', 'REC', 'REC')):
+                if c_ in x:
+                    continue
+                fy = ap.get(k_)
+                v = cc.get(c_)
+                if v and (fy is None or at(v, 2) == fy):
+                    x[c_] = {n_: at(v, 1), 'YDS': at(v, 2), 'TD': at(v, 4)}
+                elif fy:
+                    x[c_] = {n_: None, 'YDS': fy, 'TD': None, 'JJ': ap.get('JJ')}
             if 'tackles' not in x and cc.get('defense'):
                 v = cc['defense']; x['tackles'] = {'TAC': at(v, 1), 'SACKS': at(v, 4)}
                 if 'ints' not in x and at(v, 6): x['ints'] = {'INT': at(v, 6)}
