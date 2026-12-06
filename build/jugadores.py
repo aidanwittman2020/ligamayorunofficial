@@ -108,7 +108,7 @@ def build_players(fis):
         idx.setdefault((r['Equipo'], int(r['Numero']) if r['Numero'].isdigit() else None), []).append(r)
     for p in P:
         cand = [r for r in idx.get((p['team'], p['n']), []) if r['Nombre'] == p['name']]
-        p['fis'] = cand[0] if cand else None
+        p['fis'] = cand[0] if cand else (p.get('fis') if p.get('ex') else None)
     return P
 
 
@@ -881,7 +881,7 @@ def player_page(p, P):
         tray.insert(0, (str(YEAR + 1), {'n': 'Draft LFA ' + str(YEAR + 1), 'url': '/lfa/draft/', 'img': ''}, 'LFA', 'Declarado al Draft'))
     if p.get('ex'):   # prospecto que ya no está en un roster: sin temporada actual; trayectoria solo con lo que se sabe
         body = body[:body.index(f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2>')]
-        tray = tray[:1] + [(y_, team(lg_, k_), 'ONEFA', '—') for y_, k_, lg_ in p.get('tray') or [('Último equipo', p['team'], p['liga'])]]
+        tray = tray[:1] + [(r_[0], team(r_[2], r_[1]), 'ONEFA', r_[3] if len(r_) > 3 else '—') for r_ in p.get('tray') or [('Último equipo', p['team'], p['liga'])]]
     body += ('<h2 style="font-size:26px;margin-top:22px">Trayectoria</h2><div class="tbl-box"><table class="qs"><thead><tr><th>Año</th><th>Equipo</th><th>Liga</th><th>Estadísticas</th></tr></thead><tbody>' + ''.join(
         f'<tr><td>{y}</td><td class="team"><a href="{t_["url"]}" style="display:inline-flex;gap:6px;align-items:center;color:inherit">'
         + (f'<img src="{t_["img"]}" alt="" width="22" height="22" style="image-rendering:pixelated">' if t_.get('img') else '') + f'{e(t_["n"])}</a></td><td>{lg_}</td><td>{e(st_)}</td></tr>'
@@ -891,6 +891,8 @@ def player_page(p, P):
         body += f'<h2 style="font-size:24px;margin-top:22px">Otros {e(p["pos"])} de {e(T["n"])}</h2><div class="pl2">' + ''.join(
             f'<a href="{q["url"]}"><span class="n">{q["n"] if q["n"] is not None else ""}</span><span>{e(q["name"])}</span><small>{e(q["pos"])}</small></a>' for q in mates) + '</div>'
     if p.get('ex'):
+        if p.get('bio'):
+            body += f'<p class="gm-meta" style="margin-top:10px">{e(p["bio"])}</p>'
         body += f'<div class="more" style="margin-top:14px"><a href="/prospectos-{YEAR}/">Todos los prospectos al Draft →</a><a href="{T["url"]}">Página de {e(T["n"])} →</a><a href="/lfa/draft/">Draft LFA {YEAR + 1} →</a></div>'
         body += f'<p class="note">{e(p.get("src", ""))}. ¿Ves un dato equivocado? <a href="/contacto/">Avísanos</a>.</p>'
         title = f"{p['name']} · {pos}, prospecto al Draft LFA {YEAR + 1} | Liga Mayor Unofficial"
