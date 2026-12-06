@@ -555,6 +555,8 @@ def y2027_page(J):
     nav, ld_b = G.crumbs([('Inicio', '/'), ('Qué cambia en 2027', None)])
     body = nav + '<h1 class="gm-h1">Qué cambia en la Liga Mayor 2027</h1>'
     body += '<p class="gm-meta">Ascenso y descenso entre los 14 Grandes y la Conferencia Nacional al cerrar la temporada 2026.</p>'
+    body += ('<div class="card" style="margin:10px 0 0;border-left:4px solid var(--accent)"><b>Temporada 2027 de la Liga Mayor: fecha por anunciar</b> en las dos conferencias. '
+             'Como referencia, la temporada 2026 arrancó el sábado 29 de agosto en la Conferencia Nacional y el jueves 3 de septiembre en los 14 Grandes.</div>')
     body += ('<div class="card" style="margin:10px 0 14px"><b>Sin Tazón en diciembre de 2026.</b> Al terminar la Liga Mayor, la ONEFA no organizará el juego de estrellas que se jugaba en diciembre '
              '(en 2025 fue en el Estadio Wilfrido Massieu, Selección Norte contra Selección Centro). No se han dado los motivos; la ONEFA adelantó sorpresas para 2027. '
              '<span style="color:var(--muted)">Fuente: <a href="https://www.instagram.com/abcfoootball/" rel="noopener">ABC Football</a>.</span></div>')
@@ -971,6 +973,7 @@ def hub_pages(P, J):
             '<label><span>Correo o Instagram para responderte <small>(opcional)</small></span><input name="con" maxlength="120"></label>'
             '<button class="cf-send" type="submit">Enviar</button><p class="cf-ok" hidden>¡Gracias! Lo recibimos.</p>'
             f'<p class="sub" style="margin:8px 0 0">¿No se envía? <a href="{FORM}viewform" target="_blank" rel="noopener">Abre el formulario de Google aquí</a>.</p></form>'
+            + (('<p class="sub" style="margin-top:10px">También nos encuentras en ' + ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in __import__('social').links()) + '.</p>') if __import__('social').links() else '') +
             '<p class="note">Lo que escribas llega a un formulario de Google que solo revisa quien hace el sitio. Más detalles en el <a href="/privacidad/">aviso de privacidad</a>.</p>'
             '<script>(function(){const f=document.getElementById("cform");const ref=document.referrer&&document.referrer.indexOf(location.origin)===0?new URL(document.referrer).pathname:"";'
             'if(/^\\/lfa\\//.test(ref))f.liga.value="LFA";else if(/^\\/nacional\\//.test(ref))f.liga.value="Conferencia Nacional";'

@@ -905,15 +905,24 @@ def index_page(P, teams):
     body += '<h2 style="font-size:26px;margin-top:18px">14 Grandes</h2>' + g('14 Grandes')
     body += '<h2 style="font-size:26px;margin-top:18px">Conferencia Nacional</h2>' + g('Conferencia Nacional')
     body += '<p class="note">De la Conferencia Nacional solo hay perfil de los líderes estadísticos y de Águilas UACH, porque los demás equipos no publican roster.</p>'
-    PAGES = [['Equipo ideal 2026', 'Los mejores de cada posición', 'equipo ideal mejores all star once titular seleccion todos estrellas', f'/equipo-ideal-{YEAR}/'],
-             ['Prospectos 2026', 'Veteranos rumbo al draft', 'prospectos draft profesional veteranos', f'/prospectos-{YEAR}/'],
+    PAGES = [['Calendario y resultados 2026', '14 Grandes', 'calendario juegos resultados partidos marcadores semanas', f'/juegos/{YEAR}/'],
+             ['Calendario y resultados · Nacional', 'Conferencia Nacional', 'calendario juegos resultados partidos marcadores nacional', f'/nacional/juegos/{YEAR}/'],
+             ['Juegos LFA', 'Duelos 2027 y resultados 2026', 'calendario juegos resultados partidos marcadores lfa profesional', '/lfa/juegos/'],
+             ['Tabla de posiciones', '14 Grandes', 'tabla posiciones standings clasificacion', '/tabla/'],
+             ['Tabla de posiciones · Nacional', 'Conferencia Nacional', 'tabla posiciones standings clasificacion nacional', '/nacional/tabla/'],
+             ['Tabla de posiciones · LFA', 'Liga profesional', 'tabla posiciones standings clasificacion lfa', '/lfa/tabla/'],
+             ['Estadísticas de jugadores', 'Todos los jugadores, con filtros', 'estadisticas stats yardas touchdowns tackles sacks lideres jugadores numeros', '/estadisticas/jugadores/'],
+             ['Draft LFA 2027', 'Orden de selección y candidatos', 'draft lfa seleccion selecciones picks', '/lfa/draft/'],
+             ['Prospectos Draft LFA 2027', 'Los jugadores de la ONEFA rumbo al Draft', 'prospectos draft lfa profesional veteranos', f'/prospectos-{YEAR}/'],
+             ['Historia y campeones', 'Liga Mayor desde 1978', 'historia campeones finales titulos', '/historia/'],
+             ['Historia de la LFA', 'Campeones del Tazón México', 'historia campeones finales titulos tazon lfa', '/lfa/historia/'],
+             ['Contacto', 'Reportar un dato o escribirnos', 'contacto error reportar dato correo comentario', '/contacto/'],
+             ['Equipo ideal 2026', 'Los mejores de cada posición', 'equipo ideal mejores all star once titular seleccion todos estrellas', f'/equipo-ideal-{YEAR}/'],
              ['Equipo ideal 2026 · Nacional', 'Los mejores de la Conferencia Nacional', 'equipo ideal mejores all star once nacional', f'/equipo-ideal-{YEAR}/nacional/'],
              ['Comparar jugadores', 'Dos jugadores lado a lado', 'comparar comparador versus vs comparacion', '/jugadores/comparar/'],
-             ['Qué cambia en 2027', 'Quién sube y quién baja', '2027 ascenso descenso sube baja proxima temporada', '/2027/'],
+             ['Qué cambia en 2027', 'Quién sube, quién baja y cuándo empieza', '2027 ascenso descenso sube baja proxima temporada cuando empieza inicia arranca fecha', '/2027/'],
              ['Líderes', 'Líderes estadísticos', 'lideres estadisticas stats yardas touchdowns tackles', '/#stats'],
-             ['Tabla de posiciones', '14 Grandes', 'tabla posiciones standings clasificacion', '/#tabla'],
              ['Playoffs', 'Llave y simulador', 'playoffs llave final semifinal cuartos postemporada', '/#playoffs'],
-             ['Historia', 'Campeones desde 1978', 'historia campeones finales titulos', '/historia/'],
              ['Conferencia Nacional', 'Tabla y juegos', 'nacional conferencia nacional ascenso', '/nacional/']]
     PAGES += [[T['n'], f"Equipo · {T['conf']}", 'equipo roster calendario ' + T['n'], T['url'] if T['conf'] == '14 Grandes' else f"/jugadores/{T['slug']}/"] for T in teams]
     body += ('<script>const J=' + json.dumps(idx, ensure_ascii=False) + ';const PG=' + json.dumps(PAGES, ensure_ascii=False) + ''';
@@ -923,7 +932,8 @@ const Q0=new URLSearchParams(location.search);if(Q0.has('q')){q.value=Q0.get('q'
 q.addEventListener('input',()=>{const t=nz(q.value.trim());if(t.length<2){res.innerHTML='';return}
 const ws=t.split(/\\s+/);const m=J.filter(j=>{const s=nz(j[0]+' '+j[1]+' '+j[2]+' #'+j[3]);return ws.every(w=>s.includes(w))}).slice(0,30);
 const pg=PG.filter(x=>{const s=nz(x[0]+' '+x[1]+' '+x[2]);return ws.every(w=>s.includes(w))}).slice(0,6);
-res.innerHTML=pg.map(x=>`<a href="${x[3]}" class="pgr"><span class="n">→</span><span>${x[0]}<small>${x[1]}</small></span><small>Sección</small></a>`).join('')+m.map(j=>`<a href="${j[4]}"><span class="n">${j[3]}</span><span>${j[0].replace(/</g,'&lt;')}<small>${j[1]}</small></span><small>${j[2]}</small></a>`).join('')||'<p class="gm-meta">Sin resultados.</p>'});</script>''')
+const soon=/intermedia|juvenil/.test(t)?'<p class="gm-meta" style="margin:6px 0">Intermedia y Juvenil: próximamente en el sitio.</p>':'';
+res.innerHTML=soon+pg.map(x=>`<a href="${x[3]}" class="pgr"><span class="n">→</span><span>${x[0]}<small>${x[1]}</small></span><small>Sección</small></a>`).join('')+m.map(j=>`<a href="${j[4]}"><span class="n">${j[3]}</span><span>${j[0].replace(/</g,'&lt;')}<small>${j[1]}</small></span><small>${j[2]}</small></a>`).join('')||'<p class="gm-meta">Sin resultados.</p>'});</script>''')
     return '/jugadores/', G.page(f'Jugadores de la Liga Mayor ONEFA {YEAR}: perfiles, estatura, peso y estadísticas | Liga Mayor Unofficial',
                                  f'Busca a cualquier jugador de los 14 Grandes y la Conferencia Nacional {YEAR}: número, posición, edad, estatura, peso y estadísticas.', '/jugadores/', CSS + body, [ld_b])
 

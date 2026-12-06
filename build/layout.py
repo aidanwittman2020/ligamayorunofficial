@@ -173,8 +173,9 @@ BTM_JS = ('<script id="btm-js">(function(){const n=document.querySelector("nav.b
           'let t;addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(f,80)},{passive:true});addEventListener("hashchange",f);f()})()</script>')
 
 
+import social   # redes del sitio: solo aparecen las que tengan enlace en build/social.py
 FOOT_LINKS = ('<p class="sub flinks"><a href="/#info">Acerca de</a> · <a href="/#info">Fuentes y créditos</a> · <a href="/contacto/">Reportar un dato equivocado</a> · '
-              '<a href="/privacidad/">Aviso de privacidad</a></p>')
+              '<a href="/privacidad/">Aviso de privacidad</a>' + ''.join(f' · <a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in social.links()) + '</p>')
 
 
 TEAM_TABS = [('Estadísticas del equipo', 'estadisticas', 'Estadísticas'), ('Calendario', 'calendario', 'Calendario'), ('Cuerpo técnico', 'staff', 'Staff'),
