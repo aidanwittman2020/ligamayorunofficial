@@ -626,7 +626,7 @@ def stats_json(P, J):
             v[3] = v[3] / 100 if v[3] is not None else None
             mb['passing'] = v
         for c in ('rushing', 'receiving'):
-            if c in cc and c not in mb:
+            if c in cc and c not in mb and 'allpurpose' not in (p.get('xs') or {}):   # con yardas totales de FBA, Cover Cero ya se revisó en build_xs
                 mb[c] = pick_(cc[c], [0, 1, 2, 3, 4])
         if 'defense' in cc:
             if 'tackles' not in mb:
