@@ -895,7 +895,7 @@ def hub_pages(P, J, local=None):
     st = json.loads(m.group(1)) if m else []
     url = {(p['team'], p['n']): p['url'] for p in P if p['liga'] == '14G'}
     nav, ld = G.crumbs([('Inicio', '/'), ('Líderes', None)])
-    body = nav + f'<h1 class="gm-h1">Líderes estadísticos Liga Mayor ONEFA {YEAR}</h1><p class="gm-meta">14 Grandes · temporada regular{" · " + e(cut.group(1)) if cut else ""} · FBA Stats.</p>'
+    body = nav + f'<h1 class="gm-h1">Líderes estadísticos Liga Mayor ONEFA {YEAR}</h1><p class="gm-meta">14 Grandes · {"temporada regular completa" if cut and re.search(r"(\d+)", cut.group(1)) and int(re.search(r"(\d+)", cut.group(1)).group(1)) >= 10 else "temporada regular" + (" · " + e(cut.group(1)) if cut else "")} · FBA Stats.</p>'
     LX = lx_data(P)
     # mismo componente que la pestaña Líderes de la portada (tarjetas con barra que se llena); el CSS se copia de la portada
     css = '<style>' + ''.join(l.strip() for l in M.split('\n') if re.match(r'\s*(\.badge\{|\.loc\{|\.credit-top|\.lead|\.tag2|\.ranks|\.rk|\.rn|\.who|\.sbar|\.vals|@media \(max-width:420px\)\{\.rk)', l)) + '.rk{cursor:default}.rk .who a{color:inherit}</style>'
@@ -944,8 +944,12 @@ def hub_pages(P, J, local=None):
               ('PT', 'Pateo', 'Puntos', [('pts', 'PTS')]), ('FG', 'Pateo', 'Goles de campo', [('fg', 'FG')])]
         nurl = {(p['team'], str(p['n'])): p['url'] for p in P if p['liga'] == 'NAC'}
         ncut = next((lv(r, 'jugador') for r in lr if lv(r, 'categoria').lower() == 'corte'), '')
+        try:   # si ya hay juegos de playoffs en la Nacional, la temporada regular terminó
+            nfin = any(r and r[0].strip() in ('CF', 'SF', 'F') for r in G.rows_of(G.fetch('njuegos', local))[0])
+        except Exception:
+            nfin = False
         nav, ld = G.crumbs([('Inicio', '/'), ('Nacional', '/nacional/'), ('Líderes', None)])
-        body = nav + f'<h1 class="gm-h1">Líderes estadísticos Conferencia Nacional {YEAR}</h1><p class="gm-meta">Liga Mayor ONEFA · Conferencia Nacional · temporada {YEAR}{" · corte: " + e(ncut) if ncut else ""} · FBA Stats.</p>' + css + '<div class="credit-top">Estadísticas de Uriel González (FBA Stats).</div>'
+        body = nav + f'<h1 class="gm-h1">Líderes estadísticos Conferencia Nacional {YEAR}</h1><p class="gm-meta">Liga Mayor ONEFA · Conferencia Nacional · temporada {YEAR} · {"temporada regular completa" if nfin else ("corte: " + e(ncut) if ncut else "temporada regular")} · FBA Stats.</p>' + css + '<div class="credit-top">Estadísticas de Uriel González (FBA Stats).</div>'
         for cid, tag, t, cols in NC:
             rr = [r for r in lr if lv(r, 'categoria').upper() == cid and lv(r, 'equipo').upper() in G.NFULL and nu(lv(r, cols[0][0])) is not None]
             rr.sort(key=lambda r: (nu(lv(r, 'lugar')) or 99, -nu(lv(r, cols[0][0]))))
@@ -1040,6 +1044,7 @@ def hub_pages(P, J, local=None):
             '<div class="more"><a href="/">Inicio →</a><a href="/tabla/">Tabla de posiciones →</a><a href="/juegos/' + str(YEAR) + '/">Juegos y resultados →</a>'
             '<a href="/lideres/">Líderes →</a><a href="/equipos/">Equipos →</a><a href="/nacional/">Conferencia Nacional →</a><a href="/jugadores/">Jugadores →</a></div>')
     h404 = G.page('Página no encontrada | Liga Mayor Unofficial', 'Página no encontrada.', '/404.html', J.CSS + body, []).replace('<head>', '<head><meta name="robots" content="noindex">', 1)
+    h404 = re.sub(r'<link rel="canonical"[^>]*>\n?', '', h404)   # la 404 no tiene dirección propia
     open(os.path.join(SITE, '404.html'), 'w', encoding='utf-8').write(h404)
     return out
 
@@ -1215,7 +1220,7 @@ def team_rank_page(V, R, C=None):
     return path, G.page(f'Estadísticas de equipos {scope} ONEFA {YEAR}: mejor ofensiva y defensiva | Liga Mayor Unofficial',
                         f'Rankings de equipos de {ttl} {YEAR}: yardas y puntos por juego, defensiva y balones perdidos.', path, TS_CSS + body, [ld])
 
-TS_CSS = '<style>.tsr th:nth-child(2),.tsr td.team{text-align:left!important}.tsr td.team a{display:inline-flex;align-items:center;gap:6px}.tsr td.team img{margin:0!important;flex:none}.tsr td:last-child,.tsr th:last-child{text-align:right!important}.tshg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:12px 0 16px}.tsh{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line,#d9ddd9);border-radius:8px;background:var(--surface,#fff);color:inherit;text-decoration:none;text-align:left}.tsh-r{display:flex;align-items:center;gap:10px}.tsh-r>span{display:flex;flex-direction:column;align-items:flex-start}.tsh:hover{border-color:var(--good,#1f7a3e)}.tsh-t{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#667);font-weight:700}.tsh img{flex:none}.tsh b{font-size:15px;line-height:1.15}.tsh-v{font-size:13px;color:var(--good,#1f7a3e);font-weight:700}.tsk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.tsc{padding:9px 11px;border:1px solid var(--line,#d9ddd9);border-radius:8px;background:var(--surface,#fff)}.tsc span{display:block;font-size:11px;color:var(--muted,#667);text-transform:uppercase;letter-spacing:.05em;font-weight:700}.tsc b{display:block;font-size:22px;margin:2px 0}.tsc i{font-style:normal;font-size:12px;font-weight:700;color:var(--muted,#667)}.tsc i.top{color:var(--good,#1f7a3e)}.tsc i.low{color:var(--bad,#b3261e)}.tsel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}.tsel select{width:100%;padding:12px;font-size:16px;border:1px solid var(--line,#d9ddd9);border-radius:6px;background:var(--surface,#fff);color:var(--ink,#111)}.tvs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:6px 0 10px}.tvs img{width:64px;height:64px}.tvs b{display:block;font-size:18px}.tvs .vs{font-weight:800;color:var(--muted,#667)}</style>'
+TS_CSS = '<style>.tsr th:nth-child(2),.tsr td.team{text-align:left!important}.tsr td.team a{display:inline-flex;align-items:center;gap:6px}.tsr td.team img{margin:0!important;flex:none}.tsr td:last-child,.tsr th:last-child{text-align:right!important}.tshg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:12px 0 16px}.tsh{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line,#d9ddd9);border-radius:8px;background:var(--surface,#fff);color:inherit;text-decoration:none;text-align:left}.tsh-r{display:flex;align-items:center;gap:10px}.tsh-r>span{display:flex;flex-direction:column;align-items:flex-start}.tsh:hover{border-color:var(--good,#1f7a3e)}.tsh-t{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#667);font-weight:700}.tsh img{flex:none}.tsh b{font-size:15px;line-height:1.15}.tsh-v{font-size:13px;color:var(--good,#1f7a3e);font-weight:700}.tsk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.tsc{padding:9px 11px;border:1px solid var(--line,#d9ddd9);border-radius:8px;background:var(--surface,#fff)}.tsc span{display:block;font-size:11px;color:var(--muted,#667);text-transform:uppercase;letter-spacing:.05em;font-weight:700}.tsc b{display:block;font-size:22px;margin:2px 0}.tsc i{font-style:normal;font-size:12px;font-weight:700;color:var(--muted,#667)}.tsc i.top{color:var(--good,#1f7a3e)}.tsc i.low{color:var(--bad,#b3261e)}.tsc.best{border-color:var(--good,#1f7a3e);box-shadow:inset 4px 0 0 var(--good,#1f7a3e);background:color-mix(in srgb,var(--good,#1f7a3e) 8%,var(--surface,#fff))}.tsc.worst{border-color:var(--bad,#b3261e);box-shadow:inset 4px 0 0 var(--bad,#b3261e);background:color-mix(in srgb,var(--bad,#b3261e) 7%,var(--surface,#fff))}.tsc em{display:block;font-style:normal;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}.tsc.best em{color:var(--good,#1f7a3e)}.tsc.worst em{color:var(--bad,#b3261e)}.tsel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}.tsel select{width:100%;padding:12px;font-size:16px;border:1px solid var(--line,#d9ddd9);border-radius:6px;background:var(--surface,#fff);color:var(--ink,#111)}.tvs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:6px 0 10px}.tvs img{width:64px;height:64px}.tvs b{display:block;font-size:18px}.tvs .vs{font-weight:800;color:var(--muted,#667)}</style>'
 
 
 def team_cards_html(k, V, R, spa=False, C=None):
@@ -1224,13 +1229,17 @@ def team_cards_html(k, V, R, spa=False, C=None):
         return ''
     cards = ''
     n = len(V)
-    for gname, ms in C['groups']:
-        for m, lbl, hi, dec in ms:
-            if m not in V[k]:
-                continue
-            r = R[k][m]
-            cls = 'top' if r <= 3 else 'low' if r >= n - 2 else ''
-            cards += f'<div class="tsc"><span>{e(lbl)}</span><b class="num">{tfmt(V[k][m], dec)}</b><i class="{cls}">{ordn(r)} de {len(V)}</i></div>'
+    its = [(m, lbl, dec) for gname, ms in C['groups'] for m, lbl, hi, dec in ms if m in V[k]]
+    # las 3 mejores y las 3 peores posiciones de este equipo, resaltadas para leerlas de un vistazo
+    orden = sorted(range(len(its)), key=lambda i: (R[k][its[i][0]], i))
+    best = set(orden[:3])
+    worst = set(sorted(range(len(its)), key=lambda i: (-R[k][its[i][0]], i))[:3]) - best
+    for i, (m, lbl, dec) in enumerate(its):
+        r = R[k][m]
+        cls = 'top' if r <= 3 else 'low' if r >= n - 2 else ''
+        hl = ' best' if i in best else ' worst' if i in worst else ''
+        tag = '<em>Lo mejor</em>' if i in best else '<em>Lo peor</em>' if i in worst else ''
+        cards += f'<div class="tsc{hl}"><span>{e(lbl)}</span><b class="num">{tfmt(V[k][m], dec)}</b><i class="{cls}">{ordn(r)} de {len(V)}</i>{tag}</div>'
     return cards
 
 

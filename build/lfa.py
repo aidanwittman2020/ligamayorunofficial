@@ -773,6 +773,24 @@ def build(local):
         b += f'<div class="champb"><span>Campeón 2026 · {e(lfa_2026.RONDA["F"])}</span><b>{e(tname(TN, g[2] if g[3] > g[4] else g[5]))}</b></div>'
     b += (f'<h1 class="gm-h1">Playoffs LFA</h1><p class="gm-meta">Semifinales y Tazón México. La LFA todavía no publica el formato de playoffs de {SEASON}, la primera temporada con 10 equipos; '
           'en cuanto lo confirme, aquí aparece la llave.</p>')
+    # llave con el mismo componente que /playoffs/: los locales de semifinales son la siembra 1 y 2 (por la tabla 2026) y su rival, 5 menos
+    St = lfa_2026.standings()
+    regl = [{'a': g[2], 'h': g[5], 'as': g[3], 'hs': g[4], 'fin': True} for g in lfa_2026.RES if g[0].isdigit()]
+    order_ = [t['k'] for t in G.sort_g([{'k': k, 'w': v[0], 'l': v[1], 'pa': v[3]} for k, v in St.items()], regl)]
+    sfl = [g for g in po if g[0] == 'SF']
+    hosts = sorted((g[5] for g in sfl), key=lambda k: order_.index(k) if k in order_ else 99)
+    sdl = {k: i + 1 for i, k in enumerate(hosts)}
+    for g in sfl:
+        sdl[g[2]] = 5 - sdl[g[5]]
+    asg = lambda g: {'a': g[2], 'h': g[5], 'as': g[3], 'hs': g[4], 'fin': True, 'd': g[1]}
+    sfd = sorted([asg(g) for g in sfl], key=lambda g: sdl.get(g['h'], 9))
+    fd = [asg(g) for g in po if g[0] == 'F'][:1]
+    b += G.bracket_html([('Semifinales 2026', [(f'Semifinal {i + 1}', sfd[i] if i < len(sfd) else None) for i in range(2)]),
+                         (lfa_2026.RONDA['F'], [('Final', fd[0] if fd else None)])],
+                        lambda k: sdl.get(k), lambda k: tname(TN, k), lambda k: f'/img/lfa/{k}.png',
+                        (fd[0]['a'] if fd[0]['as'] > fd[0]['hs'] else fd[0]['h']) if fd else None, 'Campeón 2026',
+                        'El número es la siembra de la temporada regular 2026: el 1 recibió al 4 y el 2 al 3.')
+    b += '<h2 style="font-size:26px;margin-top:22px">Resultados</h2>'
     for r in ('SF', 'F'):
         gs = [g for g in po if g[0] == r]
         if gs:

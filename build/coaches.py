@@ -93,7 +93,8 @@ def coach_page(c, C):
     tiles = [(e(role_short(c['role'])), 'Cargo 2026')] + ([(e(B['desde']), 'En el puesto desde')] if B.get('desde') else []) + [(e(T['conf']), 'Conferencia')]
     body = nav + head + '<div class="pf">' + ''.join(f'<div><b style="font-size:17px">{v}</b><span>{l}</span></div>' for v, l in tiles) + '</div>'
     if B.get('nac') or B.get('origen'):
-        body += f'<p class="gm-meta" style="margin-top:10px">{"Nació " + e(B["nac"]) if B.get("nac") else "Originario de " + e(B["origen"])}.</p>'
+        t_ = ("Nació " + B["nac"]) if B.get("nac") else "Originario de " + B["origen"]
+        body += f'<p class="gm-meta" style="margin-top:10px">{e(t_ if t_.endswith(".") else t_ + ".")}</p>'
     if B.get('bio'):
         body += '<div class="bio" style="margin-top:14px">' + ''.join(f'<p>{e(x)}</p>' for x in B['bio']) + '</div>'
     if B.get('carrera'):

@@ -432,3 +432,21 @@ header.top{z-index:30}
 /* accesibilidad: «Saltar al contenido», visible solo al navegar con teclado */
 .skip{position:absolute;left:-9999px;top:0}.skip:focus{position:static;display:block;width:100%;box-sizing:border-box;text-align:center;background:var(--accent,#0B7A3B);color:var(--accent-ink,#fff);padding:12px 16px;font-weight:700;text-decoration:none;outline:3px solid #111;outline-offset:-3px}
 main:focus{outline:none}
+
+/* llave de playoffs (mismo componente que el inicio), para /playoffs/, /nacional/playoffs/ y /lfa/playoffs/ */
+.br{display:grid;gap:12px}
+h4.br-round{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:8px 0 6px}
+.br-m{background:var(--surface);border:1px solid var(--line);border-radius:4px;margin-bottom:8px;overflow:hidden}
+.br-h{display:flex;justify-content:space-between;gap:8px;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 10px;background:var(--chip)}
+.br-t{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--line)}
+.br-t .badge{width:28px;height:28px;flex:none}
+.br-t b{font-weight:500;flex:1;min-width:0}
+.br-t.win b{font-weight:700}
+.br-t.lose{color:var(--muted)}
+.br-s{font-family:var(--display);font-weight:800;font-size:18px;color:var(--accent);width:18px;text-align:center;flex:none}
+.br-r{font-family:var(--display);font-weight:800;font-size:20px}
+.br-m.tbd .br-t{color:var(--muted)}
+.champ{display:flex;align-items:center;gap:10px;background:var(--head);color:var(--head-ink);border-radius:4px;padding:12px}
+.champ span{display:block;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#3DBE73}
+.champ b{font-family:var(--display);font-weight:800;font-size:22px}
+@media (max-width:699px){.br{grid-template-columns:1fr!important}}

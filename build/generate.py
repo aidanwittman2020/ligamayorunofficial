@@ -211,6 +211,8 @@ def crumbs(items):
 
 
 def page(title, desc, path, body, ld_list, og_type='website', og_img=None):
+    if 'Unofficial' not in title:   # mismo formato de título en todo el sitio
+        title = f'{title} | Liga Mayor Unofficial'
     lds = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld_list)
     return f'''{HEAD_COMMON}<title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
@@ -672,7 +674,7 @@ def game_page(g, G, PL, S):
     body += gstats_html(g, SHORT.get(g['a'], g['a']), SHORT.get(g['h'], g['h']), TCOL.get(g['a'], '#333'), TCOL.get(g['h'], '#333'))
     body += detail_html(g, PL.get((g['w'], g['a'], g['h']), []))
     if g['fin']:
-        body += f'<p class="sub" style="margin-top:14px">{e(A["n"])} ({rec(g["a"])}) y {e(H["n"])} ({rec(g["h"])}) en la temporada {YEAR} de la Conferencia de los 14 Grandes. <a href="/#tabla">Ver la tabla de posiciones</a> y <a href="/#playoffs">la carrera por los playoffs</a>.</p>'
+        body += f'<p class="sub" style="margin-top:14px">{e(A["n"])} ({rec(g["a"])}) y {e(H["n"])} ({rec(g["h"])}) en la temporada {YEAR} de la Conferencia de los 14 Grandes. <a href="/#tabla">Ver la tabla de posiciones</a> y <a href="/playoffs/">la carrera por los playoffs</a>.</p>'
     body += f'<h2 style="font-size:26px;margin-top:22px">Más</h2><div class="more"><a href="/juegos/{YEAR}/{wk_slug(g["w"])}/">{e(more_wl(g['w']))} →</a><a href="/equipos/{SLUG[g["a"]]}/">Calendario de {e(A["n"])} →</a><a href="/equipos/{SLUG[g["h"]]}/">Calendario de {e(H["n"])} →</a><a href="/#tabla">Tabla de posiciones de la Liga Mayor {YEAR} →</a></div>'
     body += LIVE_JS.replace('__CSV__', PUB.format(GID['juegos'])).replace('__A__', g['a']).replace('__H__', g['h']).replace('__W__', g['w']) if not g['fin'] else ''
     ev = {'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': f"{name} · Liga Mayor ONEFA {YEAR}", 'sport': 'Fútbol americano',
@@ -743,17 +745,95 @@ def season_page(weeks, byw):
     return path, page(title, desc, path, body, [bld])
 
 
+def sort_g(T, games):
+    """Orden de la tabla como en el sitio (sortG del inicio de la Nacional): % de victorias, victorias,
+    luego enfrentamiento directo entre los empatados y menos puntos permitidos. T: lista de {k, w, l, pa}."""
+    pct = lambda t: t['w'] / (t['w'] + t['l']) if t['w'] + t['l'] else 0
+    s_ = sorted(T, key=lambda t: (-pct(t), -t['w']))
+    out, i = [], 0
+    while i < len(s_):
+        j = i
+        while j < len(s_) and pct(s_[j]) == pct(s_[i]) and s_[j]['w'] == s_[i]['w']:
+            j += 1
+        tie = s_[i:j]
+        ks = {t['k'] for t in tie}
+        h2h = lambda k: sum(1 for g in games if g['fin'] and {g['a'], g['h']} <= ks and k in (g['a'], g['h']) and (g['as'] > g['hs']) == (g['a'] == k))
+        out += sorted(tie, key=lambda t: (-h2h(t['k']), t['pa']))
+        i = j
+    return out
+
+
+def bracket_html(rounds, seed, name, img, champ=None, champ_lbl='', nota=''):
+    """Llave de playoffs con el mismo componente del inicio (.br / .br-m / .br-t). rounds: [(título, [(título juego, g)])],
+    g con a, h, as, hs, fin y opcionalmente d, t, url. seed(k) da la siembra; name(k) e img(k) el nombre y el escudo."""
+    def row(k, sc, st):
+        return (f'<div class="br-t{" win" if st == "w" else " lose" if st == "l" else ""}"><span class="br-s">{seed(k) or ""}</span>'
+                f'<img class="badge" src="{img(k)}" alt="" width="28" height="28"><b>{e(name(k))}</b><span class="br-r">{"" if sc is None else sc}</span></div>')
+    def match(title, g):
+        if not g:
+            return f'<div class="br-m tbd"><div class="br-h">{e(title)}<span>Por definir</span></div><div class="br-t"><span class="br-s"></span><b>Por definir</b></div><div class="br-t"><span class="br-s"></span><b>Por definir</b></div></div>'
+        a, h = g['a'], g['h']
+        hi, lo = (a, h) if (seed(a) or 99) <= (seed(h) or 99) else (h, a)
+        W = (a if g['as'] > g['hs'] else h) if g['fin'] else None
+        sc = lambda k: (g['as'] if k == a else g['hs']) if g['fin'] else None
+        tag = 'Final' if g['fin'] else ' · '.join(x for x in (g.get('d'), (g.get('t') or '') and f"{g['t']} h") if x) or 'Por definir'
+        inner = f'<div class="br-h">{e(title)}<span>{e(tag)}</span></div>' + row(hi, sc(hi), 'w' if W == hi else 'l' if W else '') + row(lo, sc(lo), 'w' if W == lo else 'l' if W else '')
+        return f'<a class="br-m" href="{g["url"]}" style="display:block;color:inherit;text-decoration:none">{inner}</a>' if g.get('url') else f'<div class="br-m">{inner}</div>'
+    cols = ''.join(f'<div class="br-col"><h4 class="br-round">{e(t)}</h4>' + ''.join(match(tt, g) for tt, g in ms)
+                   + (f'<div class="champ"><img class="badge" src="{img(champ)}" alt="" width="36" height="36"><div><span>{e(champ_lbl)}</span><b>{e(name(champ))}</b></div></div>' if champ and i == len(rounds) - 1 else '')
+                   + '</div>' for i, (t, ms) in enumerate(rounds))
+    return (f'<h2 style="font-size:26px;margin-top:20px">Llave</h2>' + (f'<p class="sub" style="margin-top:-2px">{nota}</p>' if nota else '')
+            + f'<div class="br" style="grid-template-columns:repeat({len(rounds)},minmax(0,1fr))">{cols}</div>')
+
+
 def playoffs_page(weeks, byw):
     """/playoffs/: cuartos, semifinales y final de los 14 Grandes con las tarjetas de siempre (antes solo existía como /#playoffs)."""
     path = '/playoffs/'
     rs = [w for w in ('CF', 'SF', 'F') if w in byw]
     fin = [g for g in byw.get('F', []) if g['fin']]
-    nav, bld = crumbs([('Inicio', '/'), ('14 Grandes', '/#tabla'), (f'Playoffs {YEAR}', path)])
+    nav, bld = crumbs([('Inicio', '/'), ('14 Grandes', '/tabla/'), (f'Playoffs {YEAR}', path)])
     body = nav
     if fin:
         g = fin[0]
         body += f'<div class="champb"><span>Campeón {YEAR} · Liga Mayor ONEFA</span><b>{e(TEAMS[g["a"] if g["as"] > g["hs"] else g["h"]]["n"])}</b></div>'
-    body += f'<h1 class="gm-h1">Playoffs Liga Mayor ONEFA {YEAR}</h1><p class="gm-meta">Conferencia de los 14 Grandes · cuartos de final, semifinales y final. <a href="/#playoffs">Ver la llave →</a></p>'
+    body += f'<h1 class="gm-h1">Playoffs Liga Mayor ONEFA {YEAR}</h1><p class="gm-meta">Conferencia de los 14 Grandes · cuartos de final, semifinales y final. <a href="/tabla/">Tabla final →</a></p>'
+    if rs:
+        allg = [g for w in weeks for g in byw[w]]
+        reg = [g for g in allg if g['w'] not in ('CF', 'SF', 'F', 'P')]
+        St = standings(reg)
+        T = [{'k': k, 'w': St[k]['w'], 'l': St[k]['l'], 'pa': sum((g['hs'] if g['a'] == k else g['as']) for g in reg if g['fin'] and k in (g['a'], g['h']))} for k in TEAMS]
+        order = [t['k'] for t in sort_g(T, reg)]
+        sd = {k: i + 1 for i, k in enumerate(order[:8])}
+        cf = byw.get('CF', [])
+        # la llave del inicio: 1 vs 8, 4 vs 5, 2 vs 7, 3 vs 6; si la tabla calculada no cuadra con los cruces reales, se ordenan por el mejor sembrado
+        QF = [(1, 8), (4, 5), (2, 7), (3, 6)]
+        ok = all(any({sd.get(g['a']), sd.get(g['h'])} == set(p_) for g in cf) for p_ in QF) if len(cf) == 4 else False
+        if not ok and len(cf) == 4:
+            # desempates de la ONEFA que la tabla calculada no replica: la siembra sale de los cruces reales
+            # (el local de cada cuarto es del 1 al 4, en el orden de la tabla; su rival es 9 menos su siembra)
+            hosts = sorted((g['h'] for g in cf), key=order.index)
+            sd = {k: i + 1 for i, k in enumerate(hosts)}
+            for g in cf:
+                sd[g['a']] = 9 - sd[g['h']]
+            ok = True
+        if ok:
+            cf = [next(g for g in cf if {sd.get(g['a']), sd.get(g['h'])} == set(p_)) for p_ in QF]
+        else:
+            sd = {}
+        gu = lambda L: [dict(g, url=game_path(g)) for g in L]
+        cf = gu(cf)
+        sf = sorted(gu(byw.get('SF', [])), key=lambda g: min(sd.get(g['a'], 99), sd.get(g['h'], 99)))
+        if ok and len(sf) == 2:   # semifinal 1 = ganadores de los juegos 1 y 2
+            w12 = {(g['a'] if g['as'] > g['hs'] else g['h']) for g in cf[:2] if g['fin']}
+            sf.sort(key=lambda g: 0 if {g['a'], g['h']} & w12 else 1)
+        fi = gu(byw.get('F', [])[:1])
+        champ = ((fi[0]['a'] if fi[0]['as'] > fi[0]['hs'] else fi[0]['h']) if fi and fi[0]['fin'] else None)
+        body += bracket_html([('Cuartos de final', [(f'Juego {i + 1}', cf[i] if i < len(cf) else None) for i in range(4)]),
+                              ('Semifinales', [(f'Semifinal {i + 1}', sf[i] if i < len(sf) else None) for i in range(2)]),
+                              ('Final', [('Final', fi[0] if fi else None)])],
+                             lambda k: sd.get(k), lambda k: TEAMS[k]['n'], lambda k: f'/img/{k}.png', champ, f'Campeón {YEAR}',
+                             'El número es la siembra de la temporada regular: el 1 recibe al 8, el 4 al 5, el 2 al 7 y el 3 al 6.' if sd else '')
+        body += '<h2 style="font-size:26px;margin-top:22px">Resultados</h2>'
     if not rs:
         body += '<p class="sub">Los playoffs aún no empiezan.</p>'
     for w in rs:
@@ -1048,7 +1128,7 @@ def po_status(k, G, last=None):
     if not mine:
         if k == last:
             return f'<b>Desciende a la Conferencia Nacional para {YEAR + 1}</b>: terminó en último lugar de la temporada regular. <a href="/{YEAR + 1}/">Qué cambia en {YEAR + 1} →</a>'
-        return f'No clasificó a playoffs en {YEAR}. <a href="/#playoffs">Ver la llave →</a>'
+        return f'No clasificó a playoffs en {YEAR}. <a href="/playoffs/">Ver la llave →</a>'
     lbl = {'CF': 'cuartos de final', 'SF': 'semifinales', 'F': 'la final'}
     for g in sorted(mine, key=lambda x: ['CF', 'SF', 'F'].index(x['w'])):
         if not g['fin']:
@@ -1059,9 +1139,9 @@ def po_status(k, G, last=None):
             res = 'Finalista 2026' if g['w'] == 'F' else f'Eliminado en {lbl[g["w"]]}'
             o = g['h'] if g['a'] == k else g['a']
             my, ot = (g['as'], g['hs']) if g['a'] == k else (g['hs'], g['as'])
-            return f'<b>{res}</b>: perdió {my}-{ot} contra {e(TEAMS[o]["n"])}. <a href="/#playoffs">Ver la llave →</a>'
+            return f'<b>{res}</b>: perdió {my}-{ot} contra {e(TEAMS[o]["n"])}. <a href="/playoffs/">Ver la llave →</a>'
         if g['w'] == 'F':
-            return '<b>Campeón 2026 de los 14 Grandes.</b> <a href="/#playoffs">Ver la llave →</a>'
+            return '<b>Campeón 2026 de los 14 Grandes.</b> <a href="/playoffs/">Ver la llave →</a>'
     return ''
 
 
@@ -1297,7 +1377,7 @@ def nac_pages(local):
     try:
         hub = nac_season_page(GS)
         out.append((hub[0], write(*hub)))
-        hub = nac_playoffs_page(GS)
+        hub = nac_playoffs_page(GS, tr, tc)
         out.append((hub[0], write(*hub)))
     except Exception as ex:
         print('calendario de la Nacional: error', ex)
@@ -1326,17 +1406,51 @@ def nac_card(g):
     return f'<a class="wg" href="{nac_path(g["w"], g["a"], g["h"])}"><div class="m">{e(meta)}</div>{r(g["a"], g["as"], aL)}{r(g["h"], g["hs"], hL)}</a>'
 
 
-def nac_playoffs_page(GS):
+def nac_playoffs_page(GS, tr=(), tc=None):
     """/nacional/playoffs/: mismas tarjetas que el calendario de la Nacional, solo cuartos, semifinales y final."""
     path = '/nacional/playoffs/'
     rs = [w for w in ('CF', 'SF', 'F') if any(g['w'] == w for g in GS)]
     fin = [g for g in GS if g['w'] == 'F' and g['fin']]
     nav, bld = crumbs([('Inicio', '/'), ('Nacional', '/nacional/'), (f'Playoffs {YEAR}', path)])
+    # siembra como en el inicio de la Nacional: 1.º de cada grupo, luego los 2.º, luego los 2 mejores 3.º
+    tc = tc or {}
+    vv = lambda r, n: (r[tc[n]] if n in tc and tc[n] < len(r) else '').strip()
+    TT = [{'k': vv(r, 'clave').upper(), 'g': vv(r, 'grupo'), 'w': num(vv(r, 'g')) or 0, 'l': num(vv(r, 'p')) or 0, 'pa': num(vv(r, 'pc')) or 0} for r in tr if vv(r, 'clave').upper() in NFULL]
+    regn = [g for g in GS if g['w'] not in ('CF', 'SF', 'F')]
+    grupos = []
+    for t in TT:
+        if t['g'] not in grupos:
+            grupos.append(t['g'])
+    by = {g_: sort_g([t for t in TT if t['g'] == g_], regn) for g_ in grupos}
+    alls = (sort_g([by[g_][0] for g_ in grupos if by[g_]], regn) + sort_g([by[g_][1] for g_ in grupos if len(by[g_]) > 1], regn)
+            + sort_g([by[g_][2] for g_ in grupos if len(by[g_]) > 2], regn)[:2])
+    seeds = [t['k'] for t in alls]
+    cfk = {k for g in GS if g['w'] == 'CF' for k in (g['a'], g['h'])}
+    if len(cfk) >= 8:
+        seeds = [k for k in seeds if k in cfk] + [k for k in cfk if k not in seeds]
+    sd = {k: i + 1 for i, k in enumerate(seeds)}
+    cfg = [g for g in GS if g['w'] == 'CF']
+    if len(cfg) == 4 and not all(sd.get(g['a'], 0) + sd.get(g['h'], 0) == 9 for g in cfg):
+        # la ONEFA armó otros cruces: los locales de cuartos son la siembra 1 a 4 (en el orden de arriba) y su rival es 9 menos
+        hosts = sorted((g['h'] for g in cfg), key=lambda k: sd.get(k, 99))
+        sd = {k: i + 1 for i, k in enumerate(hosts)}
+        for g in cfg:
+            sd[g['a']] = 9 - sd[g['h']]
     body = nav
     champ = (NFULL[fin[0]['a']] if fin[0]['as'] > fin[0]['hs'] else NFULL[fin[0]['h']]) if fin else ''
     if champ:
         body += f'<div class="champb"><span>Campeón {YEAR} · Conferencia Nacional</span><b>{e(champ)}</b></div>'
-    body += f'<h1 class="gm-h1">Playoffs Conferencia Nacional {YEAR}</h1><p class="gm-meta">Liga Mayor ONEFA · Conferencia Nacional · cuartos de final, semifinales y final. <a href="/nacional/#playoffs">Ver la llave →</a></p>'
+    body += f'<h1 class="gm-h1">Playoffs Conferencia Nacional {YEAR}</h1><p class="gm-meta">Liga Mayor ONEFA · Conferencia Nacional · cuartos de final, semifinales y final. <a href="/nacional/tabla/">Tabla final →</a></p>'
+    if rs:
+        gu = lambda w: sorted([dict(g, url=nac_path(g['w'], g['a'], g['h'])) for g in GS if g['w'] == w], key=lambda g: min(sd.get(g['a'], 99), sd.get(g['h'], 99)))
+        cf, sf, fi = gu('CF'), gu('SF'), gu('F')[:1]
+        champk = ((fi[0]['a'] if fi[0]['as'] > fi[0]['hs'] else fi[0]['h']) if fi and fi[0]['fin'] else None)
+        body += bracket_html([('Cuartos de final', [(f'Juego {i + 1}', cf[i] if i < len(cf) else None) for i in range(4)]),
+                              ('Semifinales', [(f'Semifinal {i + 1}', sf[i] if i < len(sf) else None) for i in range(2)]),
+                              ('Final', [('Final', fi[0] if fi else None)])],
+                             lambda k: sd.get(k), lambda k: NFULL[k], lambda k: f'/img/N_{k}.png', champk, f'Campeón {YEAR} · Nacional',
+                             'El número es la siembra: primero los líderes de grupo, luego los segundos y los dos mejores terceros. En semifinales se vuelve a sembrar.')
+        body += '<h2 style="font-size:26px;margin-top:22px">Resultados</h2>'
     if not rs:
         body += '<p class="sub">Los playoffs aún no empiezan.</p>'
     for w in rs:
@@ -1470,7 +1584,7 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
         body += (f'<div class="facts4 num"><div><b>{t["w"]}-{t["l"]}</b><span>Récord</span></div><div><b>{pos}°</b><span>Grupo {e(t["g"])}</span></div>'
                  f'<div><b>{t["pf"]}</b><span>Pts a favor</span></div><div><b>{t["pa"]}</b><span>Pts en contra</span></div></div>')
         if st:
-            body += f'<p class="sub" style="margin-top:8px">{st} <a href="/nacional/#playoffs">Ver la llave →</a></p>'
+            body += f'<p class="sub" style="margin-top:8px">{st} <a href="/nacional/playoffs/">Ver la llave →</a></p>'
         x = TS.get(k)
         if x and x.get('J'):
             J = x['J']
@@ -1513,7 +1627,9 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
             body += ('<h2 style="font-size:28px;margin-top:22px">En los líderes de la Nacional</h2><p class="sub" style="margin:-2px 0 8px">Sus jugadores entre los cinco mejores de la conferencia en cada categoría.</p><div class="nld">'
                      + ''.join(f'<div><span>{e(c)} · {e(pl)}º de la Nacional</span><b>{("#" + e(nu) + " ") if nu and nu != "0" else ""}{e(j)}</b><small>{e(val)}</small></div>' for c, pl, j, nu, val in L[k]) + '</div>')
         if os.path.isdir(os.path.join(SITE, 'jugadores', NSLUG[k])) or os.path.isdir(os.path.join(SITE, 'nacional', 'equipos', NSLUG[k], 'roster')):
-            body += f'<p style="margin-top:12px"><a href="{path}roster/">Jugadores de {e(n)} →</a></p>'
+            body += f'<h2 style="font-size:24px;margin-top:20px">Roster</h2><p><a href="{path}roster/">Jugadores de {e(n)} →</a></p>'
+        else:
+            body += '<h2 style="font-size:24px;margin-top:20px">Roster</h2><p class="gm-meta">Este equipo no ha publicado su roster.</p>'
         tl = list(TIT.get(k, []))
         ys = sorted(TT.get(k, []), reverse=True)
         if ys and not any(c == 'Conferencia Nacional' for c, _ in tl):
