@@ -492,7 +492,7 @@ def draft_html(D, J):
             st = '<td>' + ('Declarado' if r['decl'] else 'En la lista') + '</td>'
         t5 = ''.join(f'<span class="dtag o">Top 5 {e(t)} #{n}</span>' for t, n in r['t5'])
         num = p['n'] if p else r['x'].get('numero')
-        return (f'<tr data-pos="{e(pos_(r))}"><td class="team"><div class="dtn">{av(r)}<div>{name_(r)}{tags(r, ("decl",))}{t5}<small>{e(tname_(r))}{" · #" + str(num) if num is not None else ""}'
+        return (f'<tr data-pos="{e(G.pos_cat(pos_(r)))}"><td class="team"><div class="dtn">{av(r)}<div>{name_(r)}{tags(r, ("decl",))}{t5}<small>{e(tname_(r))}{" · #" + str(num) if num is not None else ""}'
                 f'{"" if p else " · sin perfil en el sitio"}</small></div></div></td><td><span class="abbr">{e(pos_(r))}</span></td><td class="num">{age or "—"}</td><td class="num">{h or "—"}</td><td class="num">{w or "—"}</td>{st}</tr>')
     decl = sorted([r for r in R.values() if r['decl']], key=sortk)
     out += (f'<h2 id="declarados" style="font-size:26px;margin-top:24px">Declarados elegibles ({len(decl)})</h2>'
@@ -500,7 +500,8 @@ def draft_html(D, J):
             '<div class="tbl-box"><table class="roster drt"><thead><tr><th>Jugador</th><th>Pos.</th><th>Edad</th><th>Est.</th><th>Peso</th></tr></thead><tbody>'
             + ''.join(trow(r, False) for r in decl) + '</tbody></table></div>')
     allr = sorted(R.values(), key=sortk)
-    poss = [ps for ps in POS_ORD if any(pos_(r) == ps for r in allr)] + sorted({pos_(r) for r in allr} - set(POS_ORD) - {''})
+    cats_ = {G.pos_cat(pos_(r)) for r in allr} - {''}
+    poss = [ps for ps in POS_ORD if ps in cats_] + sorted(cats_ - set(POS_ORD))
     out += (f'<h2 id="elegibles" style="font-size:26px;margin-top:24px">Todos los elegibles ({len(allr)})</h2>'
             f'<p class="gm-meta">Declarados más los jugadores de la Liga Mayor en la lista de elegibles. Filtra por posición.</p>'
             '<div class="drf" id="drf"><button type="button" data-p="" aria-pressed="true">Todos</button>' + ''.join(f'<button type="button" data-p="{e(ps)}" aria-pressed="false">{e(ps)}</button>' for ps in poss) + '</div>'

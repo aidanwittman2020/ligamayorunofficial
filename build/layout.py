@@ -12,6 +12,7 @@ CSS_V = '32'
 LINK = f'<link rel="stylesheet" href="/layout.css?v={CSS_V}" id="lay">'
 
 import datetime
+from generate import sing   # singular cuando el número es 1
 
 CARET = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
@@ -339,6 +340,7 @@ def main():
                 new = re.sub(r'<script id="lay-nac">.*?</script>', '', new, flags=re.S)
                 new = new.replace('</body>', NAC_JS + '</body>', 1)
             new = skip_link(new)
+            new = sing(new)
             new = version_escudos(new)
             if new != h:
                 open(fp, 'w', encoding='utf-8').write(new)

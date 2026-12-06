@@ -99,6 +99,41 @@ def norm(x):
     return unicodedata.normalize('NFD', str(x or '').strip().lower()).encode('ascii', 'ignore').decode()
 
 
+# Singular cuando el número es 1 («1 sack», «1 tackle», «1 recepción»…), en todo el texto del sitio y en las imágenes.
+SING = {'sacks': 'sack', 'tackles': 'tackle', 'tackleadas': 'tackleada', 'recepciones': 'recepción', 'intercepciones': 'intercepción',
+        'acarreos': 'acarreo', 'selecciones': 'selección', 'jugadores': 'jugador', 'elegidos': 'elegido', 'anotaciones': 'anotación',
+        'touchdowns': 'touchdown', 'victorias': 'victoria', 'derrotas': 'derrota', 'partidos': 'partido', 'juegos': 'juego', 'yardas': 'yarda',
+        'puntos': 'punto', 'goles': 'gol', 'regresos': 'regreso', 'fumbles': 'fumble', 'equipos': 'equipo', 'declarados': 'declarado'}
+_SING_RE = re.compile(r'(?<![\d.,])\b1(\s|&nbsp;)(' + '|'.join(SING) + r')\b', re.I)
+
+
+def sing(text):
+    return _SING_RE.sub(lambda m: '1' + m.group(1) + (SING[m.group(2).lower()].capitalize() if m.group(2)[0].isupper() else SING[m.group(2).lower()]), text)
+
+
+class SingDraw:
+    """ImageDraw que escribe en singular cuando toca (para las imágenes de compartir)."""
+    def __init__(self, d):
+        self._d = d
+
+    def __getattr__(self, k):
+        return getattr(self._d, k)
+
+    def text(self, xy, t, *a, **k):
+        return self._d.text(xy, sing(t) if isinstance(t, str) else t, *a, **k)
+
+
+# Catálogo único de posiciones para filtros, agrupaciones y «Otros … de …». En el perfil se sigue viendo la posición original.
+POS_CAT = {'DE': 'DL', 'DT': 'DL', 'NT': 'DL', 'DL': 'DL', 'SS': 'S', 'FS': 'S', 'S': 'S', 'OT': 'OL', 'OG': 'OL', 'C': 'OL', 'G': 'OL', 'T': 'OL', 'OL': 'OL',
+           'ILB': 'LB', 'OLB': 'LB', 'MLB': 'LB', 'LB': 'LB', 'HB': 'RB', 'TB': 'RB', 'RB': 'RB', 'PB': 'TE', 'H': 'TE', 'TE': 'TE', 'SE': 'WR', 'FL': 'WR', 'WR': 'WR',
+           'CB': 'CB', 'DB': 'DB', 'QB': 'QB', 'FB': 'FB', 'K': 'K', 'PK': 'K', 'P': 'P', 'LS': 'LS'}
+
+
+def pos_cat(pos):
+    p_ = (pos or '').strip().upper()
+    return POS_CAT.get(p_, p_)
+
+
 PARTICULAS = {'de', 'del', 'la', 'las', 'los', 'san', 'mc', 'y', 'da', 'di', 'van', 'von', 'le'}
 
 
@@ -321,15 +356,60 @@ def reg_url(pid):
     return _REG.get(pid or '', '')
 
 
+_ROST = None
+
+
+def _nz(x):
+    return unicodedata.normalize('NFD', str(x or '')).encode('ascii', 'ignore').decode().lower()
+
+
+def find_player(team, name, pid=None):
+    """Nombre como viene en la crónica («M.Martos», «Angel Alvarado») -> (nombre del sitio, perfil). Busca en el roster de ese equipo:
+    cada palabra debe estar en el nombre del sitio (sin acentos) y una inicial («M.») vale por el primer nombre. Si no hay un solo candidato, se deja como viene."""
+    global _ROST
+    if _ROST is None:
+        _ROST = {}
+        fp = os.path.join(SITE, 'jugadores', 'registro.csv')
+        if os.path.exists(fp):
+            for r in csv.DictReader(open(fp, encoding='utf-8')):
+                _ROST.setdefault(r.get('Equipo', ''), []).append((r.get('Jugador', ''), re.sub(r'^https?://[^/]+', '', r.get('Perfil') or ''), r['ID']))
+    if pid:
+        for L in _ROST.values():
+            for n_, u_, i_ in L:
+                if i_ == pid:
+                    return n_, u_
+    raw = re.sub(r'\.(?=\S)', '. ', str(name or '')).strip()
+    toks = [t for t in re.split(r'\s+', _nz(raw)) if t]
+    if not toks or raw.lower().startswith('sin nombre'):
+        return raw, ''
+    cand = []
+    for n_, u_, i_ in _ROST.get(team, []):
+        w = _nz(n_).split()
+        ok = True
+        for i, t in enumerate(toks):
+            if t.endswith('.') and len(t) <= 3:
+                if not (w and w[0].startswith(t[:-1])):
+                    ok = False
+            elif t not in w:
+                ok = False
+        if ok or (len(w) >= 2 and all(x in toks for x in w)):   # o al revés: la crónica trae el nombre más largo que el roster
+            cand.append((n_, u_))
+    return cand[0] if len(cand) == 1 else (raw, '')
+
+
 def play_text(p):
     yd = f"{p['y']} yd" if p['y'] else ''
-    J = e(p['j'])
-    u = reg_url(p.get('id'))
+    nm_, u = find_player(p.get('t'), p['j'], p.get('id'))
+    J = e(nm_)
     if u and J:
         J = f'<a href="{u}" style="color:inherit">{J}</a>'
+    if p.get('p'):
+        pn_, pu_ = find_player(p.get('t'), p['p'])
+        p = dict(p, p=pn_, pu=pu_)
     k = p['k']
     if k == 'td pase':
-        return 'Touchdown · pase', (J or 'TD') + (f", pase{' de ' + yd if yd else ''} de {e(p['p'])}" if p['p'] else (f', pase de {yd}' if yd else ''))
+        pas = f'<a href="{p["pu"]}" style="color:inherit">{e(p["p"])}</a>' if p.get('pu') else e(p['p'])
+        return 'Touchdown · pase', (J or 'TD') + (f", pase{' de ' + yd if yd else ''} de {pas}" if p['p'] else (f', pase de {yd}' if yd else ''))
     if k == 'td carrera':
         return 'Touchdown · carrera', (J or 'TD') + (f', carrera de {yd}' if yd else '')
     if k == 'td defensivo':
@@ -425,7 +505,7 @@ def og_image(g, A, H, tv, nac=None):
         return f
     W, Hh = 1200, 630
     im = Image.new('RGB', (W, Hh), '#0E1511')
-    d = ImageDraw.Draw(im)
+    d = SingDraw(ImageDraw.Draw(im))
     d.rectangle([0, Hh - 14, W, Hh], fill='#3DBE73')
     d.text((60, 46), 'LIGA MAYOR UNOFFICIAL', font=F(30, 800, 100), fill='#3DBE73')
     lbl = {'CF': 'CUARTOS DE FINAL', 'SF': 'SEMIFINAL', 'F': 'LA FINAL'}.get(g['w'], wk_label(g['w']).upper())
@@ -480,7 +560,7 @@ def team_og(path, badge, name, sub, rec, place, status, hc, color='#3DBE73'):
         return f
     W, Hh = 1200, 630
     im = Image.new('RGB', (W, Hh), '#0E1511')
-    d = ImageDraw.Draw(im)
+    d = SingDraw(ImageDraw.Draw(im))
     d.rectangle([0, Hh - 14, W, Hh], fill='#3DBE73')
     try:
         b = Image.open(os.path.join(SITE, badge.lstrip('/'))).convert('RGBA').resize((340, 340), Image.NEAREST)
@@ -658,6 +738,8 @@ def game_page(g, G, PL, S):
     body += f'<h1 class="gm-h1">{e(A["n"])} vs {e(H["n"])}</h1>'
     body += f'<p class="gm-meta">Liga Mayor ONEFA {YEAR} · 14 Grandes · {e(wl)}{(" · " + e(g["det"])) if g["det"] and not g["live"] else ""}</p>'
     body += f'<div class="gm-top">{team(g["a"], A, aL, "Visitante")}{sc}{team(g["h"], H, hL, "Local")}<div class="gm-st{" live" if g["live"] else ""}" id="gm-st">{e(status)}</div></div>'
+    if not tv:
+        body += f'<div class="wb2"><div><span>Transmisión</span><b>Sin información</b></div></div>'
     if tv:
         lbl = 'Ver transmisión' if g['fin'] else 'Ver partido'
         body += f'<div class="wb2"><div><span>{"Se transmitió por" if g["fin"] else "Dónde ver"}</span><b>{e(tv)}</b></div>{f"<a href=\"{e(lk)}\" target=\"_blank\" rel=\"noopener\">{lbl} ▶</a>" if lk else ""}</div>'
@@ -1361,6 +1443,7 @@ def nac_pages(local):
         fin = st == 'final' and A is not None and H is not None
         g = {'w': w, 'a': a, 'h': h, 'as': A if fin else None, 'hs': H if fin else None, 'fin': fin, 'live': st == 'en vivo',
              'd': v(r, jc, 'fecha'), 't': re.sub(r'\s*hrs?\.?$', '', v(r, jc, 'hora')), 'det': v(r, jc, 'detalle'),
+             'tv': v(r, jc, 'transmision') or v(r, jc, 'tv'), 'lk': v(r, jc, 'link'),
              'ya': num(v(r, jc, 'yds visitante')), 'yh': num(v(r, jc, 'yds local')),
              'st': {k: (num(v(r, jc, c + ' visitante')), num(v(r, jc, c + ' local'))) for k, c in GSTAT_COLS}}
         p = nac_path(w, a, h)
@@ -1686,6 +1769,9 @@ def nac_game_page(g, P, rec, STAFF, path):
     facts = f'<div><dt>Fecha</dt><dd>{e(long_date(g["d"])) if g["d"] else "Por definir"}{" · " + e(g["t"]) + " h" if g["t"] else ""}</dd></div>'
     if stadium:
         facts += f'<div><dt>Estadio</dt><dd>{e(stadium)}</dd></div>'
+    lk_ = g.get('lk') if re.match(r'https?://', g.get('lk') or '') else ''
+    facts += (f'<div><dt>Transmisión</dt><dd>{e(g["tv"]) if g.get("tv") else "Sin información"}'
+              + (f' · <a href="{e(lk_)}" target="_blank" rel="noopener">{"Ver transmisión" if g["fin"] else "Ver partido"} ▶</a>' if lk_ else '') + '</dd></div>')
     for k, lbl in ((g['a'], 'Head coach visita'), (g['h'], 'Head coach local')):
         if STAFF.get(k):
             facts += f'<div><dt>{lbl}</dt><dd>{e(STAFF[k][0])}</dd></div>'

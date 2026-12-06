@@ -733,7 +733,7 @@ def player_og(p, av_html, age, h, w):
     u = AV.uniform(p['liga'], p['team'])
     W, H = 1200, 630
     im = Image.new('RGB', (W, H), '#0E1511')
-    d = ImageDraw.Draw(im)
+    d = G.SingDraw(ImageDraw.Draw(im))
     jc = u.get('j', '#1F4FC1').lstrip('#')
     dark = sum(int(jc[i:i + 2], 16) for i in (0, 2, 4)) / 3 < 70
     if dark:  # jersey negro o muy oscuro: fondo claro para que se vea el muñequito
@@ -900,9 +900,9 @@ def player_page(p, P):
         f'<tr><td>{y}</td><td class="team"><a href="{t_["url"]}" style="display:inline-flex;gap:6px;align-items:center;color:inherit">'
         + (f'<img src="{t_["img"]}" alt="" width="22" height="22" style="image-rendering:pixelated">' if t_.get('img') else '') + f'{e(t_["n"])}</a></td><td>{lg_}</td><td>{e(st_)}</td></tr>'
         for y, t_, lg_, st_ in tray) + '</tbody></table></div>')
-    mates = [q for q in P if q is not p and q['liga'] == p['liga'] and q['team'] == p['team'] and q['pos'] == p['pos'] and not q.get('ex') and not p.get('ex')][:12]
+    mates = [q for q in P if q is not p and q['liga'] == p['liga'] and q['team'] == p['team'] and G.pos_cat(q['pos']) == G.pos_cat(p['pos']) and p['pos'] and not q.get('ex') and not p.get('ex')][:12]
     if mates:
-        body += f'<h2 style="font-size:24px;margin-top:22px">Otros {e(p["pos"])} de {e(T["n"])}</h2><div class="pl2">' + ''.join(
+        body += f'<h2 style="font-size:24px;margin-top:22px">Otros {e(G.pos_cat(p["pos"]))} de {e(T["n"])}</h2><div class="pl2">' + ''.join(
             f'<a href="{q["url"]}"><span class="n">{q["n"] if q["n"] is not None else ""}</span><span>{e(q["name"])}</span><small>{e(q["pos"])}</small></a>' for q in mates) + '</div>'
     if p.get('ex'):
         if p.get('bio'):
@@ -944,7 +944,7 @@ def team_list_page(T, ps):
     rows = ''
     for p in sorted(ps, key=lambda q: (q['n'] if q['n'] is not None else 999)):
         age, h, w = phys(p)
-        rows += f'<tr><td class="pos num">{p["n"] if p["n"] is not None else ""}</td><td class="team"><a href="{p["url"]}">{e(p["name"])}</a></td><td><span class="abbr">{e(p["pos"])}</span></td><td class="num">{age or ""}</td><td class="num">{h or ""}</td><td class="num">{w or ""}</td></tr>'
+        rows += f'<tr><td class="pos num">{p["n"] if p["n"] is not None else ""}</td><td class="team"><a href="{p["url"]}">{e(p["name"])}</a></td><td><span class="abbr">{e(p["pos"] or "—")}</span></td><td class="num">{age or ""}</td><td class="num">{h or ""}</td><td class="num">{w or ""}</td></tr>'
     p0_team = ps[0]['team'] if ps else ''
     body = nav + f'<h1 class="gm-h1">Jugadores de {e(T["n"])} {YEAR}</h1><p class="gm-meta">{len(ps)} jugadores · {T["conf"]}. Pica un nombre para ver su perfil. <a href="/estadisticas/jugadores/?{"liga=nac&amp;" if T["conf"] != "14 Grandes" else ""}equipo={p0_team}">Sus estadísticas, con filtros →</a></p>'
     body += f'<div class="tbl-box"><table class="roster"><thead><tr><th>#</th><th>Nombre</th><th>Pos.</th><th>Edad</th><th>Est.</th><th>Peso</th></tr></thead><tbody>{rows}</tbody></table></div><p class="note" style="margin-top:6px">Estatura en metros y peso en kilos.</p>'
@@ -1012,7 +1012,7 @@ def patch_team_pages(P):
         rows = ''
         for p in ps:
             age, ht, w = phys(p)
-            rows += f'<tr><td class="pos num">{p["n"]}</td><td class="team"><a href="{p["url"]}">{e(p["name"])}</a></td><td><span class="abbr">{e(p["pos"])}</span></td><td class="num">{age or ""}</td><td class="num">{ht or ""}</td><td class="num">{w or ""}</td></tr>'
+            rows += f'<tr><td class="pos num">{p["n"]}</td><td class="team"><a href="{p["url"]}">{e(p["name"])}</a></td><td><span class="abbr">{e(p["pos"] or "—")}</span></td><td class="num">{age or ""}</td><td class="num">{ht or ""}</td><td class="num">{w or ""}</td></tr>'
         tbl = f'<table class="roster"><thead><tr><th>#</th><th>Nombre</th><th>Pos.</th><th>Edad</th><th>Est.</th><th>Peso</th></tr></thead><tbody>{rows}</tbody></table>'
         new = re.sub(r'<table class="roster">.*?</table>', lambda m: tbl, h, count=1, flags=re.S)
         new = new.replace('table.roster th:nth-child(3),table.roster td:nth-child(3){text-align:right}',
