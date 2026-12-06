@@ -307,7 +307,7 @@ def duelos_html(TN, keys, full=True):
               '<div class="lg" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">' + ''.join(res_card(TN, g) for g in lfa_2026.RES if g[0] == r) + '</div></div>')
     h += ('<script>document.getElementById("lw26").addEventListener("click",e=>{const b=e.target.closest("[data-w26]");if(!b)return;const w=b.dataset.w26;'
           'document.querySelectorAll("[data-w26]").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll("[data-wk26]").forEach(x=>x.hidden=x.dataset.wk26!==w)})</script>')
-    h += '<h2 style="font-size:28px;margin-top:26px">Líderes 2026</h2>' + lideres_2026_html(TN)
+    h += '<p class="sub" style="margin-top:14px"><a href="/lfa/lideres/">Líderes de la temporada 2026 →</a> · <a href="/lfa/estadisticas/">Estadísticas →</a></p>'
     return h
 
 
@@ -441,6 +441,100 @@ def assign_lfa(R, TN, D=()):
     json.dump(dict(sorted(reg.items())), open(IDS_LFA, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     json.dump(auto, open(AUTO, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     return reg
+
+
+# ---------- Estadísticas individuales 2026 (stats.lfa.mx, sumadas por partido) ----------
+STATS_TXT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'lfa_stats_2026.txt')
+API_KEY = {'GAN': 'GAL'}
+
+
+def _toks(s):
+    s = unicodedata.normalize('NFD', s.lower())
+    s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
+    return {t for t in re.split(r'[^a-z]+', s) if len(t) > 2 and t not in ('jr', 'sr', 'iii', 'del', 'las', 'los')}
+
+
+def nz_(x):
+    return unicodedata.normalize('NFD', x.lower()).encode('ascii', 'ignore').decode()
+
+
+def short_api(full, api):
+    """Nombre corto con el apellido que usa la propia LFA (JEREMY JOHNSON -> J. Johnson), escrito como en el roster."""
+    if full.startswith('Jugador #'):
+        return full
+    w = re.sub(r'\s*-\s*', '-', api).split()
+    if len(w) >= 3 and len(full.split()) >= 3 and nz_(w[1]) == nz_(full.split()[1]):
+        w = [w[0]] + w[2:]   # JOHN WESLEY KENNEDY -> J. Kennedy
+    if len(w) < 2:
+        return G.nombre_corto(full)
+    nz = lambda x: unicodedata.normalize('NFD', x.lower()).encode('ascii', 'ignore').decode()
+    fw = full.split()
+    sur = []
+    for t in w[1:]:
+        m = next((x for x in fw if nz(x) == nz(t)), None) or next((x for x in fw if len(t) > 4 and '-' not in t and nz(x)[:5] == nz(t)[:5]), None)
+        sur.append(m or '-'.join(x.capitalize() for x in t.split('-')))
+    return re.sub(r'\b(Ii|Iii|Iv)$', lambda m: m.group(1).upper(), full.split()[0][0] + '. ' + ' '.join(sur))
+
+
+def load_stats(R):
+    """Lee data/lfa_stats_2026.txt y une a cada jugador con su perfil del roster (equipo + número, revisando el nombre)."""
+    if not os.path.exists(STATS_TXT):
+        return [], []
+    P, GM, games = [], [], False
+    for ln in open(STATS_TXT, encoding='utf-8'):
+        ln = ln.strip()
+        if ln.startswith('#GAMES'):
+            games = True
+            continue
+        if not ln or ln.startswith('#'):
+            continue
+        f = ln.split('|')
+        if games:
+            GM.append({'id': f[0], 'w': f[1], 'd': f[2], 'a': API_KEY.get(f[3], f[3]), 'sa': int(f[4]), 'h': API_KEY.get(f[5], f[5]), 'sh': int(f[6]), 'venue': f[7], 'tv': f[8]})
+            continue
+        k = API_KEY.get(f[2], f[2])
+        s = {x.split(':')[0]: [float(v) for v in x.split(':')[1].split(',')] for x in f[6:]}
+        cand = [p for p in R.get(k, []) if p['n'] == f[3]]
+        tk = _toks(f[1])
+        m = next((p for p in cand if not tk or tk & _toks(p['name'])), None)
+        if not m and tk:
+            m = next((p for p in R.get(k, []) if len(tk & _toks(p['name'])) >= min(2, len(tk))), None)
+        if not m and len(cand) == 1 and not tk:
+            m = cand[0]
+        name = m['name'] if m else ' '.join(w.capitalize() for w in f[1].lower().split()) or f'Jugador #{f[3]}'
+        P.append({'id': f[0], 'name': name, 'short': short_api(name, f[1]), 'k': k, 'n': f[3], 'pos': (m['pos'] if m and m.get('pos') else f[4].split(',')[0]), 'g': int(f[5]), 's': s,
+                  'url': (m.get('url') if m else None) or team_path(k)})
+    return P, GM
+
+
+def stats_rows(SP, TN):
+    """Mismo formato de fila que /jugadores/stats.json de la ONEFA (columnas de SKEYS), para usar la misma tabla con filtros."""
+    out = []
+    for p in SP:
+        s, g, mb = p['s'], p['g'], {}
+        if 'P' in s and s['P'][1]:
+            c, a, y, td, i, lg, sk = s['P']
+            mb['passing'] = [g, int(c), int(a), c / a if a else None, int(y), int(td), int(i)]
+        if 'R' in s and s['R'][0]:
+            a, y, td, lg = s['R']
+            mb['rushing'] = [g, int(a), int(y), round(y / a, 1) if a else None, int(td)]
+        if 'C' in s and s['C'][1]:
+            t, r, y, td, lg = s['C']
+            mb['receiving'] = [g, int(r), int(y), round(y / r, 1) if r else None, int(td)]
+        if 'D' in s and sum(s['D']):
+            t, ast, sk, tfl, i, pd, ff, fr = s['D']
+            mb['tackles'] = [g, int(t + ast), sk, int(fr)]
+            if i:
+                mb['ints'] = [int(i), None]
+        if 'K' in s and (s['K'][1] or s['K'][3]):
+            xm, xa, fm, fa, lg = s['K']
+            mb['kickers'] = [int(xm), int(xm + 3 * fm), int(fm)]
+        tr, tc = (mb.get('rushing') or [0] * 5)[4], (mb.get('receiving') or [0] * 5)[4]
+        if tr or tc:
+            mb['tdt'] = [tr + tc]
+        if mb:
+            out.append([p['name'], p['k'], tname(TN, p['k']), p['pos'], p['n'], None, None, None, p['url'], mb, 'LFA', None, [], p['short']])
+    return out
 
 
 PBUILD = {'OL': 'big', 'DL': 'big', 'QB': 'skill', 'WR': 'skill', 'DB': 'skill', 'CB': 'skill', 'S': 'skill', 'K': 'skill', 'P': 'skill', 'LS': 'skill'}
@@ -956,6 +1050,33 @@ def build(local):
         for p in P_:
             if p.get('url') and not p.get('onefa'):
                 out.append(G.write(p['url'], lfa_player_page(p, k, TN, J.CSS)))
+    # /lfa/estadisticas/jugadores/: la misma tabla con filtros de la Liga Mayor, con los números oficiales de la LFA 2026
+    import extras as EX
+    SP, _gm = load_stats(R)
+    rows = stats_rows(SP, TN)
+    os.makedirs(os.path.join(G.SITE, 'lfa', 'jugadores'), exist_ok=True)
+    js = json.dumps({'keys': EX.SKEYS, 'p': rows}, ensure_ascii=False, separators=(',', ':'))
+    fp = os.path.join(G.SITE, 'lfa', 'jugadores', 'stats.json')
+    if not os.path.exists(fp) or open(fp, encoding='utf-8').read() != js:
+        open(fp, 'w', encoding='utf-8').write(js)
+    sjs = (EX.ST_JS.replace("U.get('liga')==='nac'?'NAC':'14G'", "'LFA'").replace("/img/${p[10]==='NAC'?'N_':''}${E(p[1])}.png", "/img/lfa/${E(p[1])}.png")
+           .replace("fetch('/jugadores/stats.json')", "fetch('/lfa/jugadores/stats.json')"))
+    assert "'LFA'" in sjs and '/img/lfa/' in sjs and '/lfa/jugadores/stats.json' in sjs
+    navs, lds = G.crumbs([('LFA', '/lfa/'), ('Estadísticas', '/lfa/estadisticas/'), ('Jugadores', None)])
+    cats = [('pase', 'Pase'), ('tierra', 'Tierra'), ('recepcion', 'Recepción'), ('defensa', 'Defensa'), ('td', 'Anotaciones'), ('pateo', 'Pateo')]
+    bs = navs + (f'<h1 class="gm-h1">Estadísticas de jugadores LFA {PREV["season"]}</h1><p class="gm-meta">Todos los jugadores de la temporada {PREV["season"]} (con playoffs), no solo los líderes. '
+                 'Elige la categoría, filtra por equipo o busca un nombre, y toca cualquier columna para ordenar.</p>')
+    bs += ('<div id="stl" hidden><button type="button" data-v="LFA" aria-pressed="true">LFA</button></div>'
+           '<div class="drf" id="stc">' + ''.join(f'<button type="button" data-v="{k_}" aria-pressed="{str(k_ == "pase").lower()}">{t_}</button>' for k_, t_ in cats) + '</div>'
+           '<div class="stf"><input id="stq" class="srch" type="search" placeholder="Buscar jugador" aria-label="Buscar jugador" autocomplete="off">'
+           '<select id="ste" class="srch" aria-label="Equipo"><option value="">Todos los equipos</option></select></div>'
+           '<p class="sub" id="stn">Cargando…</p><div class="tbl-box"><table class="roster drt sttab" id="stt"></table></div>')
+    bs += ('<p class="note">Estadísticas oficiales de la LFA (stats.lfa.mx), sumadas partido por partido; incluyen semifinales y Tazón México. Tackles = solos + asistidos. '
+           'Los promedios piden un mínimo de jugadas para que no gane alguien con un solo intento.</p>'
+           '<p class="sub"><a href="/lfa/lideres/">Líderes →</a> · <a href="/lfa/estadisticas/equipos/">Rankings de equipos →</a> · <a href="/estadisticas/jugadores/">Estadísticas de la Liga Mayor →</a></p>')
+    out.append(G.write('/lfa/estadisticas/jugadores/', page(f'Estadísticas de jugadores LFA {PREV["season"]}: pase, tierra, recepción y defensa',
+                                                            f'Estadísticas individuales de todos los jugadores de la LFA {PREV["season"]}, con filtros por categoría y equipo: pase, tierra, recepción, defensa, anotaciones y pateo.',
+                                                            '/lfa/estadisticas/jugadores/', J.CSS + EX.DR_CSS + EX.ST_CSS + bs + sjs, [lds])))
     # Estadísticas de la LFA: mismo formato que /estadisticas/ de la Liga Mayor (tarjetas arriba, líderes abajo).
     # Rosters y jugadores de la ONEFA están en Más: no son estadísticas.
     import extras as EX
@@ -972,10 +1093,17 @@ def build(local):
     b = nav + (f'<h1 class="gm-h1">Estadísticas LFA</h1><p class="gm-meta">Líderes, rankings de equipos y resultados de la temporada {PREV["season"]}. '
                f'Las estadísticas de {SEASON} aparecen aquí cuando arranque la temporada ({SEASON_START}).</p>')
     b += f'<h2 style="font-size:26px;margin-top:14px">Temporada {PREV["season"]}</h2><div class="mas">' + ''.join(f'<a href="{u}"><b>{e(t_)}</b><span>{e(d_)}</span></a>' for t_, d_, u in [
-        ('Líderes', 'Pase, tierra, recepción y defensa', '#lideres'), ('Rankings de equipos', 'Puntos a favor, en contra y diferencia', '/lfa/estadisticas/equipos/'),
+        ('Estadísticas de jugadores', 'Todos los jugadores, con filtros por categoría y equipo', '/lfa/estadisticas/jugadores/'),
+        ('Líderes', 'Pase, tierra, recepción y defensa', '/lfa/lideres/'), ('Rankings de equipos', 'Puntos a favor, en contra y diferencia', '/lfa/estadisticas/equipos/'),
         ('Tabla', f'Posiciones de la temporada {PREV["season"]}', '/lfa/tabla/'), ('Resultados', 'Todos los partidos, semana por semana', '/lfa/juegos/'),
         ('Playoffs', 'Semifinales y Tazón México', '/lfa/playoffs/')]) + '</div>'
-    b += f'<h2 id="lideres" style="font-size:26px;margin-top:22px;scroll-margin-top:80px">Líderes {PREV["season"]}</h2>' + lideres_2026_html(TN)
+    # /lfa/lideres/: los líderes en su propia página (como /lideres/ y /nacional/lideres/)
+    navl, ldl = G.crumbs([('LFA', '/lfa/'), ('Estadísticas', '/lfa/estadisticas/'), ('Líderes', None)])
+    bl = navl + f'<h1 class="gm-h1">Líderes estadísticos LFA {PREV["season"]}</h1><p class="gm-meta">Los mejores de la temporada {PREV["season"]} en pase, tierra, recepción y defensa (incluye playoffs).</p>'
+    bl += lideres_2026_html(TN)
+    bl += '<p class="sub" style="margin-top:16px"><a href="/lfa/estadisticas/equipos/">Rankings de equipos →</a> · <a href="/lideres/">Líderes de los 14 Grandes →</a> · <a href="/nacional/lideres/">Líderes de la Nacional →</a></p>'
+    bl += '<p class="note">Estadísticas oficiales de la LFA (stats.lfa.mx).</p>'
+    out.append(G.write('/lfa/lideres/', page(f'Líderes estadísticos LFA {PREV["season"]}: pase, tierra, recepción y defensa', f'Los líderes de la LFA {PREV["season"]} en yardas de pase, por tierra, recepción, tackles, sacks e intercepciones.', '/lfa/lideres/', bl, [ldl])))
     b += '<p class="note">Estadísticas oficiales de la LFA (stats.lfa.mx). Rosters y jugadores de la ONEFA en la LFA: <a href="/lfa/mas/">Más</a>. Sitio no oficial; no está afiliado a la LFA.</p>'
     out.append(G.write('/lfa/estadisticas/', page(f'Estadísticas LFA: líderes, rankings de equipos y resultados', f'Estadísticas de la LFA: líderes {PREV["season"]}, rankings de equipos por puntos y resultados.', '/lfa/estadisticas/', b, [ld_b])))
     # buscador: los jugadores de la LFA también salen en /jugadores/?buscar
@@ -1103,7 +1231,7 @@ def build(local):
     sp = os.path.join(G.SITE, 'sitemap.xml')
     sm = open(sp, encoding='utf-8').read()
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'/lfa/[^<]*</loc>.*?</url>\n?', '', sm, flags=re.S)
-    urls = ['/lfa/', '/lfa/tabla/', '/lfa/juegos/', '/lfa/playoffs/', '/lfa/estadisticas/equipos/', '/lfa/equipos/', '/lfa/draft/', '/lfa/de-la-onefa/', '/lfa/historia/', '/lfa/mas/', '/lfa/estadisticas/'] + [team_path(t['clave']) for t in teams if t['clave'] in TSLUG]
+    urls = ['/lfa/', '/lfa/tabla/', '/lfa/juegos/', '/lfa/playoffs/', '/lfa/estadisticas/equipos/', '/lfa/lideres/', '/lfa/estadisticas/jugadores/', '/lfa/equipos/', '/lfa/draft/', '/lfa/de-la-onefa/', '/lfa/historia/', '/lfa/mas/', '/lfa/estadisticas/'] + [team_path(t['clave']) for t in teams if t['clave'] in TSLUG]
     prof = sorted({p['url'] for P_ in R.values() for p in P_ if p.get('url') and not p.get('onefa')})
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'(' + '|'.join(re.escape(u) for u in prof) + r')</loc>.*?</url>\n?', '', sm, flags=re.S) if prof else sm
     urls += prof

@@ -67,7 +67,7 @@ def mas_groups(lg):
 def active(path, lg):
     """Qué opción del menú se marca en cada página."""
     if lg == 'lfa':
-        for pre, t in (('lfa/tabla/', 'Tabla'), ('lfa/juegos/', 'Juegos'), ('lfa/equipos/', 'Equipos'), ('lfa/estadisticas/', 'Estadísticas'), ('lfa/de-la-onefa/', 'Estadísticas'), ('lfa/draft/', 'ctx'), ('lfa/historia/', 'Más'), ('lfa/mas/', 'Más'), ('lfa/playoffs/', 'Más')):
+        for pre, t in (('lfa/tabla/', 'Tabla'), ('lfa/juegos/', 'Juegos'), ('lfa/equipos/', 'Equipos'), ('lfa/estadisticas/', 'Estadísticas'), ('lfa/lideres/', 'Estadísticas'), ('lfa/de-la-onefa/', 'Estadísticas'), ('lfa/draft/', 'ctx'), ('lfa/historia/', 'Más'), ('lfa/mas/', 'Más'), ('lfa/playoffs/', 'Más')):
             if path.startswith(pre):
                 return t
         return ''
