@@ -624,6 +624,11 @@ def stats_json(P, J):
                 mb['tackles'] = pick_(cc['defense'], [0, 1, 4, None])
             if 'ints' not in mb and cc['defense'][6]:
                 mb['ints'] = [cc['defense'][6], None]
+        xk = (p.get('xs') or {}).get('kickers')
+        if 'kickers' in mb and xk and mb['kickers'][2] is None:
+            fg = [xk.get(k) for k in ('FG 10-30', 'FG 31-45', 'FG 46+') if xk.get(k) is not None]
+            if fg:
+                mb['kickers'][2] = sum(fg)
         # TD anotados (tierra + recepción); si FBA solo da el total, se usa ese
         xt = (p.get('xs') or {}).get('tdt')
         tr = (mb.get('rushing') or [None] * 5)[4]
@@ -639,6 +644,35 @@ def stats_json(P, J):
     fp = os.path.join(SITE, 'jugadores', 'stats.json')
     if not os.path.exists(fp) or open(fp, encoding='utf-8').read() != js:
         open(fp, 'w', encoding='utf-8').write(js)
+    return out
+
+
+def stats_ssr(out):
+    """La vista inicial de /estadisticas/jugadores/ (Pase, 14 Grandes, por yardas) escrita en el HTML, igual a la que arma el JavaScript."""
+    R = [p for p in out if p[10] == '14G' and p[9].get('passing')]
+    g = lambda p, i: p[9]['passing'][i] if i < len(p[9]['passing']) else None
+    R.sort(key=lambda p: (-(g(p, 4) if g(p, 4) is not None else -1e9), p[0]))
+    fmt = lambda v, d=0: '—' if v is None else (f'{v:,.{d}f}')
+    short = lambda n: n if len(n.split()) < 3 else n.split()[0][0] + '. ' + ' '.join(n.split()[1:])
+    cols = [('G', 'Juegos', lambda p: g(p, 0), 0), ('Comp', 'Pases completos', lambda p: g(p, 1), 0), ('Intent.', 'Intentos', lambda p: g(p, 2), 0),
+            ('%', 'Porcentaje de pases completos', lambda p: None if g(p, 3) is None else g(p, 3) * 100, 1), ('Yds', 'Yardas', lambda p: g(p, 4), 0),
+            ('Yds/J', 'Yardas por juego', lambda p: g(p, 4) / g(p, 0) if g(p, 4) is not None and g(p, 0) else None, 1), ('TD', 'Touchdowns', lambda p: g(p, 5), 0),
+            ('INT', 'Intercepciones lanzadas', lambda p: g(p, 6), 0)]
+    keys = ['G', 'Comp', 'Int', '%', 'yds', 'ypj', 'TD', 'INT']
+    th = ''.join(f'<th class="num{" on" if k == "yds" else ""}" aria-sort="{"descending" if k == "yds" else "none"}"><button type="button" data-c="{k}" title="{e(t)}">{lab}</button></th>'
+                 for k, (lab, t, f, d) in zip(keys, cols))
+    vals = [g(p, 4) for p in R]
+    tr = ''
+    for i, p in enumerate(R):
+        v = vals[i]; k = vals.index(v)
+        rk = '' if v is None else ('T-' if k + 1 < len(vals) and vals[k + 1] == v else '') + str(k + 1)
+        tr += (f'<tr><td class="num rk">{rk}</td><td class="team"><div class="dtn"><img class="stb" src="/img/{e(p[1])}.png" alt="" width="28" height="28" loading="lazy"><div>'
+               f'<a href="{e(p[8])}" title="{e(p[0])}"><span class="fn">{e(p[0])}</span><span class="sn">{e(short(p[0]))}</span></a>'
+               f'<small><span class="fn">{e(p[2])}</span><span class="sn">{e(p[1])}</span> · {e(p[3])}{" #" + str(p[4]) if p[4] != "" else ""}</small></div></div></td>'
+               + ''.join(f'<td class="num{" on" if kk == "yds" else ""}">{fmt(f(p), d)}</td>' for kk, (lab, t, f, d) in zip(keys, cols)) + '</tr>')
+    table = f'<thead><tr><th class="num">#</th><th>Jugador</th>{th}</tr></thead><tbody>{tr}</tbody>'
+    note = f'{len(R)} jugadores · ordenados por yardas'
+    return table, note
 
 
 COMPARE_JS = r'''<script>
@@ -750,23 +784,30 @@ const CATS={
  pateo:{t:'Pateo',has:p=>p[9].kickers,d:'Pts',cols:[['Pts','Puntos',p=>g(p,'kickers',1)],['PAT','Puntos extra',p=>g(p,'kickers',0)],['GC','Goles de campo',p=>g(p,'kickers',2)]]}};
 const U=new URLSearchParams(location.search);
 const S={liga:U.get('liga')==='nac'?'NAC':'14G',cat:CATS[U.get('cat')]?U.get('cat'):'pase',col:U.get('orden')||'',dir:-1,team:U.get('equipo')||'',q:''};
+const SHORT=n=>{const w=String(n).split(' ');return w.length<3?n:w[0][0]+'. '+w.slice(1).join(' ')};
 let D=null;const $=id=>document.getElementById(id);
 function chips(el,val){el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===val))}
 function teams(){const m=new Map();D.filter(p=>p[10]===S.liga).forEach(p=>m.set(p[1],p[2]));const t=$('ste');
  t.innerHTML='<option value="">Todos los equipos</option>'+[...m].sort((a,b)=>a[1].localeCompare(b[1],'es')).map(([k,n])=>`<option value="${E(k)}">${E(n)}</option>`).join('');
  if(!m.has(S.team))S.team='';t.value=S.team}
 function fmt(v,d){return v==null?'—':Number(v).toLocaleString('es-MX',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
-function draw(){const C=CATS[S.cat];const col=C.cols.find(c=>c[0]===S.col)||C.cols.find(c=>c[0]===C.d);S.col=col[0];
+function draw(){
+ // La Nacional no publica yardas totales y su «pateo» son puntos totales (incluye a quien anota TD)
+ const tb=document.querySelector('#stc [data-v="total"]');if(tb)tb.hidden=S.liga==='NAC';if(S.liga==='NAC'&&S.cat==='total')S.cat='pase';
+ const pb=document.querySelector('#stc [data-v="pateo"]');if(pb)pb.textContent=S.liga==='NAC'?'Puntos':'Pateo';
+ const C=CATS[S.cat];const col=C.cols.find(c=>c[0]===S.col)||C.cols.find(c=>c[0]===C.d);S.col=col[0];
  const q=nz(S.q.trim());let R=D.filter(p=>p[10]===S.liga&&C.has(p)&&(!S.team||p[1]===S.team)&&(!q||nz(p[0]).includes(q)));
  const min=col[4];let out=0;if(min){const n=R.length;R=R.filter(p=>(min[0](p)||0)>=min[1]);out=n-R.length}
- R.sort((a,b)=>{const x=col[2](a),y=col[2](b);if(x==null&&y==null)return a[0].localeCompare(b[0],'es');if(x==null)return 1;if(y==null)return -1;return (x-y)*S.dir||a[0].localeCompare(b[0],'es')});
+ const main=C.cols.find(c=>c[0]===C.d)[2];
+ R.sort((a,b)=>{const x=col[2](a),y=col[2](b);if(x==null&&y==null)return (main(b)??-1)-(main(a)??-1)||a[0].localeCompare(b[0],'es');if(x==null)return 1;if(y==null)return -1;return (x-y)*S.dir||(main(b)??-1)-(main(a)??-1)||a[0].localeCompare(b[0],'es')});
  const vals=R.map(p=>col[2](p));
  const th=C.cols.map(c=>`<th class="num${c[0]===col[0]?' on':''}" aria-sort="${c[0]===col[0]?(S.dir<0?'descending':'ascending'):'none'}"><button type="button" data-c="${E(c[0])}" title="${E(c[1])}">${E(c[5]||c[0])}</button></th>`).join('');
  const tr=R.map((p,i)=>{const v=vals[i];let k=vals.indexOf(v);const tie=v!=null&&(vals[k+1]===v);const rk=v==null?'':(tie?'T-':'')+(k+1);
-  return `<tr><td class="num rk">${rk}</td><td class="team"><div class="dtn"><img class="stb" src="/img/${p[10]==='NAC'?'N_':''}${E(p[1])}.png" alt="" width="28" height="28" loading="lazy"><div><a href="${E(p[8])}">${E(p[0])}</a><small>${E(p[2])} · ${E(p[3])}${p[4]!==''?' #'+E(p[4]):''}</small></div></div></td>`+
+  const sep=v==null&&(i===0||vals[i-1]!=null)?`<tr class="stsep"><td colspan="${C.cols.length+2}">Sin ${E(col[1].toLowerCase())} registrados</td></tr>`:'';
+  return sep+`<tr><td class="num rk">${rk}</td><td class="team"><div class="dtn"><img class="stb" src="/img/${p[10]==='NAC'?'N_':''}${E(p[1])}.png" alt="" width="28" height="28" loading="lazy"><div><a href="${E(p[8])}" title="${E(p[0])}"><span class="fn">${E(p[0])}</span><span class="sn">${E(SHORT(p[0]))}</span></a><small><span class="fn">${E(p[2])}</span><span class="sn">${E(p[1])}</span> · ${E(p[3])}${p[4]!==''?' #'+E(p[4]):''}</small></div></div></td>`+
   C.cols.map(c=>`<td class="num${c[0]===col[0]?' on':''}">${fmt(c[2](p),c[3])}</td>`).join('')+'</tr>'}).join('');
  $('stt').innerHTML=`<thead><tr><th class="num">#</th><th>Jugador</th>${th}</tr></thead><tbody>${tr||`<tr><td colspan="${C.cols.length+2}" class="sub">Sin jugadores con ese filtro.</td></tr>`}</tbody>`;
- $('stn').textContent=`${R.length} jugador${R.length===1?'':'es'} · ordenados por ${col[1].toLowerCase()}`+(min?` · mínimo ${min[2]}${out?` (${out} con menos no aparecen)`:''}`:'')+(S.liga==='NAC'?' · de la Nacional solo hay los líderes de cada categoría':'');
+ $('stn').textContent=`${R.length} jugador${R.length===1?'':'es'} · ordenados por ${col[1].toLowerCase()}`+(min?` · mínimo ${min[2]}${out?` (${out} con menos no aparecen)`:''}`:'')+(S.liga==='NAC'?' · de la Nacional solo hay los líderes de cada categoría'+(S.cat==='pateo'?'; «Puntos» son los puntos totales que publica la Nacional (pateo y touchdowns), sin desglose de goles de campo':''):'');
  chips($('stl'),S.liga);chips($('stc'),S.cat);
  const u=new URLSearchParams();if(S.liga==='NAC')u.set('liga','nac');if(S.cat!=='pase')u.set('cat',S.cat);if(S.col!==C.d)u.set('orden',S.col);if(S.team)u.set('equipo',S.team);
  history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''))}
@@ -781,13 +822,15 @@ fetch('/jugadores/stats.json').then(r=>r.json()).then(j=>{D=j.p;teams();draw()})
 ST_CSS = ('<style>.stf{display:grid;grid-template-columns:1fr 240px;gap:8px;margin:4px 0 6px}@media (max-width:640px){.stf{grid-template-columns:1fr}}.stf .srch{margin:0}'
           '.sttab th button{all:unset;cursor:pointer;white-space:nowrap}.sttab th.on button{color:var(--ink)}.sttab th.on button::after{content:" ▼";font-size:9px}.sttab th.on[aria-sort=ascending] button::after{content:" ▲"}'
           '.sttab td,.sttab th{display:table-cell!important;border:0!important;border-bottom:1px solid var(--line)!important;background:transparent;padding:8px 8px;vertical-align:middle}'
-          '@media (max-width:640px){.sttab td.team{min-width:150px!important;max-width:170px}.sttab td,.sttab th{padding:7px 6px}.sttab td.team a{font-size:14px}}'
+          '.sttab .sn{display:none}.sttab tr.stsep td{background:var(--surface);color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:10px 8px}'
+          '@media (max-width:640px){.sttab td.team{min-width:0!important;max-width:150px;width:150px}.sttab td.team a,.sttab td.team small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}'
+          '.sttab .fn{display:none}.sttab .sn{display:inline}.sttab td,.sttab th{padding:7px 6px;white-space:nowrap}.sttab td.team a{font-size:14px}.sttab .stb{width:22px;height:22px}}'
           '.sttab td.on{font-weight:800;color:var(--ink)}.sttab td.rk{color:var(--muted);font-weight:700;width:32px}.sttab .stb{flex:none;image-rendering:pixelated}'
           '.sttab td.team{position:sticky;left:0;background:var(--surface,var(--bg))!important;min-width:180px;z-index:1}.sttab td.team a{color:inherit;font-weight:700}.sttab td.team small{display:block;color:var(--muted);font-size:12px}'
           '.sttab th:nth-child(2){text-align:left}#stn{margin:4px 0 8px}</style>')
 
 
-def stats_table_page():
+def stats_table_page(ssr=None):
     """Estadísticas de jugadores con filtros (liga, categoría, equipo, nombre) y columnas que se ordenan, como las tablas de la NCAA."""
     path = '/estadisticas/jugadores/'
     nav, ld = G.crumbs([('Inicio', '/'), ('Estadísticas', '/estadisticas/'), ('Jugadores', None)])
@@ -797,7 +840,7 @@ def stats_table_page():
              '<div class="drf" id="stc">' + ''.join(f'<button type="button" data-v="{k}" aria-pressed="{str(k == "pase").lower()}">{t}</button>' for k, t in cats) + '</div>'
              '<div class="stf"><input id="stq" class="srch" type="search" placeholder="Buscar jugador" aria-label="Buscar jugador" autocomplete="off">'
              '<select id="ste" class="srch" aria-label="Equipo"><option value="">Todos los equipos</option></select></div>'
-             '<p class="sub" id="stn">Cargando…</p><div class="tbl-box"><table class="roster drt sttab" id="stt"></table></div>')
+             f'<p class="sub" id="stn">{ssr[1] if ssr else "Cargando…"}</p><div class="tbl-box"><table class="roster drt sttab" id="stt">{ssr[0] if ssr else ""}</table></div>')
     body += ('<p class="note">Estadísticas: Uriel González (FBA Stats); lo que FBA no publica viene de Cover Cero. Los promedios piden un mínimo de jugadas para que no gane alguien con un solo intento. '
              'Si FBA no separa los TD por tierra y por recepción de un jugador, solo aparece el total en Anotaciones.</p>')
     body += f'<p class="sub"><a href="/lideres/">Líderes →</a> · <a href="/jugadores/comparar/">Comparar jugadores →</a> · <a href="/equipos/estadisticas/">Rankings de equipos →</a></p>'
@@ -981,7 +1024,12 @@ def pages(P, J, local=None):
             h = h.replace(TS_CSS, J.CSS + TS_CSS, 1) if J.CSS not in h else h
             out.append((path, G.write(path, h)))
         print('estadísticas de equipos de la Nacional: fichas', patch_nac_team_stats(NV, NR))
-    stats_json(P, J)
+    rows = stats_json(P, J)
+    try:
+        path, h = stats_table_page(stats_ssr(rows))   # la tabla inicial ya va en el HTML (Google no depende del JavaScript)
+        G.write(path, h)
+    except Exception as ex:
+        print('estadísticas de jugadores: sin tabla inicial', ex)
     return out
 
 
@@ -1097,7 +1145,7 @@ def team_rank_page(V, R, C=None):
     nav, ld = G.crumbs([('Inicio', '/'), C['hub'], ('Estadísticas de equipos', None)])
     ttl = 'los 14 Grandes' if C['conf'] == '14 Grandes' else 'la Conferencia Nacional'
     body = nav + f'<h1 class="gm-h1">Estadísticas de equipos {YEAR}: rankings de {ttl}</h1>'
-    body += f'<p class="gm-meta">Temporada regular {YEAR}. Quién tuvo la mejor ofensiva, la mejor defensiva y quién cuidó más el balón. <a href="{C["cmp"]}">Compara a dos equipos →</a></p>'
+    body += f'<p class="gm-meta">Temporada regular {YEAR}. Quién tuvo la mejor ofensiva, la mejor defensiva y quién cuidó más el balón. <a href="{C["cmp"]}">Compara a dos equipos →</a> · <a href="/estadisticas/jugadores/{"?liga=nac" if C["conf"] != "14 Grandes" else ""}">Estadísticas de cada jugador →</a></p>'
     best = lambda m: min((k for k in V if m in R[k]), key=lambda k: R[k][m]) if any(m in R[k] for k in V) else None
     hl = [('Mejor ofensiva', 'ydsj', 'yds por juego', 1), ('Mejor defensiva', 'permj', 'yds permitidas por juego', 1), ('Más puntos', 'ppj', 'pts por juego', 1),
           ('Menos balones perdidos', 'bp', 'balones perdidos', 0), ('Más disciplinado', 'castj', 'castigos por juego', 1)]
@@ -1144,7 +1192,8 @@ def team_block(k, V, R, C=None):
         return ''
     entre = 'entre los 14 Grandes' if C['conf'] == '14 Grandes' else 'entre los equipos de la Nacional'
     return (f'<!--TS--><h2 id="estadisticas" style="font-size:28px;margin-top:22px">Estadísticas del equipo</h2><p class="sub" style="margin:-2px 0 8px">Temporada regular {YEAR} y su lugar {entre}. '
-            f'<a href="{C["rank"]}">Rankings →</a> · <a href="{C["cmp"]}?a={k}">Compáralo con otro equipo →</a></p><div class="tsk">{c}</div>'
+            f'<a href="{C["rank"]}">Rankings →</a> · <a href="{C["cmp"]}?a={k}">Compáralo con otro equipo →</a> · '
+            f'<a href="/estadisticas/jugadores/?{"liga=nac&amp;" if C["conf"] != "14 Grandes" else ""}equipo={k}">Estadísticas de cada jugador →</a></p><div class="tsk">{c}</div>'
             f'<p class="note">Fuente: {C["src"]}.</p><!--/TS-->')
 
 

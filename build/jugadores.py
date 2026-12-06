@@ -828,6 +828,13 @@ def player_page(p, P):
                             f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2><div class="card" style="margin-top:6px"><b>Resumen {YEAR}:</b> {e(main_line(p.get("pos"), mb, p.get("cc")))}</div>', 1)
     if not (cur and cur['cats']) and not p.get('star') and not ccall and not mb:
         body += f'<p class="gm-meta">Sin estadísticas individuales publicadas en {YEAR}.</p>'
+    if mb or ccall or (cur and cur['cats']):
+        P_ = (p.get('pos') or '').upper()
+        cat_ = 'pase' if P_ == 'QB' else 'tierra' if P_ in ('RB', 'FB', 'HB') else 'recepcion' if P_ in ('WR', 'TE', 'SB') else 'pateo' if P_ in ('K', 'P') else 'defensa' if P_ in (
+            'DL', 'DE', 'DT', 'NT', 'LB', 'ILB', 'OLB', 'MLB', 'DB', 'CB', 'S', 'FS', 'SS') else ''
+        if cat_:
+            q_ = ('liga=nac&amp;' if p['liga'] != '14G' else '') + f'cat={cat_}'
+            body += f'<p class="sub" style="margin-top:8px"><a href="/estadisticas/jugadores/?{q_}">Ver la tabla de su categoría →</a></p>'
     hist = sorted(p['seasons'].items(), reverse=True)
     if ccx and str(YEAR) not in p['seasons']:
         hist = [(str(YEAR), {'liga': p['liga'], 'team': p['team'], 'cats': {}})] + hist
@@ -880,7 +887,8 @@ def team_list_page(T, ps):
     for p in sorted(ps, key=lambda q: (q['n'] if q['n'] is not None else 999)):
         age, h, w = phys(p)
         rows += f'<tr><td class="pos num">{p["n"] if p["n"] is not None else ""}</td><td class="team"><a href="{p["url"]}">{e(p["name"])}</a></td><td><span class="abbr">{e(p["pos"])}</span></td><td class="num">{age or ""}</td><td class="num">{h or ""}</td><td class="num">{w or ""}</td></tr>'
-    body = nav + f'<h1 class="gm-h1">Jugadores de {e(T["n"])} {YEAR}</h1><p class="gm-meta">{len(ps)} jugadores · {T["conf"]}. Pica un nombre para ver su perfil.</p>'
+    p0_team = ps[0]['team'] if ps else ''
+    body = nav + f'<h1 class="gm-h1">Jugadores de {e(T["n"])} {YEAR}</h1><p class="gm-meta">{len(ps)} jugadores · {T["conf"]}. Pica un nombre para ver su perfil. <a href="/estadisticas/jugadores/?{"liga=nac&amp;" if T["conf"] != "14 Grandes" else ""}equipo={p0_team}">Sus estadísticas, con filtros →</a></p>'
     body += f'<div class="tbl-box"><table class="roster"><thead><tr><th>#</th><th>Nombre</th><th>Pos.</th><th>Edad</th><th>Est.</th><th>Peso</th></tr></thead><tbody>{rows}</tbody></table></div><p class="note" style="margin-top:6px">Estatura en metros y peso en kilos.</p>'
     body += f'<div class="more" style="margin-top:14px"><a href="{T["url"]}">Página de {e(T["n"])} →</a><a href="/jugadores/">Todos los equipos →</a></div>'
     body += '<p class="note">Roster: Guía ONEFA 2026 de Lucio Trucíos. Edad, estatura y peso: rosters publicados por los equipos.</p>' if T['conf'] == '14 Grandes' else '<p class="note">Edad, estatura y peso: rosters publicados por los equipos. Estadísticas: Uriel González (FBA Stats).</p>'
@@ -892,7 +900,7 @@ def index_page(P, teams):
     nav, ld_b = G.crumbs([('Inicio', '/'), ('Jugadores', None)])
     idx = [[p['name'], p['T']['n'], p['pos'], p['n'] if p['n'] is not None else '', p['url']] for p in P]
     g = lambda conf: '<div class="tg">' + ''.join(f'<a href="/jugadores/{T["slug"]}/"><img src="{T["img"]}" alt="" width="30" height="30">{e(T["n"])}</a>' for T in teams if T['conf'] == conf) + '</div>'
-    body = nav + f'<h1 class="gm-h1">Jugadores de la Liga Mayor {YEAR}</h1><p class="gm-meta">Perfil de {len(P)} jugadores de los 14 Grandes y la Conferencia Nacional: número, posición, edad, estatura, peso y estadísticas.</p>'
+    body = nav + f'<h1 class="gm-h1">Jugadores de la Liga Mayor {YEAR}</h1><p class="gm-meta">Perfil de {len(P)} jugadores de los 14 Grandes y la Conferencia Nacional: número, posición, edad, estatura, peso y estadísticas. <a href="/estadisticas/jugadores/">Ver las estadísticas de todos, con filtros →</a></p>'
     body += '<div class="cta2"><a href="/jugadores/comparar/"><b>Comparar jugadores</b><span>Dos jugadores lado a lado</span></a><a href="/equipos/comparar/"><b>Comparar equipos</b><span>Ofensiva, defensiva y más</span></a><a href="/equipos/estadisticas/"><b>Rankings de equipos</b><span>Los 14 Grandes en cada categoría</span></a></div><input id="q" class="srch" type="search" placeholder="Busca un jugador, equipo o sección (ej. equipo ideal)" aria-label="Buscar jugador"><div id="res" class="pl2"></div>'
     body += '<h2 style="font-size:26px;margin-top:18px">14 Grandes</h2>' + g('14 Grandes')
     body += '<h2 style="font-size:26px;margin-top:18px">Conferencia Nacional</h2>' + g('Conferencia Nacional')

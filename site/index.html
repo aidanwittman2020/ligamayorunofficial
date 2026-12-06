@@ -894,7 +894,7 @@ function withTies(b){const rows=b.rows.slice(),more=(LX.more||{})[b.id]||[];if(!
 function rankOf(rows,i){const v=rows[i][3],n=1+rows.filter(r=>r[3]>v).length,tie=rows.filter(r=>r[3]===v).length>1;return{n,t:(tie?'T-':'')+n}}
 function viewStats(){
   const max=b=>Math.max(...b.rows.map(r=>r[3]));
-  return`<h2>Líderes</h2><p class="sub">Conferencia de los 14 Grandes · corte: ${STATS_CUTOFF}</p>
+  return`<h2>Líderes</h2><p class="sub">Conferencia de los 14 Grandes · corte: ${STATS_CUTOFF} · <a href="/estadisticas/jugadores/">Todas las estadísticas, con filtros →</a></p>
   <div class="credit-top">Estadísticas de Uriel González (FBA Stats), compartidas por <a href="https://www.instagram.com/statistics_football_mx/" target="_blank" rel="noopener">@statistics_football_mx</a>.</div>
   ${STATS.map(b=>{const rows=withTies(b),m=Math.max(...rows.map(r=>r[3]));let star=false;return`<section class="lead" id="st-${b.id}"><div class="lead-h"><h3>${b.t}</h3><span class="tag2">${b.u}</span></div>
     <ol class="ranks">${rows.map((r,i)=>{const [n,k,num,...v]=r;const rk=rankOf(rows,i);return`<li class="rk${rk.n===1?' top':''}" data-team="${k}">
@@ -1263,7 +1263,7 @@ function viewInicio(){
 }
 function viewMas(){
   const L=[['playoffs','Playoffs','Llave, simulador y qué necesita cada equipo']],L2=[['info','Acerca de','Fuentes de los datos y créditos']];
-  const E=[['/jugadores/','Jugadores','Perfiles con estatura, peso y estadísticas'],['/jugadores/comparar/','Comparar jugadores','Dos jugadores lado a lado'],['/equipos/comparar/','Comparar equipos','Dos equipos lado a lado'],['/equipos/estadisticas/','Estadísticas de equipos','Mejor ofensiva, defensiva y más'],['/equipo-ideal-2026/','Equipo ideal 2026','Los mejores por posición según FBA Stats'],['/coaches/','Coaches','Head coaches y coordinadores con su trayectoria'],['/prospectos-2026/','Prospectos','Los mejores prospectos rumbo al Draft LFA 2027'],['/lfa/','LFA Unofficial','La liga profesional: equipos, Draft 2027 y Tazón México'],['/2027/','Qué cambia en 2027','Quién sube y quién baja'],['/historia/','Historia','Campeones desde 1978']];
+  const E=[['/jugadores/','Jugadores','Perfiles con estatura, peso y estadísticas'],['/estadisticas/jugadores/','Estadísticas de jugadores','Todos los jugadores, con filtros'],['/jugadores/comparar/','Comparar jugadores','Dos jugadores lado a lado'],['/equipos/comparar/','Comparar equipos','Dos equipos lado a lado'],['/equipos/estadisticas/','Estadísticas de equipos','Mejor ofensiva, defensiva y más'],['/equipo-ideal-2026/','Equipo ideal 2026','Los mejores por posición según FBA Stats'],['/coaches/','Coaches','Head coaches y coordinadores con su trayectoria'],['/prospectos-2026/','Prospectos','Los mejores prospectos rumbo al Draft LFA 2027'],['/lfa/','LFA Unofficial','La liga profesional: equipos, Draft 2027 y Tazón México'],['/2027/','Qué cambia en 2027','Quién sube y quién baja'],['/historia/','Historia','Campeones desde 1978']];
   return`<h2>Más</h2><div class="mas">${L.map(([t,n,d])=>`<a href="/#${t}" data-go="${t}"><b>${n}</b><span>${d}</span></a>`).join('')}${E.map(([u,n,d])=>`<a href="${u}"><b>${n}</b><span>${d}</span></a>`).join('')}${L2.map(([t,n,d])=>`<a href="/#${t}" data-go="${t}"><b>${n}</b><span>${d}</span></a>`).join('')}</div>`;
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();e.stopPropagation();autoTab=false;tab=a.dataset.go;try{history.replaceState(null,'','#'+tab)}catch(_){}window.scrollTo(0,0);if(tab==='playoffs'&&!simSC)recalc();else render()},true);
