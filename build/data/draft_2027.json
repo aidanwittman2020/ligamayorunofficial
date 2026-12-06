@@ -221,6 +221,14 @@
    "jugador": "Miguel Salazar",
    "pos": "OL",
    "numero": 74
+  },
+  {
+   "liga": "14G",
+   "equipo": "UDL",
+   "jugador": "Juan José Acosta",
+   "pos": "RB",
+   "numero": 2,
+   "fuente": "LFA"
   }
  ],
  "rankings": [
