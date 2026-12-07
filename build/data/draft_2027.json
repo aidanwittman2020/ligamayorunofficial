@@ -926,10 +926,10 @@
   },
   {
    "liga": "14G",
-   "equipo": "BUR",
-   "jugador": "Aldo Herrera Pérez",
-   "pos": "QB",
-   "numero": 5
+   "equipo": "UDL",
+   "jugador": "Juan José Acosta",
+   "numero": 2,
+   "pos": "RB"
   },
   {
    "liga": "14G",
@@ -954,10 +954,9 @@
   },
   {
    "liga": "14G",
-   "equipo": "CCM",
-   "jugador": "Iker Colín",
-   "pos": "QB",
-   "numero": 5
+   "equipo": "GDL",
+   "jugador": "Alfredo Lira",
+   "pos": "RB"
   },
   {
    "liga": "14G",
@@ -976,7 +975,7 @@
   {
    "liga": "14G",
    "equipo": "LAN",
-   "jugador": "Emmanuel Robles",
+   "jugador": "Emanuel Ramírez",
    "pos": "OL",
    "numero": 74
   },
@@ -986,6 +985,20 @@
    "jugador": "Emilio Carrillo",
    "pos": "LB",
    "numero": 0
+  },
+  {
+   "liga": "14G",
+   "equipo": "BUR",
+   "jugador": "Aldo Herrera Pérez",
+   "pos": "QB",
+   "numero": 5
+  },
+  {
+   "liga": "14G",
+   "equipo": "CCM",
+   "jugador": "Iker Colín",
+   "pos": "QB",
+   "numero": 5
   },
   {
    "liga": "14G",
@@ -1007,24 +1020,10 @@
    "jugador": "Luis Alemán",
    "pos": "WR",
    "numero": 8
-  },
-  {
-   "liga": "14G",
-   "equipo": "AGU",
-   "jugador": "Andrés Bautista",
-   "pos": "WR",
-   "numero": 7
-  },
-  {
-   "liga": "14G",
-   "equipo": "LAN",
-   "jugador": "Leonardo Salinas",
-   "pos": "OL",
-   "numero": 75
   }
  ],
  "fuente_top15": [
-  "Cover Cero",
-  "https://covercero.com.mx/prospectos-lfa-2027/"
+  "Liga Mayor Unofficial",
+  ""
  ]
 }

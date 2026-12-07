@@ -356,7 +356,8 @@ def top10_html(n=10, intro=True):
     src = D.get('fuente_top15') or ['Cover Cero', '']
     if not intro:
         return f'<ol class="t10">{li}</ol>', src
-    return (f'<p class="gm-meta">Top 10 rumbo al Draft {SEASON} según <a href="{e(src[1])}" rel="noopener">{e(src[0])}</a>. Toca a un jugador para ver su perfil y sus números en la Liga Mayor.</p>'
+    srcl = f'<a href="{e(src[1])}" rel="noopener">{e(src[0])}</a>' if src[1] else e(src[0])
+    return (f'<p class="gm-meta">Top 10 rumbo al Draft {SEASON} según {srcl}. Toca a un jugador para ver su perfil y sus números en la Liga Mayor.</p>'
             f'<ol class="t10">{li}</ol>')
 
 

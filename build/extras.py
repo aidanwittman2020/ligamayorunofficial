@@ -365,7 +365,7 @@ def load_draft(P):
     for i, x in enumerate(D.setdefault('top15_cc', [])):
         x['p'] = find(x)
         if x['p']:
-            x['p']['draft'].insert(0, f'Top 15 rumbo al {DRAFT} by Cover Cero: #{i + 1}')
+            x['p']['draft'].insert(0, f'Top 15 rumbo al {DRAFT} by Liga Mayor Unofficial: #{i + 1}')
     for x in D.setdefault('elegibles_cc', []):
         x['p'] = find(x, True)
         if x['p'] and not x['p']['draft']:
@@ -472,8 +472,8 @@ def draft_html(D, J):
             st = pstat(p) if p else ''
             rows += (f'<li><span class="dn">{i + 1}</span><span class="av">{avatar(p, J, 46) if p else ""}</span><div><b>{name_(r)}{tags(r, ("t15",))}</b><small>{e(meta)}</small>'
                      + (f'<em>{e(st)}</em>' if st else '') + '</div></li>')
-        out += (f'<h2 id="top15" style="font-size:26px;margin-top:18px">Top 15 rumbo al {DRAFT} <small style="font-size:15px;color:var(--muted);font-weight:600">by Cover Cero</small></h2>'
-                f'<p class="gm-meta">Los 15 mejores prospectos según el staff de <a href="{e(fc[1])}" rel="noopener">{e(fc[0])}</a>.</p><ol class="dr15">{rows}</ol>')
+        out += (f'<h2 id="top15" style="font-size:26px;margin-top:18px">Top 15 rumbo al {DRAFT} <small style="font-size:15px;color:var(--muted);font-weight:600">by Liga Mayor Unofficial</small></h2>'
+                f'<ol class="dr15">{rows}</ol>')
     if rk:
         cards = ''
         for r_ in rk:
@@ -513,8 +513,8 @@ def draft_html(D, J):
             '<script>(function(){const f=document.getElementById("drf");f.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));'
             'document.querySelectorAll("#drt tbody tr").forEach(tr=>tr.hidden=!!b.dataset.p&&tr.dataset.pos!==b.dataset.p)})})();</script>')
     fc = D.get('fuente_cc') or ['', '']
-    out += (f'<p class="note">Top 15 y lista de elegibles: <a href="{e(fc[1])}" rel="noopener">Cover Cero</a>. Declarados: {e(D["fuente"][0])} y Cover Cero. '
-            f'Top 5 por posición: {e(D["fuente"][0])}. Edad, estatura (m) y peso (kg): rosters de los equipos. Números: FBA Stats.</p>')
+    out += (f'<p class="note">Top 15: Liga Mayor Unofficial. Lista de elegibles: <a href="{e(fc[1])}" rel="noopener">Cover Cero</a>. Declarados: {e(D["fuente"][0])} y Cover Cero. '
+            f'Top 5 por posición: {e(D["fuente"][0])}, con ajustes de Liga Mayor Unofficial. Edad, estatura (m) y peso (kg): rosters de los equipos. Números: FBA Stats.</p>')
     return DR_CSS + out
 
 
