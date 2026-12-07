@@ -439,14 +439,14 @@
    "lista": [
     {
      "liga": "14G",
-     "equipo": "CEM",
-     "jugador": "Jorge Cordero"
-    },
-    {
-     "liga": "14G",
      "equipo": "GDL",
      "jugador": "David Hernández",
      "numero": 94
+    },
+    {
+     "liga": "14G",
+     "equipo": "CEM",
+     "jugador": "Jorge Cordero"
     },
     {
      "liga": "14G",
@@ -926,17 +926,17 @@
   },
   {
    "liga": "14G",
-   "equipo": "UDL",
-   "jugador": "Juan José Acosta",
-   "numero": 2,
-   "pos": "RB"
-  },
-  {
-   "liga": "14G",
    "equipo": "GDL",
    "jugador": "David Jared Hernández",
    "pos": "DL",
    "numero": 94
+  },
+  {
+   "liga": "14G",
+   "equipo": "UDL",
+   "jugador": "Juan José Acosta",
+   "numero": 2,
+   "pos": "RB"
   },
   {
    "liga": "14G",
@@ -957,6 +957,13 @@
    "equipo": "GDL",
    "jugador": "Alfredo Lira",
    "pos": "RB"
+  },
+  {
+   "liga": "14G",
+   "equipo": "CCM",
+   "jugador": "Carlo Confalonieri",
+   "numero": 4,
+   "pos": "WR"
   },
   {
    "liga": "14G",
@@ -1013,13 +1020,6 @@
    "jugador": "Iker Colín",
    "pos": "QB",
    "numero": 5
-  },
-  {
-   "liga": "14G",
-   "equipo": "LAN",
-   "jugador": "Yair Policarpo",
-   "pos": "DL",
-   "numero": 90
   }
  ],
  "fuente_top15": [
