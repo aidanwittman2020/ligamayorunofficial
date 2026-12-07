@@ -300,10 +300,22 @@
      "numero": 5
     },
     {
+     "liga": "14G",
+     "equipo": "LAC",
+     "jugador": "Lorenzo Calvo",
+     "numero": 8
+    },
+    {
      "liga": "NAC",
-     "equipo": "PAC",
-     "jugador": "Víctor Patiño Mejía",
-     "numero": 5
+     "equipo": "TEC",
+     "jugador": "Jesús Reyes",
+     "numero": 15
+    },
+    {
+     "liga": "NAC",
+     "equipo": "ITS",
+     "jugador": "Jesús Gutiérrez",
+     "numero": 3
     }
    ]
   },
