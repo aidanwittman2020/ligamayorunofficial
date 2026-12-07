@@ -382,21 +382,21 @@
    "lista": [
     {
      "liga": "14G",
+     "equipo": "MTY",
+     "jugador": "Miguel Salazar",
+     "numero": 74
+    },
+    {
+     "liga": "14G",
      "equipo": "UDL",
      "jugador": "Alejandro Torres",
      "numero": 74
     },
     {
      "liga": "14G",
-     "equipo": "LAN",
-     "jugador": "Emmanuel Robles",
-     "numero": 74
-    },
-    {
-     "liga": "14G",
-     "equipo": "LAN",
-     "jugador": "Leonardo Salinas",
-     "numero": 75
+     "equipo": "UDL",
+     "jugador": "Adrián Cantú",
+     "numero": 72
     },
     {
      "liga": "14G",
@@ -410,7 +410,8 @@
      "jugador": "Azael Granados",
      "numero": 63
     }
-   ]
+   ],
+   "top": 6
   },
   {
    "titulo": "Línea defensiva",

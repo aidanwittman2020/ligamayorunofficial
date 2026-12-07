@@ -357,7 +357,7 @@ def load_draft(P):
             if x.get('nota'):
                 x['p']['draft'].append(x['nota'])
     for r in D['rankings']:
-        r['lista'] = r['lista'][:5]   # Top 5: siempre cinco por posición
+        r['lista'] = r['lista'][:r.get('top', 5)]   # Top 5 por posición (o el tamaño que diga «top»)
         for i, x in enumerate(r['lista']):
             x['p'] = find(x)
             if x['p']:
