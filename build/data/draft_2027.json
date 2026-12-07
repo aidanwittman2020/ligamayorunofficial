@@ -487,6 +487,12 @@
     {
      "liga": "14G",
      "equipo": "MTY",
+     "jugador": "Iván Covarrubias",
+     "numero": 5
+    },
+    {
+     "liga": "14G",
+     "equipo": "MTY",
      "jugador": "Renzo Bibiano",
      "numero": 27
     },
@@ -498,21 +504,15 @@
     },
     {
      "liga": "14G",
-     "equipo": "MTY",
-     "jugador": "Iván Covarrubias",
-     "numero": 5
+     "equipo": "GDL",
+     "jugador": "Ulises Hermida González",
+     "numero": 31
     },
     {
      "liga": "14G",
      "equipo": "UVM",
      "jugador": "Zabdiel Edimar Salas Sánchez",
      "numero": 32
-    },
-    {
-     "liga": "14G",
-     "equipo": "UVM",
-     "jugador": "Isaac Pérez Gómez",
-     "numero": 0
     }
    ]
   }
