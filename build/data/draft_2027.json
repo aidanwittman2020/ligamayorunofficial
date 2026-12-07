@@ -388,10 +388,9 @@
     },
     {
      "liga": "14G",
-     "equipo": "CEM",
-     "jugador": "Jorge Portillo",
-     "pos": "OL",
-     "numero": 75
+     "equipo": "TIG",
+     "jugador": "Azael Granados",
+     "numero": 63
     },
     {
      "liga": "14G",
@@ -401,24 +400,18 @@
     },
     {
      "liga": "14G",
-     "equipo": "UDL",
-     "jugador": "Adrián Cantú",
-     "numero": 72
+     "equipo": "CEM",
+     "jugador": "Jorge Portillo",
+     "pos": "OL",
+     "numero": 75
     },
     {
      "liga": "14G",
-     "equipo": "TIG",
-     "jugador": "Jabes Adolfo Díaz",
-     "numero": 78
-    },
-    {
-     "liga": "14G",
-     "equipo": "TIG",
-     "jugador": "Azael Granados",
-     "numero": 63
+     "equipo": "LAN",
+     "jugador": "Emanuel Ramírez",
+     "numero": 74
     }
-   ],
-   "top": 6
+   ]
   },
   {
    "titulo": "Línea defensiva",
