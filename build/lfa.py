@@ -884,8 +884,62 @@ def tazon_of(k):
     return won, lost
 
 
-def page(title, desc, path, body, lds):
-    h = G.page(title + BRAND, desc, path, CSS + PCSS + body, lds)
+OG_TEAMS = ['TOR', 'MAK', 'PAN', 'MEX', 'GAL', 'REY', 'RAP', 'OSO', 'CAU', 'DIN']
+
+
+def make_og(rel, sub, tag=None):
+    """Portada para compartir de la LFA: la misma de Liga Mayor Unofficial (og.png) con 'LFA' en el título y los escudos de la LFA."""
+    from PIL import Image, ImageDraw, ImageFont
+    src = Image.open(os.path.join(G.SITE, 'og.png')).convert('RGB')
+    bg = src.getpixel((5, 5))
+    im = src.copy()
+    d = ImageDraw.Draw(im)
+    d.rectangle([60, 140, 1199, 400], fill=bg)            # título y subtítulo
+    d.rectangle([60, 418, 1199, 520], fill=bg)            # escudos
+    L, A = src.crop((89, 150, 129, 210)), src.crop((255, 150, 305, 210))
+    F = src.crop((304, 232, 344, 292)).convert('RGBA')
+    px = F.load()
+    for x in range(F.width):
+        for y in range(F.height):
+            r_, g_, b_, _ = px[x, y]
+            if g_ > 120 and g_ > r_ + 40:
+                px[x, y] = (242, 244, 243, 255)
+            else:
+                px[x, y] = bg + (255,)
+    im.paste(L, (89, 150)); im.paste(F.convert('RGB'), (148, 150)); im.paste(A, (207, 150))
+    im.paste(src.crop((60, 226, 720, 292)), (60, 226))     # UNOFFICIAL
+    fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'Roboto.ttf')
+    f = ImageFont.truetype(fp, 30)
+    try:
+        f.set_variation_by_axes([400, 100])
+    except Exception:
+        pass
+    d.text((80, 322), sub, font=f, fill=(200, 203, 201))
+    if tag:
+        ft = ImageFont.truetype(fp, 34)
+        try:
+            ft.set_variation_by_axes([800, 100])
+        except Exception:
+            pass
+        d.text((1120, 160), tag, font=ft, fill=(61, 190, 115), anchor='ra')
+    for i, k in enumerate(OG_TEAMS):
+        try:
+            b_ = Image.open(os.path.join(G.SITE, 'img', 'lfa', f'{k}.png')).convert('RGBA').resize((64, 64), Image.NEAREST)
+            im.paste(b_, (84 + i * 90, 428), b_)
+        except Exception:
+            pass
+    out = os.path.join(G.SITE, rel.strip('/'))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    import io as _io
+    buf = _io.BytesIO()
+    im.convert('P', palette=Image.ADAPTIVE, colors=96).save(buf, 'PNG', optimize=True)
+    if not os.path.exists(out) or open(out, 'rb').read() != buf.getvalue():
+        open(out, 'wb').write(buf.getvalue())
+    return rel
+
+
+def page(title, desc, path, body, lds, og_img='/og-lfa.png'):
+    h = G.page(title + BRAND, desc, path, CSS + PCSS + body, lds, og_img=og_img)
     return h.replace('<meta property="og:site_name" content="Liga Mayor Unofficial">', '<meta property="og:site_name" content="LFA Unofficial">')
 
 
@@ -1122,6 +1176,7 @@ def build(local):
     desc = f'LFA {SEASON}: tabla, calendario, resultados y marcadores en vivo de la Liga de Fútbol Americano Profesional de México. Los 10 equipos, el Draft {SEASON} y los campeones del Tazón México.'
     ld = {'@context': 'https://schema.org', '@type': 'SportsOrganization', 'name': 'Liga de Fútbol Americano Profesional (LFA)', 'sport': 'Fútbol americano',
           'member': [{'@type': 'SportsTeam', 'name': t['equipo']} for t in teams]}
+    make_og('/og-lfa.png', f'Tabla LFA {SEASON} · Draft · resultados · rosters · historia')
     out = [G.write('/lfa/', page(f'LFA {SEASON}: tabla, equipos, Draft y resultados', desc, '/lfa/', body + js, [ld_b, ld]))]
     # Tabla, Juegos y Equipos como páginas reales (igual que /tabla/, /juegos/ y /equipos/ de la Liga Mayor)
     nav, ldt = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Tabla', None)])
@@ -1366,7 +1421,7 @@ def build(local):
     b += f'<h2 style="font-size:22px;margin-top:22px">Primera ronda del Draft {PREV["season"]}</h2><div class="tbl-box"><table class="lt"><thead><tr><th class="hm">#</th><th class="tm">Equipo</th><th class="tm">Jugador · posición · equipo ONEFA</th></tr></thead><tbody>{dr}</tbody></table></div>'
     b += '<p class="note">Fuentes: orden de selección publicado por la LFA en Facebook (4 de diciembre de 2026); Zócalo (fecha del Draft); Por Esto y Radio Davinci Cancún (equipos de expansión). Sitio no oficial; no está afiliado a la LFA.</p>'
     ld_ev = {'@context': 'https://schema.org', '@type': 'Event', 'name': f'Draft LFA {SEASON}', 'startDate': DRAFT_DATE[0], 'endDate': '2026-12-09T23:59:00-06:00', 'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/MixedEventAttendanceMode', 'location': [{'@type': 'Place', 'name': 'Foro Total Play', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Ciudad de México', 'addressCountry': 'MX'}}, {'@type': 'VirtualLocation', 'url': DRAFT_TV[1]}], 'organizer': {'@type': 'SportsOrganization', 'name': 'Liga de Fútbol Americano Profesional (LFA)', 'url': 'https://www.lfa.mx'}, 'description': f'Draft de la LFA {SEASON} en 3 fases: 7 de diciembre presencial en el Foro Total Play, 8 de diciembre virtual y 9 de diciembre draft de expansión. Selecciones en vivo y prospectos de la ONEFA.', 'image': 'https://ligamayorunofficial.com/og.png', 'url': 'https://ligamayorunofficial.com/lfa/draft/'}
-    out.append(G.write('/lfa/draft/', page(f'Draft LFA {SEASON} en vivo: selecciones, orden y prospectos', f'Draft LFA {SEASON} en vivo: {DRAFT_DATE[1]}, Foro Total Play, transmisión en YouTube. Selecciones pick por pick, orden oficial con cambios, Top 15 de prospectos de la ONEFA y draft de expansión de Toros, Makos y Panteras.', '/lfa/draft/', b, [ld_b, ld_ev])))
+    out.append(G.write('/lfa/draft/', page(f'Draft LFA {SEASON} en vivo: selecciones, orden y prospectos', f'Draft LFA {SEASON} en vivo: {DRAFT_DATE[1]}, Foro Total Play, transmisión en YouTube. Selecciones pick por pick, orden oficial con cambios, Top 15 de prospectos de la ONEFA y draft de expansión de Toros, Makos y Panteras.', '/lfa/draft/', b, [ld_b, ld_ev], og_img=make_og('/lfa/draft/og.png', f'Draft LFA {SEASON} · selecciones en vivo · Top 15 · prospectos', 'DRAFT 2027'))))
     # perfiles de jugadores de la LFA (los que ya tenían perfil de la ONEFA conservan ese)
     import jugadores as J
     for k, P_ in R.items():
