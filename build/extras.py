@@ -361,7 +361,7 @@ def load_draft(P):
         for i, x in enumerate(r['lista']):
             x['p'] = find(x)
             if x['p']:
-                x['p']['draft'].append(f'Top 5 clase {YEAR} · {r["titulo"]}: #{i + 1}')
+                x['p']['draft'].append(f'Top {len(r["lista"])} clase {YEAR} · {r["titulo"]}: #{i + 1}')
     for i, x in enumerate(D.setdefault('top15_cc', [])):
         x['p'] = find(x)
         if x['p']:
@@ -432,13 +432,15 @@ def draft_html(D, J):
         k = _key(x)
         r = R.setdefault(k, {'x': x, 'p': x.get('p'), 'decl': False, 't15': None, 't5': [], 'cc': False})
         for a, v in kw.items():
-            if a == 't5': r['t5'].append(v)
+            if a == 't5': r['t5'].append(v + (len(r_cur[0]['lista']),))
             elif v: r[a] = v
         if x.get('nota'): r['nota'] = x['nota']
         return r
     for i, x in enumerate(t15): reg(x, t15=i + 1)
     for x in el: reg(x, decl=True)
+    r_cur = [None]
     for r_ in rk:
+        r_cur[0] = r_
         for i, x in enumerate(r_['lista']): reg(x, t5=(r_['titulo'], i + 1))
     for x in cc: reg(x, cc=True)
     def tname_(r):
@@ -479,10 +481,10 @@ def draft_html(D, J):
             for i, x in enumerate(r_['lista']):
                 r = R[_key(x)]
                 li += f'<li><span>{i + 1}</span><div class="dtn">{av(r, 28)}<div>{name_(r)}{tags(r)}<small>{e(tname_(r))}</small></div></div></li>'
-            cards += f'<div class="dr5"><h3>{e(r_["titulo"])}</h3><ol>{li}</ol></div>'
+            cards += f'<div class="dr5"><h3>{e(r_["titulo"])}{" · Top " + str(len(r_["lista"])) if len(r_["lista"]) != 5 else ""}</h3><ol>{li}</ol></div>'
         out += (f'<h2 id="top5" style="font-size:26px;margin-top:24px">Top 5 clase {YEAR} por posición</h2>'
                 f'<p class="gm-meta">Los mejores de la generación en cada posición, con base en <a href="{e(D["fuente"][1])}" rel="noopener">{e(D["fuente"][0])}</a> y ajustes de Liga Mayor Unofficial '
-                f'(corredores). Primero los de los 14 Grandes y después los de la Nacional.</p><div class="dr5g">{cards}</div>')
+                f'(corredores, línea ofensiva, backs defensivos y quarterbacks). Primero los de los 14 Grandes y después los de la Nacional.</p><div class="dr5g">{cards}</div>')
     def sortk(r):
         ps = pos_(r)
         return (POS_ORD.index(ps) if ps in POS_ORD else 99, not r['p'], r['x'].get('liga') != '14G', G.norm(r['p']['name'] if r['p'] else r['x']['jugador']))
@@ -492,7 +494,7 @@ def draft_html(D, J):
         st = ''
         if status:
             st = '<td>' + ('Declarado' if r['decl'] else 'En la lista') + '</td>'
-        t5 = ''.join(f'<span class="dtag o">Top 5 {e(t)} #{n}</span>' for t, n in r['t5'])
+        t5 = ''.join(f'<span class="dtag o">Top {tn} {e(t)} #{n}</span>' for t, n, tn in r['t5'])
         num = p['n'] if p else r['x'].get('numero')
         return (f'<tr data-pos="{e(G.pos_cat(pos_(r)))}"><td class="team"><div class="dtn">{av(r)}<div>{name_(r)}{tags(r, ("decl",))}{t5}<small>{e(tname_(r))}{" · #" + str(num) if num is not None else ""}'
                 f'{"" if p else " · sin perfil en el sitio"}</small></div></div></td><td><span class="abbr">{e(pos_(r))}</span></td><td class="num">{age or "—"}</td><td class="num">{h or "—"}</td><td class="num">{w or "—"}</td>{st}</tr>')
