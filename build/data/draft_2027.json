@@ -975,9 +975,9 @@
   {
    "liga": "14G",
    "equipo": "MTY",
-   "jugador": "Renzo Bibiano",
-   "pos": "CB",
-   "numero": 27
+   "jugador": "Iván Covarrubias",
+   "numero": 5,
+   "pos": "DB"
   },
   {
    "liga": "14G",
@@ -985,6 +985,13 @@
    "jugador": "Azael Granados",
    "numero": 63,
    "pos": "OL"
+  },
+  {
+   "liga": "14G",
+   "equipo": "MTY",
+   "jugador": "Renzo Bibiano",
+   "pos": "CB",
+   "numero": 27
   },
   {
    "liga": "14G",
@@ -1006,13 +1013,6 @@
    "jugador": "Emanuel Ramírez",
    "pos": "OL",
    "numero": 74
-  },
-  {
-   "liga": "14G",
-   "equipo": "MTY",
-   "jugador": "Emilio Carrillo",
-   "pos": "LB",
-   "numero": 0
   },
   {
    "liga": "14G",
