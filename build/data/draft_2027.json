@@ -388,6 +388,12 @@
     },
     {
      "liga": "14G",
+     "equipo": "CEM",
+     "jugador": "Jorge Portillo",
+     "pos": "OL"
+    },
+    {
+     "liga": "14G",
      "equipo": "UDL",
      "jugador": "Alejandro Torres",
      "numero": 74
