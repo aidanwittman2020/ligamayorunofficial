@@ -455,14 +455,15 @@
     },
     {
      "liga": "14G",
-     "equipo": "CEM",
-     "jugador": "José Díaz"
-    },
-    {
-     "liga": "14G",
      "equipo": "PUM",
      "jugador": "José Manuel Valdez",
      "numero": 99
+    },
+    {
+     "liga": "14G",
+     "equipo": "LAN",
+     "jugador": "Yair Policarpo",
+     "numero": 90
     }
    ]
   },
@@ -920,10 +921,10 @@
  "top15_cc": [
   {
    "liga": "14G",
-   "equipo": "UDL",
-   "jugador": "Alejandro Torres",
-   "pos": "OL",
-   "numero": 74
+   "equipo": "TIG",
+   "jugador": "Azael Granados",
+   "numero": 63,
+   "pos": "OL"
   },
   {
    "liga": "14G",
@@ -982,10 +983,10 @@
   },
   {
    "liga": "14G",
-   "equipo": "TIG",
-   "jugador": "Azael Granados",
-   "numero": 63,
-   "pos": "OL"
+   "equipo": "UDL",
+   "jugador": "Alejandro Torres",
+   "pos": "OL",
+   "numero": 74
   },
   {
    "liga": "14G",

@@ -43,7 +43,9 @@ NOTE['PAN'] = ('Décimo equipo de la LFA y tercero de expansión para 2027, con 
                'sus colores son negro, blanco y verde lima. Su head coach es Edmundo «Mundo» Reyes, exentrenador de Auténticos Tigres y con larga trayectoria en Borregos Monterrey, '
                'que en 2022 llevó a los Parrilleros de Monterrey (FAM) a un récord de 6-2 y al subcampeonato; será su primera temporada como head coach en la LFA. '
                'Su primer tryout fue el 4 de diciembre en el campo de los Redskins, en Lomas Verdes, con Raúl Rivera y Carlos Altamirano en el staff. Estadio: por anunciar.')
-DRAFT_DATE = ('2026-12-07T17:00:00-06:00', '7 de diciembre de 2026, 17:00 h, hora del centro de México')
+DRAFT_DATE = ('2026-12-07T18:00:00-06:00', '7 de diciembre de 2026, 18:00 h, hora del centro de México')
+DRAFT_TV = ('YouTube de la LFA', 'https://www.youtube.com/@lfa_mex')
+DRAFT_SEDE = 'Foro Total Play, Ciudad de México'
 # Equipos con una selección extra por cambios (ronda en la que tienen dos)
 EXTRA = {'MEX': 1, 'CAU': 2, 'RAP': 3}
 # De dónde viene cada selección extra (número de selección → equipo que la cedió), según las publicaciones de la LFA
@@ -1041,7 +1043,7 @@ def draft_hero(order, TN, here=False, onefa=0):
         cand += f'<tr><td>{i + 1}</td><td>{e(x["jugador"])}</td><td>{e(x["pos"])}</td><td><a href="{T["url"]}" style="color:inherit;text-decoration:none" title="{e(T["n"])}">{e(x["equipo"])}</a></td></tr>'
     src = D.get('fuente_top15') or ['Cover Cero', '']
     r1 = ''.join(f'<tr><td>{p_}</td><td>{e(SHORT[k_])}</td><td>{e(n_)}</td></tr>' for p_, k_, n_, *_ in DRAFT)
-    return (f'<section class="hero" aria-label="Draft LFA {SEASON}"><div class="hero-h"><b>Draft LFA {SEASON}</b><span>lun 7 dic · 17:00 h · {f"{onefa} jugadores de la ONEFA declarados" if onefa else "10 equipos · jugadores que terminaron su elegibilidad en la ONEFA"} · Transmisión y sede: por confirmar</span></div>'
+    return (f'<section class="hero" aria-label="Draft LFA {SEASON}"><div class="hero-h"><b>Draft LFA {SEASON}</b><span>lun 7 dic · 18:00 h · Foro Total Play · {f"{onefa} jugadores de la ONEFA declarados" if onefa else "10 equipos · jugadores que terminaron su elegibilidad en la ONEFA"} · Transmisión: YouTube de la LFA</span></div>'
             f'<div class="hero-m" style="--ca:{COLOR.get(first, "#333")};--ch:{COLOR.get(champ, "#333")}">'
             + side(first, False, 'Elige primero', 'Expansión 2027')
             + f'<div class="hero-c"><div class="cd" data-start="{DRAFT_DATE[0]}"><span class="cd-l" id="dlast">FALTAN</span><div class="cd-n">'
@@ -1065,7 +1067,7 @@ DRAFT_ORDER = ['TOR', 'MAK', 'PAN', 'MEX', 'GAL', 'REY', 'RAP', 'MEX', 'OSO', 'C
                'PAN', 'TOR', 'MAK', 'MEX', 'RAP', 'REY', 'RAP', 'DIN', 'OSO', 'REY']
 # Cambios de jugadores por selecciones (publicados por Reyes de Jalisco en Instagram, 6 de diciembre de 2026)
 TRADES = [('MEX', 'Joseph Cortés', 'DL', 'la selección de 2.ª ronda de Mexicas (la 14)'),
-          ('MAK', 'Elías Montini', 'LB', 'la selección de 7.ª ronda de Makos, la primera de las rondas extra para los equipos de expansión (la LFA aún no publica el turno)'),
+          ('MAK', 'Elías Montini', 'LB', 'la selección de 7.ª ronda de Makos, su primera en el draft de expansión del 9 de diciembre (la LFA aún no publica el turno)'),
           ('CAU', 'Carlos Gómez', 'DE', 'la selección de 3.ª ronda de Caudillos (la 30)')]
 ROUNDS = 3
 
@@ -1307,7 +1309,7 @@ def build(local):
         out.append(G.write(team_path(k), page(f'{t["equipo"]}: equipo de la LFA {SEASON}', f'{t["equipo"]} en la LFA {SEASON}: roster, historia, temporada por temporada, estadio, head coach, Tazón México y Draft.', team_path(k), b, [ld_b, ldt])))
     # Draft
     nav, ld_b = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), (f'Draft {SEASON}', None)])
-    b = nav + f'<h1 class="gm-h1">Draft LFA {SEASON}</h1><p class="gm-meta">{DRAFT_DATE[1]}. Los equipos de la LFA eligen a jugadores que terminaron su elegibilidad en la ONEFA.</p>'
+    b = nav + f'<h1 class="gm-h1">Draft LFA {SEASON}</h1><p class="gm-meta">{DRAFT_DATE[1]}, en el {DRAFT_SEDE}. Transmisión: <a href="{DRAFT_TV[1]}" rel="noopener">{DRAFT_TV[0]}</a>. Los equipos de la LFA eligen a jugadores que terminaron su elegibilidad en la ONEFA.</p>'
     # nombres de la ONEFA para ligar en vivo cada selección con su perfil (se pide solo cuando ya hay selecciones)
     try:
         REG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'ids_jugadores.json'), encoding='utf-8'))
@@ -1337,12 +1339,12 @@ def build(local):
 
         trs += (f'<tr data-pick="{i + 1}"{" class=q" if jg else ""}><td>{i + 1}</td><td class="hm">{i // 10 + 1}</td><td class="tm">{tm_}</td>'
                 f'<td class="tm dj">{jl or "—"}</td><td class="dp">{e(d.get("pos", ""))}</td><td class="tm hp du">{e(d.get("onefa", ""))}</td><td class="dimg"></td></tr>')
-    # Formato del Draft (fuente confiable, por confirmar en el anuncio oficial de la LFA)
+    # Formato del Draft: 3 fases (cartel oficial del Draft y publicación de Toros Edomex, 7 dic 2026)
     b += ('<h2 id="formato" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Formato</h2><div class="card"><ol style="margin:0;padding-left:20px;line-height:1.6">'
-          f'<li><b>Rondas 1 a 3, presenciales:</b> {DRAFT_DATE[1].split(",")[0]}. Son las 30 selecciones de abajo.</li>'
-          '<li><b>Rondas 4 a 6, en línea:</b> después del evento; el resto de los equipos completa sus selecciones. La LFA no ha publicado el orden.</li>'
-          '<li><b>4 rondas extra para los equipos de expansión</b> (Toros, Makos y Panteras), para que armen sus rosters con más jugadores. Es un caso especial por la entrada de los tres equipos nuevos.</li>'
-          '</ol><p class="note" style="margin-top:8px">En total, 6 rondas para todos más 4 para los equipos de expansión. Información de una fuente confiable; se confirma con el anuncio oficial de la LFA.</p></div>')
+          f'<li><b>Fase 1, presencial:</b> lunes 7 de diciembre, 18:00 h, en el {DRAFT_SEDE}. 3 rondas, 31 selecciones (el orden publicado por la LFA tiene 30; son las de abajo).</li>'
+          '<li><b>Fase 2, virtual:</b> martes 8 de diciembre. 3 rondas (4.ª a 6.ª), 30 selecciones. La LFA no ha publicado el orden.</li>'
+          '<li><b>Fase 3, draft de expansión:</b> miércoles 9 de diciembre. 15 rondas, 45 selecciones. Participan solo los equipos de expansión: Toros, Makos y Panteras.</li>'
+          f'</ol><p class="note" style="margin-top:8px">Transmisión: <a href="{DRAFT_TV[1]}" rel="noopener">{DRAFT_TV[0]}</a>. Fuente: cartel oficial del Draft LFA 2027 y Toros Edomex.</p></div>')
     b += ('<h2 id="cambios" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Cambios</h2><div class="card"><ul style="margin:0;padding-left:20px;line-height:1.6">'
           + ''.join(f'<li><b>{e(SHORT[k])}</b> recibe a <b>{e(j)}</b> ({pos}) de Reyes; <b>Reyes</b> recibe {txt}.</li>' for k, j, pos, txt in TRADES)
           + '</ul><p class="note" style="margin-top:8px">Fuente: Reyes de Jalisco (Instagram), 6 de diciembre de 2026.</p></div>')
