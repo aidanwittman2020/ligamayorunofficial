@@ -62,7 +62,14 @@
    "n": 75,
    "name": "Jorge Portillo",
    "pos": "OL",
-   "src": "Número, posición y equipo: dato confirmado al sitio (6 de diciembre de 2026). No aparece en el roster 2026 publicado de Borregos CEM"
+   "src": "Número, posición, equipo, estatura y peso: dato confirmado al sitio (6 de diciembre de 2026). No aparece en el roster 2026 publicado de Borregos CEM",
+   "fis": {
+    "Estado": "Verificado",
+    "Observaciones": "",
+    "Edad": "",
+    "Estatura": "1.93",
+    "Peso": "113"
+   }
   }
  ]
 }
