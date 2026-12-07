@@ -853,7 +853,7 @@ def _player_page(p, P):
     if p.get('les'):
         body += f'<div class="card injc" style="margin-top:10px"><b>{e(p["les"][0])}</b>{(" · " + e(p["les"][1])) if p["les"][1] else ""}</div>'
     if p.get('draft'):
-        body += '<div class="card draftc" style="margin-top:10px"><b>' + EX.DRAFT + '</b><ul class="pv">' + ''.join(f'<li>{e(x.strip())}</li>' for x in p['draft']) + f'</ul><p class="sub" style="margin:6px 0 0"><a href="/prospectos-{YEAR}/">Ver todos los prospectos →</a>' + ('' if p['draft'][0].endswith(' ') else ' Fuente: ' + ('Cover Cero' if 'Cover Cero' in p['draft'][0] else 'LFA' if 'la LFA)' in p['draft'][0] else 'e-consulta' if '(e-consulta)' in p['draft'][0] else 'MEXFBA') + '.') + '</p></div>'
+        body += '<div class="card draftc" style="margin-top:10px"><b>' + EX.DRAFT + '</b><ul class="pv">' + ''.join(f'<li>{e(x.strip())}</li>' for x in p['draft']) + f'</ul><p class="sub" style="margin:6px 0 0"><a href="/prospectos-{YEAR}/">Ver todos los prospectos →</a>' + ('' if p['draft'][0].endswith(' ') else ' Fuente: ' + ('Cover Cero' if 'Cover Cero' in p['draft'][0] else 'LFA' if 'la LFA)' in p['draft'][0] else 'e-consulta' if '(e-consulta)' in p['draft'][0] else 'MEXFBA, con ajustes de Liga Mayor Unofficial') + '.') + '</p></div>'
     cur = p['seasons'].get(str(YEAR))
     body += f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2>'
     if cur and cur['cats']:
@@ -921,7 +921,7 @@ def _player_page(p, P):
     for x in LFAJ.get(p['id'], []):
         tray.insert(0, (str(x['year']), {'n': x['team_n'], 'url': x['url'], 'img': x['img']}, 'LFA', x.get('nota', '')))
     if p.get('draft') and not LFAJ.get(p['id']):
-        tray.insert(0, (str(YEAR + 1), {'n': 'Draft LFA ' + str(YEAR + 1), 'url': '/lfa/draft/', 'img': ''}, 'LFA', 'Declarado al Draft'))
+        tray.insert(0, (str(YEAR + 1), {'n': 'Draft LFA ' + str(YEAR + 1), 'url': '/lfa/draft/', 'img': ''}, 'LFA', 'Declarado al Draft' if any(x.startswith('Declarado elegible') for x in p['draft']) else 'Prospecto al Draft'))
     if p.get('ex'):   # prospecto que ya no está en un roster: sin temporada actual; trayectoria solo con lo que se sabe
         body = body[:body.index(f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2>')]
         tray = tray[:1] + [(r_[0], team(r_[2], r_[1]), 'ONEFA', r_[3] if len(r_) > 3 else '—') for r_ in p.get('tray') or [('Último equipo', p['team'], p['liga'])]]

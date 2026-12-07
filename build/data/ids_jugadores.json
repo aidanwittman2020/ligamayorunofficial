@@ -2806,6 +2806,17 @@
 "/jugadores/borregos-cem/jorge-cordero-gonzalez/"
 ]
 },
+"CEM-jorge-portillo": {
+"liga": "14G",
+"team": "CEM",
+"n": 75,
+"name": "Jorge Portillo",
+"pos": "OL",
+"url": "/jugadores/jorge-portillo/",
+"antes": [
+"/jugadores/borregos-cem/jorge-portillo/"
+]
+},
 "CEM-jose-franco-lorenzini-lopez": {
 "liga": "14G",
 "team": "CEM",
