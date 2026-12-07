@@ -483,8 +483,7 @@ def draft_html(D, J):
                 li += f'<li><span>{i + 1}</span><div class="dtn">{av(r, 28)}<div>{name_(r)}{tags(r)}<small>{e(tname_(r))}</small></div></div></li>'
             cards += f'<div class="dr5"><h3>{e(r_["titulo"])}{" · Top " + str(len(r_["lista"])) if len(r_["lista"]) != 5 else ""}</h3><ol>{li}</ol></div>'
         out += (f'<h2 id="top5" style="font-size:26px;margin-top:24px">Top 5 clase {YEAR} por posición</h2>'
-                f'<p class="gm-meta">Los mejores de la generación en cada posición, con base en <a href="{e(D["fuente"][1])}" rel="noopener">{e(D["fuente"][0])}</a> y ajustes de Liga Mayor Unofficial '
-                f'(corredores, línea ofensiva, backs defensivos y quarterbacks). Primero los de los 14 Grandes y después los de la Nacional.</p><div class="dr5g">{cards}</div>')
+                f'<div class="dr5g">{cards}</div>')
     def sortk(r):
         ps = pos_(r)
         return (POS_ORD.index(ps) if ps in POS_ORD else 99, not r['p'], r['x'].get('liga') != '14G', G.norm(r['p']['name'] if r['p'] else r['x']['jugador']))
