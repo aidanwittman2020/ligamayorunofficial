@@ -1067,7 +1067,7 @@ DRAFT_ORDER = ['TOR', 'MAK', 'PAN', 'MEX', 'GAL', 'REY', 'RAP', 'MEX', 'OSO', 'C
                'PAN', 'TOR', 'MAK', 'MEX', 'RAP', 'REY', 'RAP', 'DIN', 'OSO', 'REY']
 # Cambios de jugadores por selecciones (publicados por Reyes de Jalisco en Instagram, 6 de diciembre de 2026)
 TRADES = [('MEX', 'Joseph Cortés', 'DL', 'la selección de 2.ª ronda de Mexicas (la 14)'),
-          ('MAK', 'Elías Montini', 'LB', 'la selección de 7.ª ronda de Makos, su primera en el draft de expansión del 9 de diciembre (la LFA aún no publica el turno)'),
+          ('MAK', 'Elías Montini', 'LB', 'la selección de 7.ª ronda de Makos, su primera en el draft de expansión del 9 de diciembre; Reyes elige en esa fase por este cambio (la LFA aún no publica el turno)'),
           ('CAU', 'Carlos Gómez', 'DE', 'la selección de 3.ª ronda de Caudillos (la 30)')]
 ROUNDS = 3
 
@@ -1341,7 +1341,7 @@ def build(local):
                 f'<td class="tm dj">{jl or "—"}</td><td class="dp">{e(d.get("pos", ""))}</td><td class="tm hp du">{e(d.get("onefa", ""))}</td><td class="dimg"></td></tr>')
     # Formato del Draft: 3 fases (cartel oficial del Draft y publicación de Toros Edomex, 7 dic 2026)
     b += ('<h2 id="formato" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Formato</h2><div class="card"><ol style="margin:0;padding-left:20px;line-height:1.6">'
-          f'<li><b>Fase 1, presencial:</b> lunes 7 de diciembre, 18:00 h, en el {DRAFT_SEDE}. 3 rondas, 31 selecciones (el orden publicado por la LFA tiene 30; son las de abajo).</li>'
+          f'<li><b>Fase 1, presencial:</b> lunes 7 de diciembre, 18:00 h, en el {DRAFT_SEDE}. 3 rondas, 30 selecciones: son las de abajo.</li>'
           '<li><b>Fase 2, virtual:</b> martes 8 de diciembre. 3 rondas (4.ª a 6.ª), 30 selecciones. La LFA no ha publicado el orden.</li>'
           '<li><b>Fase 3, draft de expansión:</b> miércoles 9 de diciembre. 15 rondas, 45 selecciones. Participan solo los equipos de expansión: Toros, Makos y Panteras.</li>'
           f'</ol><p class="note" style="margin-top:8px">Transmisión: <a href="{DRAFT_TV[1]}" rel="noopener">{DRAFT_TV[0]}</a>. Fuente: cartel oficial del Draft LFA 2027 y Toros Edomex.</p></div>')
