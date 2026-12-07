@@ -32,7 +32,7 @@
    "liga": "14G",
    "equipo": "LAN",
    "jugador": "Erick Murillo",
-   "pos": "DL"
+   "pos": "LB"
   },
   {
    "liga": "14G",
@@ -450,11 +450,6 @@
     },
     {
      "liga": "14G",
-     "equipo": "LAN",
-     "jugador": "Erick Murillo"
-    },
-    {
-     "liga": "14G",
      "equipo": "UVM",
      "jugador": "Samuel Meza"
     },
@@ -462,6 +457,12 @@
      "liga": "14G",
      "equipo": "CEM",
      "jugador": "José Díaz"
+    },
+    {
+     "liga": "14G",
+     "equipo": "PUM",
+     "jugador": "José Manuel Valdez",
+     "numero": 99
     }
    ]
   },
@@ -483,6 +484,11 @@
     },
     {
      "liga": "14G",
+     "equipo": "LAN",
+     "jugador": "Erick Murillo"
+    },
+    {
+     "liga": "14G",
      "equipo": "PUM",
      "jugador": "Juan Acosta",
      "numero": 22
@@ -492,11 +498,6 @@
      "equipo": "MTY",
      "jugador": "Emilio Carrillo",
      "numero": 0
-    },
-    {
-     "liga": "NAC",
-     "equipo": "TEC",
-     "jugador": "Juan Olloqui"
     }
    ]
   },
