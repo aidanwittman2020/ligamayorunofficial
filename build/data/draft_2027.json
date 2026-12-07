@@ -961,9 +961,30 @@
   {
    "liga": "14G",
    "equipo": "MTY",
+   "jugador": "Miguel Salazar",
+   "numero": 74,
+   "pos": "OL"
+  },
+  {
+   "liga": "14G",
+   "equipo": "MTY",
    "jugador": "Renzo Bibiano",
    "pos": "CB",
    "numero": 27
+  },
+  {
+   "liga": "14G",
+   "equipo": "TIG",
+   "jugador": "Azael Granados",
+   "numero": 63,
+   "pos": "OL"
+  },
+  {
+   "liga": "14G",
+   "equipo": "BUR",
+   "jugador": "Aldo Herrera Pérez",
+   "pos": "QB",
+   "numero": 5
   },
   {
    "liga": "14G",
@@ -988,13 +1009,6 @@
   },
   {
    "liga": "14G",
-   "equipo": "BUR",
-   "jugador": "Aldo Herrera Pérez",
-   "pos": "QB",
-   "numero": 5
-  },
-  {
-   "liga": "14G",
    "equipo": "CCM",
    "jugador": "Iker Colín",
    "pos": "QB",
@@ -1006,20 +1020,6 @@
    "jugador": "Yair Policarpo",
    "pos": "DL",
    "numero": 90
-  },
-  {
-   "liga": "14G",
-   "equipo": "PUM",
-   "jugador": "José Manuel Valdez",
-   "pos": "DL",
-   "numero": 99
-  },
-  {
-   "liga": "14G",
-   "equipo": "UVM",
-   "jugador": "Luis Alemán",
-   "pos": "WR",
-   "numero": 8
   }
  ],
  "fuente_top15": [
