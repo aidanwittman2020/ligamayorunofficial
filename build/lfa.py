@@ -1332,6 +1332,12 @@ def build(local):
 
         trs += (f'<tr data-pick="{i + 1}"{" class=q" if jg else ""}><td>{i + 1}</td><td class="hm">{i // 10 + 1}</td><td class="tm">{tm_}</td>'
                 f'<td class="tm dj">{jl or "—"}</td><td class="dp">{e(d.get("pos", ""))}</td><td class="tm hp du">{e(d.get("onefa", ""))}</td><td class="dimg"></td></tr>')
+    # Formato del Draft (fuente confiable, por confirmar en el anuncio oficial de la LFA)
+    b += ('<h2 id="formato" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Formato</h2><div class="card"><ol style="margin:0;padding-left:20px;line-height:1.6">'
+          f'<li><b>Rondas 1 a 3, presenciales:</b> {DRAFT_DATE[1].split(",")[0]}. Son las 30 selecciones de abajo.</li>'
+          '<li><b>Rondas 4 a 6, en línea:</b> después del evento; el resto de los equipos completa sus selecciones. La LFA no ha publicado el orden.</li>'
+          '<li><b>4 rondas extra para los equipos de expansión</b> (Toros, Makos y Panteras), para que armen sus rosters con más jugadores. Es un caso especial por la entrada de los tres equipos nuevos.</li>'
+          '</ol><p class="note" style="margin-top:8px">En total, 6 rondas para todos más 4 para los equipos de expansión. Información de una fuente confiable; se confirma con el anuncio oficial de la LFA.</p></div>')
     b += (f'<h2 id="selecciones" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Selecciones</h2><p class="gm-meta">Se llenan en vivo durante el Draft (<span id="dcount">{sum(1 for d in DPICKS if d["jugador"])}</span> de {len(DRAFT_ORDER)} hechas). '
           f'Orden oficial publicado por la LFA: {ROUNDS} rondas, ya con los cambios. No es un orden lineal ni de serpiente: los tres equipos de expansión rotan al frente de cada ronda (1.ª: Toros, Makos, Panteras; 2.ª: Makos, Panteras, Toros; 3.ª: Panteras, Toros, Makos), por eso Toros tiene la 1, la 13 y la 22. Mexicas (1.ª ronda) y Caudillos (2.ª) tienen dos selecciones en esa ronda porque Dinos les cedió la suya (la 8 y la 18), y Raptors (3.ª) porque Gallos Negros le cedió la 25. Dinos no elige en las dos primeras rondas: cedió esos turnos.</p>'
           f'<div class="tbl-box"><table class="lt lr"><thead><tr><th>#</th><th class="hm">Ronda</th><th class="tm">Equipo</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Equipo ONEFA</th><th aria-label="Imagen"></th></tr></thead><tbody>{trs}</tbody></table></div>')

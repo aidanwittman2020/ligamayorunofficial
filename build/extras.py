@@ -357,6 +357,7 @@ def load_draft(P):
             if x.get('nota'):
                 x['p']['draft'].append(x['nota'])
     for r in D['rankings']:
+        r['lista'] = r['lista'][:5]   # Top 5: siempre cinco por posición
         for i, x in enumerate(r['lista']):
             x['p'] = find(x)
             if x['p']:
@@ -480,7 +481,8 @@ def draft_html(D, J):
                 li += f'<li><span>{i + 1}</span><div class="dtn">{av(r, 28)}<div>{name_(r)}{tags(r)}<small>{e(tname_(r))}</small></div></div></li>'
             cards += f'<div class="dr5"><h3>{e(r_["titulo"])}</h3><ol>{li}</ol></div>'
         out += (f'<h2 id="top5" style="font-size:26px;margin-top:24px">Top 5 clase {YEAR} por posición</h2>'
-                f'<p class="gm-meta">Los mejores de la generación en cada posición según <a href="{e(D["fuente"][1])}" rel="noopener">{e(D["fuente"][0])}</a>.</p><div class="dr5g">{cards}</div>')
+                f'<p class="gm-meta">Los mejores de la generación en cada posición, con base en <a href="{e(D["fuente"][1])}" rel="noopener">{e(D["fuente"][0])}</a> y ajustes de Liga Mayor Unofficial '
+                f'(corredores). Primero los de los 14 Grandes y después los de la Nacional.</p><div class="dr5g">{cards}</div>')
     def sortk(r):
         ps = pos_(r)
         return (POS_ORD.index(ps) if ps in POS_ORD else 99, not r['p'], r['x'].get('liga') != '14G', G.norm(r['p']['name'] if r['p'] else r['x']['jugador']))

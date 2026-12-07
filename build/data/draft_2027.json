@@ -272,6 +272,14 @@
    "jugador": "Axel Carreño",
    "pos": "RB",
    "fuente": "e-consulta"
+  },
+  {
+   "liga": "14G",
+   "equipo": "GDL",
+   "jugador": "David Hernández Prud´Homme",
+   "pos": "DL",
+   "numero": 55,
+   "fuente": "sitio"
   }
  ],
  "rankings": [
@@ -282,8 +290,8 @@
     {
      "liga": "14G",
      "equipo": "UDL",
-     "jugador": "Esteban Espinosa",
-     "numero": 11
+     "jugador": "Juan José Acosta",
+     "numero": 2
     },
     {
      "liga": "14G",
@@ -291,14 +299,20 @@
      "jugador": "Alfredo Lira"
     },
     {
-     "liga": "NAC",
-     "equipo": "FRA",
-     "jugador": "Axel Carreño"
+     "liga": "14G",
+     "equipo": "UDL",
+     "jugador": "Esteban Espinosa",
+     "numero": 11
     },
     {
      "liga": "14G",
      "equipo": "CCM",
      "jugador": "Mario Ruiz"
+    },
+    {
+     "liga": "NAC",
+     "equipo": "FRA",
+     "jugador": "Axel Carreño"
     },
     {
      "liga": "NAC",
@@ -392,11 +406,6 @@
      "numero": 35
     },
     {
-     "liga": "NAC",
-     "equipo": "TEC",
-     "jugador": "Juan Olloqui"
-    },
-    {
      "liga": "14G",
      "equipo": "PUM",
      "jugador": "Juan Acosta",
@@ -407,6 +416,11 @@
      "equipo": "MTY",
      "jugador": "Emilio Carrillo",
      "numero": 0
+    },
+    {
+     "liga": "NAC",
+     "equipo": "TEC",
+     "jugador": "Juan Olloqui"
     }
    ]
   }
