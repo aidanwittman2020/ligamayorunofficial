@@ -287,7 +287,7 @@ def page(title, desc, path, body, ld_list, og_type='website', og_img=None):
 <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta property="og:type" content="{og_type}"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Liga Mayor Unofficial">
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{URL}{path}"><meta property="og:image" content="{URL}{og_img or '/og.png'}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{URL}{path}"><meta property="og:image" content="{URL}{og_img or '/og.png'}"><meta property="og:image:secure_url" content="{URL}{og_img or '/og.png'}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(title)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{URL}{og_img or '/og.png'}">
 {lds}{FONTS}{STYLE}
 {EXTRA_CSS}
@@ -645,6 +645,7 @@ def patch_og(fp, rel):
     h = open(fp, encoding='utf-8').read()
     h2 = re.sub(r'(<meta property="og:image" content=")[^"]*(")', lambda m: m.group(1) + URL + rel + m.group(2), h, count=1)
     h2 = re.sub(r'(<meta name="twitter:image" content=")[^"]*(")', lambda m: m.group(1) + URL + rel + m.group(2), h2, count=1)
+    h2 = re.sub(r'(<meta property="og:image:secure_url" content=")[^"]*(")', lambda m: m.group(1) + URL + rel + m.group(2), h2, count=1)
     if h2 != h:
         open(fp, 'w', encoding='utf-8').write(h2)
         return True
