@@ -48,7 +48,7 @@ DRAFT_DATE = ('2026-12-07T17:00:00-06:00', '7 de diciembre de 2026, 17:00 h, hor
 EXTRA = {'MEX': 1, 'CAU': 2, 'RAP': 3}
 # De dónde viene cada selección extra (número de selección → equipo que la cedió), según las publicaciones de la LFA
 # del 12, 16 y 26 de noviembre de 2026. Los cambios de las rondas 4 a 9 de esas publicaciones ya no aplican: el Draft quedó en 3 rondas.
-VIA = {8: 'DIN', 18: 'DIN', 25: 'GAL'}
+VIA = {8: 'DIN', 14: 'MEX', 18: 'DIN', 25: 'GAL', 30: 'CAU'}
 # Necesidades de cada equipo rumbo al Draft, publicadas por la LFA (12, 16 y 26 de noviembre de 2026).
 # (urgente, poner atención, puede esperar): (área, posiciones). Toros, Makos y Panteras no las publicaron.
 NEEDS = {'MEX': (('Ofensiva', '1 QB titular y 1 QB suplente'), ('Defensa contra la carrera', '1 LB'), ('Línea ofensiva', '1 OL y 1 RB')),
@@ -1060,8 +1060,12 @@ def draft_hero(order, TN, here=False, onefa=0):
 
 # Orden oficial del Draft 2027 (publicado por la LFA en Instagram, 4 de diciembre de 2026): 3 rondas, 30 selecciones, ya con los canjes.
 DRAFT_ORDER = ['TOR', 'MAK', 'PAN', 'MEX', 'GAL', 'REY', 'RAP', 'MEX', 'OSO', 'CAU',
-               'MAK', 'PAN', 'TOR', 'MEX', 'GAL', 'REY', 'RAP', 'CAU', 'OSO', 'CAU',
-               'PAN', 'TOR', 'MAK', 'MEX', 'RAP', 'REY', 'RAP', 'DIN', 'OSO', 'CAU']
+               'MAK', 'PAN', 'TOR', 'REY', 'GAL', 'REY', 'RAP', 'CAU', 'OSO', 'CAU',
+               'PAN', 'TOR', 'MAK', 'MEX', 'RAP', 'REY', 'RAP', 'DIN', 'OSO', 'REY']
+# Cambios de jugadores por selecciones (publicados por Reyes de Jalisco en Instagram, 6 de diciembre de 2026)
+TRADES = [('MEX', 'Joseph Cortés', 'DL', 'la selección de 2.ª ronda de Mexicas (la 14)'),
+          ('MAK', 'Elías Montini', 'LB', 'la selección de 7.ª ronda de Makos, la primera de las rondas extra para los equipos de expansión (la LFA aún no publica el turno)'),
+          ('CAU', 'Carlos Gómez', 'DE', 'la selección de 3.ª ronda de Caudillos (la 30)')]
 ROUNDS = 3
 
 
@@ -1338,8 +1342,12 @@ def build(local):
           '<li><b>Rondas 4 a 6, en línea:</b> después del evento; el resto de los equipos completa sus selecciones. La LFA no ha publicado el orden.</li>'
           '<li><b>4 rondas extra para los equipos de expansión</b> (Toros, Makos y Panteras), para que armen sus rosters con más jugadores. Es un caso especial por la entrada de los tres equipos nuevos.</li>'
           '</ol><p class="note" style="margin-top:8px">En total, 6 rondas para todos más 4 para los equipos de expansión. Información de una fuente confiable; se confirma con el anuncio oficial de la LFA.</p></div>')
+    b += ('<h2 id="cambios" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Cambios</h2><div class="card"><ul style="margin:0;padding-left:20px;line-height:1.6">'
+          + ''.join(f'<li><b>{e(SHORT[k])}</b> recibe a <b>{e(j)}</b> ({pos}) de Reyes; <b>Reyes</b> recibe {txt}.</li>' for k, j, pos, txt in TRADES)
+          + '</ul><p class="note" style="margin-top:8px">Fuente: Reyes de Jalisco (Instagram), 6 de diciembre de 2026.</p></div>')
     b += (f'<h2 id="selecciones" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Selecciones</h2><p class="gm-meta">Se llenan en vivo durante el Draft (<span id="dcount">{sum(1 for d in DPICKS if d["jugador"])}</span> de {len(DRAFT_ORDER)} hechas). '
-          f'Orden oficial publicado por la LFA: {ROUNDS} rondas, ya con los cambios. No es un orden lineal ni de serpiente: los tres equipos de expansión rotan al frente de cada ronda (1.ª: Toros, Makos, Panteras; 2.ª: Makos, Panteras, Toros; 3.ª: Panteras, Toros, Makos), por eso Toros tiene la 1, la 13 y la 22. Mexicas (1.ª ronda) y Caudillos (2.ª) tienen dos selecciones en esa ronda porque Dinos les cedió la suya (la 8 y la 18), y Raptors (3.ª) porque Gallos Negros le cedió la 25. Dinos no elige en las dos primeras rondas: cedió esos turnos.</p>'
+          f'Orden oficial publicado por la LFA: {ROUNDS} rondas, ya con los cambios. No es un orden lineal ni de serpiente: los tres equipos de expansión rotan al frente de cada ronda (1.ª: Toros, Makos, Panteras; 2.ª: Makos, Panteras, Toros; 3.ª: Panteras, Toros, Makos), por eso Toros tiene la 1, la 13 y la 22. Mexicas (1.ª ronda) y Caudillos (2.ª) tienen dos selecciones en esa ronda porque Dinos les cedió la suya (la 8 y la 18), y Raptors (3.ª) porque Gallos Negros le cedió la 25. Dinos no elige en las dos primeras rondas: cedió esos turnos. '
+          'Reyes tiene dos en la 2.ª y en la 3.ª ronda: la 14 le llegó de Mexicas y la 30 de Caudillos en cambios por jugadores (ver Cambios).</p>'
           f'<div class="tbl-box"><table class="lt lr"><thead><tr><th>#</th><th class="hm">Ronda</th><th class="tm">Equipo</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Equipo ONEFA</th><th aria-label="Imagen"></th></tr></thead><tbody>{trs}</tbody></table></div>')
     b += s_res + s_esc + draft_js(TN)
     nr = ''.join(f'<div style="padding:12px 14px;border-top:1px solid var(--line)"><a href="{team_path(k)}" style="display:inline-flex;gap:8px;align-items:center;color:inherit;text-decoration:none;margin-bottom:6px">{chip(k)}<b>{e(SHORT[k])}</b></a>'
