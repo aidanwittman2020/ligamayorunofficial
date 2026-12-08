@@ -50,9 +50,9 @@ DRAFT_SEDE = 'Foro Total Play, Ciudad de México'
 EXTRA = {'MEX': 1, 'CAU': 2, 'RAP': 3}
 # De dónde viene cada selección extra (número de selección → equipo que la cedió), según las publicaciones de la LFA
 # del 12, 16 y 26 de noviembre de 2026. Los cambios de las rondas 4 a 9 de esas publicaciones ya no aplican: el Draft quedó en 3 rondas.
-TRADE_POR = {1: 'Shelton Eppler (QB)', 2: 'Axel Montini (RB)', 14: 'Joseph Cortés (DL)', 23: 'su 3.ª ronda del próximo Draft (Osos la había recibido de Toros)', 31: 'Carlos Gómez (DE)'}
+TRADE_POR = {1: 'Shelton Eppler (QB)', 2: 'Axel Montini (RB)', 14: 'Joseph Cortés (DL)', 23: 'su 3.ª ronda del próximo Draft (Osos la había recibido de Toros)', 30: 'Carlos Gómez (DE)'}
 TRADE_TAG = '<b style="background:#1f8a4c;color:#fff;font-size:10px;letter-spacing:.06em;padding:1px 5px;border-radius:3px;margin-right:4px">TRADE</b>'
-VIA = {1: 'TOR', 2: 'MAK', 8: 'DIN', 14: 'MEX', 18: 'DIN', 22: 'PAN', 23: 'OSO', 26: 'GAL', 29: 'DIN', 31: 'CAU'}
+VIA = {1: 'TOR', 2: 'MAK', 8: 'DIN', 14: 'MEX', 18: 'DIN', 22: 'PAN', 23: 'OSO', 26: 'GAL', 29: 'OSO', 30: 'CAU'}
 # Necesidades de cada equipo rumbo al Draft, publicadas por la LFA (12, 16 y 26 de noviembre de 2026).
 # (urgente, poner atención, puede esperar): (área, posiciones). Toros, Makos y Panteras no las publicaron.
 NEEDS = {'MEX': (('Ofensiva', '1 QB titular y 1 QB suplente'), ('Defensa contra la carrera', '1 LB'), ('Línea ofensiva', '1 OL y 1 RB')),
@@ -1121,8 +1121,8 @@ def draft_hero(order, TN, here=False, onefa=0):
 # Orden oficial del Draft 2027 (publicado por la LFA en Instagram, 4 de diciembre de 2026): 3 rondas, 30 selecciones, ya con los canjes.
 DRAFT_ORDER = ['TOR', 'MAK', 'PAN', 'MEX', 'GAL', 'REY', 'RAP', 'MEX', 'OSO', 'CAU',
                'MAK', 'PAN', 'TOR', 'REY', 'GAL', 'REY', 'RAP', 'CAU', 'OSO', 'CAU', 'MEX',
-               'TOR', 'GAL', 'MAK', 'MEX', 'RAP', 'REY', 'RAP', 'TOR', 'OSO', 'REY', 'GAL']
-COMP = {21, 32}  # selección compensatoria (anunciada en la transmisión del Draft)
+               'TOR', 'GAL', 'MAK', 'MEX', 'RAP', 'REY', 'RAP', 'TOR', 'REY', 'GAL']
+COMP = {21, 31}  # selección compensatoria (anunciada en la transmisión del Draft)
 
 
 def rnd(i):
@@ -1132,7 +1132,7 @@ def rnd(i):
 TRADES_DIA = [('TOR', 'Shelton Eppler', 'QB', 'OSO', 'la selección #1 de Toros'), ('MAK', 'Axel Montini', 'RB', 'OSO', 'la selección #2 de Makos')]
 TRADES = [('MEX', 'Joseph Cortés', 'DL', 'la selección de 2.ª ronda de Mexicas (la 14)'),
           ('MAK', 'Elías Montini', 'LB', 'la selección de 7.ª ronda de Makos, su primera en el draft de expansión del 9 de diciembre; Reyes elige en esa fase por este cambio (la LFA aún no publica el turno)'),
-          ('CAU', 'Carlos Gómez', 'DE', 'la selección de 3.ª ronda de Caudillos (la 31)')]
+          ('CAU', 'Carlos Gómez', 'DE', 'la selección de 3.ª ronda de Caudillos (la 30)')]
 ROUNDS = 3
 
 
@@ -1410,7 +1410,7 @@ def build(local):
     b += hero_
     # Formato del Draft: 3 fases (cartel oficial del Draft y publicación de Toros Edomex, 7 dic 2026)
     b += ('<h2 id="formato" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Formato</h2><div class="card"><ol style="margin:0;padding-left:20px;line-height:1.6">'
-          f'<li><b>Fase 1, presencial:</b> lunes 7 de diciembre, 18:00 h, en el {DRAFT_SEDE}. 3 rondas, 32 selecciones: son las de arriba. La 21 (Mexicas) y la 32 (Gallos Negros) son compensatorias.</li>'
+          f'<li><b>Fase 1, presencial:</b> lunes 7 de diciembre, 18:00 h, en el {DRAFT_SEDE}. 3 rondas, 31 selecciones: son las de arriba. La 21 (Mexicas) y la 31 (Gallos Negros) son compensatorias; la de Dinos en la 3.ª ronda se retiró.</li>'
           '<li><b>Fase 2, virtual:</b> martes 8 de diciembre. 3 rondas (4.ª a 6.ª), 30 selecciones. La LFA no ha publicado el orden.</li>'
           '<li><b>Fase 3, draft de expansión:</b> miércoles 9 de diciembre. 15 rondas, 45 selecciones. Participan solo los equipos de expansión: Toros, Makos y Panteras.</li>'
           f'</ol><p class="note" style="margin-top:8px">Transmisión: <a href="{DRAFT_TV[1]}" rel="noopener">{DRAFT_TV[0]}</a>. Fuente: cartel oficial del Draft LFA 2027 y Toros Edomex.</p></div>')
