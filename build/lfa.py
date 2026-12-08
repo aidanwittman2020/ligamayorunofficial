@@ -50,9 +50,9 @@ DRAFT_SEDE = 'Foro Total Play, Ciudad de México'
 EXTRA = {'MEX': 1, 'CAU': 2, 'RAP': 3}
 # De dónde viene cada selección extra (número de selección → equipo que la cedió), según las publicaciones de la LFA
 # del 12, 16 y 26 de noviembre de 2026. Los cambios de las rondas 4 a 9 de esas publicaciones ya no aplican: el Draft quedó en 3 rondas.
-TRADE_POR = {1: 'Shelton Eppler (QB)', 2: 'Axel Montini (RB)', 14: 'Joseph Cortés (DL)', 31: 'Carlos Gómez (DE)'}
+TRADE_POR = {1: 'Shelton Eppler (QB)', 2: 'Axel Montini (RB)', 14: 'Joseph Cortés (DL)', 23: 'su 3.ª ronda del próximo Draft (Osos la había recibido de Toros)', 31: 'Carlos Gómez (DE)'}
 TRADE_TAG = '<b style="background:#1f8a4c;color:#fff;font-size:10px;letter-spacing:.06em;padding:1px 5px;border-radius:3px;margin-right:4px">TRADE</b>'
-VIA = {1: 'TOR', 2: 'MAK', 8: 'DIN', 14: 'MEX', 18: 'DIN', 22: 'PAN', 23: 'TOR', 26: 'GAL', 31: 'CAU'}
+VIA = {1: 'TOR', 2: 'MAK', 8: 'DIN', 14: 'MEX', 18: 'DIN', 22: 'PAN', 23: 'OSO', 26: 'GAL', 31: 'CAU'}
 # Necesidades de cada equipo rumbo al Draft, publicadas por la LFA (12, 16 y 26 de noviembre de 2026).
 # (urgente, poner atención, puede esperar): (área, posiciones). Toros, Makos y Panteras no las publicaron.
 NEEDS = {'MEX': (('Ofensiva', '1 QB titular y 1 QB suplente'), ('Defensa contra la carrera', '1 LB'), ('Línea ofensiva', '1 OL y 1 RB')),
@@ -1121,7 +1121,7 @@ def draft_hero(order, TN, here=False, onefa=0):
 # Orden oficial del Draft 2027 (publicado por la LFA en Instagram, 4 de diciembre de 2026): 3 rondas, 30 selecciones, ya con los canjes.
 DRAFT_ORDER = ['TOR', 'MAK', 'PAN', 'MEX', 'GAL', 'REY', 'RAP', 'MEX', 'OSO', 'CAU',
                'MAK', 'PAN', 'TOR', 'REY', 'GAL', 'REY', 'RAP', 'CAU', 'OSO', 'CAU', 'MEX',
-               'TOR', 'OSO', 'MAK', 'MEX', 'RAP', 'REY', 'RAP', 'DIN', 'OSO', 'REY', 'GAL']
+               'TOR', 'GAL', 'MAK', 'MEX', 'RAP', 'REY', 'RAP', 'DIN', 'OSO', 'REY', 'GAL']
 COMP = {21, 32}  # selección compensatoria (anunciada en la transmisión del Draft)
 
 
