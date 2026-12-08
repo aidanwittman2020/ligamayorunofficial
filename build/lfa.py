@@ -1381,7 +1381,7 @@ def build(local):
         print('aviso: jugadores.json del Draft:', ex)
     s_last, s_esc, s_res = draft_sections(TN)
     b += s_last
-    b += draft_hero(order, TN, here=True)
+    hero_ = draft_hero(order, TN, here=True)
     PK = {d['pick']: d for d in DPICKS}
     trs = ''
     for i in range(len(DRAFT_ORDER)):
@@ -1397,6 +1397,10 @@ def build(local):
 
         trs += (f'<tr data-pick="{i + 1}"{" class=q" if jg else ""}><td>{i + 1}</td><td class="hm">{i // 10 + 1}</td><td class="tm">{tm_}</td>'
                 f'<td class="tm dj">{jl or "—"}</td><td class="dp">{e(d.get("pos", ""))}</td><td class="tm hp du">{e(d.get("onefa", ""))}</td><td class="dimg"></td></tr>')
+    b += (f'<h2 id="selecciones" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Selecciones</h2><p class="gm-meta">En vivo: <span id="dcount">{sum(1 for d in DPICKS if d["jugador"])}</span> de {len(DRAFT_ORDER)} hechas.</p>'
+          f'<div class="tbl-box"><table class="lt lr"><thead><tr><th>#</th><th class="hm">Ronda</th><th class="tm">Equipo</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Equipo ONEFA</th><th aria-label="Imagen"></th></tr></thead><tbody>{trs}</tbody></table></div>'
+          '<p class="note">Orden oficial de la LFA, ya con los cambios. Toros, Makos y Panteras rotan al frente de cada ronda. Las marcadas TRADE vinieron de un cambio (ver <a href="#cambios">Cambios</a>).</p>')
+    b += hero_
     # Formato del Draft: 3 fases (cartel oficial del Draft y publicación de Toros Edomex, 7 dic 2026)
     b += ('<h2 id="formato" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Formato</h2><div class="card"><ol style="margin:0;padding-left:20px;line-height:1.6">'
           f'<li><b>Fase 1, presencial:</b> lunes 7 de diciembre, 18:00 h, en el {DRAFT_SEDE}. 3 rondas, 30 selecciones: son las de abajo.</li>'
@@ -1407,9 +1411,6 @@ def build(local):
           + ''.join(f'<li><b>{e(SHORT[k])}</b> recibe a <b>{e(j)}</b> ({pos}) de {e(SHORT[o])}; <b>{e(SHORT[o])}</b> recibe {txt}. <small>(Día del Draft)</small></li>' for k, j, pos, o, txt in TRADES_DIA)
           + ''.join(f'<li><b>{e(SHORT[k])}</b> recibe a <b>{e(j)}</b> ({pos}) de Reyes; <b>Reyes</b> recibe {txt}.</li>' for k, j, pos, txt in TRADES)
           + '</ul><p class="note" style="margin-top:8px">Fuentes: transmisión del Draft (7 de diciembre) y Reyes de Jalisco (Instagram, 6 de diciembre).</p></div>')
-    b += (f'<h2 id="selecciones" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Selecciones</h2><p class="gm-meta">En vivo: <span id="dcount">{sum(1 for d in DPICKS if d["jugador"])}</span> de {len(DRAFT_ORDER)} hechas.</p>'
-          f'<div class="tbl-box"><table class="lt lr"><thead><tr><th>#</th><th class="hm">Ronda</th><th class="tm">Equipo</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Equipo ONEFA</th><th aria-label="Imagen"></th></tr></thead><tbody>{trs}</tbody></table></div>'
-          '<p class="note">Orden oficial de la LFA, ya con los cambios. Toros, Makos y Panteras rotan al frente de cada ronda. Las marcadas TRADE vinieron de un cambio (ver <a href="#cambios">Cambios</a>).</p>')
     b += s_res + s_esc + draft_js(TN)
     nr = ''.join(f'<div style="padding:12px 14px;border-top:1px solid var(--line)"><a href="{team_path(k)}" style="display:inline-flex;gap:8px;align-items:center;color:inherit;text-decoration:none;margin-bottom:6px">{chip(k)}<b>{e(SHORT[k])}</b></a>'
                  f'<div class="gm-meta" style="line-height:1.6;margin:0">{needs_html(k)}</div></div>'
