@@ -1076,7 +1076,7 @@ def draft_hero(order, TN, here=False, onefa=0):
     rec = {r[0]: f'{r[1]}-{r[2]}' for r in PREV['table']}
     def side(k, r, top, bot):
         return (f'<a class="ht{" r" if r else ""}" href="{team_path(k)}" style="text-decoration:none;color:inherit"><img class="badge" src="/img/lfa/{k}.png" alt="" width="96" height="96" style="image-rendering:pixelated">'
-                f'<div><small>{top}</small><b>{e(tname(TN, k))}</b><small>{bot}</small></div></a>')
+                f'<div><small>{top}</small><b>{e(SHORT.get(k, tname(TN, k)))}</b><small>{bot}</small></div></a>')
     PK = {d['pick']: d for d in (DPICKS or [])}
     def r1(i, k):
         d = PK.get(i + 1, {})
@@ -1106,7 +1106,7 @@ def draft_hero(order, TN, here=False, onefa=0):
             + f'<div class="hero-c"><div class="cd" data-start="{DRAFT_DATE[0]}"><span class="cd-l" id="dlast">FALTAN</span><div class="cd-n">'
             + ''.join(f'<div><b data-cd="{k}">--</b><span>{t}</span></div>' for k, t in (('d', 'días'), ('h', 'horas'), ('m', 'min'), ('s', 'seg')))
             + f'</div></div><a class="h-tv" href="{"#selecciones" if here else "/lfa/draft/"}">{"Ver las selecciones" if here else "Todo sobre el Draft"}</a></div>'
-            + side(champ, True, f'Elige al final · campeón {PREV["season"]}', f'{rec.get(champ, "")} temp. regular') + '</div>' + live_js() +
+            + side(champ, True, 'Elige al final', f'Campeón {PREV["season"]} · {rec.get(champ, "")}') + '</div>' + live_js() +
             f'<div class="hero-b"><section><h4>Orden de selección</h4><table class="mt"><thead><tr><th>#</th><th>Equipo</th><th>2026</th></tr></thead><tbody>{rows}</tbody></table>'
             f'<p class="hnote">Orden oficial de la LFA · {ROUNDS} rondas, {len(DRAFT_ORDER)} selecciones. No es lineal: Toros, Makos y Panteras rotan el primer lugar en cada ronda. Mexicas tiene dos en la 1.ª ronda: la 8 le llegó de Dinos.</p></section>'
             f'<section><h4>Los candidatos</h4><table class="mt"><thead><tr><th>#</th><th>Jugador</th><th>Pos</th><th>Equipo</th></tr></thead><tbody>{cand}</tbody></table>'
@@ -1119,7 +1119,7 @@ def draft_hero(order, TN, here=False, onefa=0):
 
 
 # Orden oficial del Draft 2027 (publicado por la LFA en Instagram, 4 de diciembre de 2026): 3 rondas, 30 selecciones, ya con los canjes.
-DRAFT_ORDER = ['TOR', 'MAK', 'PAN', 'MEX', 'GAL', 'REY', 'RAP', 'MEX', 'OSO', 'CAU',
+DRAFT_ORDER = ['OSO', 'OSO', 'PAN', 'MEX', 'GAL', 'REY', 'RAP', 'MEX', 'OSO', 'CAU',
                'MAK', 'PAN', 'TOR', 'REY', 'GAL', 'REY', 'RAP', 'CAU', 'OSO', 'CAU', 'MEX',
                'TOR', 'GAL', 'MAK', 'MEX', 'RAP', 'REY', 'RAP', 'TOR', 'REY', 'GAL', 'CAU']
 COMP = {21, 31, 32}  # selección compensatoria (anunciada en la transmisión del Draft)
