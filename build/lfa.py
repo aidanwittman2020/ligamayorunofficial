@@ -50,6 +50,8 @@ DRAFT_SEDE = 'Foro Total Play, Ciudad de México'
 EXTRA = {'MEX': 1, 'CAU': 2, 'RAP': 3}
 # De dónde viene cada selección extra (número de selección → equipo que la cedió), según las publicaciones de la LFA
 # del 12, 16 y 26 de noviembre de 2026. Los cambios de las rondas 4 a 9 de esas publicaciones ya no aplican: el Draft quedó en 3 rondas.
+TRADE_POR = {1: 'Shelton Eppler (QB)', 2: 'Axel Montini (RB)', 14: 'Joseph Cortés (DL)', 30: 'Carlos Gómez (DE)'}
+TRADE_TAG = '<b style="background:#1f8a4c;color:#fff;font-size:10px;letter-spacing:.06em;padding:1px 5px;border-radius:3px;margin-right:4px">TRADE</b>'
 VIA = {1: 'TOR', 2: 'MAK', 8: 'DIN', 14: 'MEX', 18: 'DIN', 25: 'GAL', 30: 'CAU'}
 # Necesidades de cada equipo rumbo al Draft, publicadas por la LFA (12, 16 y 26 de noviembre de 2026).
 # (urgente, poner atención, puede esperar): (área, posiciones). Toros, Makos y Panteras no las publicaron.
@@ -1081,7 +1083,7 @@ def draft_hero(order, TN, here=False, onefa=0):
         tm_ = "Décimo equipo" if k == "X10" else f'<a href="{team_path(k)}" style="color:inherit;text-decoration:none">{e(SHORT.get(k, k))}</a>' if k in TSLUG else e(k)
         third = e(d['jugador']) if d.get('jugador') else ("Exp." if k in EXP or k == "X10" else rec.get(k, ""))
         if i + 1 in VIA:
-            tm_ += f' <small style="color:var(--muted)">· vía {e(SHORT[VIA[i + 1]])}</small>'
+            tm_ += f' <small style="color:var(--muted)">· {TRADE_TAG if i + 1 in TRADE_POR else ""}vía {e(SHORT[VIA[i + 1]])}{(" por " + e(TRADE_POR[i + 1])) if i + 1 in TRADE_POR else ""}</small>'
         elif extra_pick(i):
             tm_ += ' <small style="color:var(--muted)">· extra</small>'
         return f'<tr data-pick="{i + 1}"><td>{i + 1}</td><td class="dk">{tm_}</td><td class="dj">{third}</td></tr>'
@@ -1389,7 +1391,7 @@ def build(local):
         sub_ = f'vía {SHORT[VIA[i + 1]]}' if i + 1 in VIA else ('extra por cambio' if extra_pick(i) else '')
         tm_ = (f'<span style="display:inline-flex;gap:6px;align-items:center">{chip(k) if k in COLOR or k == "X10" else ""}<span style="display:flex;flex-direction:column;line-height:1.25">'
                f'<span class="dk">{e(SHORT.get(k, "Décimo equipo" if k == "X10" else k))}</span>'
-               + (f'<small style="color:var(--muted);font-size:12px">{e(sub_)}</small>' if sub_ else '') + '</span></span>')
+               + (f'<small style="color:var(--muted);font-size:12px">{TRADE_TAG if i + 1 in TRADE_POR else ""}{e(sub_)}{(" · por " + e(TRADE_POR[i + 1])) if i + 1 in TRADE_POR else ""}</small>' if sub_ else '') + '</span></span>')
         jg = d.get('jugador', '')
         jl = f'<a href="{d["url"]}">{e(jg)}</a>' if d.get('url') else e(jg)
 
