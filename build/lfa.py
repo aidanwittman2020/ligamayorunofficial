@@ -1120,7 +1120,12 @@ def draft_hero(order, TN, here=False, onefa=0):
 # Orden oficial del Draft 2027 (publicado por la LFA en Instagram, 4 de diciembre de 2026): 3 rondas, 30 selecciones, ya con los canjes.
 DRAFT_ORDER = ['TOR', 'MAK', 'PAN', 'MEX', 'GAL', 'REY', 'RAP', 'MEX', 'OSO', 'CAU',
                'MAK', 'PAN', 'TOR', 'REY', 'GAL', 'REY', 'RAP', 'CAU', 'OSO', 'CAU',
-               'PAN', 'TOR', 'MAK', 'MEX', 'RAP', 'REY', 'RAP', 'DIN', 'OSO', 'REY']
+               'PAN', 'TOR', 'MAK', 'MEX', 'RAP', 'REY', 'RAP', 'DIN', 'OSO', 'REY', 'GAL']
+COMP = {31}  # selección compensatoria (anunciada en la transmisión del Draft)
+
+
+def rnd(i):
+    return min(i // 10 + 1, ROUNDS)
 # Cambios de jugadores por selecciones (publicados por Reyes de Jalisco en Instagram, 6 de diciembre de 2026)
 TRADES_DIA = [('TOR', 'Shelton Eppler', 'QB', 'OSO', 'la selección #1 de Toros'), ('MAK', 'Axel Montini', 'RB', 'OSO', 'la selección #2 de Makos')]
 TRADES = [('MEX', 'Joseph Cortés', 'DL', 'la selección de 2.ª ronda de Mexicas (la 14)'),
@@ -1350,14 +1355,14 @@ def build(local):
         picks = [i + 1 for i, x in enumerate(DRAFT_ORDER) if x == k]
         if picks:
             b += (f'<p>En el <a href="/lfa/draft/">Draft {SEASON}</a> ({DRAFT_DATE[1]}) tiene {len(picks)} {"selecciones" if len(picks) > 1 else "selección"}: '
-                  + ', '.join(f'la {p} ({(p - 1) // 10 + 1}.ª ronda)' for p in picks) + '.'
+                  + ', '.join(f'la {p} ({rnd(p - 1)}.ª ronda)' for p in picks) + '.'
                   + ''.join(f' La {p} le llegó de {SHORT[VIA[p]]} en un cambio.' for p in picks if p in VIA)
-                  + ''.join(f' Cedió la {p} ({(p - 1) // 10 + 1}.ª ronda) a {SHORT[DRAFT_ORDER[p - 1]]}.' for p, v in sorted(VIA.items()) if v == k) + '</p>')
+                  + ''.join(f' Cedió la {p} ({rnd(p - 1)}.ª ronda) a {SHORT[DRAFT_ORDER[p - 1]]}.' for p, v in sorted(VIA.items()) if v == k) + '</p>')
             if k in NEEDS:
                 b += f'<p style="margin:10px 0 4px"><b>Lo que busca en el Draft</b></p><div class="gm-meta" style="line-height:1.6">{needs_html(k)}</div><p class="note" style="margin-top:4px">Fuente: {NEED_SRC}.</p>'
         else:
             b += (f'<p>No tiene selecciones en el <a href="/lfa/draft/">Draft {SEASON}</a>: cedió sus turnos en cambios.'
-                  + ''.join(f' La {p} ({(p - 1) // 10 + 1}.ª ronda) quedó en manos de {SHORT[DRAFT_ORDER[p - 1]]}.' for p, v in sorted(VIA.items()) if v == k) + '</p>')
+                  + ''.join(f' La {p} ({rnd(p - 1)}.ª ronda) quedó en manos de {SHORT[DRAFT_ORDER[p - 1]]}.' for p, v in sorted(VIA.items()) if v == k) + '</p>')
             if k in NEEDS:
                 b += f'<p style="margin:10px 0 4px"><b>Lo que buscaba antes de ceder sus turnos</b></p><div class="gm-meta" style="line-height:1.6">{needs_html(k)}</div><p class="note" style="margin-top:4px">Fuente: {NEED_SRC}.</p>'
         others = ''.join(f'<a class="tc" href="{team_path(x["clave"])}" style="display:flex;gap:8px;align-items:center">{chip(x["clave"])}<b>{e(x["equipo"])}</b></a>' for x in teams if x['clave'] != k and x['clave'] in TSLUG)
@@ -1388,14 +1393,14 @@ def build(local):
         k = DRAFT_ORDER[i]
         d = PK.get(i + 1, {})
         k = d.get('k') or k
-        sub_ = f'vía {SHORT[VIA[i + 1]]}' if i + 1 in VIA else ('extra por cambio' if extra_pick(i) else '')
+        sub_ = f'vía {SHORT[VIA[i + 1]]}' if i + 1 in VIA else ('compensatoria' if i + 1 in COMP else ('extra por cambio' if extra_pick(i) else ''))
         tm_ = (f'<span style="display:inline-flex;gap:6px;align-items:center">{chip(k) if k in COLOR or k == "X10" else ""}<span style="display:flex;flex-direction:column;line-height:1.25">'
                f'<span class="dk">{e(SHORT.get(k, "Décimo equipo" if k == "X10" else k))}</span>'
                + (f'<small style="color:var(--muted);font-size:12px">{TRADE_TAG if i + 1 in TRADE_POR else ""}{e(sub_)}{(" · por " + e(TRADE_POR[i + 1])) if i + 1 in TRADE_POR else ""}</small>' if sub_ else '') + '</span></span>')
         jg = d.get('jugador', '')
         jl = f'<a href="{d["url"]}">{e(jg)}</a>' if d.get('url') else e(jg)
 
-        trs += (f'<tr data-pick="{i + 1}"{" class=q" if jg else ""}><td>{i + 1}</td><td class="hm">{i // 10 + 1}</td><td class="tm">{tm_}</td>'
+        trs += (f'<tr data-pick="{i + 1}"{" class=q" if jg else ""}><td>{i + 1}</td><td class="hm">{rnd(i)}</td><td class="tm">{tm_}</td>'
                 f'<td class="tm dj">{jl or "—"}</td><td class="dp">{e(d.get("pos", ""))}</td><td class="tm hp du">{e(d.get("onefa", ""))}</td><td class="dimg"></td></tr>')
     b += (f'<h2 id="selecciones" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Selecciones</h2><p class="gm-meta">En vivo: <span id="dcount">{sum(1 for d in DPICKS if d["jugador"])}</span> de {len(DRAFT_ORDER)} hechas.</p>'
           f'<div class="tbl-box"><table class="lt lr"><thead><tr><th>#</th><th class="hm">Ronda</th><th class="tm">Equipo</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Equipo ONEFA</th><th aria-label="Imagen"></th></tr></thead><tbody>{trs}</tbody></table></div>'
@@ -1403,7 +1408,7 @@ def build(local):
     b += hero_
     # Formato del Draft: 3 fases (cartel oficial del Draft y publicación de Toros Edomex, 7 dic 2026)
     b += ('<h2 id="formato" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Formato</h2><div class="card"><ol style="margin:0;padding-left:20px;line-height:1.6">'
-          f'<li><b>Fase 1, presencial:</b> lunes 7 de diciembre, 18:00 h, en el {DRAFT_SEDE}. 3 rondas, 30 selecciones: son las de abajo.</li>'
+          f'<li><b>Fase 1, presencial:</b> lunes 7 de diciembre, 18:00 h, en el {DRAFT_SEDE}. 3 rondas, 31 selecciones: son las de arriba (la 31 es compensatoria para Gallos Negros).</li>'
           '<li><b>Fase 2, virtual:</b> martes 8 de diciembre. 3 rondas (4.ª a 6.ª), 30 selecciones. La LFA no ha publicado el orden.</li>'
           '<li><b>Fase 3, draft de expansión:</b> miércoles 9 de diciembre. 15 rondas, 45 selecciones. Participan solo los equipos de expansión: Toros, Makos y Panteras.</li>'
           f'</ol><p class="note" style="margin-top:8px">Transmisión: <a href="{DRAFT_TV[1]}" rel="noopener">{DRAFT_TV[0]}</a>. Fuente: cartel oficial del Draft LFA 2027 y Toros Edomex.</p></div>')
