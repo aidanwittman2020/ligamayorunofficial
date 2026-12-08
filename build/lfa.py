@@ -1100,7 +1100,7 @@ def draft_hero(order, TN, here=False, onefa=0):
         cand += f'<tr><td>{i + 1}</td><td>{e(x["jugador"])}</td><td>{e(x["pos"])}</td><td><a href="{T["url"]}" style="color:inherit;text-decoration:none" title="{e(T["n"])}">{e(x["equipo"])}</a></td></tr>'
     src = D.get('fuente_top15') or ['Cover Cero', '']
     r1 = ''.join(f'<tr><td>{p_}</td><td>{e(SHORT[k_])}</td><td>{e(n_)}</td></tr>' for p_, k_, n_, *_ in DRAFT)
-    return (f'<section class="hero" aria-label="Draft LFA {SEASON}"><div class="hero-h"><b>Draft LFA {SEASON}</b><span>lun 7 dic · 18:00 h · Foro Total Play · {f"{onefa} jugadores de la ONEFA declarados" if onefa else "10 equipos · jugadores que terminaron su elegibilidad en la ONEFA"} · Transmisión: YouTube de la LFA</span></div>'
+    return (f'<section class="hero" aria-label="Draft LFA {SEASON}"><div class="hero-h"><b>Draft LFA {SEASON}</b><span>Fase 1 terminada · Fase 2 (virtual): mar 8 dic · {f"{onefa} jugadores de la ONEFA declarados" if onefa else "10 equipos · jugadores que terminaron su elegibilidad en la ONEFA"} · Transmisión: YouTube de la LFA</span></div>'
             f'<div class="hero-m" style="--ca:{COLOR.get(first, "#333")};--ch:{COLOR.get(champ, "#333")}">'
             + side(first, False, 'Elige primero', 'Expansión 2027')
             + f'<div class="hero-c"><div class="cd" data-start="{DRAFT_DATE[0]}"><span class="cd-l" id="dlast">FALTAN</span><div class="cd-n">'
@@ -1404,7 +1404,7 @@ def build(local):
 
         trs += (f'<tr data-pick="{i + 1}"{" class=q" if jg else ""}><td>{i + 1}</td><td class="hm">{rnd(i)}</td><td class="tm">{tm_}</td>'
                 f'<td class="tm dj">{jl or "—"}</td><td class="dp">{e(d.get("pos", ""))}</td><td class="tm hp du">{e(d.get("onefa", ""))}</td><td class="dimg"></td></tr>')
-    b += (f'<h2 id="selecciones" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Selecciones</h2><p class="gm-meta">En vivo: <span id="dcount">{sum(1 for d in DPICKS if d["jugador"])}</span> de {len(DRAFT_ORDER)} hechas.</p>'
+    b += (f'<h2 id="selecciones" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Selecciones</h2><p class="gm-meta">Fase 1 terminada: <span id="dcount">{sum(1 for d in DPICKS if d["jugador"])}</span> de {len(DRAFT_ORDER)} selecciones. La Fase 2 (virtual, rondas 4 a 6) es mañana, martes 8 de diciembre.</p>'
           f'<div class="tbl-box"><table class="lt lr"><thead><tr><th>#</th><th class="hm">Ronda</th><th class="tm">Equipo</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Equipo ONEFA</th><th aria-label="Imagen"></th></tr></thead><tbody>{trs}</tbody></table></div>'
           '<p class="note">Orden oficial de la LFA, ya con los cambios. Toros, Makos y Panteras rotan al frente de cada ronda. Las marcadas TRADE vinieron de un cambio (ver <a href="#cambios">Cambios</a>).</p>')
     b += hero_
