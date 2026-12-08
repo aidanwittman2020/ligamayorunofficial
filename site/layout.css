@@ -450,3 +450,6 @@ h4.br-round{font-family:var(--display);font-weight:800;font-size:15px;letter-spa
 .champ span{display:block;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#3DBE73}
 .champ b{font-family:var(--display);font-weight:800;font-size:22px}
 @media (max-width:699px){.br{grid-template-columns:1fr!important}}
+
+/* Escudos LFA: imágenes de 192 px, se reducen suave (no en modo pixelado) */
+img[src*="/img/lfa/"]{image-rendering:auto!important}

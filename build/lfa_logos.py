@@ -474,8 +474,14 @@ def render(k):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    import shutil
+    ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'escudos_lfa')
     for k in LOGOS:
-        render(k).resize((72, 72), Image.NEAREST).save(os.path.join(OUT, k + '.png'), optimize=True)
+        src = os.path.join(ASSETS, k + '.png')
+        if os.path.exists(src):  # escudo nuevo (diseño propio en estilo pixel art, 192 px)
+            shutil.copyfile(src, os.path.join(OUT, k + '.png'))
+        else:
+            render(k).resize((72, 72), Image.NEAREST).save(os.path.join(OUT, k + '.png'), optimize=True)
     print('LFA: escudos', len(LOGOS))
 
 

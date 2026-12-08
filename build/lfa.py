@@ -926,7 +926,7 @@ def make_og(rel, sub, tag=None):
         d.text((1120, 160), tag, font=ft, fill=(61, 190, 115), anchor='ra')
     for i, k in enumerate(OG_TEAMS):
         try:
-            b_ = Image.open(os.path.join(G.SITE, 'img', 'lfa', f'{k}.png')).convert('RGBA').resize((64, 64), Image.NEAREST)
+            b_ = Image.open(os.path.join(G.SITE, 'img', 'lfa', f'{k}.png')).convert('RGBA').resize((64, 64), Image.LANCZOS)
             im.paste(b_, (84 + i * 90, 428), b_)
         except Exception:
             pass
@@ -934,7 +934,7 @@ def make_og(rel, sub, tag=None):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     import io as _io
     buf = _io.BytesIO()
-    im.convert('P', palette=Image.ADAPTIVE, colors=96).save(buf, 'PNG', optimize=True)
+    im.convert('P', palette=Image.ADAPTIVE, colors=192).save(buf, 'PNG', optimize=True)
     if not os.path.exists(out) or open(out, 'rb').read() != buf.getvalue():
         open(out, 'wb').write(buf.getvalue())
     return rel
