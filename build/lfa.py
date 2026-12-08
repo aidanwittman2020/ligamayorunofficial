@@ -1102,7 +1102,7 @@ def draft_hero(order, TN, here=False, onefa=0):
     r1 = ''.join(f'<tr><td>{p_}</td><td>{e(SHORT[k_])}</td><td>{e(n_)}</td></tr>' for p_, k_, n_, *_ in DRAFT)
     return (f'<section class="hero" aria-label="Draft LFA {SEASON}"><div class="hero-h"><b>Draft LFA {SEASON}</b><span>Fase 1 terminada · Fase 2 (virtual): mar 8 dic · {f"{onefa} jugadores de la ONEFA declarados" if onefa else "10 equipos · jugadores que terminaron su elegibilidad en la ONEFA"} · Transmisión: YouTube de la LFA</span></div>'
             f'<div class="hero-m" style="--ca:{COLOR.get(first, "#333")};--ch:{COLOR.get(champ, "#333")}">'
-            + side(first, False, 'Elige primero', 'Expansión 2027')
+            + side(first, False, 'Elige primero', 'Expansión 2027' if first in EXP else f'Vía Toros · {rec.get(first, "")}')
             + f'<div class="hero-c"><div class="cd" data-start="{DRAFT_DATE[0]}"><span class="cd-l" id="dlast">FALTAN</span><div class="cd-n">'
             + ''.join(f'<div><b data-cd="{k}">--</b><span>{t}</span></div>' for k, t in (('d', 'días'), ('h', 'horas'), ('m', 'min'), ('s', 'seg')))
             + f'</div></div><a class="h-tv" href="{"#selecciones" if here else "/lfa/draft/"}">{"Ver las selecciones" if here else "Todo sobre el Draft"}</a></div>'
