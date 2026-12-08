@@ -96,7 +96,7 @@ TEAM = {
             'estadios': 'La Fortaleza Azul (Zapopan) y Estadio Reyes Comude',
             'txt': ['Equipo de expansión para 2022, junto con los Galgos de Tijuana. Su primer head coach fue Ernesto Alfaro, bicampeón con Mayas, y su primer fichaje fue el pateador Gabriel Amavizca, que venía de los Hamilton Tiger-Cats de la CFL. Los colores, azul y oro, salen de la bandera y el escudo de Jalisco.',
                     'Llegaron a playoffs en sus dos primeras temporadas; en 2023 terminaron 7-3, ganaron el comodín a Galgos y perdieron la semifinal en Saltillo.']},
-    'TOR': {'fundado': '11 de noviembre de 2026', 'dueno': 'Fernando Fonseca y Federico Arreola', 'antes': '', 'estadios': 'Por anunciar (Estado de México)', 'txt': []},
+    'TOR': {'fundado': '11 de noviembre de 2026', 'dueno': 'Fernando Fonseca y Federico Arreola', 'antes': '', 'estadios': 'Estadio Borregos Santa Fe (Tec de Monterrey, Campus Santa Fe, CDMX)', 'txt': []},
     'PAN': {'fundado': 'diciembre de 2026', 'dueno': 'Por confirmar', 'antes': '', 'estadios': 'Por anunciar (primer tryout en el campo de los Redskins, Lomas Verdes)', 'txt': []},
     'MAK': {'fundado': '27 de noviembre de 2026', 'dueno': 'Rodrigo Chapur', 'antes': '', 'estadios': 'Coliseo Maya de la Universidad Anáhuac Cancún', 'txt': []},
 }
