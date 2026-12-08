@@ -128,14 +128,16 @@ def team_map():
 def fit_js():
     import json
     t14, tn = team_map()
+    import lfa as _L
+    tl = {k: [_L.team_path(k), f'/img/lfa/{k}.png', _L.SHORT.get(k, k)] for k in _L.TSLUG}
     return ('<script id="fit-nav">document.addEventListener(\'click\',e=>{document.querySelectorAll(\'details.lgdd[open]\').forEach(d=>{if(!d.contains(e.target))d.open=false})});'
             '(function(){const n=document.getElementById(\'topnav\');if(!n)return;const cx=n.querySelector(\'a.ctx\');'
             'function fit(){n.style.gap=\'\';if(cx)cx.style.display=\'\';if(innerWidth<769)return;let g=parseFloat(getComputedStyle(n).columnGap)||28;'
             'while(n.scrollWidth>n.clientWidth+1&&g>8){g-=1;n.style.gap=g+\'px\'}if(n.scrollWidth>n.clientWidth+1&&cx){cx.style.display=\'none\'}}'
             'fit();addEventListener(\'resize\',fit);document.fonts&&document.fonts.ready.then(fit)})();'
-            '(function(){const T=' + json.dumps({'14': t14, 'nac': tn}, ensure_ascii=False) + ';const h=document.querySelector(\'header.top\');if(!h)return;const lg=h.dataset.lg||\'14\';if(lg===\'lfa\')return;'
-            'let k14=null,kn=null;try{k14=localStorage.getItem(\'lmu-fav\');kn=localStorage.getItem(\'lmu-fav-nac\')}catch(e){}'
-            'const t=lg===\'nac\'?(kn&&T.nac[kn])||(k14&&T[\'14\'][k14]):(k14&&T[\'14\'][k14])||(kn&&T.nac[kn]);if(!t)return;const c=h.querySelector(\'.confs\');if(!c||c.querySelector(\'.myt\'))return;'
+            '(function(){const T=' + json.dumps({'14': t14, 'nac': tn, 'lfa': tl}, ensure_ascii=False) + ';const h=document.querySelector(\'header.top\');if(!h)return;const lg=h.dataset.lg||\'14\';'
+            'let k14=null,kn=null,kl=null;try{k14=localStorage.getItem(\'lmu-fav\');kn=localStorage.getItem(\'lmu-fav-nac\');kl=localStorage.getItem(\'lmu-fav-lfa\')}catch(e){}'
+            'const t=lg===\'lfa\'?(kl&&T.lfa[kl]):lg===\'nac\'?(kn&&T.nac[kn])||(k14&&T[\'14\'][k14]):(k14&&T[\'14\'][k14])||(kn&&T.nac[kn]);if(!t)return;const c=h.querySelector(\'.confs\');if(!c||c.querySelector(\'.myt\'))return;'
             'const a=document.createElement(\'a\');a.className=\'hsrch myt\';a.href=t[0];a.title=\'Mi equipo: \'+t[2];a.setAttribute(\'aria-label\',\'Mi equipo: \'+t[2]);'
             'a.innerHTML=\'<img src="\'+t[1]+\'" alt="" width="24" height="24"><span>Mi equipo</span>\';c.insertBefore(a,c.firstChild)})();'
             '[\'pageswap\',\'pagereveal\'].forEach(t=>addEventListener(t,e=>{const v=e.viewTransition;if(v){v.ready.catch(()=>{});v.finished.catch(()=>{});v.updateCallbackDone&&v.updateCallbackDone.catch(()=>{})}}));</script>')

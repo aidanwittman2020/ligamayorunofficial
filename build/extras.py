@@ -1330,7 +1330,12 @@ FAV_BLK = ('<!--FAV--><style>.tfav{font:inherit;font-family:var(--display,"Barlo
            '<button type="button" class="tfav" id="tfav" data-k="{k}">☆ Marcar como mi equipo</button>'
            '<script>(function(){const b=document.getElementById("tfav"),k=b.dataset.k;const get=()=>{try{return localStorage.getItem("lmu-fav")}catch(e){return null}};'
            'const paint=()=>{const on=get()===k;b.classList.toggle("on",on);b.innerHTML=on?"★ Es mi equipo":"☆ <span class=shw>Marcar como </span>mi equipo"};'
-           'b.addEventListener("click",()=>{try{get()===k?localStorage.removeItem("lmu-fav"):localStorage.setItem("lmu-fav",k)}catch(e){}paint()});paint()})()</script><!--/FAV-->')
+           'b.addEventListener("click",()=>{const on=get()===k;try{on?localStorage.removeItem("lmu-fav"):localStorage.setItem("lmu-fav",k)}catch(e){}try{gtag("event",on?"quitar_favorito":"equipo_favorito",{liga:"{liga}",equipo:k})}catch(e){}paint()});paint()})()</script><!--/FAV-->')
+
+
+def fav_blk(k, key='lmu-fav', liga='14G'):
+    """Botón 'Mi equipo' con su clave de localStorage y el evento de Analytics (equipo_favorito / quitar_favorito)."""
+    return FAV_BLK.replace('"lmu-fav"', '"' + key + '"').replace('{liga}', liga).replace('{k}', k)
 
 
 def patch_team_fav():
@@ -1345,7 +1350,7 @@ def patch_team_fav():
         i = h2.find('<div class="facts4')
         if i < 0:
             continue
-        h2 = h2[:i] + FAV_BLK.replace('{k}', k) + h2[i:]
+        h2 = h2[:i] + fav_blk(k) + h2[i:]
         if h2 != h:
             open(fp, 'w', encoding='utf-8').write(h2)
             n += 1

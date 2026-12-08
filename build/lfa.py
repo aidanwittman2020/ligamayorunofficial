@@ -1271,6 +1271,7 @@ def build(local):
             hc = f'<a href="{COACH[k]}">{hc}</a>'
         facts = [('Ciudad', e(t.get('ciudad') or '—')), ('Estadio', e(G.estadio(t.get('estadio')) or '—')), ('Capacidad', cap), ('Head coach', hc), ('Primera temporada', str(DEBUT.get(k, '—')))]
         po = [x for x in PREV['playoffs'] if k in (x[2], x[5])]
+        b += EX.fav_blk(k, 'lmu-fav-lfa', 'LFA')
         if k in tb:
             pl, r = tb[k]
             b += (f'<div class="facts4 num"><div><b>{r[1]}-{r[2]}</b><span>Récord {PREV["season"]}</span></div><div><b>{pl}°</b><span>Lugar de 7</span></div>'
