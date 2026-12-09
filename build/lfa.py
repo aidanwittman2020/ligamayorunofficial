@@ -1418,7 +1418,7 @@ def build(local):
     b += hero_
     # Formato del Draft: 3 fases (cartel oficial del Draft y publicación de Toros Edomex, 7 dic 2026)
     b += ('<h2 id="formato" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Formato</h2><div class="card"><ol style="margin:0;padding-left:20px;line-height:1.6">'
-          f'<li><b>Fase 1, presencial:</b> lunes 7 de diciembre, 18:00 h, en el {DRAFT_SEDE}. 3 rondas, 32 selecciones: son las de arriba. La 21 (Mexicas), la 31 (Gallos Negros) y la 32 (Caudillos) son compensatorias; la de Dinos en la 3.ª ronda se retiró.</li>'
+          f'<li><b>Fase 1, presencial:</b> lunes 7 de diciembre, 18:00 h, en el {DRAFT_SEDE}. 3 rondas, 32 selecciones: son las de arriba. La 21 (Mexicas), la 31 (Gallos Negros) y la 32 (Caudillos) son compensatorias (la de Caudillos, porque su selección 18, Jorge Piña, no era elegible en esa fase y se anuló); la de Dinos en la 3.ª ronda se retiró.</li>'
           '<li><b>Fase 2, virtual:</b> martes 8 de diciembre. 3 rondas (4.ª a 6.ª), 30 selecciones. La LFA no ha publicado el orden.</li>'
           '<li><b>Fase 3, draft de expansión:</b> miércoles 9 de diciembre. 15 rondas, 45 selecciones. Participan solo los equipos de expansión: Toros, Makos y Panteras.</li>'
           f'</ol><p class="note" style="margin-top:8px">Transmisión: <a href="{DRAFT_TV[1]}" rel="noopener">{DRAFT_TV[0]}</a>. Fuente: cartel oficial del Draft LFA 2027 y Toros Edomex.</p></div>')
