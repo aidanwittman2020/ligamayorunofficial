@@ -925,6 +925,15 @@ def _player_page(p, P):
     if p.get('ex'):   # prospecto que ya no está en un roster: sin temporada actual; trayectoria solo con lo que se sabe
         body = body[:body.index(f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2>')]
         tray = tray[:1] + [(r_[0], team(r_[2], r_[1]), 'ONEFA', r_[3] if len(r_) > 3 else '—') for r_ in p.get('tray') or [('Último equipo', p['team'], p['liga'])]]
+    import mexfba as MX
+    ya = {y for y, *_ in tray}
+    for yr_, lg_mx, k_mx, st_mx in sorted(p.get('mx') or [], reverse=True):
+        if str(yr_) not in ya:
+            try:
+                tray.append((str(yr_), team(lg_mx, k_mx), 'ONEFA' if lg_mx == '14G' else 'ONEFA Nac.', MX.summary(st_mx) or '—'))
+            except Exception:
+                pass
+    body += MX.section(p, team)
     body += ('<h2 style="font-size:26px;margin-top:22px">Trayectoria</h2><div class="tbl-box"><table class="qs"><thead><tr><th>Año</th><th>Equipo</th><th>Liga</th><th>Estadísticas</th></tr></thead><tbody>' + ''.join(
         f'<tr><td>{y}</td><td class="team"><a href="{t_["url"]}" style="display:inline-flex;gap:6px;align-items:center;color:inherit">'
         + (f'<img src="{t_["img"]}" alt="" width="22" height="22" style="image-rendering:pixelated">' if t_.get('img') else '') + f'{e(t_["n"])}</a></td><td>{lg_}</td><td>{e(st_)}</td></tr>'
@@ -1073,6 +1082,8 @@ def main():
         print(f'Temporada {YEAR} guardada en el historial ({len(rows)} renglones).')
     assign_urls(P)
     assign_ids(P)
+    import mexfba as MX
+    print('MexFBA: temporadas anteriores en', MX.attach(P, YEAR), 'perfiles')
     extra = attach(P, rows, stars, hist)
     extra += anot_players(P, local)
     print(f"FBA (Modo Blitz): {attach_mb(P, load_mb())} renglones ligados a un perfil")
@@ -1164,6 +1175,8 @@ def main():
     if not os.path.exists(jp) or open(jp, encoding='utf-8').read() != js:
         open(jp, 'w', encoding='utf-8').write(js)
     nt = patch_team_pages(P)
+    import mexfba as MX
+    print('MexFBA: equipos con estadísticas por temporada', MX.patch_teams(SITE, G.SLUG, G.NSLUG, YEAR))
     print('líderes por equipo (FBA):', sum(len(v) for v in L.values()), '· portada:', EX.patch_home(L, LES, P), '· fichas:', EX.patch_team_stars(L), '· partidos:', EX.patch_game_pages(L), '· lesiones:', len(LES))
     # sitemap
     sp = os.path.join(SITE, 'sitemap.xml')

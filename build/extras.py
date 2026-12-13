@@ -935,6 +935,8 @@ def hub_pages(P, J, local=None):
         body += (f'<section class="lead" id="st-{c["id"]}"><div class="lead-h"><h2 style="font-size:22px;margin:0 0 8px">{e(c["t"])}</h2><span class="tag2">{e(c.get("u", ""))}</span></div><ol class="ranks">{lis}</ol>'
                  + ('<p class="sub" style="margin:4px 0 0">* TD totales: FBA no separa los de tierra y los de recepción de este jugador.</p>' if star else '') + '</section>')
     body += '<p class="sub" style="margin-top:16px"><a href="/estadisticas/jugadores/">Todas las estadísticas de jugadores, con filtros →</a> · <a href="/#stats">Líderes completos y por equipo →</a> · <a href="/nacional/#stats">Líderes de la Conferencia Nacional →</a> · <a href="/equipo-ideal-' + str(YEAR) + '/">Equipo ideal →</a></p>'
+    import mexfba as MX
+    body += MX.past_links('14G', YEAR)
     out.append(('/lideres/', G.page(f'Líderes estadísticos Liga Mayor ONEFA {YEAR}: pase, tierra, recepción y defensa | Liga Mayor Unofficial',
                                     f'Los líderes de la Liga Mayor ONEFA {YEAR} en yardas de pase, por tierra, recepción, tackles, sacks e intercepciones.', '/lideres/', J.CSS + body, [ld])))
     # /nacional/lideres/: mismo componente, con la pestaña nlideres de la hoja (la que usa /nacional/#stats)
@@ -978,9 +980,11 @@ def hub_pages(P, J, local=None):
                         f'<div class="vals">{vals}</div></li>')
             body += f'<section class="lead" id="st-{cid.lower()}"><div class="lead-h"><h2 style="font-size:22px;margin:0 0 8px">{e(t)}</h2><span class="tag2">{e(tag)}</span></div><ol class="ranks">{lis}</ol></section>'
         body += '<p class="sub" style="margin-top:16px"><a href="/estadisticas/jugadores/?liga=nac">Todas las estadísticas de la Nacional, con filtros →</a> · <a href="/nacional/#stats">Líderes en la portada de la Nacional →</a> · <a href="/lideres/">Líderes de los 14 Grandes →</a></p>'
+        body += MX.past_links('NAC', YEAR)
         out.append(('/nacional/lideres/', G.page(f'Líderes estadísticos Conferencia Nacional ONEFA {YEAR}: pase, tierra, recepción y defensa | Liga Mayor Unofficial',
                                                  f'Los líderes de la Conferencia Nacional de la Liga Mayor ONEFA {YEAR} en yardas de pase, por tierra, recepción, tackles, sacks, intercepciones y puntos.',
                                                  '/nacional/lideres/', J.CSS + body, [ld])))
+    out += MX.leaders_pages(G, css, J.CSS, YEAR)
     # /equipos/
     nav, ld = G.crumbs([('Inicio', '/'), ('Equipos', None)])
     t14 = sorted(G.TEAMS.items(), key=lambda x: G.norm(x[1]['n']))
