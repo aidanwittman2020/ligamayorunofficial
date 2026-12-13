@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-VERSION = 14
+VERSION = 15
 HERE = os.path.dirname(os.path.abspath(__file__))
 POSE_OF = {}
 for k in ('OL', 'DL', 'OT', 'OG', 'C', 'DT', 'DE', 'NT', 'G', 'T'): POSE_OF[k] = 'line'
@@ -142,9 +142,12 @@ def render(pose, u, num, skin='#E3B08A'):
     if num is None and nb:
         y0, y1, x0, x1 = nb[0] - 1, nb[1] + 1, nb[2] - 1, nb[3] + 1
         for y in range(max(0, y0), min(H, y1 + 1)):
+            # mismo tono que el jersey de esa fila (fuera del recuadro del número), para que no quede una mancha plana
+            row = [out[y, x] for x in range(W) if Z[y, x] == 'jersey' and not (x0 <= x <= x1)]
+            fill = row[len(row) // 2] if row else j
             for x in range(max(0, x0), min(W, x1 + 1)):
                 if Z[y, x] in ('jersey', 'num'):
-                    out[y, x] = j
+                    out[y, x] = fill
     # mangas (hombreras) y su franja: jersey fuera del torso, en las filas de los hombros
     ss = hx(u.get('ss') or u['s'])
     if nb:
