@@ -13,6 +13,13 @@
 "2026": "MEX"
 }
 },
+"abraham-chacon-mov2027": {
+"url": "/jugadores/abraham-chacon/",
+"name": "Abraham Chacón",
+"equipos": {
+"2027": "GAL"
+}
+},
 "adrian-delgado-canales": {
 "url": "/jugadores/adrian-delgado-canales/",
 "name": "Adrian Delgado Canales",
@@ -398,6 +405,13 @@
 "2026": "MEX"
 }
 },
+"cam-woods-mov2027": {
+"url": "/jugadores/cam-woods/",
+"name": "Cam Woods",
+"equipos": {
+"2027": "DIN"
+}
+},
 "carlo-umberto-yannini-montiel": {
 "url": "/jugadores/carlo-umberto-yannini-montiel/",
 "name": "Carlo Umberto Yannini Montiel",
@@ -431,6 +445,13 @@
 "name": "Carlos Mariano Bonilla Herrera",
 "equipos": {
 "2026": "DIN"
+}
+},
+"carlos-vazquez-mov2027": {
+"url": "/jugadores/carlos-vazquez/",
+"name": "Carlos Vázquez",
+"equipos": {
+"2027": "GAL"
 }
 },
 "cedric-labarrayan-emmons-jr": {
@@ -480,6 +501,27 @@
 "name": "Cheytone Pine",
 "equipos": {
 "2027": "TOR"
+}
+},
+"chisom-ifeanyi-mov2027": {
+"url": "/jugadores/chisom-ifeanyi/",
+"name": "Chisom Ifeanyi",
+"equipos": {
+"2027": "MAK"
+}
+},
+"chris-murray-mov2027": {
+"url": "/jugadores/chris-murray/",
+"name": "Chris Murray",
+"equipos": {
+"2027": "GAL"
+}
+},
+"chris-steele-mov2027": {
+"url": "/jugadores/chris-steele/",
+"name": "Chris Steele",
+"equipos": {
+"2027": "MAK"
 }
 },
 "christian-taylor-carter": {
@@ -655,6 +697,13 @@
 "name": "Derrick Andre Mcclendon",
 "equipos": {
 "2026": "GAL"
+}
+},
+"deshon-hall-jr-mov2027": {
+"url": "/jugadores/deshon-hall-jr/",
+"name": "Deshon Hall Jr.",
+"equipos": {
+"2027": "DIN"
 }
 },
 "devin-brian-heckstall": {
@@ -1364,6 +1413,13 @@
 "2027": "TOR"
 }
 },
+"jaiave-magalei-mov2027": {
+"url": "/jugadores/jaiave-magalei/",
+"name": "Jaiave Magalei",
+"equipos": {
+"2027": "GAL"
+}
+},
 "jaime-garcia-gonzalez": {
 "url": "/jugadores/jaime-garcia-gonzalez/",
 "name": "Jaime García González",
@@ -1467,6 +1523,13 @@
 "name": "Jhonny Hudson",
 "equipos": {
 "2026": "OSO"
+}
+},
+"jihad-mccall-mov2027": {
+"url": "/jugadores/jihad-mccall/",
+"name": "Jihad McCall",
+"equipos": {
+"2027": "DIN"
 }
 },
 "joan-alejandro-medina-tabitas": {
@@ -1868,6 +1931,13 @@
 "2026": "GAL"
 }
 },
+"kobe-williams-mov2027": {
+"url": "/jugadores/kobe-williams/",
+"name": "Kobe Williams",
+"equipos": {
+"2027": "GAL"
+}
+},
 "kyle-deangelo-demetrius-thomas": {
 "url": "/jugadores/kyle-deangelo-demetrius-thomas/",
 "name": "Kyle Deangelo Demetrius Thomas",
@@ -1894,6 +1964,13 @@
 "name": "Leondre Darnell Crosby",
 "equipos": {
 "2026": "CAU"
+}
+},
+"lj-arnold-mov2027": {
+"url": "/jugadores/lj-arnold/",
+"name": "LJ Arnold",
+"equipos": {
+"2027": "DIN"
 }
 },
 "luis-adan-ochoa-juarez": {
@@ -2617,6 +2694,13 @@
 "2026": "OSO"
 }
 },
+"shyheim-battle-mov2027": {
+"url": "/jugadores/shyheim-battle/",
+"name": "Shyheim Battle",
+"equipos": {
+"2027": "GAL"
+}
+},
 "silas-graham-cruse": {
 "url": "/jugadores/silas-graham-cruse/",
 "name": "Silas Graham Cruse",
@@ -2629,6 +2713,13 @@
 "name": "Steven Zambrano Garcia",
 "equipos": {
 "2026": "DIN"
+}
+},
+"tairiq-stewart-mov2027": {
+"url": "/jugadores/tairiq-stewart/",
+"name": "Tairiq Stewart",
+"equipos": {
+"2027": "GAL"
 }
 },
 "tavarious-dequan-battiste": {
@@ -2673,6 +2764,13 @@
 "2026": "OSO"
 }
 },
+"tj-jones-mov2027": {
+"url": "/jugadores/tj-jones/",
+"name": "TJ Jones",
+"equipos": {
+"2027": "MAK"
+}
+},
 "tommy-roadley-trohatos": {
 "url": "/jugadores/tommy-roadley-trohatos/",
 "name": "Tommy Roadley-Trohatos",
@@ -2699,6 +2797,13 @@
 "name": "Tramel O’Bryant Logan Jr",
 "equipos": {
 "2026": "MEX"
+}
+},
+"tre-averhart-mov2027": {
+"url": "/jugadores/tre-averhart/",
+"name": "Tre Averhart",
+"equipos": {
+"2027": "GAL"
 }
 },
 "tre-quan-kendell-dorsey": {
