@@ -1284,7 +1284,13 @@ def build(local):
             h2 = re.sub(r'<!--LFADH-->.*?<!--/LFADH-->', '', h, flags=re.S)
             if h2 != h:
                 open(fp, 'w', encoding='utf-8').write(h2)
-        body += (f'<div class="cta2 one" style="margin-top:10px"><a href="/lfa/draft/"><b>Draft LFA {SEASON}</b><span>Orden de selección, equipos de expansión y los prospectos de la ONEFA</span></a></div>')
+        nf = sum(1 for m in MOVS if G.norm(m.get('tipo', '')) == 'firma')
+        nt = sum(1 for m in MOVS if G.norm(m.get('tipo', '')) == 'trade')
+        body += (f'<div class="cta2" style="margin-top:10px"><a href="/lfa/movimientos/"><b>Movimientos rumbo a {SEASON}</b><span>{nf} firmas y {nt} trades: quién llega a cada equipo y de dónde viene</span></a>'
+                 f'<a href="/lfa/draft/"><b>Draft LFA {SEASON}</b><span>Las 106 selecciones, equipo por equipo</span></a></div>')
+        if MOVS:
+            body += (f'<h2 id="movimientos" style="font-size:28px;margin-top:18px">Últimos movimientos</h2>' + movs_html(MOVS[:5])
+                     + '<p class="sub" style="margin-top:6px"><a href="/lfa/movimientos/">Todos los movimientos →</a></p>')
     rows = ''.join(f'<tr class="{"q" if i < 4 else ""}"><td>{i + 1}</td><td class="tm"><div>{chip(k)}{e(tname(TN, k))}</div></td><td>{w}-{l}</td><td>{pf}</td><td>{pa}</td><td class="hm">{"+" if pf - pa > 0 else ""}{pf - pa}</td></tr>'
                    for i, (k, w, l, pf, pa) in enumerate(PREV['table']))
     body += f'<h2 id="tabla" style="font-size:28px;margin-top:18px">Tabla de posiciones</h2><div id="l-tabla"><p class="gm-meta">{e(PREV["note"])}</p><div class="tbl-box"><table class="lt"><thead><tr><th>#</th><th class="tm">Equipo</th><th>G-P</th><th>PF</th><th>PC</th><th class="hm">Dif</th></tr></thead><tbody>{rows}</tbody></table></div></div>'
@@ -1630,8 +1636,10 @@ def build(local):
         jh = open(jp, encoding='utf-8').read()
         jh = re.sub(r'const LFAJ=.*?;const J=', 'const J=', jh, flags=re.S).replace('.concat(LFAJ);const PG=', ';const PG=').replace('.concat(LFAP);', ';', 1)
         LJ = [[p['name'], 'LFA · ' + SHORT[k], p['pos'], p['n'], p.get('url') or team_path(k)] for k, P_ in R.items() for p in P_]
+        LJ += [[m['jugador'], f'LFA · {m.get("tipo", "Movimiento")} con {SHORT.get(m.get("a", "").upper(), m.get("a", ""))}', m.get('posicion', ''), '', '/lfa/movimientos/'] for m in MOVS]
         LP = [['Draft LFA ' + str(SEASON), 'LFA', 'draft lfa seleccion', '/lfa/draft/'], ['De la ONEFA a la LFA', 'LFA', 'lfa onefa exjugadores profesional', '/lfa/de-la-onefa/'],
-              ['Historia de la LFA', 'LFA', 'lfa historia tazon mexico campeones', '/lfa/historia/']] + [[tname(TN, k), 'Equipo · LFA', 'lfa equipo roster ' + tname(TN, k), team_path(k)] for k in TSLUG]
+              ['Historia de la LFA', 'LFA', 'lfa historia tazon mexico campeones', '/lfa/historia/'],
+              [f'Movimientos LFA {SEASON}', 'LFA', 'movimientos firmas fichajes trades intercambios cambios refuerzos agentes libres bajas', '/lfa/movimientos/']] + [[tname(TN, k), 'Equipo · LFA', 'lfa equipo roster ' + tname(TN, k), team_path(k)] for k in TSLUG]
         jh = jh.replace('<script>const J=', '<script>const LFAJ=' + json.dumps(LJ, ensure_ascii=False) + ',LFAP=' + json.dumps(LP, ensure_ascii=False) + ';const J=', 1)
         jh = re.sub(r'(const J=\[.*?\]);const PG=(\[.*?\]);', lambda m_: m_.group(1) + '.concat(LFAJ);const PG=' + m_.group(2) + '.concat(LFAP);', jh, count=1, flags=re.S)
         open(jp, 'w', encoding='utf-8').write(jh)
