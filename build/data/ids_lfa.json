@@ -293,6 +293,13 @@
 "2027": "TOR"
 }
 },
+"bayron-matos-mov2027": {
+"url": "/jugadores/bayron-matos/",
+"name": "Bayron Matos",
+"equipos": {
+"2027": "TOR"
+}
+},
 "benjamin-huez-santacruz": {
 "url": "/jugadores/benjamin-huez-santacruz/",
 "name": "Benjamín Huez Santacruz",
@@ -412,6 +419,13 @@
 "2026": "REY"
 }
 },
+"carlos-gomez-mov2027": {
+"url": "/jugadores/carlos-gomez/",
+"name": "Carlos Gómez",
+"equipos": {
+"2027": "CAU"
+}
+},
 "carlos-mariano-bonilla-herrera": {
 "url": "/jugadores/carlos-mariano-bonilla-herrera/",
 "name": "Carlos Mariano Bonilla Herrera",
@@ -459,6 +473,13 @@
 "name": "Chance Leon Bell",
 "equipos": {
 "2026": "DIN"
+}
+},
+"cheytone-pine-mov2027": {
+"url": "/jugadores/cheytone-pine/",
+"name": "Cheytone Pine",
+"equipos": {
+"2027": "TOR"
 }
 },
 "christian-taylor-carter": {
@@ -615,6 +636,13 @@
 "2026": "CAU"
 }
 },
+"demetrious-cox-mov2027": {
+"url": "/jugadores/demetrious-cox/",
+"name": "Demetrious Cox",
+"equipos": {
+"2027": "TOR"
+}
+},
 "deron-marque-maxwell": {
 "url": "/jugadores/deron-marque-maxwell/",
 "name": "Deron Marque Maxwell",
@@ -720,6 +748,13 @@
 "2026": "DIN"
 }
 },
+"eddie-morales-mov2027": {
+"url": "/jugadores/eddie-morales/",
+"name": "Eddie Morales",
+"equipos": {
+"2027": "TOR"
+}
+},
 "edgar-alejandro-rincon-perez": {
 "url": "/jugadores/edgar-alejandro-rincon-perez/",
 "name": "Edgar Alejandro Rincón Pérez",
@@ -753,6 +788,13 @@
 "name": "Edgar Josué Hernández Villegas",
 "equipos": {
 "2026": "GAL"
+}
+},
+"edgar-ulloa-mov2027": {
+"url": "/jugadores/edgar-ulloa/",
+"name": "Edgar Ulloa",
+"equipos": {
+"2027": "TOR"
 }
 },
 "edgar-white-gonzalez": {
@@ -804,6 +846,13 @@
 "2026": "OSO"
 }
 },
+"eduardo-ortega-mov2027": {
+"url": "/jugadores/eduardo-ortega/",
+"name": "Eduardo «Mago» Ortega",
+"equipos": {
+"2027": "PAN"
+}
+},
 "eduardo-scully-draft2027": {
 "url": "/jugadores/eduardo-scully/",
 "name": "Eduardo Scully",
@@ -837,6 +886,13 @@
 "name": "Eli Justin Fields",
 "equipos": {
 "2026": "CAU"
+}
+},
+"elias-montini-mov2027": {
+"url": "/jugadores/elias-montini/",
+"name": "Elías Montini",
+"equipos": {
+"2027": "MAK"
 }
 },
 "elijah-shalom-reed": {
@@ -991,6 +1047,13 @@
 "name": "Etzael Adonay Alvarado Aguirre",
 "equipos": {
 "2026": "REY"
+}
+},
+"eugenio-pedraza-mov2027": {
+"url": "/jugadores/eugenio-pedraza/",
+"name": "Eugenio Pedraza",
+"equipos": {
+"2027": "PAN"
 }
 },
 "everardo-olivarria-torres": {
@@ -1294,6 +1357,13 @@
 "2026": "DIN"
 }
 },
+"jahleel-billingsley-mov2027": {
+"url": "/jugadores/jahleel-billingsley/",
+"name": "Jahleel Billingsley",
+"equipos": {
+"2027": "TOR"
+}
+},
 "jaime-garcia-gonzalez": {
 "url": "/jugadores/jaime-garcia-gonzalez/",
 "name": "Jaime García González",
@@ -1460,6 +1530,13 @@
 "name": "Jonathan Castañeda Cárdenas",
 "equipos": {
 "2026": "MEX"
+}
+},
+"jordan-barret-mov2027": {
+"url": "/jugadores/jordan-barret/",
+"name": "Jordan Barret",
+"equipos": {
+"2027": "TOR"
 }
 },
 "jordan-khalil-white": {
@@ -2134,6 +2211,20 @@
 "2026": "CAU"
 }
 },
+"nate-thomas-mov2027": {
+"url": "/jugadores/nate-thomas/",
+"name": "Nate Thomas",
+"equipos": {
+"2027": "TOR"
+}
+},
+"nic-hayes-mov2027": {
+"url": "/jugadores/nic-hayes/",
+"name": "Nic Hayes",
+"equipos": {
+"2027": "TOR"
+}
+},
 "nicholas-paul-dheilly": {
 "url": "/jugadores/nicholas-paul-dheilly/",
 "name": "Nicholas Paul Dheilly",
@@ -2244,6 +2335,13 @@
 "name": "Pedro Banda Pérez",
 "equipos": {
 "2026": "OSO"
+}
+},
+"quintavius-workman-mov2027": {
+"url": "/jugadores/quintavius-workman/",
+"name": "Quintavius Workman",
+"equipos": {
+"2027": "TOR"
 }
 },
 "rafael-de-la-concha-garcia": {
@@ -2580,6 +2678,13 @@
 "name": "Tommy Roadley-Trohatos",
 "equipos": {
 "2026": "CAU"
+}
+},
+"torey-richardson-mov2027": {
+"url": "/jugadores/torey-richardson/",
+"name": "Torey Richardson",
+"equipos": {
+"2027": "TOR"
 }
 },
 "torin-miles-justice": {
