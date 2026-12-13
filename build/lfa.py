@@ -147,8 +147,8 @@ def fetch_lfa(n, local):
             return open(fp, encoding='utf-8').read()
     else:
         try:
-            import urllib.request
-            t = urllib.request.urlopen(GVIZ + TAB[n], timeout=20).read().decode('utf-8')
+            import urllib.request, urllib.parse
+            t = urllib.request.urlopen(GVIZ + urllib.parse.quote(TAB[n]) + '&headers=1', timeout=20).read().decode('utf-8')
             if t.lstrip().startswith('"') or ',' in t.split('\n')[0]:
                 if '<html' not in t[:200].lower():
                     return t
@@ -1322,6 +1322,7 @@ def build(local):
     DP = load_draft(local)
     DPICKS[:] = DP
     MOVS[:] = load_movs(local)
+    print('LFA: movimientos', len(MOVS))
     RONDA.update({d['pick']: int(d['ronda']) for d in DP if str(d.get('ronda', '')).isdigit()})
     # Fase 2 (rondas 4 a 6): el orden sale de la hoja conforme se anuncian las selecciones
     mx = max([d['pick'] for d in DP] + [len(DRAFT_ORDER)])
