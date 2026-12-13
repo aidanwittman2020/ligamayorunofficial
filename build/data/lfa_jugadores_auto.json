@@ -1,4 +1,58 @@
 {
+"TIG-jose-azael-granados-perez": [
+{
+"year": 2027,
+"team_n": "Osos de Monterrey",
+"url": "/lfa/equipos/osos-monterrey/",
+"img": "/img/lfa/OSO.png",
+"nota": "Draft 2027 · ronda 1, selección 1"
+}
+],
+"TIG-juan-pablo-mandujano-castruita": [
+{
+"year": 2027,
+"team_n": "Osos de Monterrey",
+"url": "/lfa/equipos/osos-monterrey/",
+"img": "/img/lfa/OSO.png",
+"nota": "Draft 2027 · ronda 1, selección 2"
+}
+],
+"MTY-miguel-armando-salazar-aleman": [
+{
+"year": 2027,
+"team_n": "Panteras CDMX",
+"url": "/lfa/equipos/panteras-cdmx/",
+"img": "/img/lfa/PAN.png",
+"nota": "Draft 2027 · ronda 1, selección 3"
+}
+],
+"AGU-joel-abinadab-ocana-lopez": [
+{
+"year": 2027,
+"team_n": "Mexicas de la CDMX",
+"url": "/lfa/equipos/mexicas-cdmx/",
+"img": "/img/lfa/MEX.png",
+"nota": "Draft 2027 · ronda 1, selección 4"
+}
+],
+"UDL-alejandro-torres-barrios": [
+{
+"year": 2027,
+"team_n": "Gallos Negros de Querétaro",
+"url": "/lfa/equipos/gallos-negros-queretaro/",
+"img": "/img/lfa/GAL.png",
+"nota": "Draft 2027 · ronda 1, selección 5"
+}
+],
+"GDL-david-jared-hernandez-rostro": [
+{
+"year": 2027,
+"team_n": "Reyes de Jalisco",
+"url": "/lfa/equipos/reyes-jalisco/",
+"img": "/img/lfa/REY.png",
+"nota": "Draft 2027 · ronda 1, selección 6"
+}
+],
 "CET-carlos-ivan-nieblas-sanchez": [
 {
 "year": 2027,
@@ -6,6 +60,24 @@
 "url": "/lfa/equipos/raptors-valle-de-mexico/",
 "img": "/img/lfa/RAP.png",
 "nota": "Draft 2027 · ronda 1, selección 7"
+}
+],
+"GDL-alfredo-lira-leano": [
+{
+"year": 2027,
+"team_n": "Osos de Monterrey",
+"url": "/lfa/equipos/osos-monterrey/",
+"img": "/img/lfa/OSO.png",
+"nota": "Draft 2027 · ronda 1, selección 9"
+}
+],
+"MTY-ivan-alejandro-covarrubias-elizondo": [
+{
+"year": 2027,
+"team_n": "Caudillos de Chihuahua",
+"url": "/lfa/equipos/caudillos-chihuahua/",
+"img": "/img/lfa/CAU.png",
+"nota": "Draft 2027 · ronda 1, selección 10"
 }
 ],
 "LAN-emanuel-ramirez": [
@@ -17,6 +89,24 @@
 "nota": "Draft 2027 · ronda 2, selección 11"
 }
 ],
+"UDL-juan-jose-acosta-miller": [
+{
+"year": 2027,
+"team_n": "Panteras CDMX",
+"url": "/lfa/equipos/panteras-cdmx/",
+"img": "/img/lfa/PAN.png",
+"nota": "Draft 2027 · ronda 2, selección 12"
+}
+],
+"PUM-rafael-uriel-saavedra-mendoza": [
+{
+"year": 2027,
+"team_n": "Toros Edomex",
+"url": "/lfa/equipos/toros-edomex/",
+"img": "/img/lfa/TOR.png",
+"nota": "Draft 2027 · ronda 2, selección 13"
+}
+],
 "LAN-erick-murillo": [
 {
 "year": 2027,
@@ -24,6 +114,24 @@
 "url": "/lfa/equipos/reyes-jalisco/",
 "img": "/img/lfa/REY.png",
 "nota": "Draft 2027 · ronda 2, selección 14"
+}
+],
+"PUM-jose-manuel-valdez-orea": [
+{
+"year": 2027,
+"team_n": "Gallos Negros de Querétaro",
+"url": "/lfa/equipos/gallos-negros-queretaro/",
+"img": "/img/lfa/GAL.png",
+"nota": "Draft 2027 · ronda 2, selección 15"
+}
+],
+"PUE-bernardo-colunga-antuano": [
+{
+"year": 2027,
+"team_n": "Reyes de Jalisco",
+"url": "/lfa/equipos/reyes-jalisco/",
+"img": "/img/lfa/REY.png",
+"nota": "Draft 2027 · ronda 2, selección 16"
 }
 ],
 "BUR-ivan-anzures-laguna": [
@@ -44,6 +152,24 @@
 "nota": "Draft 2027 · ronda 2, selección 19"
 }
 ],
+"MTY-renzo-bibiano-aguirre": [
+{
+"year": 2027,
+"team_n": "Caudillos de Chihuahua",
+"url": "/lfa/equipos/caudillos-chihuahua/",
+"img": "/img/lfa/CAU.png",
+"nota": "Draft 2027 · ronda 2, selección 20"
+}
+],
+"UVM-luis-enrique-aleman-mata": [
+{
+"year": 2027,
+"team_n": "Mexicas de la CDMX",
+"url": "/lfa/equipos/mexicas-cdmx/",
+"img": "/img/lfa/MEX.png",
+"nota": "Draft 2027 · ronda 2, selección 21"
+}
+],
 "LAN-eduardo-moreno": [
 {
 "year": 2027,
@@ -51,6 +177,33 @@
 "url": "/lfa/equipos/toros-edomex/",
 "img": "/img/lfa/TOR.png",
 "nota": "Draft 2027 · ronda 3, selección 22"
+}
+],
+"CCM-iker-colin-guazo": [
+{
+"year": 2027,
+"team_n": "Gallos Negros de Querétaro",
+"url": "/lfa/equipos/gallos-negros-queretaro/",
+"img": "/img/lfa/GAL.png",
+"nota": "Draft 2027 · ronda 3, selección 23"
+}
+],
+"BUR-aldo-herrera-perez": [
+{
+"year": 2027,
+"team_n": "Makos de Cancún",
+"url": "/lfa/equipos/makos-cancun/",
+"img": "/img/lfa/MAK.png",
+"nota": "Draft 2027 · ronda 3, selección 24"
+}
+],
+"AGU-edrei-abimelec-ocana-lopez": [
+{
+"year": 2027,
+"team_n": "Mexicas de la CDMX",
+"url": "/lfa/equipos/mexicas-cdmx/",
+"img": "/img/lfa/MEX.png",
+"nota": "Draft 2027 · ronda 3, selección 25"
 }
 ],
 "LAN-leonardo-salinas": [
@@ -62,6 +215,51 @@
 "nota": "Draft 2027 · ronda 3, selección 26"
 }
 ],
+"LAN-yair-raul-policarpo-rivera": [
+{
+"year": 2027,
+"team_n": "Reyes de Jalisco",
+"url": "/lfa/equipos/reyes-jalisco/",
+"img": "/img/lfa/REY.png",
+"nota": "Draft 2027 · ronda 3, selección 27"
+}
+],
+"AGU-emiliano-bautista-leyva": [
+{
+"year": 2027,
+"team_n": "Raptors del Valle de México",
+"url": "/lfa/equipos/raptors-valle-de-mexico/",
+"img": "/img/lfa/RAP.png",
+"nota": "Draft 2027 · ronda 3, selección 28"
+}
+],
+"PUM-oscar-gonzalez-real": [
+{
+"year": 2027,
+"team_n": "Toros Edomex",
+"url": "/lfa/equipos/toros-edomex/",
+"img": "/img/lfa/TOR.png",
+"nota": "Draft 2027 · ronda 3, selección 30"
+}
+],
+"BUR-yael-kalid-rivera-garay": [
+{
+"year": 2027,
+"team_n": "Reyes de Jalisco",
+"url": "/lfa/equipos/reyes-jalisco/",
+"img": "/img/lfa/REY.png",
+"nota": "Draft 2027 · ronda 3, selección 31"
+}
+],
+"UVM-eduardo-mayen-marin": [
+{
+"year": 2027,
+"team_n": "Gallos Negros de Querétaro",
+"url": "/lfa/equipos/gallos-negros-queretaro/",
+"img": "/img/lfa/GAL.png",
+"nota": "Draft 2027 · ronda 3, selección 32"
+}
+],
 "PUM-saul-bautista-balderrama": [
 {
 "year": 2027,
@@ -69,6 +267,168 @@
 "url": "/lfa/equipos/caudillos-chihuahua/",
 "img": "/img/lfa/CAU.png",
 "nota": "Draft 2027 · ronda 4, selección 33"
+}
+],
+"UDL-adrian-cantu-guerra": [
+{
+"year": 2027,
+"team_n": "Panteras CDMX",
+"url": "/lfa/equipos/panteras-cdmx/",
+"img": "/img/lfa/PAN.png",
+"nota": "Draft 2027 · ronda 4, selección 34"
+}
+],
+"LAC-patricio-alberto-olvera-benitez": [
+{
+"year": 2027,
+"team_n": "Makos de Cancún",
+"url": "/lfa/equipos/makos-cancun/",
+"img": "/img/lfa/MAK.png",
+"nota": "Draft 2027 · ronda 4, selección 35"
+}
+],
+"CEM-joel-mateo-scott-restrepo": [
+{
+"year": 2027,
+"team_n": "Panteras CDMX",
+"url": "/lfa/equipos/panteras-cdmx/",
+"img": "/img/lfa/PAN.png",
+"nota": "Draft 2027 · ronda 4, selección 36"
+}
+],
+"CCM-carlo-confalonieri-wallace": [
+{
+"year": 2027,
+"team_n": "Mexicas de la CDMX",
+"url": "/lfa/equipos/mexicas-cdmx/",
+"img": "/img/lfa/MEX.png",
+"nota": "Draft 2027 · ronda 4, selección 37"
+}
+],
+"UCH-marcos-alonzo-limon-contreras": [
+{
+"year": 2027,
+"team_n": "Reyes de Jalisco",
+"url": "/lfa/equipos/reyes-jalisco/",
+"img": "/img/lfa/REY.png",
+"nota": "Draft 2027 · ronda 4, selección 38"
+}
+],
+"TIG-jabes-adolfo-diaz-vasquez": [
+{
+"year": 2027,
+"team_n": "Osos de Monterrey",
+"url": "/lfa/equipos/osos-monterrey/",
+"img": "/img/lfa/OSO.png",
+"nota": "Draft 2027 · ronda 4, selección 40"
+}
+],
+"TIG-jorge-pedro-pina-martinez": [
+{
+"year": 2027,
+"team_n": "Dinos de Saltillo",
+"url": "/lfa/equipos/dinos-saltillo/",
+"img": "/img/lfa/DIN.png",
+"nota": "Draft 2027 · ronda 4, selección 41"
+}
+],
+"UDL-ivan-de-jesus-ramirez-carbajo": [
+{
+"year": 2027,
+"team_n": "Raptors del Valle de México",
+"url": "/lfa/equipos/raptors-valle-de-mexico/",
+"img": "/img/lfa/RAP.png",
+"nota": "Draft 2027 · ronda 4, selección 42"
+}
+],
+"UCH-victor-molina-montes": [
+{
+"year": 2027,
+"team_n": "Caudillos de Chihuahua",
+"url": "/lfa/equipos/caudillos-chihuahua/",
+"img": "/img/lfa/CAU.png",
+"nota": "Draft 2027 · ronda 5, selección 43"
+}
+],
+"BUH-edgar-lira-salvador": [
+{
+"year": 2027,
+"team_n": "Reyes de Jalisco",
+"url": "/lfa/equipos/reyes-jalisco/",
+"img": "/img/lfa/REY.png",
+"nota": "Draft 2027 · ronda 5, selección 49"
+}
+],
+"UVM-zabdiel-edimar-salas-sanchez": [
+{
+"year": 2027,
+"team_n": "Mexicas de la CDMX",
+"url": "/lfa/equipos/mexicas-cdmx/",
+"img": "/img/lfa/MEX.png",
+"nota": "Draft 2027 · ronda 5, selección 52"
+}
+],
+"UVM-isaac-perez-gomez": [
+{
+"year": 2027,
+"team_n": "Panteras CDMX",
+"url": "/lfa/equipos/panteras-cdmx/",
+"img": "/img/lfa/PAN.png",
+"nota": "Draft 2027 · ronda 6, selección 54"
+}
+],
+"GDL-ulises-hermida-gonzalez": [
+{
+"year": 2027,
+"team_n": "Toros Edomex",
+"url": "/lfa/equipos/toros-edomex/",
+"img": "/img/lfa/TOR.png",
+"nota": "Draft 2027 · ronda 6, selección 55"
+}
+],
+"GDL-david-hernandez-prud-homme": [
+{
+"year": 2027,
+"team_n": "Makos de Cancún",
+"url": "/lfa/equipos/makos-cancun/",
+"img": "/img/lfa/MAK.png",
+"nota": "Draft 2027 · ronda 6, selección 56"
+}
+],
+"PAC-brandon-di-steffano-cardona-padron": [
+{
+"year": 2027,
+"team_n": "Mexicas de la CDMX",
+"url": "/lfa/equipos/mexicas-cdmx/",
+"img": "/img/lfa/MEX.png",
+"nota": "Draft 2027 · ronda 6, selección 57"
+}
+],
+"BUH-luis-mario-mancilla-rendon": [
+{
+"year": 2027,
+"team_n": "Panteras CDMX",
+"url": "/lfa/equipos/panteras-cdmx/",
+"img": "/img/lfa/PAN.png",
+"nota": "Draft 2027 · ronda 6, selección 58"
+}
+],
+"UVM-emmanuel-burgos-vargas": [
+{
+"year": 2027,
+"team_n": "Raptors del Valle de México",
+"url": "/lfa/equipos/raptors-valle-de-mexico/",
+"img": "/img/lfa/RAP.png",
+"nota": "Draft 2027 · ronda 6, selección 59"
+}
+],
+"UVM-erik-oswaldo-gonzalez-mendoza": [
+{
+"year": 2027,
+"team_n": "Raptors del Valle de México",
+"url": "/lfa/equipos/raptors-valle-de-mexico/",
+"img": "/img/lfa/RAP.png",
+"nota": "Draft 2027 · ronda 6, selección 60"
 }
 ],
 "TIG-aldo-herrera-montoya": [
@@ -89,6 +449,132 @@
 "nota": "Draft 2027 · ronda 6, selección 62"
 }
 ],
+"UCH-victor-luis-perez-rios": [
+{
+"year": 2027,
+"team_n": "Caudillos de Chihuahua",
+"url": "/lfa/equipos/caudillos-chihuahua/",
+"img": "/img/lfa/CAU.png",
+"nota": "Draft 2027 · ronda 6, selección 63"
+}
+],
+"CEM-patricio-macias-valadez-madero": [
+{
+"year": 2027,
+"team_n": "Toros Edomex",
+"url": "/lfa/equipos/toros-edomex/",
+"img": "/img/lfa/TOR.png",
+"nota": "Draft 2027 · ronda 7, selección 64"
+}
+],
+"PUM-juan-pablo-acosta-gutierrez": [
+{
+"year": 2027,
+"team_n": "Panteras CDMX",
+"url": "/lfa/equipos/panteras-cdmx/",
+"img": "/img/lfa/PAN.png",
+"nota": "Draft 2027 · ronda 8, selección 68"
+}
+],
+"HAL-jose-manuel-gonzalez-cerda": [
+{
+"year": 2027,
+"team_n": "Toros Edomex",
+"url": "/lfa/equipos/toros-edomex/",
+"img": "/img/lfa/TOR.png",
+"nota": "Draft 2027 · ronda 8, selección 69"
+}
+],
+"PUE-sebastian-ikimin-arellano-trinidad": [
+{
+"year": 2027,
+"team_n": "Makos de Cancún",
+"url": "/lfa/equipos/makos-cancun/",
+"img": "/img/lfa/MAK.png",
+"nota": "Draft 2027 · ronda 9, selección 72"
+}
+],
+"CET-daniel-alejandro-murrieta-garcia": [
+{
+"year": 2027,
+"team_n": "Makos de Cancún",
+"url": "/lfa/equipos/makos-cancun/",
+"img": "/img/lfa/MAK.png",
+"nota": "Draft 2027 · ronda 10, selección 74"
+}
+],
+"TIG-jorge-armando-cavazos-mendez": [
+{
+"year": 2027,
+"team_n": "Panteras CDMX",
+"url": "/lfa/equipos/panteras-cdmx/",
+"img": "/img/lfa/PAN.png",
+"nota": "Draft 2027 · ronda 10, selección 75"
+}
+],
+"PSA-eduardo-romero-chavez": [
+{
+"year": 2027,
+"team_n": "Toros Edomex",
+"url": "/lfa/equipos/toros-edomex/",
+"img": "/img/lfa/TOR.png",
+"nota": "Draft 2027 · ronda 11, selección 78"
+}
+],
+"BUR-erick-barrero-gallardo": [
+{
+"year": 2027,
+"team_n": "Toros Edomex",
+"url": "/lfa/equipos/toros-edomex/",
+"img": "/img/lfa/TOR.png",
+"nota": "Draft 2027 · ronda 12, selección 80"
+}
+],
+"LAC-karlos-alexis-jimenez-marmolejo": [
+{
+"year": 2027,
+"team_n": "Makos de Cancún",
+"url": "/lfa/equipos/makos-cancun/",
+"img": "/img/lfa/MAK.png",
+"nota": "Draft 2027 · ronda 12, selección 81"
+}
+],
+"PAC-jose-miguel-munoz-flores": [
+{
+"year": 2027,
+"team_n": "Panteras CDMX",
+"url": "/lfa/equipos/panteras-cdmx/",
+"img": "/img/lfa/PAN.png",
+"nota": "Draft 2027 · ronda 13, selección 84"
+}
+],
+"UCH-kevin-armando-villanueva-rodriguez": [
+{
+"year": 2027,
+"team_n": "Makos de Cancún",
+"url": "/lfa/equipos/makos-cancun/",
+"img": "/img/lfa/MAK.png",
+"nota": "Draft 2027 · ronda 14, selección 85"
+}
+],
+"LAN-fabricio-almaguer": [
+{
+"year": 2027,
+"team_n": "Panteras CDMX",
+"url": "/lfa/equipos/panteras-cdmx/",
+"img": "/img/lfa/PAN.png",
+"nota": "Draft 2027 · ronda 14, selección 86"
+}
+],
+"FRA-gustavo-adolfo-arana-guzman": [
+{
+"year": 2027,
+"team_n": "Toros Edomex",
+"url": "/lfa/equipos/toros-edomex/",
+"img": "/img/lfa/TOR.png",
+"nota": "Draft 2027 · ronda 14, selección 87"
+}
+],
 "LAN-brian-cigarroa": [
 {
 "year": 2027,
@@ -98,6 +584,96 @@
 "nota": "Draft 2027 · ronda 15, selección 89"
 }
 ],
+"LAC-oscar-esteban-vargas-sesteaga": [
+{
+"year": 2027,
+"team_n": "Makos de Cancún",
+"url": "/lfa/equipos/makos-cancun/",
+"img": "/img/lfa/MAK.png",
+"nota": "Draft 2027 · ronda 15, selección 90"
+}
+],
+"BUR-juan-ignacio-hernandez-valtierra": [
+{
+"year": 2027,
+"team_n": "Panteras CDMX",
+"url": "/lfa/equipos/panteras-cdmx/",
+"img": "/img/lfa/PAN.png",
+"nota": "Draft 2027 · ronda 16, selección 91"
+}
+],
+"LAN-ian-ernesto-almaguer-rodriguez": [
+{
+"year": 2027,
+"team_n": "Toros Edomex",
+"url": "/lfa/equipos/toros-edomex/",
+"img": "/img/lfa/TOR.png",
+"nota": "Draft 2027 · ronda 16, selección 92"
+}
+],
+"LAC-victor-francisco-perez-riera": [
+{
+"year": 2027,
+"team_n": "Makos de Cancún",
+"url": "/lfa/equipos/makos-cancun/",
+"img": "/img/lfa/MAK.png",
+"nota": "Draft 2027 · ronda 16, selección 93"
+}
+],
+"PAC-omar-gibran-valadez-diaz": [
+{
+"year": 2027,
+"team_n": "Panteras CDMX",
+"url": "/lfa/equipos/panteras-cdmx/",
+"img": "/img/lfa/PAN.png",
+"nota": "Draft 2027 · ronda 17, selección 95"
+}
+],
+"PAC-axel-jose-armando-hernandez-reyes": [
+{
+"year": 2027,
+"team_n": "Toros Edomex",
+"url": "/lfa/equipos/toros-edomex/",
+"img": "/img/lfa/TOR.png",
+"nota": "Draft 2027 · ronda 17, selección 96"
+}
+],
+"PAC-ulises-santiago-martinez-lopez": [
+{
+"year": 2027,
+"team_n": "Panteras CDMX",
+"url": "/lfa/equipos/panteras-cdmx/",
+"img": "/img/lfa/PAN.png",
+"nota": "Draft 2027 · ronda 18, selección 97"
+}
+],
+"AGU-issac-zacarias-de-la-rosa": [
+{
+"year": 2027,
+"team_n": "Toros Edomex",
+"url": "/lfa/equipos/toros-edomex/",
+"img": "/img/lfa/TOR.png",
+"nota": "Draft 2027 · ronda 18, selección 98"
+}
+],
+"ULM-francisco-sebastian-ilizaliturri-lara": [
+{
+"year": 2027,
+"team_n": "Makos de Cancún",
+"url": "/lfa/equipos/makos-cancun/",
+"img": "/img/lfa/MAK.png",
+"nota": "Draft 2027 · ronda 18, selección 99"
+}
+],
+"PAC-victor-patino-mejia": [
+{
+"year": 2027,
+"team_n": "Panteras CDMX",
+"url": "/lfa/equipos/panteras-cdmx/",
+"img": "/img/lfa/PAN.png",
+"nota": "Draft 2027 · ronda 19, selección 100"
+}
+],
 "LQR-santiago-romero": [
 {
 "year": 2027,
@@ -105,6 +681,24 @@
 "url": "/lfa/equipos/makos-cancun/",
 "img": "/img/lfa/MAK.png",
 "nota": "Draft 2027 · ronda 19, selección 101"
+}
+],
+"FRA-karim-arines-cruz": [
+{
+"year": 2027,
+"team_n": "Panteras CDMX",
+"url": "/lfa/equipos/panteras-cdmx/",
+"img": "/img/lfa/PAN.png",
+"nota": "Draft 2027 · ronda 20, selección 104"
+}
+],
+"PAC-roberto-rojas-carmona": [
+{
+"year": 2027,
+"team_n": "Toros Edomex",
+"url": "/lfa/equipos/toros-edomex/",
+"img": "/img/lfa/TOR.png",
+"nota": "Draft 2027 · ronda 20, selección 105"
 }
 ]
 }

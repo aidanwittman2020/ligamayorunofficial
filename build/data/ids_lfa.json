@@ -48,6 +48,13 @@
 "2026": "GAL"
 }
 },
+"alan-leon-draft2027": {
+"url": "/jugadores/alan-leon/",
+"name": "Alan León",
+"equipos": {
+"2027": "PAN"
+}
+},
 "alan-muniz-marquez": {
 "url": "/jugadores/alan-muniz-marquez/",
 "name": "Alan Muñiz Marquez",
@@ -95,6 +102,13 @@
 "name": "Alejandro Jimenez Rodarte",
 "equipos": {
 "2026": "CAU"
+}
+},
+"alexis-chavez-draft2027": {
+"url": "/jugadores/alexis-chavez/",
+"name": "Alexis Chávez",
+"equipos": {
+"2027": "TOR"
 }
 },
 "alexis-sebastian-ramos-ribio": {
@@ -272,6 +286,13 @@
 "2026": "OSO"
 }
 },
+"axel-huerta-draft2027": {
+"url": "/jugadores/axel-huerta/",
+"name": "Axel Huerta",
+"equipos": {
+"2027": "TOR"
+}
+},
 "benjamin-huez-santacruz": {
 "url": "/jugadores/benjamin-huez-santacruz/",
 "name": "Benjamín Huez Santacruz",
@@ -424,6 +445,13 @@
 "name": "César Mandujano Burgos",
 "equipos": {
 "2026": "RAP"
+}
+},
+"cesar-sanchez-draft2027": {
+"url": "/jugadores/cesar-sanchez/",
+"name": "César Sánchez",
+"equipos": {
+"2027": "PAN"
 }
 },
 "chance-leon-bell": {
@@ -734,11 +762,32 @@
 "2026": "RAP"
 }
 },
+"edson-gonzalez-draft2027": {
+"url": "/jugadores/edson-gonzalez/",
+"name": "Edson González",
+"equipos": {
+"2027": "PAN"
+}
+},
+"edson-rocha-draft2027": {
+"url": "/jugadores/edson-rocha/",
+"name": "Edson Rocha",
+"equipos": {
+"2027": "REY"
+}
+},
 "eduardo-carrasco-zepeda": {
 "url": "/jugadores/eduardo-carrasco-zepeda/",
 "name": "Eduardo Carrasco Zepeda",
 "equipos": {
 "2026": "OSO"
+}
+},
+"eduardo-enriquez-draft2027": {
+"url": "/jugadores/eduardo-enriquez/",
+"name": "Eduardo Enríquez",
+"equipos": {
+"2027": "DIN"
 }
 },
 "eduardo-hernandez-mendez": {
@@ -753,6 +802,13 @@
 "name": "Eduardo Martínez Álvarado",
 "equipos": {
 "2026": "OSO"
+}
+},
+"eduardo-scully-draft2027": {
+"url": "/jugadores/eduardo-scully/",
+"name": "Eduardo Scully",
+"equipos": {
+"2027": "PAN"
 }
 },
 "edwyn-de-jesus-cabello-salais": {
@@ -811,6 +867,13 @@
 "2026": "GAL"
 }
 },
+"emiliano-morales-draft2027": {
+"url": "/jugadores/emiliano-morales/",
+"name": "Emiliano Morales",
+"equipos": {
+"2027": "MAK"
+}
+},
 "emilio-castillon-palomino": {
 "url": "/jugadores/emilio-castillon-palomino/",
 "name": "Emilio Castillón Palomino",
@@ -860,6 +923,13 @@
 "2026": "DIN"
 }
 },
+"eric-premio-draft2027": {
+"url": "/jugadores/eric-premio/",
+"name": "Eric Premio",
+"equipos": {
+"2027": "PAN"
+}
+},
 "erick-alejandro-chavez-gonzalez": {
 "url": "/jugadores/erick-alejandro-chavez-gonzalez/",
 "name": "Erick Alejandro Chavez Gonzalez",
@@ -886,6 +956,13 @@
 "name": "Erick Javier Niño De La Rosa",
 "equipos": {
 "2026": "DIN"
+}
+},
+"esteban-castro-draft2027": {
+"url": "/jugadores/esteban-castro/",
+"name": "Esteban Castro",
+"equipos": {
+"2027": "PAN"
 }
 },
 "esteban-hidekel-solares-orozco": {
@@ -1068,6 +1145,13 @@
 "name": "Héctor Alexis Rodríguez Ruíz",
 "equipos": {
 "2026": "RAP"
+}
+},
+"hector-quintana-draft2027": {
+"url": "/jugadores/hector-quintana/",
+"name": "Héctor Quintana",
+"equipos": {
+"2027": "TOR"
 }
 },
 "hector-ramirez-beltran": {
@@ -1413,6 +1497,13 @@
 "2026": "CAU"
 }
 },
+"jorge-marin-draft2027": {
+"url": "/jugadores/jorge-marin/",
+"name": "Jorge Marin",
+"equipos": {
+"2027": "RAP"
+}
+},
 "jose-adrian-gonzalez-gonzalez": {
 "url": "/jugadores/jose-adrian-gonzalez-gonzalez/",
 "name": "José Adrian González González",
@@ -1439,6 +1530,20 @@
 "name": "José Alejandro Limon Contreras",
 "equipos": {
 "2026": "CAU"
+}
+},
+"jose-angulo-draft2027": {
+"url": "/jugadores/jose-angulo/",
+"name": "José Angulo",
+"equipos": {
+"2027": "MAK"
+}
+},
+"jose-antonio-draft2027": {
+"url": "/jugadores/jose-antonio/",
+"name": "José Antonio",
+"equipos": {
+"2027": "MAK"
 }
 },
 "jose-de-jesus-delgado-salazar": {
@@ -1819,6 +1924,13 @@
 "2026": "RAP"
 }
 },
+"manuel-rivera-draft2027": {
+"url": "/jugadores/manuel-rivera/",
+"name": "Manuel Rivera",
+"equipos": {
+"2027": "RAP"
+}
+},
 "marco-alejandro-aguinaga-valdes": {
 "url": "/jugadores/marco-alejandro-aguinaga-valdes/",
 "name": "Marco Alejandro Aguiñaga Valdes",
@@ -1866,6 +1978,13 @@
 "name": "Mariano Alonso Hernández Prida",
 "equipos": {
 "2026": "GAL"
+}
+},
+"mario-jara-draft2027": {
+"url": "/jugadores/mario-jara/",
+"name": "Mario Jara",
+"equipos": {
+"2027": "TOR"
 }
 },
 "mario-jordy-jardines-frayle": {
@@ -1922,6 +2041,13 @@
 "name": "Mauricio Gómez Castro",
 "equipos": {
 "2026": "GAL"
+}
+},
+"mauricio-martinez-draft2027": {
+"url": "/jugadores/mauricio-martinez/",
+"name": "Mauricio Martínez",
+"equipos": {
+"2027": "MAK"
 }
 },
 "mauricio-romero-escobar": {
@@ -2106,6 +2232,13 @@
 "2026": "OSO"
 }
 },
+"paulo-lerma-draft2027": {
+"url": "/jugadores/paulo-lerma/",
+"name": "Paulo Lerma",
+"equipos": {
+"2027": "PAN"
+}
+},
 "pedro-banda-perez": {
 "url": "/jugadores/pedro-banda-perez/",
 "name": "Pedro Banda Pérez",
@@ -2176,6 +2309,13 @@
 "2026": "GAL"
 }
 },
+"ricardo-coria-draft2027": {
+"url": "/jugadores/ricardo-coria/",
+"name": "Ricardo Coria",
+"equipos": {
+"2027": "PAN"
+}
+},
 "ricardo-moran-benita": {
 "url": "/jugadores/ricardo-moran-benita/",
 "name": "Ricardo Moran Benita",
@@ -2225,6 +2365,13 @@
 "2026": "REY"
 }
 },
+"rodolfo-navarro-draft2027": {
+"url": "/jugadores/rodolfo-navarro/",
+"name": "Rodolfo Navarro",
+"equipos": {
+"2027": "MEX"
+}
+},
 "rodrigo-cantu-ramirez": {
 "url": "/jugadores/rodrigo-cantu-ramirez/",
 "name": "Rodrigo Cantú Ramirez",
@@ -2239,11 +2386,25 @@
 "2026": "REY"
 }
 },
+"rodrigo-hernandez-draft2027": {
+"url": "/jugadores/rodrigo-hernandez/",
+"name": "Rodrigo Hernández",
+"equipos": {
+"2027": "PAN"
+}
+},
 "rodrigo-jurado-barbara": {
 "url": "/jugadores/rodrigo-jurado-barbara/",
 "name": "Rodrigo Jurado Barbara",
 "equipos": {
 "2026": "DIN"
+}
+},
+"rodrigo-portilla-draft2027": {
+"url": "/jugadores/rodrigo-portilla/",
+"name": "Rodrigo Portilla",
+"equipos": {
+"2027": "TOR"
 }
 },
 "ruben-antonio-munoz-varela": {
@@ -2286,6 +2447,20 @@
 "name": "Saúl Torres Bibiano",
 "equipos": {
 "2026": "CAU"
+}
+},
+"sebastian-diaz-draft2027": {
+"url": "/jugadores/sebastian-diaz/",
+"name": "Sebastian Diaz",
+"equipos": {
+"2027": "CAU"
+}
+},
+"sebastian-salazar-draft2027": {
+"url": "/jugadores/sebastian-salazar/",
+"name": "Sebastian Salazar",
+"equipos": {
+"2027": "MAK"
 }
 },
 "sergio-alberto-resendiz-espinosa": {
