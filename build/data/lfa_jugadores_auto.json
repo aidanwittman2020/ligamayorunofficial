@@ -88,5 +88,23 @@
 "img": "/img/lfa/RAP.png",
 "nota": "Draft 2027 · ronda 6, selección 62"
 }
+],
+"LAN-brian-cigarroa": [
+{
+"year": 2027,
+"team_n": "Toros Edomex",
+"url": "/lfa/equipos/toros-edomex/",
+"img": "/img/lfa/TOR.png",
+"nota": "Draft 2027 · ronda 15, selección 89"
+}
+],
+"LQR-santiago-romero": [
+{
+"year": 2027,
+"team_n": "Makos de Cancún",
+"url": "/lfa/equipos/makos-cancun/",
+"img": "/img/lfa/MAK.png",
+"nota": "Draft 2027 · ronda 19, selección 101"
+}
 ]
 }
