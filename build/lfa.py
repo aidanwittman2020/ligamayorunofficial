@@ -50,9 +50,9 @@ DRAFT_SEDE = 'Foro Total Play, Ciudad de México'
 EXTRA = {'MEX': 1, 'CAU': 2, 'RAP': 3}
 # De dónde viene cada selección extra (número de selección → equipo que la cedió), según las publicaciones de la LFA
 # del 12, 16 y 26 de noviembre de 2026. Los cambios de las rondas 4 a 9 de esas publicaciones ya no aplican: el Draft quedó en 3 rondas.
-TRADE_POR = {1: 'Shelton Eppler (QB)', 2: 'Axel Montini (RB)', 14: 'Joseph Cortés (DL)', 23: 'su 3.ª ronda del próximo Draft (Osos la había recibido de Toros)', 30: 'Carlos Gómez (DE)'}
+TRADE_POR = {1: 'Shelton Eppler (QB)', 2: 'Axel Montini (RB)', 14: 'Joseph Cortés (DL)', 23: 'su 3.ª ronda del próximo Draft (Osos la había recibido de Toros)', 31: 'Carlos Gómez (DE)', 65: 'Elías Montini (LB)'}
 TRADE_TAG = '<b style="background:#1f8a4c;color:#fff;font-size:10px;letter-spacing:.06em;padding:1px 5px;border-radius:3px;margin-right:4px">TRADE</b>'
-VIA = {1: 'TOR', 2: 'MAK', 8: 'DIN', 14: 'MEX', 18: 'DIN', 22: 'PAN', 23: 'OSO', 26: 'GAL', 29: 'OSO', 30: 'CAU'}
+VIA = {1: 'TOR', 2: 'MAK', 8: 'DIN', 14: 'MEX', 18: 'DIN', 22: 'PAN', 23: 'OSO', 26: 'GAL', 30: 'OSO', 31: 'CAU', 65: 'MAK'}
 # Necesidades de cada equipo rumbo al Draft, publicadas por la LFA (12, 16 y 26 de noviembre de 2026).
 # (urgente, poner atención, puede esperar): (área, posiciones). Toros, Makos y Panteras no las publicaron.
 NEEDS = {'MEX': (('Ofensiva', '1 QB titular y 1 QB suplente'), ('Defensa contra la carrera', '1 LB'), ('Línea ofensiva', '1 OL y 1 RB')),
@@ -1122,17 +1122,22 @@ def draft_hero(order, TN, here=False, onefa=0):
 DRAFT_ORDER = ['OSO', 'OSO', 'PAN', 'MEX', 'GAL', 'REY', 'RAP', 'MEX', 'OSO', 'CAU',
                'MAK', 'PAN', 'TOR', 'REY', 'GAL', 'REY', 'RAP', 'CAU', 'OSO', 'CAU', 'MEX',
                'TOR', 'GAL', 'MAK', 'MEX', 'RAP', 'REY', 'RAP', 'TOR', 'REY', 'GAL', 'CAU']
-COMP = {21, 31, 32}  # selección compensatoria (anunciada en la transmisión del Draft)
+COMP = {21, 32, 33}  # selección compensatoria (anunciada en la transmisión del Draft)
+
+
+RONDA = {}  # pick -> ronda, desde la hoja (Fase 2 y Fase 3 no tienen rondas de 10)
 
 
 def rnd(i):
-    """Ronda de la selección i (base 0): la 1.ª tiene 10; la 2.ª y la 3.ª, 11 con las compensatorias."""
+    """Ronda de la selección i (base 0): la de la hoja si está; si no, la 1.ª tiene 10 y la 2.ª y la 3.ª, 11 con las compensatorias."""
+    if i + 1 in RONDA:
+        return RONDA[i + 1]
     return 1 if i < 10 else (2 if i < 21 else (3 if i < 32 else 4 + (i - 32) // 10))
 # Cambios de jugadores por selecciones (publicados por Reyes de Jalisco en Instagram, 6 de diciembre de 2026)
 TRADES_DIA = [('TOR', 'Shelton Eppler', 'QB', 'OSO', 'la selección #1 de Toros'), ('MAK', 'Axel Montini', 'RB', 'OSO', 'la selección #2 de Makos')]
 TRADES = [('MEX', 'Joseph Cortés', 'DL', 'la selección de 2.ª ronda de Mexicas (la 14)'),
-          ('MAK', 'Elías Montini', 'LB', 'la selección de 7.ª ronda de Makos, su primera en el draft de expansión del 9 de diciembre; Reyes elige en esa fase por este cambio (la LFA aún no publica el turno)'),
-          ('CAU', 'Carlos Gómez', 'DE', 'la selección de 3.ª ronda de Caudillos (la 30)')]
+          ('MAK', 'Elías Montini', 'LB', 'la selección de 7.ª ronda de Makos, su primera en el draft de expansión del 9 de diciembre (la 65; Reyes eligió a Edson Rocha, OL)'),
+          ('CAU', 'Carlos Gómez', 'DE', 'la selección de 3.ª ronda de Caudillos (la 31)')]
 ROUNDS = 3
 
 
@@ -1150,6 +1155,7 @@ def build(local):
     R_ALL.update(R)
     DP = load_draft(local)
     DPICKS[:] = DP
+    RONDA.update({d['pick']: int(d['ronda']) for d in DP if str(d.get('ronda', '')).isdigit()})
     # Fase 2 (rondas 4 a 6): el orden sale de la hoja conforme se anuncian las selecciones
     mx = max([d['pick'] for d in DP] + [len(DRAFT_ORDER)])
     while len(DRAFT_ORDER) < mx:
@@ -1412,15 +1418,15 @@ def build(local):
 
         trs += (f'<tr data-pick="{i + 1}"{" class=q" if jg else ""}><td>{i + 1}</td><td class="hm">{rnd(i)}</td><td class="tm">{tm_}</td>'
                 f'<td class="tm dj">{jl or "—"}</td><td class="dp">{e(d.get("pos", ""))}</td><td class="tm hp du">{e(d.get("onefa", ""))}</td><td class="dimg"></td></tr>')
-    b += (f'<h2 id="selecciones" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Selecciones</h2><p class="gm-meta"><span id="dcount">{sum(1 for d in DPICKS if d["jugador"])}</span> selecciones registradas. Fase 1 (rondas 1 a 3) terminada; la Fase 2 (virtual, rondas 4 a 6) va en curso y agregamos las selecciones conforme se anuncian.</p>'
+    b += (f'<h2 id="selecciones" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Selecciones</h2><p class="gm-meta"><span id="dcount">{sum(1 for d in DPICKS if d["jugador"])}</span> selecciones registradas. El Draft terminó: Fase 1 (rondas 1 a 3), Fase 2 (rondas 4 a 6) y Fase 3, el draft de expansión (rondas 7 a 21).</p>'
           f'<div class="tbl-box"><table class="lt lr"><thead><tr><th>#</th><th class="hm">Ronda</th><th class="tm">Equipo</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Equipo ONEFA</th><th aria-label="Imagen"></th></tr></thead><tbody>{trs}</tbody></table></div>'
           '<p class="note">Orden oficial de la LFA, ya con los cambios. Toros, Makos y Panteras rotan al frente de cada ronda. Las marcadas TRADE vinieron de un cambio (ver <a href="#cambios">Cambios</a>).</p>')
     b += hero_
     # Formato del Draft: 3 fases (cartel oficial del Draft y publicación de Toros Edomex, 7 dic 2026)
     b += ('<h2 id="formato" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Formato</h2><div class="card"><ol style="margin:0;padding-left:20px;line-height:1.6">'
-          f'<li><b>Fase 1, presencial:</b> lunes 7 de diciembre, 18:00 h, en el {DRAFT_SEDE}. 3 rondas, 32 selecciones: son las de arriba. La 21 (Mexicas), la 31 (Gallos Negros) y la 32 (Caudillos) son compensatorias (la de Caudillos, porque su selección 18, Jorge Piña, no era elegible en esa fase y se anuló); la de Dinos en la 3.ª ronda se retiró.</li>'
-          '<li><b>Fase 2, virtual:</b> martes 8 de diciembre. 3 rondas (4.ª a 6.ª), 30 selecciones. La LFA no ha publicado el orden.</li>'
-          '<li><b>Fase 3, draft de expansión:</b> miércoles 9 de diciembre. 15 rondas, 45 selecciones. Participan solo los equipos de expansión: Toros, Makos y Panteras.</li>'
+          f'<li><b>Fase 1, presencial:</b> lunes 7 de diciembre, 18:00 h, en el {DRAFT_SEDE}. 3 rondas, 32 selecciones: son las de arriba. La 21 (Mexicas) y la 32 (Gallos Negros) son compensatorias; la 8 y la 18 se anularon y la de Dinos en la 3.ª ronda (la 29) se retiró. Caudillos recibió la 33, al inicio de la 4.ª ronda, como compensación porque su selección 18, Jorge Piña, no era elegible en esa fase.</li>'
+          '<li><b>Fase 2, virtual:</b> martes 8 de diciembre. 3 rondas (4.ª a 6.ª), 31 selecciones (de la 33 a la 63).</li>'
+          '<li><b>Fase 3, draft de expansión:</b> miércoles 9 de diciembre. 15 rondas (7.ª a 21.ª), 43 selecciones (de la 64 a la 106). Participan solo los equipos de expansión: Toros, Makos y Panteras; Reyes eligió en la 65 por el cambio de Elías Montini con Makos.</li>'
           f'</ol><p class="note" style="margin-top:8px">Transmisión: <a href="{DRAFT_TV[1]}" rel="noopener">{DRAFT_TV[0]}</a>. Fuente: cartel oficial del Draft LFA 2027 y Toros Edomex.</p></div>')
     b += ('<h2 id="cambios" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Cambios</h2><div class="card"><ul style="margin:0;padding-left:20px;line-height:1.6">'
           + ''.join(f'<li><b>{e(SHORT[k])}</b> recibe a <b>{e(j)}</b> ({pos}) de {e(SHORT[o])}; <b>{e(SHORT[o])}</b> recibe {txt}. <small>(Día del Draft)</small></li>' for k, j, pos, o, txt in TRADES_DIA)
