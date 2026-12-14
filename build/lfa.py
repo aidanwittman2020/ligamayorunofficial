@@ -223,7 +223,7 @@ def load_draft(local):
         d = {h: (r[i].strip() if i < len(r) else '') for i, h in enumerate(H)}
         if d.get('pick', '').isdigit():
             out.append({'pick': int(d['pick']), 'ronda': d.get('ronda', ''), 'k': d.get('clave equipo', '').upper(), 'jugador': d.get('jugador', ''),
-                        'pos': d.get('posicion', ''), 'onefa': d.get('equipo onefa', ''), 'nota': d.get('notas', ''),
+                        'pos': d.get('posicion', ''), 'onefa': onefa_canon(d.get('equipo onefa', ''))[0], 'onefa_url': onefa_canon(d.get('equipo onefa', ''))[1], 'nota': d.get('notas', ''),
                         'h': d.get('estatura', '').replace('m', '').strip(), 'w': d.get('peso', '').lower().replace('kg', '').strip()})
     return out
 
@@ -450,7 +450,8 @@ def pslug(x):
     return re.sub(r'[^a-z0-9]+', '-', x).strip('-')
 
 
-ONEFA_ALIAS = {'CET': ['zorros cetys', 'cetys'], 'PSA': ['potros uaem', 'potros salvajes', 'potros uaemex'], 'FRA': ['frailes ut', 'frailes'], 'AGU': ['aguilas blancas', 'aguilas blancas ipn'],
+ONEFA_ALIAS = {'LAC': ['leones anahuac cancun', 'leones uac'], 'LQR': ['leones anahuac queretaro', 'leones uaq'], 'UCH': ['aguilas uach'], 'PAC': ['pumas acatlan'], 'HAL': ['halcones uv'],
+               'CET': ['zorros cetys', 'cetys'], 'PSA': ['potros uaem', 'potros salvajes', 'potros uaemex'], 'FRA': ['frailes ut', 'frailes'], 'AGU': ['aguilas blancas', 'aguilas blancas ipn'],
                'BUR': ['burros blancos', 'burros blancos ipn'], 'PUM': ['pumas cu', 'pumas unam'], 'BUH': ['buhos guinda ipn', 'buhos ipn'], 'LAN': ['leones anahuac norte', 'leones anahuac mexico'],
                'MTY': ['borregos monterrey'], 'UDL': ['aztecas udlap'], 'TIG': ['autenticos tigres'], 'TEC': ['tecos uag', 'tecos'], 'ULM': ['lobos ulm']}
 
@@ -458,6 +459,31 @@ ONEFA_ALIAS = {'CET': ['zorros cetys', 'cetys'], 'PSA': ['potros uaem', 'potros 
 # selecciones del Draft cuyo nombre no coincide con el de la ONEFA (otra ortografía u otro nombre de pila); confirmadas por Aidan
 DRAFT_ONEFA = {28: 'AGU-emiliano-bautista-leyva', 56: 'GDL-david-hernandez-prud-homme', 59: 'UVM-emmanuel-burgos-vargas', 60: 'UVM-erik-oswaldo-gonzalez-mendoza',
                86: 'LAN-fabricio-almaguer', 98: 'AGU-issac-zacarias-de-la-rosa'}
+
+
+# «Equipo ONEFA» del Draft → equipo oficial del sitio. Lo que no es un equipo actual se muestra con su nombre y «(ya no compite)», sin página.
+ONEFA_GONE = {'borregos queretaro': 'Borregos Querétaro', 'borregos toluca': 'Borregos Toluca'}
+
+
+def onefa_canon(txt):
+    """(nombre oficial, url de su página o None) para el texto de la hoja."""
+    t = ' '.join(G.norm(txt or '').replace('.', ' ').split())
+    if not t:
+        return '', None
+    for k, v in G.TEAMS.items():
+        if t == ' '.join(G.norm(v['n']).split()) or t in ONEFA_ALIAS.get(k, []):
+            return v['n'], f'/equipos/{G.SLUG[k]}/'
+    for k, n in G.NFULL.items():
+        if t == ' '.join(G.norm(n).split()) or t in ONEFA_ALIAS.get(k, []):
+            return n, f'/nacional/equipos/{G.NSLUG[k]}/'
+    import difflib
+    best = max([(difflib.SequenceMatcher(None, t, ' '.join(G.norm(v['n']).split())).ratio(), v['n'], f'/equipos/{G.SLUG[k]}/') for k, v in G.TEAMS.items()]
+               + [(difflib.SequenceMatcher(None, t, ' '.join(G.norm(n).split())).ratio(), n, f'/nacional/equipos/{G.NSLUG[k]}/') for k, n in G.NFULL.items()])
+    if best[0] >= 0.9:
+        return best[1], best[2]
+    if t in ONEFA_GONE:
+        return ONEFA_GONE[t] + ' (ya no compite)', None
+    return txt.strip(), None
 
 
 def onefa_team_ok(txt, r):
@@ -515,6 +541,8 @@ def assign_lfa(R, TN, D=()):
         if not d['jugador'] or G.norm(d['jugador']).startswith('seleccion anulada'):
             continue
         m = on_by.get(pslug(d['jugador']), [])
+        if len(m) == 1 and d.get('onefa') and not onefa_team_ok(d['onefa'], m[0][1]):
+            m = []   # mismo nombre, otro equipo (Emilio Carrillo de Borregos Monterrey no es el de Leones Anáhuac Norte)
         if DRAFT_ONEFA.get(d['pick']) in on:
             m = [(DRAFT_ONEFA[d['pick']], on[DRAFT_ONEFA[d['pick']]])]
         if len(m) != 1 and d.get('onefa'):
@@ -540,9 +568,13 @@ def assign_lfa(R, TN, D=()):
             d['url'], d['propio'] = r['url'], True
             continue
         if len(m) == 1 and d['k'] in TSLUG:
+            _r = int(d['ronda']) if str(d['ronda']).isdigit() else 0
+            _f = 1 if _r <= 3 else 2 if _r <= 6 else 3
             auto.setdefault(m[0][0], []).append({'year': SEASON, 'team_n': tname(TN, d['k']), 'url': team_path(d['k']), 'img': f'/img/lfa/{d["k"]}.png',
-                                                 'nota': f'Draft {SEASON} · ronda {d["ronda"]}, selección {d["pick"]}'})
+                                                 'nota': f'Pick #{d["pick"]} · ronda {d["ronda"]}, Fase {_f}', 'pick': d['pick'], 'ronda': d['ronda'], 'fase': _f, 'k': d['k']})
             d['url'] = m[0][1].get('url')
+            if m[0][1].get('name'):   # el nombre completo y con acentos del perfil de la ONEFA (la hoja a veces lo trae corto o sin acentos)
+                d['hoja'], d['jugador'] = d['jugador'], m[0][1]['name']
     # Movimientos (firmas y trades): ligar al perfil que ya exista (roster LFA, ONEFA o Draft); si no hay, perfil propio
     import difflib
     def fz(a, b):
@@ -1192,7 +1224,53 @@ def live_js():
             'if(L&&last){L.textContent=(PR?"PRUEBA · ":"")+"Última selección · #"+last.p;const cd=L.closest(".cd"),cn=cd&&cd.querySelector(".cd-n");'
             'if(cn){cn.style.gridTemplateColumns="1fr";cn.innerHTML=\'<div><b style="font-size:clamp(22px,5vw,34px);line-height:1.1">\'+E(last.j)+\'</b><span>\'+E([N[last.k]||last.k,last.o,last.u].filter(Boolean).join(" · "))+\'</span></div>\'}}'
             'const C=document.getElementById("dcount");if(C)C.textContent=n}).catch(()=>{})}'
-            'function st(){go();const now=Date.now();if(PR||(now>T0-36e5&&now<T0+12*36e5))setInterval(go,PR?15000:30000)}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",st):st()})()</script>')
+            'function st(){const now=Date.now();if(!PR&&now>T0+72*36e5)return;go();if(PR||(now>T0-36e5&&now<T0+12*36e5))setInterval(go,PR?15000:30000)}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",st):st()})()</script>')
+
+
+DRAFT_RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', f'draft_{SEASON}_resultados.json')
+
+
+def _corto(d):
+    """Nombre corto como lo escribió la hoja, pero con la ortografía del perfil (acentos): «Jabes Diaz» → «Jabes Díaz»."""
+    h = d.get('hoja') or d['jugador']
+    pw = d['jugador'].split()
+    out = [next((w for w in pw if G.norm(w) == G.norm(x)), x) for x in h.split()]
+    return ' '.join(out)
+
+
+def draft_resultados(TN):
+    """Resultado del Draft para la ONEFA (lo leen jugadores.py, extras.py y generate.py en la siguiente corrida) y el bloque de temporada baja de los inicios."""
+    P_ = [d for d in sorted(DPICKS, key=lambda d: d['pick']) if d.get('jugador') and not G.norm(d['jugador']).startswith('seleccion anulada')]
+    if not P_:
+        return
+    rows = [{'pick': d['pick'], 'ronda': d['ronda'], 'k': d['k'], 'lfa': SHORT.get(d['k'], d['k']), 'lfa_url': team_path(d['k']) if d['k'] in TSLUG else '',
+             'jugador': d['jugador'], 'corto': _corto(d), 'pos': d.get('pos', ''), 'onefa': d.get('onefa', ''), 'onefa_url': d.get('onefa_url') or '', 'url': d.get('url') or ''} for d in P_]
+    js = json.dumps({'_fuente': f'Pestaña Draft_{SEASON} de la hoja de la LFA (lo escribe build/lfa.py)', 'picks': rows}, ensure_ascii=False, indent=0)
+    if not os.path.exists(DRAFT_RES) or open(DRAFT_RES, encoding='utf-8').read() != js:
+        open(DRAFT_RES, 'w', encoding='utf-8').write(js)
+    off_block(rows)
+
+
+def off_block(rows):
+    """Inicio de la Liga Mayor y de la Nacional en temporada baja: el Draft, los últimos movimientos y la temporada que viene (mismas tarjetas .cta2)."""
+    on = [r for r in rows if r['onefa_url'] or 'ya no compite' in r['onefa']]
+    by = {}
+    for r in on:
+        by.setdefault(r['onefa'], []).append(r)
+    top = sorted(by.items(), key=lambda x: -len(x[1]))[:1]
+    mv = MOVS[:3]
+    mvs = ', '.join(m['jugador'] + ' (' + SHORT.get(m.get('a', '').upper(), m.get('a', '')) + ')' for m in mv)
+    h = ('<section class="hb hb-off" style="margin-bottom:14px"><div class="hb-h"><h3>Temporada baja</h3><a href="/2027/">Qué cambia en 2027 →</a></div><div class="cta2" style="margin:8px 0 0">'
+         f'<a href="/lfa/draft/"><b>{len(on)} jugadores de la ONEFA al Draft LFA {SEASON}</b><span>' + (f'{e(top[0][0])}, el que más aportó ({len(top[0][1])}) · ' if top else '') + 'quién se fue a qué equipo</span></a>'
+         f'<a href="/lfa/movimientos/"><b>Últimos movimientos</b><span>{e(mvs)}</span></a>'
+         f'<a href="/2027/"><b>Temporada {SEASON} de la Liga Mayor</b><span>Fecha por anunciar · la LFA arranca el {SEASON_START}</span></a></div></section>')
+    tag = '<script id="off-data">const OFF=' + json.dumps(h, ensure_ascii=False) + ',OFF_HASTA=' + str(int(datetime.datetime(SEASON, 8, 1).timestamp() * 1000)) + ';</script>'
+    for f in ('index.html', os.path.join('nacional', 'index.html')):
+        fp = os.path.join(G.SITE, f)
+        x = open(fp, encoding='utf-8').read()
+        y = re.sub(r'<script id="off-data">.*?</script>', '', x, flags=re.S).replace('</head>', tag + '</head>', 1)
+        if y != x:
+            open(fp, 'w', encoding='utf-8').write(y)
 
 
 def draft_sections(TN):
@@ -1204,10 +1282,14 @@ def draft_sections(TN):
         d = P_[-1]
         last = (f'<div class="champb"><span>Última selección · #{d["pick"]} · ronda {d["ronda"] or (d["pick"] - 1) // 10 + 1} · {e(SHORT.get(d["k"], d["k"]))}</span>'
                 f'<b>{e(d["jugador"])}</b><span style="margin-top:4px">{e(" · ".join(x for x in (d.get("pos"), d.get("onefa")) if x))}</span></div>')
-    esc = {}
+    esc, eurl = {}, {}
     for d in P_:
+        if G.norm(d['jugador']).startswith('seleccion anulada'):
+            continue   # las anuladas no son jugadores: solo van en la tabla de selecciones
         esc.setdefault(d.get('onefa') or 'Sin equipo', []).append(d)
-    erows = ''.join(f'<tr><td class="tm"><b>{e(u)}</b></td><td class="num">{len(L)}</td><td class="tm" style="white-space:normal">'
+        if d.get('onefa_url'):
+            eurl[d['onefa']] = d['onefa_url']
+    erows = ''.join(f'<tr><td class="tm"><b>{(chr(60) + "a href=" + chr(34) + eurl[u] + chr(34) + chr(62) + e(u) + "</a>") if u in eurl else e(u)}</b></td><td class="num">{len(L)}</td><td class="tm" style="white-space:normal">'
                     + ', '.join((f'<a href="{d["url"]}">{e(d["jugador"])}</a>' if d.get('url') else e(d['jugador'])) + f' <small style="color:var(--muted)">#{d["pick"]}</small>' for d in L) + '</td></tr>'
                     for u, L in sorted(esc.items(), key=lambda x: (-len(x[1]), x[0])))
     res = ''
@@ -1338,12 +1420,13 @@ def build(local):
         if d['pick'] > 32 and d.get('k') in SHORT:
             DRAFT_ORDER[d['pick'] - 1] = d['k']
     assign_lfa(R, TN, DP)
+    draft_resultados(TN)
     _sp0, _gm0 = load_stats(R)
     TV26.update(load_partidos(_gm0)[1])
     nav, ld_b = G.crumbs([('Inicio', '/'), ('LFA', None)])
     body = f'<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">LFA {SEASON}: Liga de Fútbol Americano Profesional</h1><div style="height:8px"></div>'
     body += (f'<p style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Tabla, juegos y marcadores en vivo de la liga profesional de México, los {max(10, len(teams))} equipos de {SEASON} y los jugadores que llegan desde la ONEFA. '
-             f'La temporada {SEASON} arranca el {SEASON_START}; el Draft es el {DRAFT_DATE[1]}.</p>')
+             f'La temporada {SEASON} arranca el {SEASON_START}; ' + (f'el Draft fue el {DRAFT_DATE[1]}: <a href="/lfa/draft/">resumen del Draft {SEASON}</a>.</p>' if datetime.datetime.now(datetime.timezone.utc) > datetime.datetime.fromisoformat(DRAFT_DATE[0]) + datetime.timedelta(days=3) else f'el Draft es el {DRAFT_DATE[1]}.</p>'))
     order = draft_order()
     if datetime.datetime.now(datetime.timezone.utc) < datetime.datetime.fromisoformat(DRAFT_DATE[0]) + datetime.timedelta(days=1):
         body += draft_hero(order, TN)
@@ -1722,7 +1805,7 @@ def build(local):
     # Más
     nav, ld_b = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Más', None)])
     M = [('/lfa/draft/', f'Draft {SEASON}', 'Contador, orden de selección y candidatos'), ('/lfa/movimientos/', 'Movimientos', 'Firmas, trades y bajas de cada equipo'), ('/lfa/playoffs/', 'Playoffs', 'Semifinales y Tazón México'), ('/lfa/de-la-onefa/', 'De la ONEFA', 'De qué equipo de la Liga Mayor viene cada jugador de la LFA'),
-         ('/prospectos-2026/', 'Prospectos', f'Los mejores de la ONEFA rumbo al Draft {SEASON}'), ('/lfa/equipos/', f'Rosters {PREV["season"]}', 'El roster de cada equipo'), ('/lfa/historia/', 'Historia', 'Cómo nació la liga, récords y equipos que ya no existen'),
+         ('/prospectos-2026/', 'La ONEFA en el Draft', f'Quién de la ONEFA fue elegido en el Draft {SEASON}'), ('/lfa/equipos/', f'Rosters {PREV["season"]}', 'El roster de cada equipo'), ('/lfa/historia/', 'Historia', 'Cómo nació la liga, récords y equipos que ya no existen'),
          ('/lfa/historia/#campeones', 'Tazón México', 'Todos los campeones, con su coach y el MVP'), ('/lfa/#equipos', 'Equipos', f'Los 10 equipos de {SEASON}: estadio, coach, roster e historia'),
          ('/coaches/', 'Coaches de la ONEFA', 'Head coaches y coordinadores de la Liga Mayor'), ('/', 'Liga Mayor Unofficial', 'La ONEFA: 14 Grandes y Conferencia Nacional'),
          ('/#info', 'Acerca de', 'Fuentes de los datos y créditos')]
@@ -1820,7 +1903,7 @@ def build(local):
     grp = sorted(alum.items(), key=lambda kv: (-len(kv[1]), jteam(*kv[0])['n']))
     nav, ld_b = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('De la ONEFA', None)])
     b = nav + (f'<h1 class="gm-h1">De la ONEFA a la LFA</h1><p class="gm-meta">De qué equipo de la Liga Mayor viene cada jugador de la LFA. Rosters oficiales {PREV["season"]} de '
-               f'{len(R)} equipos (Toros y Makos todavía no publican el suyo). Toca un equipo de la ONEFA para ver su página.</p>')
+               f'{len(R)} equipos' + ((lambda m_: f' ({m_[0]} todavía no publica el suyo)' if len(m_) == 1 else f' ({", ".join(m_[:-1])} y {m_[-1]} todavía no publican el suyo)')([SHORT[k] for k in TSLUG if not R.get(k)]) if [k for k in TSLUG if not R.get(k)] else '') + '. Toca un equipo de la ONEFA para ver su página.</p>')
     b += (f'<div class="facts4 num" style="margin:10px 0 4px"><div><b>{n_on}</b><span>Jugadores de la ONEFA</span></div><div><b>{round(100 * n_on / tot) if tot else 0}%</b><span>De los rosters</span></div>'
           f'<div><b>{len(alum)}</b><span>Equipos de la ONEFA</span></div><div><b style="font-size:22px;line-height:1.15">{e(jteam(*grp[0][0])["n"]) if grp else "—"}</b><span>El que más aporta</span></div></div>')
     rk = ''.join(f'<tr><td>{i + 1}</td><td class="tm"><a class="org" href="#{lg_.lower()}-{k2.lower()}"><img src="{jteam(lg_, k2)["img"]}" alt="" width="20" height="20">{e(jteam(lg_, k2)["n"])}</a></td>'
@@ -1846,7 +1929,10 @@ def build(local):
     urls = ['/lfa/', '/lfa/tabla/', '/lfa/juegos/', '/lfa/playoffs/', '/lfa/estadisticas/equipos/', '/lfa/lideres/', '/lfa/estadisticas/jugadores/', '/lfa/equipos/', '/lfa/draft/', '/lfa/movimientos/', '/lfa/de-la-onefa/', '/lfa/historia/', '/lfa/mas/', '/lfa/estadisticas/', f'/lfa/juegos/{PREV["season"]}/'] + [team_path(t['clave']) for t in teams if t['clave'] in TSLUG] + sorted({f'/lfa/juegos/{PREV["season"]}/{wslug(g[0])}/' for g in lfa_2026.RES}) + [lfa_game_path(g) for g in lfa_2026.RES]
     prof = sorted({p['url'] for P_ in R.values() for p in P_ if p.get('url') and not p.get('onefa')})
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'(' + '|'.join(re.escape(u) for u in prof) + r')</loc>.*?</url>\n?', '', sm, flags=re.S) if prof else sm
-    urls += prof + [u for u, _ in tps]
+    prof2 = sorted({x['url'] for x in list(MOVS) + list(DPICKS) if x.get('propio') and x.get('url')} - set(prof))
+    if prof2:
+        sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'(' + '|'.join(re.escape(u) for u in prof2) + r')</loc>.*?</url>\n?', '', sm, flags=re.S)
+    urls += prof + prof2 + [u for u, _ in tps]
     today = datetime.date.today().isoformat()
     sm = sm.replace('</urlset>', ''.join(f'<url><loc>{G.URL}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>')
     open(sp, 'w', encoding='utf-8').write(sm)

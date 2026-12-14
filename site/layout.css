@@ -453,3 +453,23 @@ h4.br-round{font-family:var(--display);font-weight:800;font-size:15px;letter-spa
 
 /* Escudos LFA: imágenes de 192 px, se reducen suave (no en modo pixelado) */
 img[src*="/img/lfa/"]{image-rendering:auto!important}
+
+/* ---------- Títulos en pixel art (img/marca): siempre a tamaño entero, nunca escalados ---------- */
+header.top .brand{display:inline-flex;align-items:center;line-height:0;font-size:0!important}
+header.top .brand a{display:inline-flex;line-height:0}
+header.top .brimg{display:block;height:30px;width:auto;max-width:none;image-rendering:pixelated;image-rendering:crisp-edges}
+header.top .brand>span:first-of-type{display:inline!important}
+/* la línea inferior del encabezado toma el color de la liga */
+header.top{box-shadow:inset 0 -3px 0 #3DBE73!important;border-bottom:0!important}
+header.top[data-lg="lfa"]{box-shadow:inset 0 -3px 0 #E0433A!important}
+/* celular: logo apilado a tamaño exacto (1x / 2x) y el selector de liga con flechita en la misma barra */
+header.top .brpic{display:block;line-height:0}
+@media (max-width:768px){
+  header.top .in{flex-wrap:nowrap!important;column-gap:10px!important}
+  header.top .brpic-liga-mayor .brimg{width:88px!important;height:36px!important}
+  header.top .brpic-lfa .brimg{width:83px!important;height:36px!important}
+  header.top .lgrow{display:none!important}
+  header.top .confs{margin-left:auto}
+  header.top .confs a.myt span{display:none}
+  header.top .in{padding-top:6px!important;padding-bottom:7px!important}
+}

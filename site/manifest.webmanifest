@@ -12,13 +12,12 @@
   "theme_color": "#111412",
   "categories": ["sports"],
   "icons": [
-    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "/img/marca/liga-mayor/icono-256.png?v=1", "sizes": "256x256", "type": "image/png", "purpose": "any"},
+    {"src": "/img/marca/liga-mayor/icono-512.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "any"}
   ],
   "shortcuts": [
-    {"name": "Tabla", "url": "/?source=app#tabla", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]},
-    {"name": "Juegos", "url": "/?source=app#juegos", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]},
-    {"name": "Playoffs", "url": "/?source=app#playoffs", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]}
+    {"name": "Tabla", "url": "/?source=app#tabla", "icons": [{"src": "/img/marca/liga-mayor/icono-256.png?v=1", "sizes": "256x256"}]},
+    {"name": "Juegos", "url": "/?source=app#juegos", "icons": [{"src": "/img/marca/liga-mayor/icono-256.png?v=1", "sizes": "256x256"}]},
+    {"name": "Playoffs", "url": "/?source=app#playoffs", "icons": [{"src": "/img/marca/liga-mayor/icono-256.png?v=1", "sizes": "256x256"}]}
   ]
 }

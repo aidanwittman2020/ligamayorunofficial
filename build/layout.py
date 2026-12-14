@@ -8,7 +8,7 @@ import os
 import re
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-CSS_V = '33'
+CSS_V = '34'
 LINK = f'<link rel="stylesheet" href="/layout.css?v={CSS_V}" id="lay">'
 
 import datetime
@@ -22,6 +22,48 @@ SRCH = ('<a class="hsrch" href="/jugadores/?buscar" aria-label="Buscar jugador o
 # Ligas del selector único. Para agregar Intermedia o Juvenil basta con sumar una línea aquí.
 LIGAS = [('14', '/', '14 Grandes', 'Liga Mayor ONEFA'), ('nac', '/nacional/', 'Nacional', 'Liga Mayor ONEFA · Conferencia Nacional'), ('lfa', '/lfa/', 'LFA', 'Liga profesional')]
 BRAND = {'14': ('/', 'Liga Mayor'), 'nac': ('/nacional/', 'Liga Mayor'), 'lfa': ('/lfa/', 'LFA')}
+
+
+# Títulos en pixel art (build/marca/titulos.py → site/img/marca/<marca>/). Siempre a tamaño entero: 1x en pantallas normales, 2x en retina.
+MARCA = {'14': ('liga-mayor', 'Liga Mayor Unofficial', 284), 'nac': ('liga-mayor', 'Liga Mayor Unofficial', 284), 'lfa': ('lfa', 'LFA Unofficial', 168)}
+# en celular va el apilado recortado (build/marca/movil.py): ancho y alto exactos para que no se escale
+MOVIL = {'liga-mayor': (88, 36), 'lfa': (83, 36)}
+MARCA_V = '4'   # subir si se regeneran los títulos (el service worker guarda las imágenes)
+
+
+def brand_img(lg):
+    d, alt, w = MARCA[lg]
+    return (f'<picture class="brpic brpic-{d}"><source media="(max-width:768px)" srcset="/img/marca/{d}/apilado-movil.png?v={MARCA_V} 1x, /img/marca/{d}/apilado-movil-2x.png?v={MARCA_V} 2x">'
+            f'<img class="brimg" src="/img/marca/{d}/horizontal.png?v={MARCA_V}" srcset="/img/marca/{d}/horizontal.png?v={MARCA_V} 1x, '
+            f'/img/marca/{d}/horizontal-2x.png?v={MARCA_V} 2x" width="{w}" height="30" alt="{alt}"></picture>')
+
+
+def icon_links(lg):
+    d = MARCA[lg][0]
+    return (f'<link rel="icon" type="image/png" sizes="32x32" href="/img/marca/{d}/favicon-32.png?v={MARCA_V}">'
+            f'<link rel="icon" type="image/png" sizes="48x48" href="/img/marca/{d}/favicon-48.png?v={MARCA_V}">'
+            f'<link rel="apple-touch-icon" href="/img/marca/{d}/icono-256.png?v={MARCA_V}">')
+
+
+def marca(h, lg):
+    """Logo en imagen dentro del encabezado, íconos de la liga y, donde la página usa la imagen genérica, la imagen para compartir de la liga."""
+    m = re.search(r'<header class="top".*?</header>', h, re.S)
+    if m:
+        hd = re.sub(r'(?:Liga Mayor|LFA) <span>Unofficial</span>|<picture class="brpic.*?</picture>|<img class="brimg"[^>]*>', lambda x: brand_img(lg), m.group(0), flags=re.S)
+        h = h.replace(m.group(0), hd, 1)
+    h = re.sub(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>', '', h)
+    h = re.sub(r'(<link rel="manifest"[^>]*>)', lambda x: x.group(1) + icon_links(lg), h, count=1)
+    d = MARCA[lg][0]
+    h = re.sub(r'(<meta (?:property="og:image(?::secure_url)?"|name="twitter:image") content=")https://ligamayorunofficial\.com/(?:og|og-lfa)\.png"',
+               lambda x: x.group(1) + f'https://ligamayorunofficial.com/img/marca/{d}/compartir-1200x630.png?v={MARCA_V}"', h)
+    return h
+
+
+def lgrow(lg):
+    """(Ya no se usa: en celular se quedó el selector con flechita junto al logo apilado.)"""
+    return ''
+    return '<nav class="cswitch lgrow" aria-label="Liga">' + ''.join(
+        f'<a href="{u}"{" class=\"on\" aria-current=\"true\"" if k == lg else ""}>{t}</a>' for k, u, t, _ in LIGAS) + '</nav>'
 
 
 LPRE = {'lfa': 'lfa/', 'nac': 'nacional/'}   # <meta name="lmu-liga">: la página toma la liga de su equipo (perfiles y coaches)
@@ -57,13 +99,13 @@ def mas_groups(lg):
     if lg == 'lfa':
         return [('Temporada', [('Movimientos', 'Firmas, trades y bajas rumbo a 2027', '/lfa/movimientos/'), ('Draft 2027', 'Las selecciones de cada equipo', '/lfa/draft/'), ('Playoffs', 'Semifinales y Tazón México', '/lfa/playoffs/')]),
                 ('Historia', [('Historia de la LFA', 'Récords y equipos que ya no están', '/lfa/historia/'), ('Tazón México', 'Todos los campeones', '/lfa/historia/#campeones')]),
-                ('Jugadores', [('De la ONEFA', 'De qué equipo viene cada jugador', '/lfa/de-la-onefa/'), ('Prospectos', 'Los mejores de la ONEFA rumbo al Draft', '/prospectos-2026/')]),
+                ('Jugadores', [('De la ONEFA', 'De qué equipo viene cada jugador', '/lfa/de-la-onefa/'), ('Draft y la ONEFA', 'Quién fue elegido y por qué equipo', '/prospectos-2026/')]),
                 ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', '/#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')])]
     b = '/nacional/' if lg == 'nac' else '/'
     return [('Temporada', [('Playoffs 2026', 'Cuartos, semifinales y final', b + 'playoffs/'), ('Qué cambia en 2027', 'Quién sube y quién baja', '/2027/')]),
             ('Equipos', [('Coaches', 'Head coaches y coordinadores de cada equipo', '/coaches/')]),
             ('Historia', [('Temporada 2026', 'Archivo: campeón, tabla final y equipos', '/2026/'), ('Temporada 2025', 'Campeón y tabla final', '/2025/'), ('Campeones desde 1978', 'Todas las finales', '/historia/')]),
-            ('LFA', [('Prospectos al Draft', 'Los mejores rumbo al Draft LFA 2027', '/prospectos-2026/')]),
+            ('LFA', [('Draft LFA 2027', 'Quién de la ONEFA fue elegido y por qué equipo', '/prospectos-2026/'), ('Movimientos LFA', 'Firmas y trades rumbo a 2027', '/lfa/movimientos/')]),
             ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', b + '#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')])]
 
 
@@ -110,8 +152,8 @@ def header(path):
     bu, bt = BRAND[lg]
     app = ' data-app="1"' if lg == 'nac' else ''
     dl = '' if lg == '14' else f' data-lg="{lg}"'
-    return (f'<header class="top"{app}{dl}><div class="in"><a class="brand" href="{bu}">{bt} <span>Unofficial</span></a>{selector(lg)}'
-            f'{topnav(path, lg)}<div class="confs">{SRCH}</div></div></header>')
+    return (f'<header class="top"{app}{dl}><div class="in"><a class="brand" href="{bu}">{brand_img(lg)}</a>{selector(lg)}'
+            f'{topnav(path, lg)}<div class="confs">{SRCH}</div>{lgrow(lg)}</div></header>')
 
 
 def team_map():
@@ -234,11 +276,12 @@ def home_header(h, rel):
         hd = re.sub(r'<header class="top"([^>]*?)( data-lg="[^"]*")?>', lambda x: f'<header class="top"{x.group(1)} data-lg="{lg}">', hd, count=1)
     hd = re.sub(r'(</h1>|<a class="brand"[^>]*>.*?</a>)', lambda x: x.group(1) + selector(lg), hd, count=1, flags=re.S)
     hd = re.sub(r'<nav class="topnav" id="topnav"[^>]*>.*?</nav>(</details></nav>)?', lambda x: topnav(rel if rel != 'index.html' else '', lg), hd, count=1, flags=re.S)
-    hd = re.sub(r'<div class="confs">.*?</div>', f'<div class="confs">{SRCH}</div>', hd, count=1, flags=re.S)
+    hd = re.sub(r'<nav class="cswitch lgrow".*?</nav>', '', hd, flags=re.S)
+    hd = re.sub(r'<div class="confs">.*?</div>', f'<div class="confs">{SRCH}</div>{lgrow(lg)}', hd, count=1, flags=re.S)
     return h.replace(m.group(0), hd, 1)
 
 
-SHARE_JS = ('<script id="share-bar">(function(){const m=document.querySelector(\'meta[property="og:image"]\');if(!m)return;const img=m.content;if(new URL(img).pathname==="/og.png")return;'
+SHARE_JS = ('<script id="share-bar">(function(){const m=document.querySelector(\'meta[property="og:image"]\');if(!m)return;const img=m.content;if(new URL(img).pathname==="/og.png"||new URL(img).pathname.startsWith("/img/marca/"))return;'
             'const anc=document.getElementById("tfav")||document.querySelector(".ph,.gm-top,.hero");if(!anc)return;'
             'const box=document.createElement("div");box.className="shbar";'
             'const t=document.title.split(" | ")[0],u=location.href.split("#")[0],f=(new URL(img).pathname.split("/").filter(Boolean).slice(-2,-1)[0]||"liga-mayor")+".png";'
@@ -344,6 +387,8 @@ def main():
             if rel == 'nacional/index.html':
                 new = re.sub(r'<script id="lay-nac">.*?</script>', '', new, flags=re.S)
                 new = new.replace('</body>', NAC_JS + '</body>', 1)
+            lg_ = liga(LPRE.get((re.search(r'<meta name="lmu-liga" content="(\w+)">', new) or [None, ''])[1], '') + rel) if rel != 'index.html' else '14'
+            new = marca(new, lg_)
             new = skip_link(new)
             new = sing(new)
             new = version_escudos(new)

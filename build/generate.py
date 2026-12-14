@@ -35,6 +35,11 @@ TCOL = json.loads(re.search(r'const TCOL=(\{.*?\});', MAIN).group(1))
 SHORT = dict(re.findall(r"(\w{3}):'([^']*)'", re.search(r'const SHORT=\{(.*?)\};', MAIN).group(1)))
 SLUG = json.loads(re.search(r'const SLUG=(\{.*?\});', MAIN).group(1))
 INFO = json.loads(re.search(r'const INFO=(\{.*?\});\n', MAIN, re.S).group(1))
+import draft_res as DR   # después del Draft LFA, el texto de cada equipo dice quién fue elegido (en vez de «se van al Draft…»)
+INFO_TXT0 = {k: v[5] for k, v in INFO.items() if len(v) > 5 and isinstance(v[5], str)}
+for _k, _t in INFO_TXT0.items():
+    if _k in SLUG:
+        INFO[_k][5] = DR.clean(_t, f'/equipos/{SLUG[_k]}/')
 CAN = {k: {'tv': tv, 'lk': ''} for k, tv in re.findall(r"(\w{3}):\{tv:'([^']*)'\}", re.search(r'let CAN=\{(.*?)\};', MAIN).group(1))}
 PO_NAME = {'CF': 'Cuartos de final', 'SF': 'Semifinal', 'F': 'Final', 'P': 'Juego pendiente'}
 WSLUG = {'CF': 'cuartos-de-final', 'SF': 'semifinales', 'F': 'final', 'P': 'pendientes'}
@@ -1840,7 +1845,9 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
             cal += f'<tr><td class="pos">{e(lbl)}</td><td class="team"><a href="{nteam_path(o)}">{"vs" if home else "en"} {e(NFULL[o])}</a></td><td class="r num">{res}</td></tr>'
         cal += ''.join(bye_row(w) for w in nbyes)
         cal_html = (f'<h2 style="font-size:28px;margin-top:22px">Calendario y resultados {YEAR}</h2><div class="tbl-box"><table class="cal"><thead><tr><th>Sem</th><th>Rival</th><th>Resultado</th></tr></thead><tbody>{cal}</tbody></table></div>')
-        NE = NEQ.get(k, {})
+        NE = dict(NEQ.get(k, {}))
+        if NE.get('txt'):
+            NE['txt'] = DR.clean(NE['txt'], nteam_path(k))
         y26 = f'<b>{YEAR}:</b> {t["w"]}-{t["l"]} en temporada regular ({pos}.º grupo {e(t["g"])})' + (' · ' + (lambda x: x[:1].lower() + x[1:])(re.sub(r'<[^>]+>', '', st).replace(f' {YEAR}', '').replace('. Sube a los 14 Grandes.', ' y sube a los 14 Grandes').rstrip('.')) if st else '') + '.'
         hist = ''.join(f'<span><b>{yr}:</b> {e(tx)}</span>' for yr, tx in sorted(NE.get('hist', {}).items(), reverse=True))
         if hist:
@@ -2006,6 +2013,9 @@ def main():
         refresh_raw(G); refresh_embedded(local)
         M = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
         M2 = re.sub(r'let HISTY=\{.*?\};\n', lambda _: 'let HISTY=' + json.dumps(HIST_EQ, ensure_ascii=False, separators=(',', ':')) + ';\n', M, count=1)
+        for _k, _t in INFO_TXT0.items():   # el texto del equipo en la portada, igual que en su página
+            if INFO[_k][5] != _t:
+                M2 = M2.replace(json.dumps(_t, ensure_ascii=False), json.dumps(INFO[_k][5], ensure_ascii=False), 1)
         if M2 != M:
             open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8').write(M2)
         changed = inject('index.html', pre_main(G))

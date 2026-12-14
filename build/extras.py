@@ -4,7 +4,7 @@
 - Estatus de lesión (pestaña Lesiones de la hoja) → perfil, ficha de equipo y portada.
 - Páginas: Equipo ideal 2026, Prospectos 2026, Qué cambia en 2027 y el comparador de jugadores (+ stats.json).
 """
-import csv, io, json, os, re, zlib
+import csv, datetime, io, json, os, re, zlib
 
 import generate as G
 import avatar as AV
@@ -331,6 +331,7 @@ def ideal_page(P, J, liga='14G'):
 AGE_MIN, AGE_MAX = 24, 25
 DRAFT_YEAR = YEAR + 1
 DRAFT = f'Draft LFA {DRAFT_YEAR}'
+DRAFT_DONE = datetime.date.today() >= datetime.date(2026, 12, 10)   # el Draft LFA 2027 terminó el 9 de diciembre de 2026
 POS_ORD = ['QB', 'RB', 'FB', 'WR', 'TE', 'OL', 'DL', 'DE', 'LB', 'CB', 'DB', 'S', 'SS', 'FS', 'K', 'P']
 
 
@@ -543,10 +544,37 @@ def prospects_page(P, J, D=None):
                  f'<td><span class="abbr">{e(p["pos"])}</span></td><td class="num">{age}</td><td class="num">{h or ""}</td><td class="num">{w or ""}</td>'
                  f'<td>{e(rk_)}<small style="display:block;color:var(--muted)">{e(ln)}</small></td></tr>' for _, p, age, h, w, rk_, ln in rows)
     path = f'/prospectos-{YEAR}/'
-    nav, ld_b = G.crumbs([('Inicio', '/'), ('Prospectos', None)])
-    body = nav + f'<h1 class="gm-h1">Prospectos rumbo al {DRAFT}</h1>'
-    body += '<p class="gm-meta">Los mejores prospectos de la Liga Mayor, de los 14 Grandes y de la Conferencia Nacional. La lista crece conforme más jugadores se declaren elegibles.</p>'
-    body += draft_html(D or {'elegibles': [], 'rankings': []}, J)
+    nav, ld_b = G.crumbs([('Inicio', '/'), ('Draft LFA 2027' if DRAFT_DONE else 'Prospectos', None)])
+    import draft_res as DR
+    res = DR.onefa_total() if DRAFT_DONE else []
+    if res:
+        body = nav + f'<h1 class="gm-h1">Resultados del {DRAFT} para la ONEFA</h1>'
+        by = {}
+        for x in res:
+            by.setdefault((x['onefa'], x.get('onefa_url') or ''), []).append(x)
+        top = sorted(by.items(), key=lambda kv: -len(kv[1]))
+        body += (f'<p class="gm-meta">El {DRAFT} terminó el 9 de diciembre de 2026: la LFA eligió a <b>{len(res)} jugadores de la ONEFA</b> de {len(by)} equipos. '
+                 f'{e(top[0][0][0])} fue el que más aportó ({len(top[0][1])}). <a href="/lfa/draft/">Todas las selecciones del Draft →</a></p>')
+        trs = ''.join(f'<tr><td class="team" style="text-align:left"><b>{(chr(60) + "a href=" + chr(34) + u + chr(34) + chr(62) + e(n) + "</a>") if u else e(n)}</b></td><td class="num">{len(L)}</td><td class="team" style="text-align:left" style="white-space:normal">'
+                      + ', '.join((f'<a href="{x["url"]}">{e(DR.short(x))}</a>' if x.get('url') else e(DR.short(x))) + f' <small style="color:var(--muted)">#{x["pick"]} · {e(x["lfa"])}</small>' for x in L) + '</td></tr>'
+                      for (n, u), L in top)
+        body += ('<h2 style="font-size:26px;margin-top:18px">Por equipo de la ONEFA</h2><div class="tbl-box"><table class="qs"><thead><tr><th style="text-align:left">Equipo de la ONEFA</th><th>Elegidos</th><th style="text-align:left">Jugadores · pick · equipo de la LFA</th></tr></thead>'
+                 f'<tbody>{trs}</tbody></table></div>')
+        # qué pasó con cada prospecto de la lista de antes del Draft
+        pr = [p for p in P if p.get('draft')]
+        def res_of(p):
+            dp = J.draft_pick(p)
+            return (0, dp['pick'], f'Elegido en el #{dp["pick"]} por <a href="{dp["url"]}">{e(dp["team_n"])}</a>') if dp else (1, 999, 'No fue elegido')
+        pr = sorted(pr, key=lambda p: res_of(p)[:2] + (p['name'],))
+        trs = ''.join(f'<tr><td class="team" style="text-align:left"><a href="{p["url"]}">{e(p["name"])}</a><small style="display:block;color:var(--muted)">{e(p["T"]["n"])} · {e(p.get("pos") or "")}</small></td><td class="team" style="text-align:left" style="white-space:normal">{res_of(p)[2]}</td></tr>' for p in pr)
+        body += (f'<h2 style="font-size:26px;margin-top:22px">Los prospectos de la lista: qué pasó</h2><p class="gm-meta">{sum(1 for p in pr if J.draft_pick(p))} de los {len(pr)} jugadores de nuestra lista de prospectos fueron elegidos.</p>'
+                 f'<div class="tbl-box"><table class="qs"><thead><tr><th style="text-align:left">Jugador</th><th style="text-align:left">Resultado</th></tr></thead><tbody>{trs}</tbody></table></div>')
+        body += f'<details class="fold" style="margin-top:22px"><summary><h2 style="font-size:22px;margin:0">Archivo: prospectos rumbo al {DRAFT}</h2></summary><p class="gm-meta">La lista como estaba antes del Draft.</p>'
+        body += draft_html(D or {'elegibles': [], 'rankings': []}, J) + '</details>'
+    else:
+        body = nav + f'<h1 class="gm-h1">Prospectos rumbo al {DRAFT}</h1>'
+        body += '<p class="gm-meta">Los mejores prospectos de la Liga Mayor, de los 14 Grandes y de la Conferencia Nacional. La lista crece conforme más jugadores se declaren elegibles.</p>'
+        body += draft_html(D or {'elegibles': [], 'rankings': []}, J)
     if tr:
         body += f'<details class="fold" id="veteranos" style="margin-top:22px"><summary><h2 style="font-size:22px;margin:0">Otros veteranos a seguir ({AGE_MIN} y {AGE_MAX} años)</h2></summary>'
         body += ('<div class="card" style="margin:8px 0 12px"><b>Ojo:</b> esta parte no es una lista oficial: son jugadores de '
@@ -554,6 +582,9 @@ def prospects_page(P, J, D=None):
                  'La edad sale de los rosters publicados por los equipos.</div>')
         body += '<div class="tbl-box"><table class="roster"><thead><tr><th>Jugador</th><th>Pos.</th><th>Edad</th><th>Est.</th><th>Peso</th><th>Por qué</th></tr></thead><tbody>' + tr + '</tbody></table></div></details>'
     body += '<p class="note">Estadísticas: Uriel González (FBA Stats). Edad, estatura (m) y peso (kg): rosters publicados por los equipos.</p>'
+    if res:
+        return path, G.page(f'Resultados del {DRAFT} para la ONEFA: quién fue elegido | Liga Mayor Unofficial',
+                            f'{len(res)} jugadores de la ONEFA elegidos en el {DRAFT}: por equipo de la Liga Mayor, con el pick y el equipo de la LFA de cada uno, y qué pasó con cada prospecto.', path, J.CSS + body, [ld_b])
     return path, G.page(f'Prospectos al {DRAFT}: elegibles de la Liga Mayor ONEFA | Liga Mayor Unofficial',
                         f'Prospectos de la Liga Mayor ONEFA rumbo al {DRAFT}: declarados elegibles, top 5 por posición, lista completa de elegibles y veteranos líderes en estadísticas.', path, J.CSS + body, [ld_b])
 
@@ -587,7 +618,7 @@ def y2027_page(J):
              '.t27{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:12px;text-decoration:none;color:var(--ink)}'
              '.t27 img{image-rendering:pixelated;flex:none}.t27 b{font-family:var(--display);font-size:18px;text-transform:uppercase;letter-spacing:.02em}.t27 p{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.4}'
              '.t27 .xp{font-size:11px;vertical-align:middle;margin-left:4px}</style>')
-    body += ('<h2 style="font-size:26px;margin-top:22px">Los 14 Grandes en 2027</h2><p class="sub" style="margin:-2px 0 6px">Cómo les fue en 2026 y quiénes se declararon al Draft LFA 2027.</p>'
+    body += ('<h2 style="font-size:26px;margin-top:22px">Los 14 Grandes en 2027</h2><p class="sub" style="margin:-2px 0 6px">Cómo les fue en 2026 y quiénes fueron elegidos en el Draft LFA 2027.</p>'
              '<div class="t27g">' + ''.join(c for _, c in cards) + '</div>')
     try:
         NEQ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'nacional_equipos.json'), encoding='utf-8'))

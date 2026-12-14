@@ -818,6 +818,17 @@ for _i, _L in (json.load(open(os.path.join(DATA, 'lfa_jugadores_auto.json'), enc
     LFAJ.setdefault(_i, []).extend(x for x in _L if x not in LFAJ.get(_i, []))
 
 
+def draft_pick(p):
+    """Selección del Draft LFA de un jugador de la ONEFA (lfa_jugadores_auto.json, lo escribe lfa.py)."""
+    for x in LFAJ.get(p['id'], []):
+        m = re.search(r'ronda (\d+), (?:selección (\d+)|Fase (\d))', x.get('nota', ''))
+        pk = x.get('pick') or (re.search(r'(?:Pick #|selección )(\d+)', x.get('nota', '')) or [None, None])[1]
+        if pk and ('Draft' in x.get('nota', '') or 'Pick #' in x.get('nota', '')):
+            r_ = int(x.get('ronda') or (m.group(1) if m else 0) or 0)
+            return dict(x, pick=pk, ronda=r_, fase=x.get('fase') or (1 if r_ <= 3 else 2 if r_ <= 6 else 3))
+    return None
+
+
 def player_page(p, P):
     """El perfil toma la liga del equipo del jugador: si es de la Nacional, selector, menú y colores de la Nacional."""
     h = _player_page(p, P)
@@ -852,7 +863,17 @@ def _player_page(p, P):
     body += '' if p.get('ex') else f'<div class="cta2 one"><a href="/jugadores/comparar/?a={p["url"]}"><b>Comparar con otro jugador</b><span>Sus números {YEAR} lado a lado con los de cualquier jugador</span></a></div>'
     if p.get('les'):
         body += f'<div class="card injc" style="margin-top:10px"><b>{e(p["les"][0])}</b>{(" · " + e(p["les"][1])) if p["les"][1] else ""}</div>'
-    if p.get('draft'):
+    dp = draft_pick(p)
+    if dp:   # el Draft ya pasó: el bloque dice a qué equipo de la LFA llegó
+        body += (f'<div class="card draftc" style="margin-top:10px"><b>Elegido en el {EX.DRAFT}</b>'
+                 f'<p style="margin:8px 0 4px;display:flex;gap:10px;align-items:center"><a href="{dp["url"]}" style="display:inline-flex;gap:8px;align-items:center;font-weight:700">'
+                 f'<img src="{dp["img"]}" alt="" width="32" height="32" style="image-rendering:pixelated">{e(dp["team_n"])}</a></p>'
+                 f'<p class="sub" style="margin:0">Pick #{dp["pick"]} · ronda {dp["ronda"]} · Fase {dp["fase"]}{" (draft de expansión)" if dp["fase"] == 3 else ""}</p>'
+                 + (('<p class="sub" style="margin:6px 0 0">Antes del Draft: ' + ' · '.join(e(x.strip()) for x in p['draft'] if not x.startswith('Declarado elegible')) + '</p>') if any(not x.startswith('Declarado elegible') for x in p.get('draft') or []) else '')
+                 + f'<p class="sub" style="margin:6px 0 0"><a href="/lfa/draft/">Todas las selecciones del Draft →</a></p></div>')
+    elif p.get('draft') and EX.DRAFT_DONE:
+        p['draft'] = [('Declarado al ' + EX.DRAFT + ' · no fue seleccionado') if x.startswith('Declarado elegible') else x for x in p['draft']]
+    if p.get('draft') and not dp:
         body += '<div class="card draftc" style="margin-top:10px"><b>' + EX.DRAFT + '</b><ul class="pv">' + ''.join(f'<li>{e(x.strip())}</li>' for x in p['draft']) + f'</ul><p class="sub" style="margin:6px 0 0"><a href="/prospectos-{YEAR}/">Ver todos los prospectos →</a>' + ('' if p['draft'][0].endswith(' ') else ' Fuente: ' + ('Liga Mayor Unofficial' if 'by Liga Mayor Unofficial' in p['draft'][0] else 'Cover Cero' if 'Cover Cero' in p['draft'][0] else 'LFA' if 'la LFA)' in p['draft'][0] else 'e-consulta' if '(e-consulta)' in p['draft'][0] else 'MEXFBA, con ajustes de Liga Mayor Unofficial') + '.') + '</p></div>'
     cur = p['seasons'].get(str(YEAR))
     body += f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2>'
@@ -921,7 +942,7 @@ def _player_page(p, P):
     for x in LFAJ.get(p['id'], []):
         tray.insert(0, (str(x['year']), {'n': x['team_n'], 'url': x['url'], 'img': x['img']}, 'LFA', x.get('nota', '')))
     if p.get('draft') and not LFAJ.get(p['id']):
-        tray.insert(0, (str(YEAR + 1), {'n': 'Draft LFA ' + str(YEAR + 1), 'url': '/lfa/draft/', 'img': ''}, 'LFA', 'Declarado al Draft' if any(x.startswith('Declarado elegible') for x in p['draft']) else 'Prospecto al Draft'))
+        tray.insert(0, (str(YEAR + 1), {'n': 'Draft LFA ' + str(YEAR + 1), 'url': '/lfa/draft/', 'img': ''}, 'LFA', ('Declarado · no fue seleccionado' if EX.DRAFT_DONE else 'Declarado al Draft') if any(x.startswith('Declarado') for x in p['draft']) else 'Prospecto al Draft'))
     if p.get('ex'):   # prospecto que ya no está en un roster: sin temporada actual; trayectoria solo con lo que se sabe
         body = body[:body.index(f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2>')]
         tray = tray[:1] + [(r_[0], team(r_[2], r_[1]), 'ONEFA', r_[3] if len(r_) > 3 else '—') for r_ in p.get('tray') or [('Último equipo', p['team'], p['liga'])]]

@@ -1260,7 +1260,7 @@ function homeFav(rows){
 function viewInicio(){
   const rows=standings({}),rk=Object.fromEntries(rows.map((r,i)=>[r.k,i+1])),R=Object.fromEntries(rows.map(r=>[r.k,r]));
   const g=heroGame();
-  let h=`<h2 class="vh">Liga Mayor ONEFA 2026: tabla, juegos y playoffs</h2>`+(g?heroHTML(g,rk,R):'');
+  let h=`<h2 class="vh">Liga Mayor ONEFA 2026: tabla, juegos y playoffs</h2>`+(typeof OFF==='string'&&Date.now()<OFF_HASTA?OFF:'')+(g?heroHTML(g,rk,R):'');
   h+=homeFav(rows);
   h+=lastResults();
   h+=`<a class="nchamp" href="/nacional/"><span>Campeón de la Conferencia Nacional 2026</span><b>Leones Anáhuac Querétaro</b><small>Venció 24-21 en tiempo extra a Águilas UACH en la final · sube a los 14 Grandes en 2027</small><em>Ver la Nacional →</em></a>`;
@@ -1268,13 +1268,13 @@ function viewInicio(){
   <section class="hb hb-t"><div class="hb-h"><h3>Tabla 14 Grandes</h3><a href="/#tabla" data-go="tabla">Completa →</a></div>${miniTabla(rows,14)}<p class="cutnote">Línea amarilla: corte a cuartos de final</p></section>
   <section class="hb hb-l"><div class="hb-h"><h3>Llave de playoffs</h3><a href="/#playoffs" data-go="playoffs">Ver llave →</a></div>${miniLlave()}</section>
   <div class="hcol"><section class="hb hb-d"><div class="hb-h"><h3>Líderes</h3><a href="/estadisticas/jugadores/">Todas las estadísticas →</a></div>${miniLideres()}</section>
-  <section class="hb hb-x"><div class="hb-h"><h3>Explora</h3></div><a href="/prospectos-2026/">Prospectos al Draft LFA 2027 →</a><a href="/2027/">Qué cambia en 2027 →</a><a href="/equipo-ideal-2026/">Equipo ideal 2026 →</a><a href="/historia/">Campeones desde 1978 →</a></section></div>
+  <section class="hb hb-x"><div class="hb-h"><h3>Explora</h3></div><a href="/prospectos-2026/">Resultados del Draft LFA 2027 →</a><a href="/2027/">Qué cambia en 2027 →</a><a href="/equipo-ideal-2026/">Equipo ideal 2026 →</a><a href="/historia/">Campeones desde 1978 →</a></section></div>
   </div>`;
   return`<div class="home">${h}</div>`;
 }
 function viewMas(){
   const L=[['playoffs','Playoffs','Llave, simulador y qué necesita cada equipo']],L2=[['info','Acerca de','Fuentes de los datos y créditos']];
-  const E=[['/jugadores/','Jugadores','Perfiles con estatura, peso y estadísticas'],['/estadisticas/jugadores/','Estadísticas de jugadores','Todos los jugadores, con filtros'],['/jugadores/comparar/','Comparar jugadores','Dos jugadores lado a lado'],['/equipos/comparar/','Comparar equipos','Dos equipos lado a lado'],['/equipos/estadisticas/','Estadísticas de equipos','Mejor ofensiva, defensiva y más'],['/equipo-ideal-2026/','Equipo ideal 2026','Los mejores por posición según FBA Stats'],['/coaches/','Coaches','Head coaches y coordinadores con su trayectoria'],['/prospectos-2026/','Prospectos','Los mejores prospectos rumbo al Draft LFA 2027'],['/lfa/','LFA Unofficial','La liga profesional: equipos, Draft 2027 y Tazón México'],['/2027/','Qué cambia en 2027','Quién sube y quién baja'],['/historia/','Historia','Campeones desde 1978']];
+  const E=[['/jugadores/','Jugadores','Perfiles con estatura, peso y estadísticas'],['/estadisticas/jugadores/','Estadísticas de jugadores','Todos los jugadores, con filtros'],['/jugadores/comparar/','Comparar jugadores','Dos jugadores lado a lado'],['/equipos/comparar/','Comparar equipos','Dos equipos lado a lado'],['/equipos/estadisticas/','Estadísticas de equipos','Mejor ofensiva, defensiva y más'],['/equipo-ideal-2026/','Equipo ideal 2026','Los mejores por posición según FBA Stats'],['/coaches/','Coaches','Head coaches y coordinadores con su trayectoria'],['/prospectos-2026/','Draft LFA 2027','Quién de la ONEFA fue elegido y por qué equipo'],['/lfa/','LFA Unofficial','La liga profesional: equipos, Draft 2027 y Tazón México'],['/2027/','Qué cambia en 2027','Quién sube y quién baja'],['/historia/','Historia','Campeones desde 1978']];
   return`<h2>Más</h2><div class="mas">${L.map(([t,n,d])=>`<a href="/#${t}" data-go="${t}"><b>${n}</b><span>${d}</span></a>`).join('')}${E.map(([u,n,d])=>`<a href="${u}"><b>${n}</b><span>${d}</span></a>`).join('')}${L2.map(([t,n,d])=>`<a href="/#${t}" data-go="${t}"><b>${n}</b><span>${d}</span></a>`).join('')}</div>`;
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();e.stopPropagation();autoTab=false;tab=a.dataset.go;try{history.replaceState(null,'','#'+tab)}catch(_){}window.scrollTo(0,0);if(tab==='playoffs'&&!simSC)recalc();else render()},true);
@@ -1403,7 +1403,7 @@ document.querySelectorAll('.topnav a').forEach(a=>a.addEventListener('click',e=>
   if(standalone){try{gtag('event','app_open')}catch(e){}return}
   let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   st.v=(st.v||0)+1;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
-  const snoozed=st.x&&Date.now()-st.x<1000*60*60*24*21;
+  const snoozed=!!st.x||!matchMedia('(max-width:768px)').matches;   // solo en celular; si lo cerraron, no vuelve a salir
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
   let ev=null;
   function show(){if(snoozed||st.v<2)return;setTimeout(()=>{box.hidden=false},4000)}

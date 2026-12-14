@@ -2,8 +2,8 @@
 // Pages: network first (always fresh), saved copy only when there is no connection.
 // Google Sheet data: network first, last copy as backup offline.
 // Images, icons and fonts: served from the saved copy, refreshed in background.
-const V = 'lmu-v4';  // subir este número si cambia la lógica de caché; los escudos ya se piden con ?v=<huella> (build/layout.py)
-const SHELL = ['/', '/historia/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
+const V = 'lmu-v5';  // subir este número si cambia la lógica de caché; los escudos ya se piden con ?v=<huella> (build/layout.py)
+const SHELL = ['/', '/historia/', '/manifest.webmanifest', '/img/marca/liga-mayor/icono-256.png?v=1', '/img/marca/liga-mayor/favicon-32.png?v=1'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
