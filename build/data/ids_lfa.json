@@ -398,6 +398,13 @@
 "2026": "MEX"
 }
 },
+"calvin-ashley-mov2027": {
+"url": "/jugadores/calvin-ashley/",
+"name": "Calvin Ashley",
+"equipos": {
+"2027": "MAK"
+}
+},
 "cam-ron-kelly": {
 "url": "/jugadores/cam-ron-kelly/",
 "name": "Cam’Ron Kelly",
@@ -1448,6 +1455,13 @@
 "2026": "DIN"
 }
 },
+"javier-ochoa-mov2027": {
+"url": "/jugadores/javier-ochoa/",
+"name": "Javier Ochoa",
+"equipos": {
+"2027": "MAK"
+}
+},
 "javier-sanchez-soto": {
 "url": "/jugadores/javier-sanchez-soto/",
 "name": "Javier Sánchez Soto",
@@ -1826,6 +1840,13 @@
 "2026": "OSO"
 }
 },
+"julian-gray-mov2027": {
+"url": "/jugadores/julian-gray/",
+"name": "Julian Gray",
+"equipos": {
+"2027": "CAU"
+}
+},
 "julio-cesar-covarrubias-elizondo": {
 "url": "/jugadores/julio-cesar-covarrubias-elizondo/",
 "name": "Julio Cesar Covarrubias Elizondo",
@@ -1929,6 +1950,13 @@
 "name": "Khari Eddie Henley",
 "equipos": {
 "2026": "DIN"
+}
+},
+"khatavian-franks-mov2027": {
+"url": "/jugadores/khatavian-franks/",
+"name": "Khatavian Franks",
+"equipos": {
+"2027": "MAK"
 }
 },
 "kobe-miranda": {
