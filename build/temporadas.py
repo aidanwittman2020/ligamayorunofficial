@@ -88,7 +88,7 @@ def onefa(G, SITE, YEAR, JCSS):
         yr = int(c['info']['fechaI'][:4])
         if yr >= YEAR:
             continue
-        conf = '14 Grandes' if '14 Grandes' in c['name'] else 'Conferencia Nacional'   # «ONEFA 2018» de MexFBA es la Nacional
+        conf = '14 Grandes' if '14 Grandes' in c['name'] else ('Conferencia Nacional' if 'Nacional' in c['name'] else 'Liga Mayor ONEFA')   # «ONEFA 2018»: toda la liga, antes de la división
         for g in c['games']:
             d, wk, _, hn, hs, an, as_, ven = (g + [''] * 8)[:8]
             hc, ac = TM2.get(hn), TM2.get(an)
