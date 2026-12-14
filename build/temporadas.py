@@ -138,7 +138,7 @@ def onefa(G, SITE, YEAR, JCSS):
     def who(pid):
         nm, nu, _ = M['P'].get(pid, ['?', '', ''])
         p = MX.LINK.get(pid)
-        return (f'<a href="{p["url"]}">{e(p["name"])}</a>' if p is not None and p.get('url') else e(nm)), nu
+        return (f'<a href="{p["url"]}">{e(p["name"])}</a>' if p is not None and p.get('url') else f'<span data-mxp="{pid}">{e(nm)}</span>'), nu
 
     def cards(items, t, n_top=5):
         """items: [(cid, tag, título, [(pid, d, valor)], [(campo, etiqueta)])] -> tarjetas con barra (mismo componente que /lideres/)."""
@@ -369,7 +369,7 @@ def _records(G, YEAR, JCSS, M, T, cols, css, finals):
         def who(pid):
             nm, nu, _ = M['P'].get(pid, ['?', '', ''])
             p = MX.LINK.get(pid)
-            return (f'<a href="{p["url"]}">{e(p["name"])}</a>' if p is not None and p.get('url') else e(nm)), (nu if nu and nu != '0' else '')
+            return (f'<a href="{p["url"]}">{e(p["name"])}</a>' if p is not None and p.get('url') else f'<span data-mxp="{pid}">{e(nm)}</span>'), (nu if nu and nu != '0' else '')
 
         # ---- individuales: una temporada y suma 2021+ (mismas categorías que /lideres/)
         stat_years = sorted({int(c['info']['fechaI'][:4]) for c in comps if c['of']})
@@ -561,6 +561,93 @@ def _lfa_games():
 
 def _ronda(fase, yr):
     return {'1': 'Tazón México', '3': 'Final de grupo' if yr <= 2020 else 'Semifinal', '5': 'Comodín'}.get(str(fase), 'Playoffs')
+
+
+def lfa_records(G, SITE, L):
+    """/lfa/records/: récords de equipo con todos los resultados de la LFA (MexFBA, 2017 en adelante). Mismas tarjetas que /records/."""
+    GM = _lfa_games()
+    if not GM:
+        return []
+
+    def team(name, yr):
+        k = _lfa_code(name, yr)
+        if k:
+            return {'k': k, 'n': L.tname(L.TN, k) if hasattr(L, 'TN') else L.SHORT.get(k, k), 'img': f'/img/lfa/{k}.png', 'url': L.team_path(k)}
+        if name in LFA_GONE:
+            c, n = LFA_GONE[name]
+            return {'k': c, 'n': n, 'img': f'/img/lfa/{c}.png', 'url': ''}
+        if name == 'Osos':
+            return {'k': 'OST', 'n': 'Osos de Toluca', 'img': '', 'url': ''}
+        return {'k': name, 'n': name, 'img': '', 'url': ''}
+    games = []
+    for yr, gs in GM.items():
+        for x in gs:
+            try:
+                hs, as_ = int(x[4]), int(x[6])
+            except (TypeError, ValueError):
+                continue
+            games.append((str(x[0] or ''), yr, team(x[3], yr), hs, team(x[5], yr), as_))
+    games.sort(key=lambda g: (g[1], g[0]))
+    if not games:
+        return []
+    who = lambda t: f'<a href="{t["url"]}">{e(t["n"])}</a>' if t['url'] else e(t['n'])
+    img = lambda t: t['img'] or '/img/lfa/LFA.png'
+    pts, mar = [], []
+    for d, yr, h, hs, a, as_ in games:
+        for me, ms, op, os_ in ((h, hs, a, as_), (a, as_, h, hs)):
+            pts.append((ms, (me, op, ms, os_, yr)))
+            if ms > os_:
+                mar.append((ms - os_, (me, op, ms, os_, yr)))
+    team_ = ''
+    for cid, title, lst, lab in (('pts', 'Más puntos en un partido', pts, 'PTS'), ('mar', 'Victoria más amplia', mar, 'DIF')):
+        lst.sort(key=lambda x: -x[0])
+        rr = [(v, {'img': img(me), 'who': who(me), 'loc': f'{ms}-{os_} vs {e(op["n"])} · <b>{yr}</b>', 'vals': [(v if lab == 'PTS' else f'+{v}', lab)]})
+              for v, (me, op, ms, os_, yr) in _rank_list(lst)]
+        team_ += _rec_card('e-' + cid, title, 'Partido', rr)
+    ts = {}
+    for d, yr, h, hs, a, as_ in games:
+        for me, ms, os_ in ((h, hs, as_), (a, as_, hs)):
+            x = ts.setdefault((me['k'], yr), {'t': me, 'w': 0, 'l': 0, 'pf': 0, 'pc': 0})
+            x['pf'] += ms
+            x['pc'] += os_
+            x['w' if ms > os_ else 'l'] += 1
+    rows = [(k_, x) for k_, x in ts.items() if x['w'] + x['l'] >= 5]
+    rr = []
+    for v, (k_, x) in _rank_list(sorted(((x['pf'], (k_, x)) for k_, x in rows), key=lambda y: -y[0])):
+        n = x['w'] + x['l']
+        rr.append((v, {'img': img(x['t']), 'who': who(x['t']), 'loc': f'{x["w"]}-{x["l"]} · <b>{k_[1]}</b>', 'vals': [(v, 'PTS'), (f'{v / n:.1f}', 'POR PJ')]}))
+    team_ += _rec_card('e-pf', 'Más puntos en una temporada', 'Temporada', rr)
+    rr = []
+    for v, (k_, x) in _rank_list(sorted(((x['w'], (k_, x)) for k_, x in rows), key=lambda y: -y[0])):
+        rr.append((v, {'img': img(x['t']), 'who': who(x['t']), 'loc': f'{x["w"]}-{x["l"]} · <b>{k_[1]}</b>', 'vals': [(v, 'G'), (x['l'], 'P')]}))
+    team_ += _rec_card('e-w', 'Más victorias en una temporada', 'Temporada', rr)
+    cur, best = {}, []
+    for d, yr, h, hs, a, as_ in games:
+        for me, ms, os_ in ((h, hs, as_), (a, as_, hs)):
+            c0 = cur.get(me['k']) or {'n': 0}
+            if ms > os_:
+                cur[me['k']] = {'n': c0['n'] + 1, 'y0': c0['y0'] if c0['n'] else yr, 'y1': yr, 't': me}
+            else:
+                if c0['n']:
+                    best.append((c0['n'], (c0['t'], c0['y0'], c0['y1'], False)))
+                cur[me['k']] = {'n': 0}
+    for c0 in cur.values():
+        if c0.get('n'):
+            best.append((c0['n'], (c0['t'], c0['y0'], c0['y1'], True)))
+    best.sort(key=lambda x: -x[0])
+    rr = [(v, {'img': img(t), 'who': who(t), 'loc': (str(y0) if y0 == y1 else f'{y0}-{y1}') + (' · sigue activa' if act else ''), 'vals': [(v, 'VICTORIAS')]})
+          for v, (t, y0, y1, act) in _rank_list(best)]
+    team_ += _rec_card('e-racha', 'Racha de victorias más larga', 'Partidos', rr)
+    y0, y1 = min(g[1] for g in games), max(g[1] for g in games)
+    nav, ld = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Historia', '/lfa/historia/'), ('Récords', None)])
+    b = nav + (f'<h1 class="gm-h1">Récords de la LFA</h1><p class="gm-meta">Récords de equipo con todos los resultados de la LFA de {y0} a {y1} '
+               f'({len(games)} partidos, temporada regular y playoffs), de {MX.FUENTE}. La LFA no tiene estadísticas individuales en MexFBA; '
+               'los récords individuales están en <a href="/lfa/historia/">Historia de la LFA</a>.</p>')
+    b += _css(SITE) + team_
+    b += (f'<p class="note">Resultados: {MX.FUENTE}. Pueden no coincidir con las cifras oficiales de la LFA. Los equipos que ya no existen aparecen con su nombre de entonces. '
+          'Sitio no oficial; no está afiliado a la LFA.</p>')
+    path = '/lfa/records/'
+    return [(path, G.write(path, L.page(f'Récords de equipo de la LFA ({y0}-{y1})', f'Récords de equipo de la LFA de {y0} a {y1}: más puntos en un partido, victoria más amplia, mejores temporadas y rachas de victorias.', path, b, [ld])))]
 
 
 def lfa(G, SITE, L):

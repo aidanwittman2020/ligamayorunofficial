@@ -668,6 +668,20 @@ def stats_json(P, J):
                 mb['tackles'] = pick_(cc['defense'], [0, 1, 4, None])
             if 'ints' not in mb and cc['defense'][6]:
                 mb['ints'] = [cc['defense'][6], None]
+        # lo que ni FBA ni Cover Cero traen (casi toda la Nacional): MexFBA 2026, mismas columnas que Cover Cero
+        mx = p.get('mx26') or {}
+        if 'passing' in mx and 'passing' not in mb:
+            v = pick_(mx['passing'], [0, 1, 2, 3, 4, 6, 7])
+            v[3] = v[3] / 100 if v[3] is not None else None
+            mb['passing'] = v
+        for c in ('rushing', 'receiving'):
+            if c in mx and c not in mb and 'allpurpose' not in (p.get('xs') or {}):
+                mb[c] = pick_(mx[c], [0, 1, 2, 3, 4])
+        if 'defense' in mx:
+            if 'tackles' not in mb:
+                mb['tackles'] = pick_(mx['defense'], [0, 1, 4, None])
+            if 'ints' not in mb and mx['defense'][6]:
+                mb['ints'] = [mx['defense'][6], None]
         xk = (p.get('xs') or {}).get('kickers')
         if 'kickers' in mb and xk and mb['kickers'][2] is None:
             fg = [xk.get(k) for k in ('FG 10-30', 'FG 31-45', 'FG 46+') if xk.get(k) is not None]
@@ -737,7 +751,7 @@ function draw(){const A=sel[0],B=sel[1],o=document.getElementById('cmp');if(!A&&
   const lowGood=r[4],win=a!=null&&b!=null&&a!==b&&r[1]!=='function'&&typeof r[1]!=='function'?((a>b)!==!!lowGood?0:1):-1;
   return`<tr><td class="${win===0?'w':''}">${f(a)}</td><th>${r[0]}</th><td class="${win===1?'w':''}">${f(b)}</td></tr>`}).join('');
   if(lines)h+=`<tr class="g"><td colspan="3">${g}</td></tr>`+lines}
- o.innerHTML=h+'</tbody></table><p class="note">Temporada regular · FBA Stats; lo que FBA no publica viene de Cover Cero. En verde, el mejor número de los dos. Si FBA no separa los TD por tierra y por recepción, solo aparece el total.</p>';
+ o.innerHTML=h+'</tbody></table><p class="note">Temporada regular · FBA Stats; lo que FBA no publica viene de Cover Cero y, si tampoco está ahí, de MexFBA (ftblscore.com). En verde, el mejor número de los dos. Si FBA no separa los TD por tierra y por recepción, solo aparece el total.</p>';
  try{history.replaceState(null,'','?a='+encodeURIComponent(A?A[8]:'')+'&b='+encodeURIComponent(B?B[8]:''))}catch(e){}}
 // búsqueda tolerante a acentos y faltas de ortografía (v/b, s/z/c, ll/y, h muda, una o dos letras de más o de menos)
 const ph=s=>nz(s).replace(/ll/g,'y').replace(/h/g,'').replace(/c([ei])/g,'s$1').replace(/z/g,'s').replace(/qu/g,'k').replace(/c/g,'k').replace(/v/g,'b').replace(/(.)\1/g,'$1');
@@ -850,7 +864,7 @@ function draw(){
   return sep+`<tr><td class="num rk">${rk}</td><td class="team"><div class="dtn"><img class="stb" src="/img/${p[10]==='NAC'?'N_':''}${E(p[1])}.png" alt="" width="28" height="28" loading="lazy"><div><a href="${E(p[8])}" title="${E(p[0])}"><span class="fn">${E(p[0])}</span><span class="sn">${E(SHORT(p))}</span></a><small><span class="fn">${E(p[2])}</span><span class="sn">${E(p[1])}</span> · ${E(p[3])}${p[4]!==''?' #'+E(p[4]):''}</small></div></div></td>`+
   C.cols.map(c=>`<td class="num${c[0]===col[0]?' on':''}">${fmt(c[2](p),c[3])}</td>`).join('')+'</tr>'}).join('');
  $('stt').innerHTML=`<thead><tr><th class="num">#</th><th>Jugador</th>${th}</tr></thead><tbody>${tr||`<tr><td colspan="${C.cols.length+2}" class="sub">Sin jugadores con ese filtro.</td></tr>`}</tbody>`;
- $('stn').textContent=`${R.length} jugador${R.length===1?'':'es'} · ordenados por ${col[1].toLowerCase()}`+(min?` · mínimo ${min[2]}${out?` (${out} con menos no aparecen)`:''}`:'')+(S.liga==='NAC'?' · de la Nacional solo hay los líderes de cada categoría'+(S.cat==='pateo'?'; «Puntos» son los puntos totales que publica la Nacional (pateo y touchdowns), sin desglose de goles de campo':''):'');
+ $('stn').textContent=`${R.length} jugador${R.length===1?'':'es'} · ordenados por ${col[1].toLowerCase()}`+(min?` · mínimo ${min[2]}${out?` (${out} con menos no aparecen)`:''}`:'')+(S.liga==='NAC'?' · de la Nacional: líderes de FBA y, para el resto, MexFBA'+(S.cat==='pateo'?'; «Puntos» son los puntos totales que publica la Nacional (pateo y touchdowns), sin desglose de goles de campo':''):'');
  chips($('stl'),S.liga);chips($('stc'),S.cat);
  const u=new URLSearchParams();if(S.liga==='NAC')u.set('liga','nac');if(S.cat!=='pase')u.set('cat',S.cat);if(S.col!==C.d)u.set('orden',S.col);if(S.team)u.set('equipo',S.team);
  history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''))}
@@ -886,7 +900,7 @@ def stats_table_page(ssr=None):
              '<div class="stf"><input id="stq" class="srch" type="search" placeholder="Buscar jugador" aria-label="Buscar jugador" autocomplete="off">'
              '<select id="ste" class="srch" aria-label="Equipo"><option value="">Todos los equipos</option></select></div>'
              f'<p class="sub" id="stn">{ssr[1] if ssr else "Cargando…"}</p><div class="tbl-box"><table class="roster drt sttab" id="stt">{ssr[0] if ssr else ""}</table></div>')
-    body += ('<p class="note">Estadísticas: Uriel González (FBA Stats); lo que FBA no publica viene de Cover Cero. Los promedios piden un mínimo de jugadas para que no gane alguien con un solo intento. '
+    body += ('<p class="note">Estadísticas: Uriel González (FBA Stats); lo que FBA no publica viene de Cover Cero y, si tampoco está ahí, de MexFBA (ftblscore.com). Los promedios piden un mínimo de jugadas para que no gane alguien con un solo intento. '
              'Si FBA no separa los TD por tierra y por recepción de un jugador, solo aparece el total en Anotaciones.</p>')
     body += f'<p class="sub"><a href="/lideres/">Líderes →</a> · <a href="/jugadores/comparar/">Comparar jugadores →</a> · <a href="/equipos/estadisticas/">Rankings de equipos →</a></p>'
     return path, G.page(f'Estadísticas de jugadores Liga Mayor ONEFA {YEAR}: pase, tierra, recepción y defensa | Liga Mayor Unofficial',

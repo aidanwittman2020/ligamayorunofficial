@@ -34,6 +34,26 @@ REDIR_FIJAS = {'/nacional/lideres/2021/': '/nacional/lideres/', '/nacional/lider
                '/lfa/equipos/panteras-cdmx/2026/': '/lfa/equipos/panteras-cdmx/'}
 
 
+def link_pass(G, where):
+    """Líderes, récords e historias se escriben antes que los perfiles históricos: aquí cada nombre sin perfil
+    (<span data-mxp="id">) se vuelve enlace al perfil donde quedaron sus números (histórico o de la LFA)."""
+    rx = re.compile(r'<span data-mxp="([0-9a-f]+)">([^<]*)</span>')
+    n = 0
+    for d, _, fs in os.walk(G.SITE):
+        for f in fs:
+            if not f.endswith('.html'):
+                continue
+            fp = os.path.join(d, f)
+            h = open(fp, encoding='utf-8').read()
+            if 'data-mxp=' not in h:
+                continue
+            h2 = rx.sub(lambda m: f'<a href="{where[m.group(1)]}">{m.group(2)}</a>' if m.group(1) in where else m.group(2), h)
+            if h2 != h:
+                n += 1
+                open(fp, 'w', encoding='utf-8').write(h2)
+    return n
+
+
 def redirects(G, EX, new, live):
     """Escribe páginas de redirección (noindex + canonical + refresh). `new`: {vieja: nueva} de esta corrida; se guardan en
     build/data/redirecciones.json para que sigan aunque cambie el cálculo. Nunca se pisa una página que existe en esta corrida (`live`)."""

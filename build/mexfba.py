@@ -296,7 +296,7 @@ def _name(M, pid):
     p = LINK.get(pid)
     if p is not None and p.get('url'):
         return f'<a href="{p["url"]}" style="color:inherit">{e(p["name"])}</a>'
-    return e(nm) + (f' <small style="color:var(--muted)">#{e(nu)}</small>' if nu else '')
+    return f'<span data-mxp="{pid}">{e(nm)}</span>' + (f' <small style="color:var(--muted)">#{e(nu)}</small>' if nu else '')
 
 
 TEAM_CATS = [
@@ -434,7 +434,7 @@ def leaders_pages(G, css, JCSS, current_year):
                 rk = ('T-' if sum(1 for y in rr if y[3] == v) > 1 else '') + str(n_)
                 nm, nu, _ = M['P'].get(pid, ['?', '', ''])
                 p = LINK.get(pid)
-                who = f'<a href="{p["url"]}">{e(p["name"])}</a>' if p is not None and p.get('url') else e(nm)
+                who = f'<a href="{p["url"]}">{e(p["name"])}</a>' if p is not None and p.get('url') else f'<span data-mxp="{pid}">{e(nm)}</span>'
                 tname = G.TEAMS.get(code, {}).get('n') if liga == '14G' and code in G.TEAMS else G.NFULL.get(code) or G.TEAMS.get(code, {}).get('n') or code
                 img = f'/img/{code}.png' if code in G.TEAMS else f'/img/N_{code}.png'
                 vals = ''.join(f'<div class="{"v2" if j else "v1"}"><b class="num">{(f"{d[k]:,}" if isinstance(d[k], int) else d[k])}</b><span>{e(lab)}</span></div>' for j, (k, lab) in enumerate(vcols))
