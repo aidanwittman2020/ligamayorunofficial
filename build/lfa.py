@@ -997,12 +997,22 @@ def age_of(p):
 # ---------- Temporadas en la ONEFA (MexFBA) para jugadores de la LFA que ya no tienen perfil de la ONEFA ----------
 _MXL = None
 LFA_USED = set()   # ids de MexFBA que quedaron en un perfil de la LFA
+LFA_PID_URL = {}   # id de MexFBA -> perfil de la LFA que se quedó con sus números
+POSIBLE = {}   # id de MexFBA -> (perfil LFA, equipo LFA, nombre): mismo nombre exacto y sin procedencia en la hoja (no se unen)
+LFA_OWN = []   # perfiles propios de la LFA que se escribieron (para unificar con la ONEFA)
 
 
 def _team_codes(txt):
     """Equipo de procedencia escrito en la hoja o en el roster -> claves de equipo de la ONEFA."""
     out = set()
-    key = (txt or '').strip().lower()
+    parts = [x for x in re.split(r';|/', txt or '') if x.strip()]
+    if len(parts) > 1:   # «Borregos CEM; Zaragoza Hurricanes»: cada parte por separado
+        for x in parts:
+            out |= _team_codes(x)
+        return out
+    txt = re.sub(r'\((?:onefa|ya no compite|liga mayor)[^)]*\)', '', txt or '', flags=re.I)
+    txt = re.sub(r'^\s*(?:ex-?jugador(?:es)?\s+de(?:\s+los)?|ex)\s+', '', txt, flags=re.I).strip(' .')
+    key = txt.strip().lower()
     if key in H.ORIGIN:
         out.add(H.ORIGIN[key][1])
     n, u = onefa_canon(txt or '')
@@ -1043,7 +1053,7 @@ def _mx_lfa():
     return _MXL
 
 
-def onefa_mx(name, procedencia):
+def onefa_mx(name, procedencia, url=None):
     """[(año, liga, equipo, stats)] de MexFBA para este jugador, si su procedencia es un equipo de la ONEFA y el nombre coincide sin dudas."""
     import mexfba as MX
     codes = _team_codes(procedencia)
@@ -1071,7 +1081,25 @@ def onefa_mx(name, procedencia):
     if os.environ.get('LMU_MXLOG'):
         open(os.environ['LMU_MXLOG'], 'a', encoding='utf-8').write(f"{name}|{procedencia}|{'; '.join(q['name'] + ' ' + ','.join(f'{y}{c}' for y, _, c in q['rows']) for q in hits)}\n")
     LFA_USED.update(q['pid'] for q in hits)
+    if url:
+        LFA_PID_URL.update({q['pid']: url for q in hits})
     return sorted([(yr, liga, code, st) for q in hits for (yr, liga, code), st in q['rows'].items()], reverse=True)
+
+
+def punto(t):
+    """Cierra la oración con punto sin duplicarlo («Monterrey, N.L.» no queda «N.L..»)."""
+    t = (t or '').rstrip()
+    return t if not t or t[-1] in '.!?…' else t + '.'
+
+
+def posible_onefa(name):
+    """Un solo histórico de MexFBA con exactamente el mismo nombre (sin acentos), que no quedó en ningún perfil."""
+    import mexfba as MX
+    tn = MX.toks(name)
+    if len(tn) < 2:
+        return None
+    hits = [q for q in _mx_lfa().values() if q['pid'] not in LFA_USED and MX.toks(q['name']) == tn]
+    return hits[0] if len(hits) == 1 else None
 
 
 def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
@@ -1102,7 +1130,7 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
         else:
             txt = f'Firmó con {e(T["n"])} ({cuando})' + (' como agente libre' if G.norm(mov.get('de', '')) == 'agente libre' else '') + '.'
         if mov.get('detalle'):
-            txt += ' ' + e(mov['detalle']) + '.'
+            txt += ' ' + punto(e(mov['detalle']))
         body += (f'<h2 style="font-size:26px;margin-top:22px">Temporada {SEASON}</h2><p class="gm-meta">{txt} Sus estadísticas de la LFA aparecerán aquí cuando arranque la temporada. '
                  f'<a href="/lfa/movimientos/">Todos los movimientos →</a></p>')
     elif draft:
@@ -1110,7 +1138,9 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
                  f'<a href="/lfa/draft/">Draft LFA {SEASON}</a>{" (draft de expansión)" if str(draft["ronda"]).isdigit() and int(draft["ronda"]) >= 7 else ""}. Sus estadísticas de la LFA aparecerán aquí cuando arranque la temporada.</p>')
     else:
         body += f'<h2 style="font-size:26px;margin-top:22px">Temporada {PREV["season"]}</h2><p class="gm-meta">Roster de {e(T["n"])} en la LFA {PREV["season"]}. Las estadísticas individuales de la LFA aparecerán aquí.</p>'
-    mxs = onefa_mx(p['name'], p.get('u', ''))
+    mxs = onefa_mx(p['name'], p.get('u', ''), p.get('url'))
+    LFA_OWN.append({'name': p['name'], 'u': p.get('u', ''), 'url': p.get('url'), 'k': k, 'pos': p.get('pos', ''), 'n': p.get('n', ''), 'mx': bool(mxs),
+                    'kind': 'draft' if draft else ('mov' if mov else 'roster')})
     if mxs:   # sus temporadas en la ONEFA (mismo bloque que el perfil de la ONEFA)
         import mexfba as MX
         body += MX.section({'mx': mxs}, jteam).replace('Temporadas anteriores en la Liga Mayor', 'Sus temporadas en la Liga Mayor ONEFA')
@@ -1136,6 +1166,11 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
             rows.append(('Antes', e(p['u']), ''))
     elif p['u']:
         rows.append(('Antes', oh, 'ONEFA' if og else 'Universidad'))
+    if not mxs and not (p.get('u') or '').strip():   # sin procedencia: si hay un histórico con el mismo nombre, se sugiere (no se une)
+        q_ = posible_onefa(p['name'])
+        if q_:
+            POSIBLE[q_['pid']] = (p.get('url'), T['n'], p['name'])
+            rows.append(('¿Antes?', f'<!--POS:{q_["pid"]}-->', 'ONEFA'))
     body += ('<h2 style="font-size:26px;margin-top:22px">Trayectoria</h2><div class="tbl-box"><table class="qs"><thead><tr><th>Año</th><th>Equipo</th><th>Liga</th></tr></thead><tbody>'
              + ''.join(f'<tr><td>{y}</td><td class="team" style="text-align:left">{t_}</td><td>{l_}</td></tr>' for y, t_, l_ in rows) + '</tbody></table></div>')
     mates = [q for q in R_ALL.get(k, []) if q is not p and q['pos'] == p['pos'] and q.get('url')][:12]
@@ -1143,7 +1178,7 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
         body += f'<h2 style="font-size:24px;margin-top:22px">Otros {e(p["pos"])} de {e(T["n"])}</h2><div class="pl2">' + ''.join(
             f'<a href="{q["url"]}"><span class="n">{e(q["n"])}</span><span>{e(q["name"])}</span><small>{e(q["pos"])}</small></a>' for q in mates) + '</div>'
     body += f'<div class="more" style="margin-top:14px"><a href="{T["url"]}#roster">Roster completo de {e(T["n"])} →</a><a href="/lfa/de-la-onefa/">Jugadores de la ONEFA en la LFA →</a></div>'
-    body += ('<p class="note">Movimiento, posición, medidas y procedencia: ' + e(mov.get('fuente') or 'anuncio del equipo') + '.' if mov else '<p class="note">Selección, posición y procedencia: Draft LFA ' + str(SEASON) + '; estatura y peso, cuando los hay: publicación del equipo.' if draft else '<p class="note">Nombre, número, posición, estatura, peso y procedencia: roster oficial de la LFA (stats.lfa.mx).') + ' ¿Ves un dato equivocado? <a href="/contacto/">Avísanos</a>. Sitio no oficial; no está afiliado a la LFA.</p>'
+    body += ('<p class="note">Movimiento, posición, medidas y procedencia: ' + punto(e(mov.get('fuente') or 'anuncio del equipo')) if mov else '<p class="note">Selección, posición y procedencia: Draft LFA ' + str(SEASON) + '; estatura y peso, cuando los hay: publicación del equipo.' if draft else '<p class="note">Nombre, número, posición, estatura, peso y procedencia: roster oficial de la LFA (stats.lfa.mx).') + ' ¿Ves un dato equivocado? <a href="/contacto/">Avísanos</a>. Sitio no oficial; no está afiliado a la LFA.</p>'
     person = {'@context': 'https://schema.org', '@type': 'Person', 'name': p['name'], 'url': G.URL + p['url'], 'memberOf': {'@type': 'SportsTeam', 'name': T['n'], 'sport': 'Fútbol americano'}}
     title = f"{p['name']} · {pos} de {T['n']} (LFA) | LFA Unofficial"
     desc = f"{p['name']}: {pos} de {T['n']} en la LFA" + (f', #{num}' if num is not None else '') + (f', {h_} m' if h_ else '') + (f', {w_} kg' if w_ else '') + '. Perfil y trayectoria.'
@@ -1535,7 +1570,7 @@ def draft_hero(order, TN, here=False, onefa=0):
             + f'</div></div><a class="h-tv" href="{"#selecciones" if here else "/lfa/draft/"}">{"Ver las selecciones" if here else "Todo sobre el Draft"}</a></div>'
             + side(champ, True, 'Elige al final', f'Campeón {PREV["season"]} · {rec.get(champ, "")}') + '</div>' + live_js() +
             f'<div class="hero-b"><section><h4>Orden de selección</h4><table class="mt"><thead><tr><th>#</th><th>Equipo</th><th>2026</th></tr></thead><tbody>{rows}</tbody></table>'
-            f'<p class="hnote">Orden oficial de la LFA · {ROUNDS} rondas, {len(DRAFT_ORDER)} selecciones. No es lineal: Toros, Makos y Panteras rotan el primer lugar en cada ronda. Mexicas tiene dos en la 1.ª ronda: la 8 le llegó de Dinos.</p></section>'
+            f'<p class="hnote">Orden oficial de la LFA · {ROUNDS} rondas, ' + (f'{len(DRAFT_ORDER)} turnos ({len(DRAFT_ORDER) - sum(1 for d in DPICKS if G.norm(d.get("jugador") or "").startswith("seleccion anulada"))} selecciones válidas y {sum(1 for d in DPICKS if G.norm(d.get("jugador") or "").startswith("seleccion anulada"))} anuladas)' if DRAFT_OVER else f'{len(DRAFT_ORDER)} selecciones') + f'. No es lineal: Toros, Makos y Panteras rotan el primer lugar en cada ronda. Mexicas tiene dos en la 1.ª ronda: la 8 le llegó de Dinos.</p></section>'
             f'<section><h4>Los candidatos</h4><table class="mt"><thead><tr><th>#</th><th>Jugador</th><th>Pos</th><th>Equipo</th></tr></thead><tbody>{cand}</tbody></table>'
             f'<p class="hnote">Top 10 de {e(src[0])}.</p><a class="hlink2" href="/prospectos-2026/">Ver todos los prospectos →</a></section>'
             f'<section class="hk"><h4>Primera ronda {PREV["season"]}</h4><table class="mt"><thead><tr><th>#</th><th>Equipo</th><th>Jugador</th></tr></thead><tbody>{r1}</tbody></table>'
@@ -2114,8 +2149,30 @@ def build(local):
     reserved = {v['url'] for f_ in (IDS_ONEFA, IDS_LFA) if os.path.exists(f_)
                 for v in json.load(open(f_, encoding='utf-8')).values() if v.get('url')}
     reserved |= {p['url'] for P_ in R.values() for p in P_ if p.get('url')} | {x['url'] for x in list(MOVS) + list(DPICKS) if x.get('url')}
-    his, HP = HIS.build(G, J_, MX_, _mx_lfa(), set(MX_.LINK) | LFA_USED, reserved, G.YEAR)
+    his, HP = HIS.build(G, J_, MX_, _mx_lfa(), set(MX_.LINK) | LFA_USED, reserved, G.YEAR, absorbed=LFA_PID_URL, posible=POSIBLE)
     print('Perfiles históricos (MexFBA 2021+):', len(HP))
+    # sugerencias «¿es el mismo?»: el perfil de la LFA enlaza al histórico, y el histórico al de la LFA
+    hurl = {pid: (g['url'], g) for g in HP for pid in g['pids']}
+    for pid, (lurl, _, _) in POSIBLE.items():
+        fp = os.path.join(G.SITE, lurl.strip('/'), 'index.html')
+        if not lurl or not os.path.exists(fp):
+            continue
+        h_ = open(fp, encoding='utf-8').read()
+        if pid in hurl:
+            u_, g_ = hurl[pid]
+            ys = sorted(g_['yrs'])
+            T_ = HIS._team(J_, g_['last'][1], g_['last'][2])
+            a_ = (f'<a href="{u_}">{e(g_["name"])}</a> <span style="color:var(--muted);font-size:13px">· {e(T_["n"])} {ys[0] if len(ys) == 1 else f"{ys[0]}-{ys[-1]}"}'
+                  ' · hay un jugador con el mismo nombre en la ONEFA; no sabemos si es él</span>')
+            h_ = h_.replace(f'<!--POS:{pid}-->', a_)
+        else:
+            h_ = re.sub(r'<tr><td>¿Antes\?</td><td[^>]*><!--POS:' + pid + r'--></td>.*?</tr>', '', h_)
+        open(fp, 'w', encoding='utf-8').write(h_)
+    import extras as EX_
+    RD = HIS.redirects(G, EX_, getattr(HIS.build, 'moved', {}), reserved | {g['url'] for g in HP} | {u for u, _ in tps})
+    print('Redirecciones (históricos unificados y direcciones viejas):', len(RD))
+    if os.environ.get('LMU_DUP'):
+        json.dump({'own': LFA_OWN, 'his': [{'name': g['name'], 'url': g['url'], 'teams': sorted(g['teams']), 'yrs': sorted(g['yrs'])} for g in HP]}, open(os.environ['LMU_DUP'], 'w', encoding='utf-8'), ensure_ascii=False)
     sp = os.path.join(G.SITE, 'sitemap.xml')
     sm = open(sp, encoding='utf-8').read()
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'/lfa/[^<]*</loc>.*?</url>\n?', '', sm, flags=re.S)
@@ -2126,6 +2183,7 @@ def build(local):
     if prof2:
         sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'(' + '|'.join(re.escape(u) for u in prof2) + r')</loc>.*?</url>\n?', '', sm, flags=re.S)
     hu = [u for u, _ in his]
+    sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'(' + '|'.join(re.escape(u) for u in RD) + r')</loc>.*?</url>\n?', '', sm, flags=re.S) if RD else sm
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'(' + '|'.join(re.escape(u) for u in hu) + r')</loc>.*?</url>\n?', '', sm, flags=re.S) if hu else sm
     urls += prof + prof2 + [u for u, _ in tps] + hu
     today = datetime.date.today().isoformat()

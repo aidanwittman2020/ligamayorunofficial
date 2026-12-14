@@ -26,7 +26,38 @@ def _norm(x, J):
     return ' '.join(sorted(J.toks(x)))
 
 
-def build(G, J, MX, pool, used, reserved, YEAR):
+PUB_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'historicos.json')   # url -> ids de MexFBA de cada histórico publicado
+REDIR_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'redirecciones.json')
+# direcciones que ya no existen -> la página más cercana (se publicaron alguna vez o pudieron enlazarse)
+REDIR_FIJAS = {'/nacional/lideres/2021/': '/nacional/lideres/', '/nacional/lideres/2022/': '/nacional/lideres/', '/nacional/lideres/2023/': '/nacional/lideres/',
+               '/lfa/equipos/toros-edomex/2026/': '/lfa/equipos/toros-edomex/', '/lfa/equipos/makos-cancun/2026/': '/lfa/equipos/makos-cancun/',
+               '/lfa/equipos/panteras-cdmx/2026/': '/lfa/equipos/panteras-cdmx/'}
+
+
+def redirects(G, EX, new, live):
+    """Escribe páginas de redirección (noindex + canonical + refresh). `new`: {vieja: nueva} de esta corrida; se guardan en
+    build/data/redirecciones.json para que sigan aunque cambie el cálculo. Nunca se pisa una página que existe en esta corrida (`live`)."""
+    import json
+    R = dict(REDIR_FIJAS)
+    if os.path.exists(REDIR_FILE):
+        R.update(json.load(open(REDIR_FILE, encoding='utf-8')))
+    R.update(new)
+    R = {a: b for a, b in R.items() if a not in live and a != b}
+    for a, b in list(R.items()):   # cadenas a -> b -> c: directo a c
+        seen = {a}
+        while b in R and b not in seen:
+            seen.add(b)
+            b = R[b]
+        R[a] = b
+    json.dump({a: b for a, b in sorted(R.items()) if a not in REDIR_FIJAS}, open(REDIR_FILE, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    for a, b in R.items():
+        fp = os.path.join(G.SITE, a.strip('/'), 'index.html')
+        os.makedirs(os.path.dirname(fp), exist_ok=True)
+        open(fp, 'w', encoding='utf-8').write(EX.REDIRECT.format(u=G.URL + b))
+    return R
+
+
+def build(G, J, MX, pool, used, reserved, YEAR, absorbed=None, posible=None):
     """pool: {id MexFBA: {'pid','name','rows':{(año, liga, equipo): stats}}} de lfa._mx_lfa(); used: ids ya en un perfil;
     reserved: urls que ya existen (perfiles ONEFA y LFA). Devuelve [(url, cambió)]."""
     M = MX.load()
@@ -69,9 +100,27 @@ def build(G, J, MX, pool, used, reserved, YEAR):
                 g['url'] = u
                 taken.add(u)
                 break
+    # 2b) históricos publicados antes que ya no existen (el jugador quedó en su perfil de la LFA o de la ONEFA, o cambió su dirección):
+    #     la dirección vieja redirige al perfil donde quedaron sus números
+    import json
+    prev = json.load(open(PUB_FILE, encoding='utf-8')) if os.path.exists(PUB_FILE) else {}
+    now = {g['url']: g['pids'] for g in players}
+    where = {pid: g['url'] for g in players for pid in g['pids']}
+    where.update(absorbed or {})
+    where.update({pid: p['url'] for pid, p in MX.LINK.items() if p.get('url')})
+    moved = {}
+    for u, pids in prev.items():
+        if u in now:
+            continue
+        dest = next((where[pid] for pid in pids if pid in where), '/jugadores/historicos/')   # sin perfil ya (p. ej. su equipo no tiene página): al índice
+        if dest and dest != u:
+            moved[u] = dest
+    json.dump(now, open(PUB_FILE, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
     out = []
     for g in players:
+        g['lfa'] = next((posible[pid] for pid in g['pids'] if pid in (posible or {})), None)
         out.append((g['url'], G.write(g['url'], page(G, J, MX, g, YEAR))))
+    build.moved = moved
     # 3) índice por equipo
     out.append(('/jugadores/historicos/', G.write('/jugadores/historicos/', index(G, J, players, YEAR))))
     return out, players
@@ -109,11 +158,14 @@ def page(G, J, MX, g, YEAR):
             f'<h1{" class=lng" if max(len(x) for x in g["name"].split()) >= 10 else ""}>{e(g["name"])}</h1>'
             f'<div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24">{e(T["n"])}</a>'
             f'<span>{"Temporada " + str(YEAR) if actual else "Jugador histórico"} · {T["conf"]}</span></div></div></div>')
-    tiles = [(rng, 'Temporadas', f'{len(ys)} con datos'), (len(eq), 'Equipos' if len(eq) > 1 else 'Equipo', ''), (f'<span style="font-size:20px;line-height:1.15;display:block">{e(T["n"])}</span>', 'Último equipo', str(yr))]
+    tiles = [(rng, 'Temporadas', f'{len(ys)} con datos'), (len(eq), 'Equipos' if len(eq) > 1 else 'Equipo', ''), (f'<span style="font-size:20px;line-height:1.15;display:block;color:var(--ink)">{e(T["n"])}</span>', 'Último equipo', str(yr))]
     body = nav + head + '<div class="pf">' + ''.join(f'<div><b>{v}</b>{f"<small>{s}</small>" if s else ""}<span>{l}</span></div>' for v, l, s in tiles) + '</div>'
     body += (f'<p class="note">Perfil armado solo con las estadísticas de {MX.FUENTE} de 2021 en adelante'
              + (', porque su equipo no tiene roster en nuestra hoja' if actual else ', porque ya no aparece en ningún roster de la ONEFA ni de la LFA') +
              '. MexFBA da el nombre corto (un nombre y un apellido) y no tenemos su posición ni sus datos físicos. ¿Sabes su nombre completo o dónde juega ahora? <a href="/contacto/">Avísanos</a>.</p>')
+    if g.get('lfa') and g['lfa'][0]:
+        lu, lt, ln = g['lfa']
+        body += (f'<div class="cta2 one"><a href="{lu}"><b>¿Es el mismo {e(ln)} de {e(lt)} (LFA)?</b><span>Tiene el mismo nombre y no sabemos su universidad. Si es él, avísanos y unimos los perfiles →</span></a></div>')
     body += MX.section({'mx': sorted(((y, l, kk, st) for (y, l, kk), st in g['rows'].items()), reverse=True)}, lambda l_, k_: _team(J, l_, k_))
     trs = ''
     for (y, l, kk), st in sorted(g['rows'].items(), reverse=True):

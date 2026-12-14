@@ -51,10 +51,44 @@ def _num(v):
     return int(f) if f == int(f) else round(f, 1)
 
 
+_M = []
+
+
 def load():
+    """MexFBA ya corregido: si un jugador aparece con dos equipos en la misma temporada (MexFBA a veces anota un tackle
+    tras un balón perdido con el equipo rival), todo se queda con el equipo donde tiene más números."""
+    if _M:
+        return _M[0]
     if not os.path.exists(DATA):
         return None
-    return json.load(open(DATA, encoding='utf-8'))
+    M = json.load(open(DATA, encoding='utf-8'))
+    fixed = 0
+    for c in M['comps'].values():
+        vol = {}
+        for sec in ('of', 'df', 'kk'):
+            for r in c[sec]:
+                v = sum(abs(_num(x)) for x in r[2:])
+                vol.setdefault(r[0], {}).setdefault(r[1], 0)
+                vol[r[0]][r[1]] += v
+        main = {pid: max(t, key=lambda k: (t[k], k)) for pid, t in vol.items() if len(t) > 1}
+        if not main:
+            continue
+        for sec in ('of', 'df', 'kk'):
+            rows = {}
+            for r in c[sec]:
+                if r[0] in main and r[1] != main[r[0]]:
+                    r[1] = main[r[0]]
+                    fixed += 1
+                key = (r[0], r[1])
+                if key in rows:   # dos renglones del mismo jugador y equipo: se suman
+                    a = rows[key]
+                    a[2:] = [(_num(x) + _num(y)) if (isinstance(x, (int, float)) or str(x).replace('.', '', 1).lstrip('-').isdigit()) else x for x, y in zip(a[2:], r[2:])]
+                else:
+                    rows[key] = r
+            c[sec] = list(rows.values())
+    M['_fixed'] = fixed
+    _M.append(M)
+    return M
 
 
 AMB = []
