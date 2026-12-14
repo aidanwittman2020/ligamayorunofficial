@@ -487,5 +487,11 @@ html[data-lg="lfa"] .cta2 a,html[data-lg="lfa"] .card.draftc,html[data-lg="lfa"]
 html[data-lg="lfa"] table.lt tr.q td:first-child{box-shadow:inset 3px 0 0 #E0433A}
 html[data-lg="lfa"]{--good:var(--accent)}
 html[data-lg="lfa"] .lt tr.q td{background:color-mix(in srgb,#E0433A 7%,transparent)}
-html[data-lg="lfa"] .champb{background:#E0433A!important;color:#fff!important;border-color:#E0433A!important}
-html[data-lg="lfa"] .champb span,html[data-lg="lfa"] .champb b,html[data-lg="lfa"] .champb a{color:#fff!important}
+/* bloque destacado de la LFA (pick #1, última selección): tarjeta como «Tu equipo», borde rojo a la izquierda y solo la etiqueta en rojo */
+html[data-lg="lfa"] .champb{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:6px solid #E0433A;border-radius:4px}
+html[data-lg="lfa"] .champb span{color:var(--accent)}
+html[data-lg="lfa"] .champb span+b+span,html[data-lg="lfa"] .champb span[style]{color:var(--muted)}
+html[data-lg="lfa"] .champb b,html[data-lg="lfa"] .champb a{color:var(--ink)}
+
+/* posición en las tarjetas de líderes y récords: «T-5» en una sola línea */
+.rk .rn{white-space:nowrap}

@@ -106,7 +106,7 @@ def mas_groups(lg):
     b = '/nacional/' if lg == 'nac' else '/'
     return [('Temporada', [('Playoffs 2026', 'Cuartos, semifinales y final', b + 'playoffs/'), ('Qué cambia en 2027', 'Quién sube y quién baja', '/2027/')]),
             ('Equipos', [('Coaches', 'Head coaches y coordinadores de cada equipo', '/coaches/')]),
-            ('Historia', [('Temporada 2026', 'Archivo: campeón, tabla final y equipos', '/2026/'), ('Temporada 2025', 'Campeón y tabla final', '/2025/'), ('Campeones desde 1978', 'Todas las finales', '/historia/')]),
+            ('Historia', [('Temporada 2026', 'Archivo: campeón, tabla final y equipos', '/2026/'), ('Temporada 2025', 'Campeón y tabla final', '/2025/'), ('Campeones desde 1978', 'Todas las finales', '/historia/'), ('Récords', 'Lo mejor desde 2021: jugadores y equipos', b + 'records/')]),
             ('LFA', [('Draft LFA 2027', 'Quién de la ONEFA fue elegido y por qué equipo', '/prospectos-2026/'), ('Movimientos LFA', 'Firmas y trades rumbo a 2027', '/lfa/movimientos/')]),
             ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', b + '#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')])]
 
@@ -121,7 +121,7 @@ def active(path, lg):
     for pre, t in (('tabla/', 'Tabla'), ('nacional/tabla/', 'Tabla'), ('juegos/', 'Juegos'), ('nacional/juegos/', 'Juegos'), ('equipos/estadisticas/', 'Estadísticas'), ('equipos/comparar/', 'Estadísticas'),
                    ('nacional/estadisticas/', 'Estadísticas'), ('nacional/comparar/', 'Estadísticas'), ('equipos/', 'Equipos'), ('nacional/equipos/', 'Equipos'),
                    ('estadisticas/', 'Estadísticas'), ('lideres/', 'Estadísticas'), ('nacional/lideres/', 'Estadísticas'), ('playoffs/', 'Más'), ('nacional/playoffs/', 'Más'), ('jugadores/', 'Estadísticas'), ('equipo-ideal', 'Estadísticas'),
-                   ('historia/', 'Más'), ('coaches/', 'Más'), ('nacional/jugadores/', 'Estadísticas'), ('nacional/coaches/', 'Más'), ('prospectos', 'Más'), ('2027/', 'ctx')):
+                   ('historia/', 'Más'), ('records/', 'Más'), ('nacional/records/', 'Más'), ('coaches/', 'Más'), ('nacional/jugadores/', 'Estadísticas'), ('nacional/coaches/', 'Más'), ('prospectos', 'Más'), ('2027/', 'ctx')):
         if path.startswith(pre):
             return t
     return ''

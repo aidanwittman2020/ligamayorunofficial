@@ -28,6 +28,21 @@ def _fz(a, b):
     return bool(a) and all(any(x == y or difflib.SequenceMatcher(None, x, y).ratio() >= 0.84 for y in b) for x in a)
 
 
+# MexFBA con otro nombre de pila (confirmados en Cover Cero): (equipo, número, nombre en MexFBA) -> nombre del perfil
+MX_ALIAS = {('LAN', '18', 'Emmanuel Premio'): 'Tonathiu Premio', ('LAN', '2', 'Manuel Rivera'): 'Roberto Rivera'}
+
+
+def _loose(a, b):
+    """Nombre de MexFBA escrito distinto: apellidos juntos («Garzapeña» = Garza Peña), cortados («Urtu» = Urtusuástegui)
+    o con guion. El primer nombre debe coincidir y cada apellido debe aparecer dentro de los del perfil."""
+    if not a or not b:
+        return False
+    if not any(a[0] == y or difflib.SequenceMatcher(None, a[0], y).ratio() >= 0.84 for y in b):
+        return False
+    joined = ''.join(b)
+    return all(len(t) >= 4 and (t in joined or any(y.startswith(t) for y in b)) for t in a[1:]) and len(a) > 1
+
+
 def _num(v):
     try:
         f = float(v)
@@ -44,6 +59,7 @@ def load():
 
 AMB = []
 LINK = {}
+CUR = [9999]   # temporada actual (la pone attach): esa todavía no tiene página por temporada
 
 
 def attach(P, current_year):
@@ -51,6 +67,7 @@ def attach(P, current_year):
     M = load()
     if not M:
         return 0
+    CUR[0] = current_year
     O, D, K = M['O'], M['D'], M['K']
     byteam = collections.defaultdict(list)
     for p in P:
@@ -69,6 +86,26 @@ def attach(P, current_year):
                     continue
                 t = set(toks(M['P'][pid][0]))
                 cand = [x for x in byteam.get(code, []) if _fz(t, x[1])]
+                if not cand:   # apellidos juntos, cortados o con guion
+                    tl = toks(M['P'][pid][0])
+                    cand = [x for x in byteam.get(code, []) if _loose(tl, toks(x[0]['name']))]
+                    nu = str(M['P'][pid][1] or '').strip()
+                    if len(cand) > 1:
+                        cand = [x for x in cand if nu and str(x[0].get('n')) == nu]
+                if not cand:   # mismo equipo y mismo número, apellido con otra ortografía («Goico» = Goyco, «Rois» = Roiz) y el mismo nombre o inicial
+                    tl = toks(M['P'][pid][0])
+                    nu = str(M['P'][pid][1] or '').strip()
+                    al = MX_ALIAS.get((code, nu, M['P'][pid][0]))
+                    if al:
+                        cand = [x for x in byteam.get(code, []) if x[0]['name'] == al]
+                    elif len(tl) >= 2 and nu:
+                        def _same(x):
+                            tp = toks(x[0]['name'])
+                            if str(x[0].get('n')) != nu or not tp:
+                                return False
+                            f_ok = tl[0][0] == tp[0][0] or difflib.SequenceMatcher(None, tl[0], tp[0]).ratio() >= 0.6
+                            return f_ok and any(difflib.SequenceMatcher(None, a, b).ratio() >= 0.75 for a in tl[1:] for b in tp[1:])
+                        cand = [x for x in byteam.get(code, []) if _same(x)]
                 if len(cand) > 1:
                     cand = [x for x in cand if t <= x[1]] or cand
                 if len(cand) > 1:   # mismo primer nombre
@@ -144,8 +181,9 @@ def summary(st):
         out.append(f"{of['compR']} rec., {of['ydsR']:,} yds, {of['tdsR']} TD")
     if df.get('tackle') or df.get('assT'):
         d = f"{df['tackle'] + df['assT']} tackles"
-        if df.get('sack'):
-            d += f", {df['sack']} sacks"
+        sk = df.get('sack', 0) + (df.get('assS', 0) or 0) / 2   # igual que la tabla: los sacks compartidos cuentan medio
+        if sk:
+            d += f", {sk:g} sacks"
         if df.get('int'):
             d += f", {df['int']} INT"
         out.append(d)
@@ -154,6 +192,26 @@ def summary(st):
     elif kk.get('punt'):
         out.append(f"{kk['punt']} despejes")
     return ' · '.join(out[:2]).replace(',', ',') if out else ''
+
+
+def current_rows(year):
+    """Estadísticas MexFBA de la temporada `year` por perfil ligado (id(p) -> {liga, team, of/df/kk}). Solo para auditoría."""
+    M = load()
+    out = {}
+    if not M:
+        return out
+    for c in M['comps'].values():
+        if int(c['info']['fechaI'][:4]) != year:
+            continue
+        for sec, cols in (('of', M['O']), ('df', M['D']), ('kk', M['K'])):
+            for r in c[sec]:
+                p = LINK.get(r[0])
+                if p is None:
+                    out.setdefault('_sin', []).append([c['name'], M['teams'].get(r[1], ''), M['P'].get(r[0], ['?', ''])[:2], sec, {k: _num(v) for k, v in zip(cols, r[2:])}])
+                    continue
+                o = out.setdefault(id(p), {'liga': '14G' if '14 Grandes' in c['name'] else 'NAC', 'team': TM.get(M['teams'].get(r[1], ''), '')})
+                o[sec] = {k: _num(v) for k, v in zip(cols, r[2:])}
+    return out
 
 
 def section(p, team_fn):
@@ -171,9 +229,23 @@ def section(p, team_fn):
             try:
                 T = team_fn(liga, k)
                 tm = f'<img src="{T["img"]}" alt="{e(T["n"])}" title="{e(T["n"])}" width="22" height="22" style="vertical-align:-5px">'
+                su = (f'{T["url"]}{yr}/' if yr < CUR[0] else T['url']) if T.get('url', '').endswith('/') else ''
+                if su:   # el escudo lleva a la página de esa temporada del equipo
+                    tm = f'<a href="{su}" title="{e(T["n"])} {yr}">{tm}</a>'
+                yl = f'<a href="{su}">{yr}</a>' if su else str(yr)
             except Exception:
-                tm = e(k)
-            trs += f'<tr><td>{yr}</td><td style="text-align:center">{tm}</td>' + ''.join(f'<td>{e(f"{v:,}" if isinstance(v, int) else v)}</td>' for v in vals(s)) + '</tr>'
+                tm, yl = e(k), str(yr)
+            trs += f'<tr><td>{yl}</td><td style="text-align:center">{tm}</td>' + ''.join(f'<td>{e(f"{v:,}" if isinstance(v, int) else (f"{v:g}" if isinstance(v, float) else v))}</td>' for v in vals(s)) + '</tr>'
+        if len(rows) > 1:   # totales de carrera (con los datos de MexFBA): se suman las temporadas; el más largo es el máximo
+            tot = {}
+            for _, _, _, s in rows:
+                for kk_, v in s.items():
+                    if isinstance(v, (int, float)):
+                        tot[kk_] = max(tot.get(kk_, 0), v) if kk_ == 'lg' else tot.get(kk_, 0) + v
+            try:
+                trs += '<tr style="font-weight:700;border-top:2px solid var(--line)"><td>Total</td><td></td>' + ''.join(f'<td>{e(f"{v:,}" if isinstance(v, int) else (f"{v:g}" if isinstance(v, float) else v))}</td>' for v in vals(tot)) + '</tr>'
+            except Exception:
+                pass
         out += (f'<h3 style="font-size:18px;margin:14px 0 4px">{title}</h3><div class="tbl-box"><table class="qs"><thead><tr><th>Año</th><th>Eq.</th>'
                 + ''.join(f'<th>{h}</th>' for h in heads) + f'</tr></thead><tbody>{trs}</tbody></table></div>')
     if not out:
@@ -226,7 +298,7 @@ def team_html(code, current_year):
             if not rs:
                 continue
             rs.sort(key=lambda x: key(x[1]))
-            trs = ''.join(f'<tr><td class="tm" style="text-align:left;white-space:normal;min-width:120px">{_name(M, pid)}</td>' + ''.join(f'<td>{e(f"{v:,}" if isinstance(v, int) else v)}</td>' for v in vals(d)) + '</tr>'
+            trs = ''.join(f'<tr><td class="tm" style="text-align:left;white-space:normal;min-width:120px">{_name(M, pid)}</td>' + ''.join(f'<td>{e(f"{v:,}" if isinstance(v, int) else (f"{v:g}" if isinstance(v, float) else v))}</td>' for v in vals(d)) + '</tr>'
                           for pid, d in rs[:top])
             body += (f'<h3 style="font-size:16px;margin:12px 0 4px">{title}</h3><div class="tbl-box"><table class="qs"><thead><tr><th style="text-align:left">Jugador</th>'
                      + ''.join(f'<th>{h}</th>' for h in heads) + f'</tr></thead><tbody>{trs}</tbody></table></div>')
@@ -287,7 +359,7 @@ def past_links(liga, current_year, here=None):
     if not ys:
         return ''
     lk = [f'<a href="{base}">{current_year}</a>' if here else ''] + [(f'<b>{y}</b>' if y == here else f'<a href="{base}{y}/">{y}</a>') for y in ys]
-    return '<p class="sub" style="margin-top:10px">Líderes de otras temporadas: ' + ' · '.join(x for x in lk if x) + f' <span style="color:var(--muted)">(temporadas anteriores: {FUENTE})</span></p>'
+    return '<p class="sub" style="margin-top:10px">Líderes de otras temporadas: ' + ' · '.join(x for x in lk if x) + f' · <a href="{base.replace("lideres", "records")}">Récords desde 2021 →</a> <span style="color:var(--muted)">(temporadas anteriores: {FUENTE})</span></p>'
 
 
 def leaders_pages(G, css, JCSS, current_year):

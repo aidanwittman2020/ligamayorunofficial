@@ -53,7 +53,7 @@ EXTRA = {'MEX': 1, 'CAU': 2, 'RAP': 3}
 # De dónde viene cada selección extra (número de selección → equipo que la cedió), según las publicaciones de la LFA
 # del 12, 16 y 26 de noviembre de 2026. Los cambios de las rondas 4 a 9 de esas publicaciones ya no aplican: el Draft quedó en 3 rondas.
 TRADE_POR = {1: 'Shelton Eppler (QB)', 2: 'Axel Montini (RB)', 14: 'Joseph Cortés (DL)', 23: 'su 3.ª ronda del próximo Draft (Osos la había recibido de Toros)', 31: 'Carlos Gómez (DE)', 65: 'Elías Montini (LB)'}
-TRADE_TAG = '<b style="background:#1f8a4c;color:#fff;font-size:10px;letter-spacing:.06em;padding:1px 5px;border-radius:3px;margin-right:4px">TRADE</b>'
+TRADE_TAG = '<b style="background:#C2342B;color:#fff;font-size:10px;letter-spacing:.06em;padding:1px 5px;border-radius:3px;margin-right:4px">TRADE</b>'
 VIA = {1: 'TOR', 2: 'MAK', 8: 'DIN', 14: 'MEX', 18: 'DIN', 22: 'PAN', 23: 'OSO', 26: 'GAL', 30: 'OSO', 31: 'CAU', 65: 'MAK'}
 # Necesidades de cada equipo rumbo al Draft, publicadas por la LFA (12, 16 y 26 de noviembre de 2026).
 # (urgente, poner atención, puede esperar): (área, posiciones). Toros, Makos y Panteras no las publicaron.
@@ -994,6 +994,74 @@ def age_of(p):
     return AGES.get(re.sub(r'[^a-z]', '', unicodedata.normalize('NFD', p['name'].lower()).encode('ascii', 'ignore').decode()))
 
 
+# ---------- Temporadas en la ONEFA (MexFBA) para jugadores de la LFA que ya no tienen perfil de la ONEFA ----------
+_MXL = None
+
+
+def _team_codes(txt):
+    """Equipo de procedencia escrito en la hoja o en el roster -> claves de equipo de la ONEFA."""
+    out = set()
+    key = (txt or '').strip().lower()
+    if key in H.ORIGIN:
+        out.add(H.ORIGIN[key][1])
+    n, u = onefa_canon(txt or '')
+    if u:
+        sl = u.rstrip('/').split('/')[-1]
+        out |= {k for k, v in G.SLUG.items() if v == sl} | {k for k, v in G.NSLUG.items() if v == sl}
+    return out
+
+
+def _mx_lfa():
+    """MexFBA por jugador (id de MexFBA) que no quedó ligado a ningún perfil de la ONEFA."""
+    global _MXL
+    if _MXL is not None:
+        return _MXL
+    _MXL = {}
+    import mexfba as MX, temporadas as TPS
+    M = MX.load()
+    if not M or not os.path.exists(IDS_ONEFA):
+        return _MXL
+    P0 = [dict(v) for v in json.load(open(IDS_ONEFA, encoding='utf-8')).values() if v.get('url')]
+    MX.attach(P0, G.YEAR)
+    used = set(MX.LINK)
+    cols = {'of': M['O'], 'df': M['D'], 'kk': M['K']}
+    for c in M['comps'].values():
+        yr = int(c['info']['fechaI'][:4])
+        if yr < 2021 or yr > G.YEAR:   # mismas temporadas que los récords: antes de 2021 MexFBA está incompleto
+            continue
+        liga = '14G' if '14 Grandes' in c['name'] else 'NAC'
+        for sec in ('of', 'df', 'kk'):
+            for r in c[sec]:
+                if r[0] in used or r[0] not in M['P']:
+                    continue
+                code = TPS.TM2.get(M['teams'].get(r[1], ''), '')
+                if not code:
+                    continue
+                q = _MXL.setdefault(r[0], {'name': M['P'][r[0]][0], 'rows': {}})
+                q['rows'].setdefault((yr, liga, code), {})[sec] = {k_: MX._num(v) for k_, v in zip(cols[sec], r[2:])}
+    return _MXL
+
+
+def onefa_mx(name, procedencia):
+    """[(año, liga, equipo, stats)] de MexFBA para este jugador, si su procedencia es un equipo de la ONEFA y el nombre coincide sin dudas."""
+    import mexfba as MX
+    codes = _team_codes(procedencia)
+    if not codes:
+        return []
+    tn = MX.toks(name)
+    hits = [q for q in _mx_lfa().values() if any(k[2] in codes for k in q['rows'])
+            and (MX._fz(MX.toks(q['name']), tn) or MX._loose(MX.toks(q['name']), tn))]
+    if not hits:
+        return []
+    # el mismo jugador puede tener dos ids en MexFBA (temporadas distintas); dos jugadores distintos no se juntan
+    yrs = [y[0] for q in hits for y in q['rows']]
+    if len(yrs) != len(set(yrs)) or len({' '.join(MX.toks(q['name'])) for q in hits}) > 1:
+        return []
+    if os.environ.get('LMU_MXLOG'):
+        open(os.environ['LMU_MXLOG'], 'a', encoding='utf-8').write(f"{name}|{procedencia}|{'; '.join(q['name'] + ' ' + ','.join(f'{y}{c}' for y, _, c in q['rows']) for q in hits)}\n")
+    return sorted([(yr, liga, code, st) for q in hits for (yr, liga, code), st in q['rows'].items()], reverse=True)
+
+
 def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
     """Perfil de jugador de la LFA: mismo diseño que el perfil de la ONEFA (muñequito, cifras y trayectoria)."""
     T = {'n': tname(TN, k), 'url': team_path(k), 'img': f'/img/lfa/{k}.png'}
@@ -1030,6 +1098,10 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
                  f'<a href="/lfa/draft/">Draft LFA {SEASON}</a>{" (draft de expansión)" if str(draft["ronda"]).isdigit() and int(draft["ronda"]) >= 7 else ""}. Sus estadísticas de la LFA aparecerán aquí cuando arranque la temporada.</p>')
     else:
         body += f'<h2 style="font-size:26px;margin-top:22px">Temporada {PREV["season"]}</h2><p class="gm-meta">Roster de {e(T["n"])} en la LFA {PREV["season"]}. Las estadísticas individuales de la LFA aparecerán aquí.</p>'
+    mxs = onefa_mx(p['name'], p.get('u', ''))
+    if mxs:   # sus temporadas en la ONEFA (mismo bloque que el perfil de la ONEFA)
+        import mexfba as MX
+        body += MX.section({'mx': mxs}, jteam).replace('Temporadas anteriores en la Liga Mayor', 'Sus temporadas en la Liga Mayor ONEFA')
     tl = lambda k_: f'<a href="{team_path(k_)}" style="display:inline-flex;gap:6px;align-items:center;color:inherit"><img src="/img/lfa/{k_}.png" alt="" width="22" height="22" style="image-rendering:pixelated">{e(tname(TN, k_))}</a>'
     rows = [(str(SEASON if (draft or mov) else PREV['season']), tl(k), 'LFA (Draft)' if draft else 'LFA')]
     for m_ in p.get('movs', []):
@@ -1039,6 +1111,14 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
         for it in [x.split('|') for x in mov['trayectoria'].split(';') if x.strip()][::-1]:
             it = [y.strip() for y in it] + ['', '', '']
             rows.append((e(it[0]), e(it[1]), e(it[2])))
+    elif mxs:
+        for yr_, lg_, k_, st_ in mxs:
+            try:
+                T_ = jteam(lg_, k_)
+                t_ = f'<a href="{T_["url"]}" style="display:inline-flex;gap:6px;align-items:center;color:inherit"><img src="{T_["img"]}" alt="" width="22" height="22" style="image-rendering:pixelated">{e(T_["n"])}</a>'
+            except Exception:
+                t_ = e(k_)
+            rows.append((str(yr_), t_ + (f'<div style="font-size:12px;color:var(--muted);margin-left:28px">{e(MX.summary(st_))}</div>' if MX.summary(st_) else ''), 'ONEFA' if lg_ == '14G' else 'ONEFA Nac.'))
     elif mov:
         if p['u']:
             rows.append(('Antes', e(p['u']), ''))
@@ -1345,7 +1425,8 @@ def draft_resumen(TN):
     d1 = P_[0]
     nm = f'<a href="{d1["url"]}" style="color:inherit">{e(d1["jugador"])}</a>' if d1.get('url') else e(d1['jugador'])
     anul = sum(1 for d in DPICKS if G.norm(d.get('jugador') or '').startswith('seleccion anulada'))
-    return (f'<div class="champb"><span>Pick #1 · {e(SHORT.get(d1["k"], d1["k"]))}</span><b>{nm}</b><span style="margin-top:4px">{e(" · ".join(x for x in (d1.get("pos"), d1.get("onefa")) if x))}</span></div>'
+    return (f'<div class="champb" style="grid-template-columns:1fr auto;align-items:center"><div style="display:grid;gap:2px"><span>Pick #1 · {e(SHORT.get(d1["k"], d1["k"]))}</span><b>{nm}</b><span style="margin-top:4px">{e(" · ".join(x for x in (d1.get("pos"), d1.get("onefa")) if x))}</span></div>'
+            f'<img src="/img/lfa/{d1["k"]}.png" alt="" width="64" height="64" style="width:64px;height:64px;image-rendering:pixelated"></div>'
             '<div class="facts4 num" style="margin-top:10px">'
             f'<div><b>{len(P_)}</b><span>selecciones válidas (+{anul} anuladas)</span></div><div><b>{len(on)}</b><span>de la ONEFA</span></div>'
             f'<div><b>{len(by)}</b><span>equipos de la ONEFA</span></div>'
@@ -1777,7 +1858,7 @@ def build(local):
 
         trs += (f'<tr data-pick="{i + 1}"{" class=q" if jg else ""}><td>{i + 1}</td><td class="hm">{rnd(i)}</td><td class="tm">{tm_}</td>'
                 f'<td class="tm dj">{jl or "—"}</td><td class="dp">{e(d.get("pos", ""))}</td><td class="tm hp du">{e(d.get("onefa", ""))}</td><td class="dimg"></td></tr>')
-    b += (f'<h2 id="selecciones" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Selecciones</h2><p class="gm-meta"><span id="dcount">{sum(1 for d in DPICKS if d["jugador"])}</span> selecciones registradas. El Draft terminó: Fase 1 (rondas 1 a 3), Fase 2 (rondas 4 a 6) y Fase 3, el draft de expansión (rondas 7 a 21).</p>'
+    b += (f'<h2 id="selecciones" style="font-size:26px;margin-top:18px;scroll-margin-top:80px">Selecciones</h2><p class="gm-meta"><span id="dcount">{sum(1 for d in DPICKS if d["jugador"] and not G.norm(d["jugador"]).startswith("seleccion anulada"))}</span> selecciones válidas{(" y " + str(sum(1 for d in DPICKS if G.norm(d.get("jugador") or "").startswith("seleccion anulada"))) + " anuladas") if any(G.norm(d.get("jugador") or "").startswith("seleccion anulada") for d in DPICKS) else ""}. El Draft terminó: Fase 1 (rondas 1 a 3), Fase 2 (rondas 4 a 6) y Fase 3, el draft de expansión (rondas 7 a 21).</p>'
           f'<div class="tbl-box"><table class="lt lr"><thead><tr><th>#</th><th class="hm">Ronda</th><th class="tm">Equipo</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Equipo ONEFA</th><th aria-label="Imagen"></th></tr></thead><tbody>{trs}</tbody></table></div>'
           '<p class="note">Orden oficial de la LFA, ya con los cambios. Toros, Makos y Panteras rotan al frente de cada ronda. Las marcadas TRADE vinieron de un cambio (ver <a href="#cambios">Cambios</a>).</p>')
     b += hero_

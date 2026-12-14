@@ -15,6 +15,7 @@ import csv, io, json, os, re, sys, html, unicodedata, datetime, zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate as G
+import mexfba as MX
 import avatar as AV
 import extras as EX
 
@@ -388,6 +389,22 @@ def attach_cc(P, cc):
             p['cc'][r['cat']] = v
             hit += 1
     return hit
+
+
+def mx_cc(o):
+    """Estadísticas 2026 de MexFBA con el mismo formato de columnas que Cover Cero (para llenar huecos)."""
+    out = {}
+    of, df = (o or {}).get('of') or {}, (o or {}).get('df') or {}
+    r1 = lambda a, b: round(a / b, 1) if b else None
+    if of.get('att'):
+        out['passing'] = [None, of['comp'], of['att'], r1(100 * of['comp'], of['att']), of['yds'], r1(of['yds'], of['att']), of['tds'], of['int'], None, None]
+    if of.get('attA'):
+        out['rushing'] = [None, of['attA'], of['ydsA'], r1(of['ydsA'], of['attA']), of['tdsA'], None]
+    if of.get('compR'):
+        out['receiving'] = [None, of['compR'], of['ydsR'], r1(of['ydsR'], of['compR']), of['tdsR'], None]
+    if any(df.get(k) for k in ('tackle', 'assT', 'sack', 'assS', 'int', 'fumbleF')):
+        out['defense'] = [None, df['tackle'] + df['assT'], df['tackle'], df['assT'], df['sack'] + (df['assS'] / 2 if df['assS'] else 0), df['tfl'], df['int'], df['fumbleF']]
+    return out
 
 
 def fmtv(v, dec):
@@ -916,15 +933,27 @@ def _player_page(p, P):
     if ccall:
         ttl = f'Más estadísticas {YEAR}' if (fcats or mb) else f'Estadísticas {YEAR}'
         body += f'<h3 style="font-size:20px;margin:18px 0 0">{ttl}</h3><p class="gm-meta">Temporada regular · Cover Cero, solo lo que FBA no publica.</p><div class="st">{cc_tables(ccall, hide)}</div>'
+    # MexFBA: categorías que ni FBA ni Cover Cero tienen para este jugador (en la Nacional, casi todo)
+    cov = {'passing': 'passing' in mb or 'passing' in (p.get('cc') or {}) or 'QB' in fcats, 'rushing': 'rushing' in mb or 'rushing' in (p.get('cc') or {}) or 'RB' in fcats,
+           'receiving': 'receiving' in mb or 'receiving' in (p.get('cc') or {}) or 'WR' in fcats,
+           'defense': 'defense' in (p.get('cc') or {}) or 'tackles' in mb or 'ints' in mb}
+    mxm = {k: v for k, v in (p.get('mx26') or {}).items() if not cov[k]}
+    cce = dict(mxm)
+    cce.update(p.get('cc') or {})
+    if mxm:
+        ttl = f'Más estadísticas {YEAR}' if (fcats or mb or ccall) else f'Estadísticas {YEAR}'
+        body += (f'<h3 style="font-size:20px;margin:18px 0 0">{ttl}</h3><p class="gm-meta">Temporada regular · {MX.FUENTE}, para lo que FBA Stats y Cover Cero no publican.'
+                 + (' Los tackles de MexFBA suelen quedar por debajo de los de otras fuentes.' if 'defense' in mxm else '') + '</p>'
+                 f'<div class="st">{cc_tables(mxm, {"passing": {"JJ", "RTG", "Y/J"}, "rushing": {"JJ", "Y/J"}, "receiving": {"JJ", "Y/J"}, "defense": {"JJ"}})}</div>')
     if difs:
         body += f'<p class="note">Las yardas salen de FBA Stats, la misma fuente de «Yardas totales», para que todo cuadre. Cover Cero da otra cifra ({"; ".join(difs)}), por eso aquí no se muestra su tabla.</p>'
-    if not (cur and cur['cats']) and (mb or ccall) and main_line(p.get('pos'), mb, p.get('cc')):
+    if not (cur and cur['cats']) and (mb or ccall or mxm) and main_line(p.get('pos'), mb, cce):
         # sin lugar entre los líderes: arriba va su estadística principal, para que la sección no empiece vacía
         body = body.replace(f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2>',
-                            f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2><div class="card" style="margin-top:6px"><b>Resumen {YEAR}:</b> {e(main_line(p.get("pos"), mb, p.get("cc")))}</div>', 1)
-    if not (cur and cur['cats']) and not p.get('star') and not ccall and not mb:
+                            f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2><div class="card" style="margin-top:6px"><b>Resumen {YEAR}:</b> {e(main_line(p.get("pos"), mb, cce))}</div>', 1)
+    if not (cur and cur['cats']) and not p.get('star') and not ccall and not mb and not mxm:
         body += f'<p class="gm-meta">Sin estadísticas individuales publicadas en {YEAR}.</p>'
-    if mb or ccall or (cur and cur['cats']):
+    if mb or ccall or mxm or (cur and cur['cats']):
         P_ = (p.get('pos') or '').upper()
         cat_ = 'pase' if P_ == 'QB' else 'tierra' if P_ in ('RB', 'FB', 'HB') else 'recepcion' if P_ in ('WR', 'TE', 'SB') else 'pateo' if P_ in ('K', 'P') else 'defensa' if P_ in (
             'DL', 'DE', 'DT', 'NT', 'LB', 'ILB', 'OLB', 'MLB', 'DB', 'CB', 'S', 'FS', 'SS') else ''
@@ -932,13 +961,13 @@ def _player_page(p, P):
             q_ = ('liga=nac&amp;' if p['liga'] != '14G' else '') + f'cat={cat_}'
             body += f'<p class="sub" style="margin-top:8px"><a href="/estadisticas/jugadores/?{q_}">Ver la tabla de su categoría →</a></p>'
     hist = sorted(p['seasons'].items(), reverse=True)
-    if ccx and str(YEAR) not in p['seasons']:
+    if (ccx or mxm) and str(YEAR) not in p['seasons']:
         hist = [(str(YEAR), {'liga': p['liga'], 'team': p['team'], 'cats': {}})] + hist
-    ml = main_line(p.get('pos'), mb, p.get('cc'))
-    hs = lambda y, s: (ml or ' · '.join(x for x in [summary(s), cc_summary(ccx)] if x)) if y == str(YEAR) else summary(s)
-    tray = [(y, team(s['liga'], s['team']), 'ONEFA' if s['liga'] == '14G' else 'ONEFA Nac.', hs(y, s) or '—') for y, s in hist]
+    ml = main_line(p.get('pos'), mb, cce)
+    hs = lambda y, s: (ml or ' · '.join(x for x in [summary(s), cc_summary(ccx), cc_summary(mxm)] if x)) if y == str(YEAR) else summary(s)
+    tray = [(y, team(s['liga'], s['team']), 'ONEFA' if s['liga'] == '14G' else 'ONEFA Nac.', hs(y, s) or (ml if y == str(YEAR) else '') or '—') for y, s in hist]
     if str(YEAR) not in [y for y, *_ in tray]:
-        tray.insert(0, (str(YEAR), T, 'ONEFA' if T['conf'] == '14 Grandes' else 'ONEFA Nac.', '—'))
+        tray.insert(0, (str(YEAR), T, 'ONEFA' if T['conf'] == '14 Grandes' else 'ONEFA Nac.', ml or '—'))   # el mismo resumen de «Temporada» (FBA + Cover Cero)
     for x in LFAJ.get(p['id'], []):
         tray.insert(0, (str(x['year']), {'n': x['team_n'], 'url': x['url'], 'img': x['img']}, 'LFA', x.get('nota', '')))
     if p.get('draft') and not LFAJ.get(p['id']):
@@ -946,7 +975,6 @@ def _player_page(p, P):
     if p.get('ex'):   # prospecto que ya no está en un roster: sin temporada actual; trayectoria solo con lo que se sabe
         body = body[:body.index(f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2>')]
         tray = tray[:1] + [(r_[0], team(r_[2], r_[1]), 'ONEFA', r_[3] if len(r_) > 3 else '—') for r_ in p.get('tray') or [('Último equipo', p['team'], p['liga'])]]
-    import mexfba as MX
     ya = {y for y, *_ in tray}
     for yr_, lg_mx, k_mx, st_mx in sorted(p.get('mx') or [], reverse=True):
         if str(yr_) not in ya:
@@ -1110,6 +1138,16 @@ def main():
     print(f"FBA (Modo Blitz): {attach_mb(P, load_mb())} renglones ligados a un perfil")
     cc = load_cc()
     print(f"Cover Cero: {attach_cc(P, cc)}/{len(cc)} renglones ligados a un perfil")
+    mx26 = MX.current_rows(YEAR)   # MexFBA 2026: solo llena lo que FBA y Cover Cero no tienen (y es la fuente de la Nacional)
+    for p in P:
+        p['mx26'] = mx_cc(mx26.get(id(p)))
+    print('MexFBA 2026: perfiles con datos', sum(1 for p in P if p['mx26']))
+    if os.environ.get('LMU_AUDIT'):   # auditoría de fuentes 2026 (no cambia el sitio)
+        import json as _j
+        mx26 = MX.current_rows(YEAR)
+        json.dump([{'liga': p['liga'], 'team': p['team'], 'n': p['n'], 'name': p['name'], 'pos': p.get('pos'), 'url': p.get('url'),
+                    'mb': p.get('mb') or {}, 'cc': p.get('cc') or {}, 'fba': (p['seasons'].get(str(YEAR)) or {}).get('cats', {}),
+                    'mx': mx26.get(id(p), {})} for p in P] + [{'_sin': mx26.get('_sin', [])}], open(os.environ['LMU_AUDIT'], 'w', encoding='utf-8'), ensure_ascii=False, default=str)
     assign_urls(P)
     print(f'IDs de jugadores: {assign_ids(P)} nuevos')
     # nombre corto (tabla de estadísticas en celular): regla automática + correcciones a mano de la pestaña Nombres_cortos

@@ -318,6 +318,208 @@ def onefa(G, SITE, YEAR, JCSS):
             if seg:
                 h2 = h2.replace(seg, seg + f'{TMARK[0]}<div class="more" style="margin-top:8px"><a href="{path}">Historia completa de {e(t["n"])} →</a></div>{TMARK[1]}', 1)
                 open(fp, 'w', encoding='utf-8').write(h2)
+    out += _records(G, YEAR, JCSS, M, T, cols, css, finals)
+    return out
+
+
+# ================================================================ récords históricos (ONEFA, MexFBA 2021 en adelante)
+REC_DESDE = 2021   # antes de 2021 MexFBA no tiene temporadas completas: no se usan para récords
+
+
+def _rank_list(rs, n_top=5):
+    """rs: [(valor, dict)] ya ordenados; top 5 con empates (máximo 8)."""
+    if not rs:
+        return []
+    cut = rs[min(n_top, len(rs)) - 1][0]
+    return [x for x in rs if x[0] >= cut][:8]
+
+
+def _rank_lis(rr, fmt=lambda v: f'{v:,}'):
+    """Mismo componente de tarjetas con barra que /lideres/. rr: [(valor, {'img','who','loc','vals':[(valor, etiqueta)]})]."""
+    mx = rr[0][0] or 1
+    lis = ''
+    for v, d in rr:
+        n_ = 1 + sum(1 for y in rr if y[0] > v)
+        rk = ('T-' if sum(1 for y in rr if y[0] == v) > 1 else '') + str(n_)
+        vals = ''.join(f'<div class="{"v2" if j else "v1"}"><b class="num">{e(x if isinstance(x, str) else fmt(x))}</b><span>{e(lab)}</span></div>' for j, (x, lab) in enumerate(d['vals']))
+        lis += (f'<li class="rk{" top" if n_ == 1 else ""}"><span class="rn"{" style=\"font-size:19px\"" if rk.startswith("T") else ""}>{rk}</span><img class="badge" src="{d["img"]}" alt="" width="36" height="36">'
+                f'<div class="who"><b>{d["who"]}</b><span class="loc">{d["loc"]}</span><span class="sbar"><i style="width:{max(4, round(v / mx * 100))}%"></i></span></div>'
+                f'<div class="vals">{vals}</div></li>')
+    return f'<ol class="ranks">{lis}</ol>'
+
+
+def _rec_card(cid, title, tag, rr, fmt=lambda v: f'{v:,}'):
+    if not rr:
+        return ''
+    return f'<section class="lead" id="rc-{cid}"><div class="lead-h"><h2 style="font-size:22px;margin:0 0 8px">{e(title)}</h2><span class="tag2">{e(tag)}</span></div>{_rank_lis(rr, fmt)}</section>'
+
+
+def _records(G, YEAR, JCSS, M, T, cols, css, finals):
+    out = []
+    for liga, conf, base in (('14G', '14 Grandes', '/records/'), ('NAC', 'Conferencia Nacional', '/nacional/records/')):
+        comps = [c for c in M['comps'].values() if REC_DESDE <= int(c['info']['fechaI'][:4]) <= YEAR
+                 and (('14 Grandes' in c['name']) == (liga == '14G')) and ('Nacional' in c['name'] or liga == '14G')]
+        if not comps:
+            continue
+
+        def tinfo(code):
+            t = T(code)
+            return t or {'n': code, 'img': f'/img/{code}.png' if liga == '14G' else f'/img/N_{code}.png', 'base': ''}
+
+        def who(pid):
+            nm, nu, _ = M['P'].get(pid, ['?', '', ''])
+            p = MX.LINK.get(pid)
+            return (f'<a href="{p["url"]}">{e(p["name"])}</a>' if p is not None and p.get('url') else e(nm)), (nu if nu and nu != '0' else '')
+
+        # ---- individuales: una temporada y suma 2021+ (mismas categorías que /lideres/)
+        stat_years = sorted({int(c['info']['fechaI'][:4]) for c in comps if c['of']})
+        one, car = '', ''
+        if stat_years:
+            for cid, tag, title, sec, key, vcols in MX.LCATS:
+                season, tot = [], {}
+                for c in comps:
+                    yr = int(c['info']['fechaI'][:4])
+                    for r in c[sec]:
+                        code = TM2.get(M['teams'].get(r[1], ''))
+                        if not code:
+                            continue
+                        d = {k: MX._num(v) for k, v in zip(cols[sec], r[2:])}
+                        if sec == 'df':
+                            d['tkl'] = d['tackle'] + d['assT']
+                        v = key(d)
+                        if not v or v <= 0:
+                            continue
+                        season.append((v, r[0], code, yr, d))
+                        a = tot.setdefault(r[0], {'d': collections.Counter(), 'yrs': set(), 'teams': []})
+                        for k_, x in d.items():
+                            a['d'][k_] += x
+                        a['yrs'].add(yr)
+                        if code not in a['teams']:
+                            a['teams'].append(code)
+                season.sort(key=lambda x: (-x[0], x[3]))
+                rr = []
+                top = _rank_list([(x[0], x) for x in season])
+                for v, (v_, pid, code, yr, d) in top:
+                    w, nu = who(pid)
+                    t = tinfo(code)
+                    rr.append((v, {'img': t['img'], 'who': w, 'loc': (f'#{e(nu)} · ' if nu else '') + f'{e(t["n"])} · <b>{yr}</b>',
+                                   'vals': [(d[k], lab) for k, lab in vcols]}))
+                one += _rec_card('t-' + cid, title, tag, rr)
+                ct = sorted(((key(a['d']), pid, a) for pid, a in tot.items()), key=lambda x: -x[0])
+                rr = []
+                for v, (v_, pid, a) in _rank_list([(x[0], x) for x in ct]):
+                    w, nu = who(pid)
+                    t = tinfo(a['teams'][-1])
+                    ys = sorted(a['yrs'])
+                    rng = str(ys[0]) if len(ys) == 1 else f'{ys[0]}-{ys[-1]}'
+                    rr.append((v, {'img': t['img'], 'who': w, 'loc': ' / '.join(e(tinfo(k)['n']) for k in a['teams']) + f' · {rng} ({len(ys)} temp.)',
+                                   'vals': [(a['d'][k], lab) for k, lab in vcols]}))
+                car += _rec_card('c-' + cid, title, tag, rr)
+
+        # ---- equipos: partidos de la conferencia (temporada regular y playoffs)
+        games = []
+        for c in comps:
+            yr = int(c['info']['fechaI'][:4])
+            for g in c['games']:
+                d, wk, fase, hn, hs, an, as_, ven = (g + [''] * 8)[:8]
+                hc, ac = TM2.get(hn), TM2.get(an)
+                try:
+                    hs, as_ = int(hs), int(as_)
+                except (TypeError, ValueError):
+                    continue
+                if hc and ac:
+                    games.append((d, yr, hc, hs, ac, as_))
+        games.sort()
+        team = ''
+        if games:
+            def tm_who(code):
+                t = tinfo(code)
+                return (f'<a href="{t["base"]}">{e(t["n"])}</a>' if t.get('base') else e(t['n'])), t['img']
+
+            def vs(me, op, ms, os_, yr):
+                return f'{ms}-{os_} vs {e(tinfo(op)["n"])} · <b>{yr}</b>'
+            pts, mar = [], []
+            for d, yr, hc, hs, ac, as_ in games:
+                for me, ms, op, os_ in ((hc, hs, ac, as_), (ac, as_, hc, hs)):
+                    pts.append((ms, (me, op, ms, os_, yr)))
+                    if ms > os_:
+                        mar.append((ms - os_, (me, op, ms, os_, yr)))
+            for cid, title, lst, lab in (('pts', 'Más puntos en un partido', pts, 'PTS'), ('mar', 'Victoria más amplia', mar, 'DIF')):
+                lst.sort(key=lambda x: -x[0])
+                rr = []
+                for v, (me, op, ms, os_, yr) in _rank_list(lst):
+                    w, img = tm_who(me)
+                    rr.append((v, {'img': img, 'who': w, 'loc': vs(me, op, ms, os_, yr), 'vals': [(v if lab == 'PTS' else f'+{v}', lab)]}))
+                team += _rec_card('e-' + cid, title, 'Partido', rr)
+            # por temporada
+            ts = collections.defaultdict(lambda: {'w': 0, 'l': 0, 't': 0, 'pf': 0, 'pc': 0})
+            for d, yr, hc, hs, ac, as_ in games:
+                for me, ms, os_ in ((hc, hs, as_), (ac, as_, hs)):
+                    x = ts[(me, yr)]
+                    x['pf'] += ms
+                    x['pc'] += os_
+                    x['w' if ms > os_ else ('l' if ms < os_ else 't')] += 1
+            rows = [(k, x) for k, x in ts.items() if x['w'] + x['l'] + x['t'] >= 5]
+            rr = []
+            for v, ((code, yr), x) in _rank_list(sorted(((x['pf'], (k, x)) for k, x in rows), key=lambda y: -y[0])):
+                w, img = tm_who(code)
+                n = x['w'] + x['l'] + x['t']
+                rr.append((v, {'img': img, 'who': w, 'loc': f'{x["w"]}-{x["l"]}' + (f'-{x["t"]}' if x['t'] else '') + f' · <b>{yr}</b>', 'vals': [(v, 'PTS'), (f'{v / n:.1f}', 'POR PJ')]}))
+            team += _rec_card('e-pf', 'Más puntos en una temporada', 'Temporada', rr)
+            rr = []
+            for v, ((code, yr), x) in _rank_list(sorted(((x['w'], (k, x)) for k, x in rows), key=lambda y: -y[0])):
+                w, img = tm_who(code)
+                fin = finals.get((tinfo(code)['base'].rstrip('/').split('/')[-1], yr))
+                rr.append((v, {'img': img, 'who': w, 'loc': f'{x["w"]}-{x["l"]}' + (f'-{x["t"]}' if x['t'] else '') + f' · <b>{yr}</b>' + (f' · {e(fin[0])}' if fin else ''), 'vals': [(v, 'G'), (x['l'], 'P')]}))
+            team += _rec_card('e-w', 'Más victorias en una temporada', 'Temporada', rr)
+            # racha de victorias (partidos de la conferencia, en orden de fecha y entre temporadas)
+            cur, best = {}, []
+            for d, yr, hc, hs, ac, as_ in games:
+                for me, ms, os_ in ((hc, hs, as_), (ac, as_, hs)):
+                    if ms > os_:
+                        c0 = cur.get(me) or {'n': 0, 'y0': yr}
+                        cur[me] = {'n': c0['n'] + 1, 'y0': c0['y0'] if c0['n'] else yr, 'y1': yr}
+                    else:
+                        if cur.get(me, {}).get('n'):
+                            best.append((cur[me]['n'], (me, cur[me]['y0'], cur[me]['y1'], False)))
+                        cur[me] = {'n': 0}
+            for me, c0 in cur.items():
+                if c0.get('n'):
+                    best.append((c0['n'], (me, c0['y0'], c0['y1'], True)))
+            best.sort(key=lambda x: -x[0])
+            rr = []
+            seen = set()
+            for v, (me, y0, y1, act) in _rank_list(best):
+                w, img = tm_who(me)
+                rr.append((v, {'img': img, 'who': w, 'loc': (str(y0) if y0 == y1 else f'{y0}-{y1}') + (' · sigue activa' if act else ''), 'vals': [(v, 'VICTORIAS')]}))
+            team += _rec_card('e-racha', 'Racha de victorias más larga', 'Partidos', rr)
+
+        if not (one or team):
+            continue
+        sy = f'{stat_years[0]}-{stat_years[-1]}' if stat_years else ''
+        gy = f'{min(g[1] for g in games)}-{max(g[1] for g in games)}' if games else ''
+        crumbs = [('Inicio', '/')] + ([('Nacional', '/nacional/')] if liga == 'NAC' else []) + [('Récords', None)]
+        nav, ld = G.crumbs(crumbs)
+        lid = '/lideres/' if liga == '14G' else '/nacional/lideres/'
+        dl = 'de los 14 Grandes' if liga == '14G' else 'de la Conferencia Nacional'
+        extra = (f' Las estadísticas individuales de esta conferencia empiezan en {stat_years[0]}; los récords de equipo, en {REC_DESDE}.' if stat_years and stat_years[0] > REC_DESDE else '')
+        b = nav + (f'<h1 class="gm-h1">Récords {e(conf)}</h1><p class="gm-meta">Los mejores registros {dl} desde {REC_DESDE}, con los datos de {MX.FUENTE}. '
+                   f'Antes de {REC_DESDE} MexFBA no tiene temporadas completas, así que no se usan.{extra}</p>')
+        b += ('<p class="sub"><a href="#individual">Una temporada</a> · <a href="#carrera">Acumulado</a> · <a href="#equipos">Equipos</a> · '
+              f'<a href="{lid}">Líderes {YEAR} →</a></p>')
+        if one:
+            b += (f'<h2 id="individual" style="font-size:26px;margin-top:22px">Récords de una temporada</h2>'
+                  f'<p class="gm-meta">Temporadas {sy}. Estadísticas de todos los partidos que MexFBA tiene capturados de cada temporada.</p>{css}{one}')
+        if car:
+            b += (f'<h2 id="carrera" style="font-size:26px;margin-top:22px">Acumulado {sy}</h2>'
+                  f'<p class="gm-meta">Suma de todas las temporadas de cada jugador {dl} con datos de MexFBA ({sy}). No son totales de carrera completos: no incluyen años anteriores ni otras conferencias.</p>{car}')
+        if team:
+            b += (f'<h2 id="equipos" style="font-size:26px;margin-top:22px">Récords de equipo</h2>'
+                  f'<p class="gm-meta">Partidos entre equipos {dl} de {gy}, temporada regular y playoffs. Las temporadas cuentan solo equipos con al menos 5 partidos.</p>{css if not one else ""}{team}')
+        b += f'<p class="note">Datos: {MX.FUENTE}. Pueden no coincidir con las cifras oficiales de la ONEFA. Sitio no oficial; no está afiliado a la ONEFA.</p>'
+        title = f'Récords {conf} de la Liga Mayor ONEFA desde {REC_DESDE}: temporada, acumulado y equipos'
+        desc = f'Récords {"de los 14 Grandes" if liga == "14G" else "de la Conferencia Nacional"} de la Liga Mayor ONEFA desde {REC_DESDE}: más yardas, touchdowns, tackles y sacks en una temporada, acumulados y récords de equipo.'
+        out.append((base, G.write(base, G.page(title, desc, base, JCSS + b, [ld], 'article'))))
     return out
 
 
