@@ -996,6 +996,7 @@ def age_of(p):
 
 # ---------- Temporadas en la ONEFA (MexFBA) para jugadores de la LFA que ya no tienen perfil de la ONEFA ----------
 _MXL = None
+LFA_USED = set()   # ids de MexFBA que quedaron en un perfil de la LFA
 
 
 def _team_codes(txt):
@@ -1037,7 +1038,7 @@ def _mx_lfa():
                 code = TPS.TM2.get(M['teams'].get(r[1], ''), '')
                 if not code:
                     continue
-                q = _MXL.setdefault(r[0], {'name': M['P'][r[0]][0], 'rows': {}})
+                q = _MXL.setdefault(r[0], {'pid': r[0], 'name': M['P'][r[0]][0], 'rows': {}})
                 q['rows'].setdefault((yr, liga, code), {})[sec] = {k_: MX._num(v) for k_, v in zip(cols[sec], r[2:])}
     return _MXL
 
@@ -1047,11 +1048,21 @@ def onefa_mx(name, procedencia):
     import mexfba as MX
     codes = _team_codes(procedencia)
     if not codes:
+        if os.environ.get('LMU_MXLOG') and procedencia:
+            open(os.environ['LMU_MXLOG'] + '.nocode', 'a', encoding='utf-8').write(f"{name}|{procedencia}\n")
         return []
     tn = MX.toks(name)
     hits = [q for q in _mx_lfa().values() if any(k[2] in codes for k in q['rows'])
             and (MX._fz(MX.toks(q['name']), tn) or MX._loose(MX.toks(q['name']), tn))]
+    if not hits:   # mismo nombre de pila y apellido con otra ortografía («Cortes» = Cortéz), solo si hay uno
+        import difflib
+        hits = [q for q in _mx_lfa().values() if any(k[2] in codes for k in q['rows']) and len(MX.toks(q['name'])) > 1 and tn and MX.toks(q['name'])[0] == tn[0]
+                and any(difflib.SequenceMatcher(None, a, b).ratio() >= 0.8 for a in MX.toks(q['name'])[1:] for b in tn[1:])]
+        if len(hits) != 1:
+            hits = []
     if not hits:
+        if os.environ.get('LMU_MXLOG'):
+            open(os.environ['LMU_MXLOG'] + '.miss', 'a', encoding='utf-8').write(f"{name}|{procedencia}|{','.join(sorted(codes))}\n")
         return []
     # el mismo jugador puede tener dos ids en MexFBA (temporadas distintas); dos jugadores distintos no se juntan
     yrs = [y[0] for q in hits for y in q['rows']]
@@ -1059,6 +1070,7 @@ def onefa_mx(name, procedencia):
         return []
     if os.environ.get('LMU_MXLOG'):
         open(os.environ['LMU_MXLOG'], 'a', encoding='utf-8').write(f"{name}|{procedencia}|{'; '.join(q['name'] + ' ' + ','.join(f'{y}{c}' for y, _, c in q['rows']) for q in hits)}\n")
+    LFA_USED.update(q['pid'] for q in hits)
     return sorted([(yr, liga, code, st) for q in hits for (yr, liga, code), st in q['rows'].items()], reverse=True)
 
 
@@ -2097,6 +2109,13 @@ def build(local):
     import temporadas as TPS   # temporada anterior e historia de cada equipo (con las secciones de la ficha ya escrita)
     tps = TPS.lfa(G, G.SITE, sys.modules[__name__])
     print('LFA: páginas de temporada e historia', len(tps))
+    import historicos as HIS, mexfba as MX_   # jugadores que solo conocemos por MexFBA (2021+): perfil histórico
+    J_ = sys.modules.get('jugadores') or __import__('jugadores')
+    reserved = {v['url'] for f_ in (IDS_ONEFA, IDS_LFA) if os.path.exists(f_)
+                for v in json.load(open(f_, encoding='utf-8')).values() if v.get('url')}
+    reserved |= {p['url'] for P_ in R.values() for p in P_ if p.get('url')} | {x['url'] for x in list(MOVS) + list(DPICKS) if x.get('url')}
+    his, HP = HIS.build(G, J_, MX_, _mx_lfa(), set(MX_.LINK) | LFA_USED, reserved, G.YEAR)
+    print('Perfiles históricos (MexFBA 2021+):', len(HP))
     sp = os.path.join(G.SITE, 'sitemap.xml')
     sm = open(sp, encoding='utf-8').read()
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'/lfa/[^<]*</loc>.*?</url>\n?', '', sm, flags=re.S)
@@ -2106,7 +2125,9 @@ def build(local):
     prof2 = sorted({x['url'] for x in list(MOVS) + list(DPICKS) if x.get('propio') and x.get('url')} - set(prof))
     if prof2:
         sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'(' + '|'.join(re.escape(u) for u in prof2) + r')</loc>.*?</url>\n?', '', sm, flags=re.S)
-    urls += prof + prof2 + [u for u, _ in tps]
+    hu = [u for u, _ in his]
+    sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'(' + '|'.join(re.escape(u) for u in hu) + r')</loc>.*?</url>\n?', '', sm, flags=re.S) if hu else sm
+    urls += prof + prof2 + [u for u, _ in tps] + hu
     today = datetime.date.today().isoformat()
     sm = sm.replace('</urlset>', ''.join(f'<url><loc>{G.URL}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>')
     open(sp, 'w', encoding='utf-8').write(sm)

@@ -302,7 +302,7 @@ def onefa(G, SITE, YEAR, JCSS):
             if lc:
                 rng = f'{min(st_years)}-{max(st_years)}'
                 b += (f'<h2 style="font-size:26px;margin-top:22px">Líderes históricos {rng}</h2><p class="gm-meta">Suma de todas las temporadas con estadísticas jugada por jugada ({rng}, temporada regular).</p>{css}{lc}')
-        b += (f'<h2 style="font-size:26px;margin-top:22px">Más</h2><div class="more"><a href="{t["base"]}">{e(t["n"])} {YEAR} →</a><a href="/historia/">Todos los campeones de la Liga Mayor →</a>'
+        b += (f'<h2 style="font-size:26px;margin-top:22px">Más</h2><div class="more"><a href="{t["base"]}">{e(t["n"])} {YEAR} →</a><a href="/jugadores/historicos/#h-{code.lower()}">Exjugadores con estadísticas desde 2021 →</a><a href="/historia/">Todos los campeones de la Liga Mayor →</a>'
               + '</div>')
         b += f'<p class="note">Campeonatos: <a href="/historia/">Historia de la Liga Mayor</a>. Temporadas {yrs[-1]}-{yrs[0]}: {MX.FUENTE}. Sitio no oficial; no está afiliado a la ONEFA.</p>'
         title = f'Historia de {t["n"]}: campeonatos, temporadas y líderes históricos | Liga Mayor Unofficial'
