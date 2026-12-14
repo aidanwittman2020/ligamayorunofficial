@@ -1177,6 +1177,10 @@ def main():
     nt = patch_team_pages(P)
     import mexfba as MX
     print('MexFBA: equipos con estadísticas por temporada', MX.patch_teams(SITE, G.SLUG, G.NSLUG, YEAR))
+    import temporadas as TPS   # página de cada temporada anterior e historia completa de cada equipo
+    tps = TPS.onefa(G, SITE, YEAR, CSS)
+    out += tps
+    print('Temporadas e historia de equipos ONEFA:', len(tps), 'páginas')
     print('líderes por equipo (FBA):', sum(len(v) for v in L.values()), '· portada:', EX.patch_home(L, LES, P), '· fichas:', EX.patch_team_stars(L), '· partidos:', EX.patch_game_pages(L), '· lesiones:', len(LES))
     # sitemap
     sp = os.path.join(SITE, 'sitemap.xml')

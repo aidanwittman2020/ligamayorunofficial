@@ -1837,13 +1837,16 @@ def build(local):
           f'<div class="tbl-box"><table class="lt"><thead><tr><th class="hm">#</th><th class="tm">Equipo</th><th class="tm">Jugador · posición · equipo ONEFA</th></tr></thead><tbody>{dr}</tbody></table></div>')
     b += '<p class="note">Rosters oficiales de la LFA (stats.lfa.mx). Solo cuentan los jugadores cuya universidad tiene hoy equipo en la Liga Mayor. Sitio no oficial; no está afiliado a la LFA.</p>'
     out.append(G.write('/lfa/de-la-onefa/', page('Jugadores de la ONEFA en la LFA', f'De qué equipo de la Liga Mayor de la ONEFA viene cada jugador de la LFA: {n_on} jugadores de {len(alum)} equipos, y la primera ronda del Draft 2026.', '/lfa/de-la-onefa/', b, [ld_b])))
+    import temporadas as TPS   # temporada anterior e historia de cada equipo (con las secciones de la ficha ya escrita)
+    tps = TPS.lfa(G, G.SITE, sys.modules[__name__])
+    print('LFA: páginas de temporada e historia', len(tps))
     sp = os.path.join(G.SITE, 'sitemap.xml')
     sm = open(sp, encoding='utf-8').read()
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'/lfa/[^<]*</loc>.*?</url>\n?', '', sm, flags=re.S)
     urls = ['/lfa/', '/lfa/tabla/', '/lfa/juegos/', '/lfa/playoffs/', '/lfa/estadisticas/equipos/', '/lfa/lideres/', '/lfa/estadisticas/jugadores/', '/lfa/equipos/', '/lfa/draft/', '/lfa/movimientos/', '/lfa/de-la-onefa/', '/lfa/historia/', '/lfa/mas/', '/lfa/estadisticas/', f'/lfa/juegos/{PREV["season"]}/'] + [team_path(t['clave']) for t in teams if t['clave'] in TSLUG] + sorted({f'/lfa/juegos/{PREV["season"]}/{wslug(g[0])}/' for g in lfa_2026.RES}) + [lfa_game_path(g) for g in lfa_2026.RES]
     prof = sorted({p['url'] for P_ in R.values() for p in P_ if p.get('url') and not p.get('onefa')})
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'(' + '|'.join(re.escape(u) for u in prof) + r')</loc>.*?</url>\n?', '', sm, flags=re.S) if prof else sm
-    urls += prof
+    urls += prof + [u for u, _ in tps]
     today = datetime.date.today().isoformat()
     sm = sm.replace('</urlset>', ''.join(f'<url><loc>{G.URL}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>')
     open(sp, 'w', encoding='utf-8').write(sm)

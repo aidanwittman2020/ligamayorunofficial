@@ -48,7 +48,7 @@ SEASONS = {
     'RAP': [(2016, 'Raptors', 'Rafael Duk', 4, 2, '2°', 'Perdió 13-29 ante Mayas en el Tazón México I'),
             (2017, 'Raptors', 'Rafael Duk', 5, 2, '1° Norte', 'Final del Norte: perdió 10-13 ante Dinos'),
             (2018, 'Raptors', 'Guillermo Gutiérrez', 3, 4, '2° Norte', 'Ganó 21-6 la final del Norte a Dinos; perdió 0-17 ante Mexicas en el Tazón México III'),
-            (2019, 'Raptors', 'Guillermo Gutiérrez', 5, 2, '1° Norte', 'Ganó 53-47 en tiempo extra la final del Norte a Fundidores; perdió 16-20 ante Condors en el Tazón México IV'),
+            (2019, 'Raptors', 'Guillermo Gutiérrez', 6, 2, '1° Norte', 'Ganó 53-47 en tiempo extra la final del Norte a Fundidores; perdió 16-20 ante Condors en el Tazón México IV'),
             (2020, 'Raptors', 'Guillermo Gutiérrez', 4, 1, '1° Norte', 'Temporada cancelada'),
             (2022, 'Raptors', 'Guillermo Gutiérrez', 4, 2, '4°', 'Ganó el comodín 26-6 a Reyes; perdió 27-30 la semifinal ante Fundidores'),
             (2023, 'Raptors', 'Guillermo Gutiérrez', 4, 6, '7°', ''),
