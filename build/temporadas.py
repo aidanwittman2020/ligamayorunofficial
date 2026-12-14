@@ -400,7 +400,7 @@ def lfa(G, SITE, L):
             b += f'<h2 style="font-size:26px;margin-top:22px">Más</h2><div class="more"><a href="{base}">{e(name)} {L.SEASON} →</a><a href="{base}historia/">Historia de {e(name)} →</a><a href="/lfa/historia/">Historia de la LFA →</a></div>'
             b += f'<p class="note">Resultados, líderes y roster {yr}: estadísticas oficiales de la LFA (stats.lfa.mx) y anuncios de la liga. Sitio no oficial; no está afiliado a la LFA.</p>'
             rec = f' (récord {row[3]}-{row[4]})' if row else ''
-            out.append((path, G.write(path, L.page(f'{name} {yr}: resultados, líderes y roster · LFA | LFA Unofficial',
+            out.append((path, G.write(path, L.page(f'{name} {yr}: resultados, líderes y roster · LFA',
                                                    f'{name} en la temporada {yr} de la LFA{rec}: calendario y resultados, líderes del equipo y roster completo.', path, b, [ld]))))
         # ---- temporadas anteriores con los resultados de MexFBA
         for y0 in mx_years:
@@ -442,7 +442,7 @@ def lfa(G, SITE, L):
             b += f'<h2 style="font-size:26px;margin-top:22px">Más</h2><div class="more"><a href="{base}">{e(name)} {L.SEASON} →</a><a href="{base}historia/">Historia de {e(name)} →</a><a href="/lfa/historia/">Historia de la LFA →</a></div>'
             b += f'<p class="note">Resultados {y0}: {MX.FUENTE}. Récord, lugar, head coach y playoffs: historia de la LFA del sitio. Sitio no oficial; no está afiliado a la LFA.</p>'
             rec = f' (récord {row0[3]}-{row0[4]})' if row0 else ''
-            out.append((path, G.write(path, L.page(f'{nm0} {y0}: resultados de la temporada · LFA | LFA Unofficial',
+            out.append((path, G.write(path, L.page(f'{nm0} {y0}: resultados de la temporada · LFA',
                                                    f'{nm0} en la temporada {y0} de la LFA{rec}: todos los resultados, playoffs y head coach.', path, b, [ld]))))
         # ---- historia completa
         if hist:
@@ -450,7 +450,7 @@ def lfa(G, SITE, L):
             nav, ld = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Equipos', '/lfa/equipos/'), (name, base), ('Historia', None)])
             b = nav + head(f'Historia de {name}', 'LFA · fundación, temporada por temporada, Tazón México y draft') + chips(None, False) + hist
             b += f'<h2 style="font-size:26px;margin-top:22px">Más</h2><div class="more"><a href="{base}">{e(name)} {L.SEASON} →</a><a href="/lfa/historia/">Historia de la LFA →</a></div>'
-            out.append((path, G.write(path, L.page(f'Historia de {name}: temporadas, títulos y draft · LFA | LFA Unofficial',
+            out.append((path, G.write(path, L.page(f'Historia de {name}: temporadas, títulos y draft · LFA',
                                                    f'Historia de {name} en la LFA: fundación, dueños, estadios, récord temporada por temporada, Tazón México y draft.', path, b, [ld]))))
         # ficha: selector + enlace
         blk = TMARK[0] + chips(L.SEASON) + TMARK[1]
