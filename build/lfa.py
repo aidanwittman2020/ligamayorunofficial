@@ -1053,10 +1053,20 @@ def _mx_lfa():
     return _MXL
 
 
+# Universidades en la ONEFA confirmadas a mano para jugadores del roster de la LFA (la procedencia del roster oficial no la controlamos):
+# sin procedencia, o que se cambiaron de escuela (la LFA solo da la última). Nombre como viene en el roster -> equipos de la ONEFA.
+PROC_EXTRA = {'Axel Ariel Montini': 'Auténticos Tigres', 'Marco Antonio Antillon Chico': 'Borregos Monterrey', 'Ricardo Moran Benita': 'Auténticos Tigres',
+              'Jesús Adrián Juarez Dávila': 'Águilas UACH',
+              'Andrik Ameth Villafán Fuentes': 'Leones Anáhuac Norte', 'Brandon Vicente Niebla Luna': 'Pumas Acatlán'}
+PROC_EXTRA = {G.norm(k): v for k, v in PROC_EXTRA.items()}
+
+
 def onefa_mx(name, procedencia, url=None):
     """[(año, liga, equipo, stats)] de MexFBA para este jugador, si su procedencia es un equipo de la ONEFA y el nombre coincide sin dudas."""
     import mexfba as MX
     codes = _team_codes(procedencia)
+    if G.norm(name) in PROC_EXTRA:
+        codes |= _team_codes(PROC_EXTRA[G.norm(name)])
     if not codes:
         if os.environ.get('LMU_MXLOG') and procedencia:
             open(os.environ['LMU_MXLOG'] + '.nocode', 'a', encoding='utf-8').write(f"{name}|{procedencia}\n")
