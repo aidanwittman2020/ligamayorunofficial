@@ -553,7 +553,7 @@ def prospects_page(P, J, D=None):
         for x in res:
             by.setdefault((x['onefa'], x.get('onefa_url') or ''), []).append(x)
         top = sorted(by.items(), key=lambda kv: -len(kv[1]))
-        body += (f'<p class="gm-meta">El {DRAFT} terminó el 9 de diciembre de 2026: la LFA eligió a <b>{len(res)} jugadores de la ONEFA</b> de {len(by)} equipos. '
+        body += (f'<p class="gm-meta">El {DRAFT} se realizó del 7 al 9 de diciembre de 2026: la LFA eligió a <b>{len(res)} jugadores de la ONEFA</b> de {len(by)} equipos. '
                  f'{e(top[0][0][0])} fue el que más aportó ({len(top[0][1])}). <a href="/lfa/draft/">Todas las selecciones del Draft →</a></p>')
         trs = ''.join(f'<tr><td class="team" style="text-align:left"><b>{(chr(60) + "a href=" + chr(34) + u + chr(34) + chr(62) + e(n) + "</a>") if u else e(n)}</b></td><td class="num">{len(L)}</td><td class="team" style="text-align:left" style="white-space:normal">'
                       + ', '.join((f'<a href="{x["url"]}">{e(DR.short(x))}</a>' if x.get('url') else e(DR.short(x))) + f' <small style="color:var(--muted)">#{x["pick"]} · {e(x["lfa"])}</small>' for x in L) + '</td></tr>'

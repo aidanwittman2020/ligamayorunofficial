@@ -56,10 +56,11 @@ def _patch(fp, block, marks):
     return False
 
 
-def _chips(base, years, cur_year, here=None, hist=True):
-    """Selector de temporadas (mismo estilo de enlaces que «Líderes de otras temporadas»)."""
+def _chips(base, years, cur_year, here=None, hist=True, nodata=()):
+    """Selector de temporadas (mismo estilo de enlaces que «Líderes de otras temporadas»). Los años del historial sin datos salen sin enlace."""
     lk = [f'<a href="{base}">{cur_year}</a>' if here != cur_year else f'<b>{cur_year}</b>']
-    lk += [(f'<b>{y}</b>' if y == here else f'<a href="{base}{y}/">{y}</a>') for y in years]
+    allys = sorted(set(years) | set(nodata), reverse=True)
+    lk += [(f'<b>{y}</b>' if y == here else (f'<a href="{base}{y}/">{y}</a>' if y in years else f'<span style="color:var(--muted)">{y} (sin datos)</span>')) for y in allys]
     out = '<p class="sub" style="margin-top:8px">Temporadas: ' + ' · '.join(lk)
     if hist:
         out += f' · <a href="{base}historia/">Historia completa →</a>'
@@ -166,6 +167,15 @@ def onefa(G, SITE, YEAR, JCSS):
     for code in years_of:
         years_of[code].sort(reverse=True)
 
+    # años del historial de cada equipo (desde 2018, cuando empiezan los datos de MexFBA) que no tienen página: salen como «sin datos»
+    nod = {}
+    for code in years_of:
+        t = T(code)
+        fp = os.path.join(SITE, t['base'].strip('/'), 'index.html')
+        hy = set(int(y) for y in re.findall(r'<b>(20[12]\d):</b>', open(fp, encoding='utf-8').read())) if os.path.exists(fp) else set()
+        gap = set(range(min(years_of[code]), YEAR)) if years_of[code] else set()   # huecos entre la primera temporada con datos y hoy (2019 incompleto en MexFBA)
+        nod[code] = sorted(y for y in (hy | gap) if 2018 <= y < YEAR and y != 2020 and y not in years_of[code])
+
     # ---------- páginas por temporada
     for (code, yr), s in S.items():
         t = T(code)
@@ -183,7 +193,7 @@ def onefa(G, SITE, YEAR, JCSS):
         b = nav + (f'<div class="champb"><span>{fin[0]} {yr} · Liga Mayor ONEFA</span><b>{e(t["n"])}</b></div>' if fin else '')
         b += (f'<div style="display:flex;gap:14px;align-items:center;margin:6px 0"><img src="{t["img"]}" alt="Escudo de {e(t["n"])}" width="64" height="64">'
               f'<div><h1 class="gm-h1" style="margin:0">{e(t["n"])} {yr}</h1><p class="gm-meta" style="margin:2px 0 0">Liga Mayor ONEFA · {e(s["conf"])} · temporada regular</p></div></div>')
-        b += _chips(t['base'], years_of[code], YEAR, here=yr)
+        b += _chips(t['base'], years_of[code], YEAR, here=yr, nodata=nod.get(code, ()))
         b += ('<div class="facts4 num">' + ''.join(f'<div><b>{v}</b><span>{lb}</span></div>' for v, lb in
                                                   ((rec, 'Récord'), (pf, 'Puntos a favor'), (pc, 'Puntos en contra'), (f'{pf - pc:+d}', 'Diferencia'))) + '</div>')
         if fin and fin[1]:
@@ -221,7 +231,7 @@ def onefa(G, SITE, YEAR, JCSS):
             if tb:
                 b += f'<h2 style="font-size:26px;margin-top:22px">Estadísticas de los jugadores</h2><p class="gm-meta">Todos los jugadores con estadísticas en {yr}. Los nombres con enlace tienen perfil en el sitio.</p>{tb}'
         b += (f'<h2 style="font-size:26px;margin-top:22px">Más</h2><div class="more"><a href="{t["base"]}">{e(t["n"])} {YEAR} →</a><a href="{t["base"]}historia/">Historia de {e(t["n"])} →</a>'
-              + (f'<a href="{"/lideres/" if t["liga"] == "14G" else "/nacional/lideres/"}{yr}/">Líderes de la liga {yr} →</a>' if has_stats else '') + '</div>')
+              + (f'<a href="{"/lideres/" if s["conf"] == "14 Grandes" else "/nacional/lideres/"}{yr}/">Líderes {"de los 14 Grandes" if s["conf"] == "14 Grandes" else "de la Nacional"} {yr} →</a>' if has_stats and (s["conf"] == "14 Grandes" or yr >= 2024) else '') + '</div>')
         b += (f'<p class="note">Resultados{" y estadísticas" if has_stats else ""} {yr}: {MX.FUENTE}' + (', calculadas jugada por jugada; pueden no coincidir con las cifras oficiales de la ONEFA' if has_stats else '; de esta temporada MexFBA solo tiene resultados')
               + '. Finales: <a href="/historia/">Historia de la Liga Mayor</a>. Sitio no oficial.</p>')
         title = f'{t["n"]} {yr}: récord {rec}, resultados' + (' y estadísticas' if has_stats else '') + ' | Liga Mayor Unofficial'
@@ -244,7 +254,7 @@ def onefa(G, SITE, YEAR, JCSS):
         slug = t['base'].rstrip('/').split('/')[-1]
         b = nav + (f'<div style="display:flex;gap:14px;align-items:center;margin:6px 0"><img src="{t["img"]}" alt="Escudo de {e(t["n"])}" width="64" height="64">'
                    f'<div><h1 class="gm-h1" style="margin:0">Historia de {e(t["n"])}</h1><p class="gm-meta" style="margin:2px 0 0">Liga Mayor ONEFA · campeonatos, temporada por temporada y líderes históricos</p></div></div>')
-        b += _chips(t['base'], yrs, YEAR, hist=False)
+        b += _chips(t['base'], yrs, YEAR, hist=False, nodata=nod.get(code, ()))
         b += '<h2 style="font-size:26px;margin-top:22px">Campeonatos y el programa</h2>' + hist
         # temporada por temporada
         fy = finals.get((slug, YEAR))
@@ -299,7 +309,7 @@ def onefa(G, SITE, YEAR, JCSS):
         desc = f'Historia de {t["n"]} en la Liga Mayor ONEFA: campeonatos, récord temporada por temporada desde {yrs[-1]} y líderes históricos del equipo.'
         out.append((path, G.write(path, G.page(title, desc, path, JCSS + b, [ld], 'article'))))
         # en la ficha del equipo: selector de temporadas + enlace a la historia completa
-        blk = TMARK[0] + _chips(t['base'], yrs, YEAR, here=YEAR) + TMARK[1]
+        blk = TMARK[0] + _chips(t['base'], yrs, YEAR, here=YEAR, nodata=nod.get(code, ())) + TMARK[1]
         _patch(fp, blk, ('<h2 id="historia"', '<h2 style="font-size:28px;margin-top:22px">Otros equipos', '</main>'))
         # dentro de la sección Historia, enlace a la página completa
         h2 = open(fp, encoding='utf-8').read()
@@ -369,7 +379,7 @@ def lfa(G, SITE, L):
         past = [s for s in LH.SEASONS.get(k, [])]
         yrs = sorted({s[0] for s in past}, reverse=True)
         mx_years = sorted([y0 for y0, gs in GM.items() if y0 != yr and any(k in (_lfa_code(x[3], y0), _lfa_code(x[5], y0)) for x in gs)], reverse=True)
-        linked = set(mx_years) | {yr}
+        linked = set(mx_years) | ({yr} if (any(s_[0] == yr for s_ in past) or k in [x[0] for x in L.PREV['table']]) else set())
         stops = ('<h2 id="', '<h2 style="font-size:28px;margin-top:22px">', '</main>')
         hist = _section(h, ('re', r'<h2[^>]*>Historia</h2>'), ('<h2 style="font-size:28px;margin-top:22px">Otros equipos', '</main>'))
         hist = re.sub(r'^<h2[^>]*>Historia</h2>', '', hist)
@@ -386,7 +396,11 @@ def lfa(G, SITE, L):
         lid = _section(h, '<h2 style="font-size:28px;margin-top:22px">Líderes de la temporada', stops)
         ros = _section(h, ('re', r'<h2[^>]*>Roster ' + str(yr)), stops)
         row = next((s for s in past if s[0] == yr), None)
-        if cal or row:
+        played = row or k in [x[0] for x in L.PREV['table']]
+        if not played:   # quita la página si ya existía de antes
+            import shutil
+            shutil.rmtree(os.path.join(SITE, base.strip('/'), str(yr)), ignore_errors=True)
+        if played:   # solo si el equipo jugó esa temporada (los de expansión no tienen 2026)
             path = f'{base}{yr}/'
             nav, ld = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Equipos', '/lfa/equipos/'), (name, base), (str(yr), None)])
             b = nav + head(f'{name} {yr}', f'LFA {yr}' + (f' · {e(row[2])}, head coach' if row else ''))

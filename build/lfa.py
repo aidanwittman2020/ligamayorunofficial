@@ -46,6 +46,8 @@ NOTE['PAN'] = ('Décimo equipo de la LFA y tercero de expansión para 2027, con 
 DRAFT_DATE = ('2026-12-07T18:00:00-06:00', '7 de diciembre de 2026, 18:00 h, hora del centro de México')
 DRAFT_TV = ('YouTube de la LFA', 'https://www.youtube.com/@lfa_mex')
 DRAFT_SEDE = 'Foro Total Play, Ciudad de México'
+DRAFT_RANGO = 'del 7 al 9 de diciembre de 2026'   # fase 1 presencial (7), fase 2 virtual (8) y fase 3 de expansión (9)
+DRAFT_OVER = datetime.datetime.now(datetime.timezone.utc) > datetime.datetime.fromisoformat('2026-12-10T00:00:00-06:00')
 # Equipos con una selección extra por cambios (ronda en la que tienen dos)
 EXTRA = {'MEX': 1, 'CAU': 2, 'RAP': 3}
 # De dónde viene cada selección extra (número de selección → equipo que la cedió), según las publicaciones de la LFA
@@ -173,7 +175,7 @@ def load_movs(local):
 
 
 MOVS = []
-MOV_COLOR = {'trade': '#1f8a4c', 'firma': '#2563eb', 'baja': '#b42318', 'renovacion': '#7a5af8', 'retiro': '#555'}
+MOV_COLOR = {'trade': '#C2342B', 'firma': '#2563eb', 'baja': '#6B7280', 'renovacion': '#7a5af8', 'retiro': '#3F3F46'}   # LFA en rojo: el trade usa el acento; la baja va en gris (lo negativo no va en rojo)
 MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 
 
@@ -204,7 +206,21 @@ def movs_html(M, k=None):
                  f'<td class="tm"><b>{f'<a href="{m["url"]}" style="color:inherit">{e(m["jugador"])}</a>' if m.get("url") else e(m["jugador"])}</b> <small style="color:var(--muted)">{e(m.get("posicion", ""))}</small>'
                  + (f'<div style="font-size:12px;font-weight:400;color:var(--muted);white-space:normal">{sub}</div>' if sub else '') + '</td>'
                  f'<td class="tm">{mov_lado(m.get("de"))}</td><td class="tm">{mov_lado(m.get("a"))}</td><td class="hm">{e(med) or "—"}</td></tr>')
-    return (f'<div class="tbl-box"><table class="lt"><thead><tr><th class="hm">Fecha</th><th>Tipo</th><th class="tm">Jugador</th><th class="tm">De</th><th class="tm">A</th><th class="hm">Est. · peso</th></tr></thead>'
+    cards = ''
+    for m in M:
+        t = m.get('tipo', '')
+        tag = (f'<b style="background:{MOV_COLOR.get(G.norm(t), "#555")};color:#fff;font-size:10px;letter-spacing:.06em;padding:1px 5px;border-radius:3px">{e(t.upper())}</b>' if t else '')
+        sub = ' · '.join(e(x) for x in (m.get('procedencia', ''), m.get('detalle', '')) if x)
+        nm = f'<a href="{m["url"]}" style="color:inherit">{e(m["jugador"])}</a>' if m.get('url') else e(m['jugador'])
+        cards += (f'<li><div class="mvc-1"><b>{nm}</b> <small>{e(m.get("posicion", ""))}</small> <span aria-hidden="true">→</span> {mov_lado(m.get("a"))}</div>'
+                  f'<div class="mvc-2">{tag} {mov_fecha(m.get("fecha"))}' + (f' · de {mov_lado(m.get("de"))}' if (m.get('de') or '').strip().upper() in SHORT else '') + '</div>'
+                  + (f'<div class="mvc-3">{sub}</div>' if sub else '') + '</li>')
+    css = ('<style>.mvc{display:none;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--surface)}'
+           '.mvc li{padding:10px 12px;border-top:1px solid var(--line);display:grid;gap:4px}.mvc li:first-child{border-top:0}'
+           '.mvc-1{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:15px}.mvc-1 small{color:var(--muted)}.mvc-1 img{width:22px;height:22px}'
+           '.mvc-2{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12px;color:var(--muted)}.mvc-2 img{width:18px;height:18px}.mvc-2 a{color:var(--muted)!important}'
+           '.mvc-3{font-size:12px;color:var(--muted)}@media (max-width:640px){.mvt{display:none}.mvc{display:block}}</style>')
+    return (css + f'<ul class="mvc">{cards}</ul><div class="tbl-box mvt"><table class="lt"><thead><tr><th class="hm">Fecha</th><th>Tipo</th><th class="tm">Jugador</th><th class="tm">De</th><th class="tm">A</th><th class="hm">Est. · peso</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
 
 
@@ -445,6 +461,7 @@ AUTO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'lfa_jug
 
 
 def pslug(x):
+    x = re.sub(r'\s*\([^)]*\)', '', x)   # «José Antonio (apellidos por confirmar)» conserva la URL de «José Antonio»
     x = unicodedata.normalize('NFD', x.lower())
     x = ''.join(c for c in x if unicodedata.category(c) != 'Mn')
     return re.sub(r'[^a-z0-9]+', '-', x).strip('-')
@@ -1238,6 +1255,48 @@ def _corto(d):
     return ' '.join(out)
 
 
+# «Elige tu equipo» del inicio de la LFA: mismo bloque .hfav que el inicio de la Nacional (guarda lmu-fav-lfa, igual que el botón de cada equipo)
+HFAV_CSS = ('<style>.hfav{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:14px;margin:6px 0 14px;display:grid;gap:10px}'
+            '.hfav-t{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}.hfav .sub{margin:0}'
+            '.hfg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}@media (max-width:640px){.hfg{grid-template-columns:repeat(3,1fr)}}'
+            '.hfg button{font:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:8px 4px 6px;display:grid;justify-items:center;gap:4px;cursor:pointer;color:var(--ink)}'
+            '.hfg button:hover{border-color:var(--accent)}.hfg button span{font-size:11px;line-height:1.15;text-align:center;color:var(--muted)}.hfg img{width:36px;height:36px;image-rendering:pixelated}'
+            '.hfav-h{display:flex;gap:12px;align-items:center}.hfav-h>div{display:grid;gap:2px}.hfav-h b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:26px;text-transform:uppercase;line-height:1}'
+            '.hfav-h img{width:48px;height:48px;image-rendering:pixelated}.hfav-gs{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media (max-width:480px){.hfav-gs{grid-template-columns:1fr}}'
+            '.hfav-g{border:1px solid var(--line);border-radius:4px;padding:8px 10px;display:grid;gap:2px;color:var(--ink);text-decoration:none}.hfav-g b{font-size:16px}.hfav-g span:last-child{font-size:13px;color:var(--muted)}'
+            '.hfav-l{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px}.hfav-l a{color:var(--ink);font-weight:600}'
+            '.hfav-l button{font:inherit;font-size:13px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0;margin-left:auto}</style>')
+
+
+def fav_home(teams, TN):
+    rec = {k: (w, l, i + 1) for i, (k, w, l, pf, pa) in enumerate(PREV['table'])}
+    D = {}
+    for t in teams:
+        k = t['clave']
+        if k not in TSLUG:
+            continue
+        mv = [m for m in MOVS if k in (m.get('a', '').upper(), m.get('de', '').upper())]
+        dp = [d for d in DPICKS if d['k'] == k and not G.norm(d['jugador']).startswith('seleccion anulada')]
+        D[k] = {'n': tname(TN, k), 'u': team_path(k), 'i': f'/img/lfa/{k}.png',
+                'r': (f'{rec[k][0]}-{rec[k][1]} en {PREV["season"]} · {rec[k][2]}.º lugar' if k in rec else f'Nuevo en {SEASON}'),
+                'mv': len(mv), 'mvl': ', '.join(m['jugador'] for m in mv[:3]), 'dp': len(dp), 'dpl': ', '.join(d['jugador'] for d in dp[:3]),
+                'b': t.get('boletos') if (t.get('boletos') or '').startswith('http') else ''}
+    js = ('<script>(function(){const D=' + json.dumps(D, ensure_ascii=False) + ',K="lmu-fav-lfa",el=document.getElementById("lfav");'
+          'const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
+          'const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};'
+          'const set=k=>{try{k?localStorage.setItem(K,k):localStorage.removeItem(K)}catch(e){}try{gtag("event",k?"equipo_favorito":"quitar_favorito",{liga:"LFA",equipo:k||""})}catch(e){}paint()};'
+          'function paint(){const k=get(),t=k&&D[k];el.classList.toggle("on",!!t);'
+          'if(!t){el.innerHTML=\'<div class="hfav-t">★ Elige tu equipo</div><p class="sub">Tócalo una vez y lo verás primero aquí y como «Mi equipo» arriba en toda la LFA.</p><div class="hfg">\''
+          '+Object.entries(D).map(([c,x])=>`<button type="button" data-k="${c}" aria-label="${esc(x.n)}"><img src="${x.i}" alt="" width="36" height="36"><span>${esc(x.n)}</span></button>`).join("")+"</div>";'
+          'el.querySelectorAll("[data-k]").forEach(b=>b.addEventListener("click",()=>set(b.dataset.k)));return}'
+          'el.innerHTML=`<div class="hfav-h"><img src="${t.i}" alt="" width="48" height="48"><div><span class="hfav-t">★ Tu equipo</span><b>${esc(t.n)}</b><span class="sub" style="margin:0">${esc(t.r)}</span></div></div>'
+          '<div class="hfav-gs"><a class="hfav-g" href="${t.u}"><span class="tvl">Movimientos rumbo a ' + str(SEASON) + '</span><b>${t.mv?t.mv+(t.mv>1?" movimientos":" movimiento"):"Sin movimientos todavía"}</b><span>${esc(t.mvl||"Firmas y trades del equipo")}</span></a>'
+          '<a class="hfav-g" href="/lfa/draft/"><span class="tvl">Draft LFA ' + str(SEASON) + '</span><b>${t.dp} ${t.dp===1?"selección":"selecciones"}</b><span>${esc(t.dpl)}</span></a></div>'
+          '<div class="hfav-l"><a href="${t.u}">Página del equipo →</a><a href="${t.u}#roster">Roster →</a>${t.b?`<a href="${t.b}" rel="noopener" target="_blank">Boletos →</a>`:""}<button type="button" data-clear>Cambiar de equipo</button></div>`;'
+          'el.querySelector("[data-clear]").addEventListener("click",()=>set(null))}paint()})()</script>')
+    return HFAV_CSS + '<section class="hfav" id="lfav"><div class="hfav-t">★ Elige tu equipo</div></section>' + js
+
+
 def draft_resultados(TN):
     """Resultado del Draft para la ONEFA (lo leen jugadores.py, extras.py y generate.py en la siguiente corrida) y el bloque de temporada baja de los inicios."""
     P_ = [d for d in sorted(DPICKS, key=lambda d: d['pick']) if d.get('jugador') and not G.norm(d['jugador']).startswith('seleccion anulada')]
@@ -1271,6 +1330,27 @@ def off_block(rows):
         y = re.sub(r'<script id="off-data">.*?</script>', '', x, flags=re.S).replace('</head>', tag + '</head>', 1)
         if y != x:
             open(fp, 'w', encoding='utf-8').write(y)
+
+
+def draft_resumen(TN):
+    """Arriba de /lfa/draft/ cuando ya terminó: pick #1, total, cuántos de la ONEFA y el equipo de la ONEFA que más aportó (mismos .champb y .facts4)."""
+    P_ = [d for d in sorted(DPICKS, key=lambda d: d['pick']) if d.get('jugador') and not G.norm(d['jugador']).startswith('seleccion anulada')]
+    if not P_:
+        return ''
+    on = [d for d in P_ if d.get('onefa_url') or 'ya no compite' in (d.get('onefa') or '')]
+    by = {}
+    for d in on:
+        by.setdefault(d['onefa'], []).append(d)
+    top = max(by.items(), key=lambda x: len(x[1])) if by else None
+    d1 = P_[0]
+    nm = f'<a href="{d1["url"]}" style="color:inherit">{e(d1["jugador"])}</a>' if d1.get('url') else e(d1['jugador'])
+    anul = sum(1 for d in DPICKS if G.norm(d.get('jugador') or '').startswith('seleccion anulada'))
+    return (f'<div class="champb"><span>Pick #1 · {e(SHORT.get(d1["k"], d1["k"]))}</span><b>{nm}</b><span style="margin-top:4px">{e(" · ".join(x for x in (d1.get("pos"), d1.get("onefa")) if x))}</span></div>'
+            '<div class="facts4 num" style="margin-top:10px">'
+            f'<div><b>{len(P_)}</b><span>selecciones válidas (+{anul} anuladas)</span></div><div><b>{len(on)}</b><span>de la ONEFA</span></div>'
+            f'<div><b>{len(by)}</b><span>equipos de la ONEFA</span></div>'
+            + (f'<div><b>{len(top[1])}</b><span>{e(top[0])}, el que más aportó</span></div>' if top else '') + '</div>'
+            '<p class="sub" style="margin-top:8px"><a href="#selecciones">Las selecciones</a> · <a href="#dl-esc">Por equipo de la ONEFA</a> · <a href="/prospectos-2026/">Qué pasó con los prospectos</a></p>')
 
 
 def draft_sections(TN):
@@ -1426,7 +1506,8 @@ def build(local):
     nav, ld_b = G.crumbs([('Inicio', '/'), ('LFA', None)])
     body = f'<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">LFA {SEASON}: Liga de Fútbol Americano Profesional</h1><div style="height:8px"></div>'
     body += (f'<p style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Tabla, juegos y marcadores en vivo de la liga profesional de México, los {max(10, len(teams))} equipos de {SEASON} y los jugadores que llegan desde la ONEFA. '
-             f'La temporada {SEASON} arranca el {SEASON_START}; ' + (f'el Draft fue el {DRAFT_DATE[1]}: <a href="/lfa/draft/">resumen del Draft {SEASON}</a>.</p>' if datetime.datetime.now(datetime.timezone.utc) > datetime.datetime.fromisoformat(DRAFT_DATE[0]) + datetime.timedelta(days=3) else f'el Draft es el {DRAFT_DATE[1]}.</p>'))
+             f'La temporada {SEASON} arranca el {SEASON_START}; ' + (f'el Draft fue {DRAFT_RANGO}: <a href="/lfa/draft/">resumen del Draft {SEASON}</a>.</p>' if datetime.datetime.now(datetime.timezone.utc) > datetime.datetime.fromisoformat(DRAFT_DATE[0]) + datetime.timedelta(days=3) else f'el Draft es el {DRAFT_DATE[1]}.</p>'))
+    body += fav_home(teams, TN)
     order = draft_order()
     if datetime.datetime.now(datetime.timezone.utc) < datetime.datetime.fromisoformat(DRAFT_DATE[0]) + datetime.timedelta(days=1):
         body += draft_hero(order, TN)
@@ -1441,11 +1522,14 @@ def build(local):
         nf = sum(1 for m in MOVS if G.norm(m.get('tipo', '')) == 'firma')
         nt = sum(1 for m in MOVS if G.norm(m.get('tipo', '')) == 'trade')
         body += (f'<div class="cta2" style="margin-top:10px"><a href="/lfa/movimientos/"><b>Movimientos rumbo a {SEASON}</b><span>{nf} firmas y {nt} trades: quién llega a cada equipo y de dónde viene</span></a>'
-                 f'<a href="/lfa/draft/"><b>Draft LFA {SEASON}</b><span>Las 106 selecciones, equipo por equipo</span></a></div>')
+                 f'<a href="/lfa/draft/"><b>Draft LFA {SEASON}</b><span>Las {len([d for d in DPICKS if d.get("jugador") and "anulad" not in G.norm(d.get("jugador",""))])} selecciones, equipo por equipo</span></a></div>')
         if MOVS:
             body += (f'<h2 id="movimientos" style="font-size:28px;margin-top:18px">Últimos movimientos</h2>' + movs_html(MOVS[:5])
                      + '<p class="sub" style="margin-top:6px"><a href="/lfa/movimientos/">Todos los movimientos →</a></p>')
-    rows = ''.join(f'<tr class="{"q" if i < 4 else ""}"><td>{i + 1}</td><td class="tm"><div>{chip(k)}{e(tname(TN, k))}</div></td><td>{w}-{l}</td><td>{pf}</td><td>{pa}</td><td class="hm">{"+" if pf - pa > 0 else ""}{pf - pa}</td></tr>'
+    CUT = ('<tr class="cut"><td colspan="6" style="padding:0;border-bottom:0"><div class="cutline"><b>Línea de corte · semifinales</b></div></td></tr>'
+           '<style>.cutline{position:relative;height:22px;display:flex;align-items:center}.cutline::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:var(--cut);transform:translateY(-50%)}'
+           '.cutline b{position:relative;margin-left:10px;background:var(--cut);color:#1B1600;font-family:var(--display);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:2px;font-weight:700}</style>')
+    rows = ''.join((CUT if i == 4 else '') + f'<tr class="{"q" if i < 4 else ""}"><td>{i + 1}</td><td class="tm"><div>{chip(k)}{e(tname(TN, k))}</div></td><td>{w}-{l}</td><td>{pf}</td><td>{pa}</td><td class="hm">{"+" if pf - pa > 0 else ""}{pf - pa}</td></tr>'
                    for i, (k, w, l, pf, pa) in enumerate(PREV['table']))
     body += f'<h2 id="tabla" style="font-size:28px;margin-top:18px">Tabla de posiciones</h2><div id="l-tabla"><p class="gm-meta">{e(PREV["note"])}</p><div class="tbl-box"><table class="lt"><thead><tr><th>#</th><th class="tm">Equipo</th><th>G-P</th><th>PF</th><th>PC</th><th class="hm">Dif</th></tr></thead><tbody>{rows}</tbody></table></div></div>'
     body += f'<h2 id="juegos" style="font-size:28px;margin-top:22px">Juegos</h2><div id="l-juegos">{duelos_html(TN, [t["clave"] for t in teams], full=False)}</div>'
@@ -1659,7 +1743,11 @@ def build(local):
         out.append(G.write(team_path(k), page(f'{t["equipo"]}: equipo de la LFA {SEASON}', f'{t["equipo"]} en la LFA {SEASON}: roster, historia, temporada por temporada, estadio, head coach, Tazón México y Draft.', team_path(k), b, [ld_b, ldt])))
     # Draft
     nav, ld_b = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), (f'Draft {SEASON}', None)])
-    b = nav + f'<h1 class="gm-h1">Draft LFA {SEASON}</h1><p class="gm-meta">{DRAFT_DATE[1]}, en el {DRAFT_SEDE}. Transmisión: <a href="{DRAFT_TV[1]}" rel="noopener">{DRAFT_TV[0]}</a>. Los equipos de la LFA eligen a jugadores que terminaron su elegibilidad en la ONEFA.</p>'
+    if DRAFT_OVER:
+        b = nav + (f'<h1 class="gm-h1">Draft LFA {SEASON}: resultados</h1><p class="gm-meta">Se realizó {DRAFT_RANGO}: la fase 1 en el {DRAFT_SEDE} y las fases 2 y 3 en línea. '
+                   f'Transmisión: <a href="{DRAFT_TV[1]}" rel="noopener">{DRAFT_TV[0]}</a>. Los equipos de la LFA eligieron a jugadores que terminaron su elegibilidad en la ONEFA.</p>')
+    else:
+        b = nav + f'<h1 class="gm-h1">Draft LFA {SEASON}</h1><p class="gm-meta">{DRAFT_DATE[1]}, en el {DRAFT_SEDE}. Transmisión: <a href="{DRAFT_TV[1]}" rel="noopener">{DRAFT_TV[0]}</a>. Los equipos de la LFA eligen a jugadores que terminaron su elegibilidad en la ONEFA.</p>'
     # nombres de la ONEFA para ligar en vivo cada selección con su perfil (se pide solo cuando ya hay selecciones)
     try:
         REG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'ids_jugadores.json'), encoding='utf-8'))
@@ -1672,7 +1760,7 @@ def build(local):
     except Exception as ex:
         print('aviso: jugadores.json del Draft:', ex)
     s_last, s_esc, s_res = draft_sections(TN)
-    b += s_last
+    b += draft_resumen(TN) if DRAFT_OVER else s_last
     hero_ = draft_hero(order, TN, here=True)
     PK = {d['pick']: d for d in DPICKS}
     trs = ''
@@ -1713,11 +1801,16 @@ def build(local):
           f'<p class="note">Fuente: {NEED_SRC}.</p>')
     b += f'<h2 style="font-size:26px;margin-top:22px">Los prospectos de la ONEFA</h2>' + top10_html()
     b += (f'<p class="gm-meta" style="margin-top:12px">Los demás declarados, los mejores por posición y el top 15 completo están en la página de prospectos, con su perfil y estadísticas de la Liga Mayor.</p>'
-          f'<div class="cta2 one"><a href="/prospectos-2026/"><b>Ver todos los prospectos al Draft {SEASON}</b><span>14 Grandes y Conferencia Nacional</span></a></div>')
+          + (f'<div class="cta2 one"><a href="/prospectos-2026/"><b>Resultados del Draft para la ONEFA</b><span>Qué pasó con cada prospecto de los 14 Grandes y la Nacional</span></a></div>' if DRAFT_OVER else f'<div class="cta2 one"><a href="/prospectos-2026/"><b>Ver todos los prospectos al Draft {SEASON}</b><span>14 Grandes y Conferencia Nacional</span></a></div>'))
     b += f'<h2 style="font-size:22px;margin-top:22px">Primera ronda del Draft {PREV["season"]}</h2><div class="tbl-box"><table class="lt"><thead><tr><th class="hm">#</th><th class="tm">Equipo</th><th class="tm">Jugador · posición · equipo ONEFA</th></tr></thead><tbody>{dr}</tbody></table></div>'
     b += '<p class="note">Fuentes: orden de selección publicado por la LFA en Facebook (4 de diciembre de 2026); Zócalo (fecha del Draft); Por Esto y Radio Davinci Cancún (equipos de expansión). Sitio no oficial; no está afiliado a la LFA.</p>'
     ld_ev = {'@context': 'https://schema.org', '@type': 'Event', 'name': f'Draft LFA {SEASON}', 'startDate': DRAFT_DATE[0], 'endDate': '2026-12-09T23:59:00-06:00', 'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/MixedEventAttendanceMode', 'location': [{'@type': 'Place', 'name': 'Foro Total Play', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Ciudad de México', 'addressCountry': 'MX'}}, {'@type': 'VirtualLocation', 'url': DRAFT_TV[1]}], 'organizer': {'@type': 'SportsOrganization', 'name': 'Liga de Fútbol Americano Profesional (LFA)', 'url': 'https://www.lfa.mx'}, 'description': f'Draft de la LFA {SEASON} en 3 fases: 7 de diciembre presencial en el Foro Total Play, 8 de diciembre virtual y 9 de diciembre draft de expansión. Selecciones en vivo y prospectos de la ONEFA.', 'image': 'https://ligamayorunofficial.com/og.png', 'url': 'https://ligamayorunofficial.com/lfa/draft/'}
-    out.append(G.write('/lfa/draft/', page(f'Draft LFA {SEASON} en vivo: selecciones, orden y prospectos', f'Draft LFA {SEASON} en vivo: {DRAFT_DATE[1]}, Foro Total Play, transmisión en YouTube. Selecciones pick por pick, orden oficial con cambios, Top 15 de prospectos de la ONEFA y draft de expansión de Toros, Makos y Panteras.', '/lfa/draft/', b, [ld_b, ld_ev], og_img=make_og('/lfa/draft/og.png', f'Draft LFA {SEASON} · selecciones en vivo · Top 15 · prospectos', 'DRAFT 2027'))))
+    if DRAFT_OVER:
+        out.append(G.write('/lfa/draft/', page(f'Draft LFA {SEASON}: resultados, las {len([d for d in DPICKS if d.get("jugador") and "anulad" not in G.norm(d.get("jugador",""))])} selecciones y de qué equipo de la ONEFA vino cada una',
+                                               f'Resultados del Draft LFA {SEASON} ({DRAFT_RANGO}): pick por pick, la clase de cada equipo, cuántos jugadores aportó cada equipo de la ONEFA y los cambios.',
+                                               '/lfa/draft/', b, [ld_b, ld_ev], og_img=make_og('/lfa/draft/og.png', f'Draft LFA {SEASON} · resultados · las selecciones', 'DRAFT 2027'))))
+    else:
+      out.append(G.write('/lfa/draft/', page(f'Draft LFA {SEASON} en vivo: selecciones, orden y prospectos', f'Draft LFA {SEASON} en vivo: {DRAFT_DATE[1]}, Foro Total Play, transmisión en YouTube. Selecciones pick por pick, orden oficial con cambios, Top 15 de prospectos de la ONEFA y draft de expansión de Toros, Makos y Panteras.', '/lfa/draft/', b, [ld_b, ld_ev], og_img=make_og('/lfa/draft/og.png', f'Draft LFA {SEASON} · selecciones en vivo · Top 15 · prospectos', 'DRAFT 2027'))))
     # perfiles de jugadores de la LFA (los que ya tenían perfil de la ONEFA conservan ese)
     import jugadores as J
     for k, P_ in R.items():

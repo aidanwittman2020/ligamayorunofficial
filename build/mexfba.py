@@ -9,7 +9,8 @@ import collections, difflib, html, json, os, re, unicodedata
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'mexfba_onefa.json')
 FUENTE = 'MexFBA (ftblscore.com)'
 # nombre del equipo en MexFBA -> clave del sitio
-TM = {'Auténticos Tigres': 'TIG', 'Aztecas UDLAP': 'UDL', 'Borregos Ciudad México': 'CCM', 'Borregos Estado México': 'CEM', 'Borregos Guadalajara': 'GDL',
+TM = {'Borregos México': 'CEM',   # así le decía MexFBA a Borregos CEM de 2021 a 2024
+      'Auténticos Tigres': 'TIG', 'Aztecas UDLAP': 'UDL', 'Borregos Ciudad México': 'CCM', 'Borregos Estado México': 'CEM', 'Borregos Guadalajara': 'GDL',
       'Borregos Monterrey': 'MTY', 'Borregos Puebla': 'PUE', 'Burros Blancos IPN': 'BUR', 'Búhos IPN': 'BUH', 'Cardinals IWB': 'UIW', 'Frailes UT': 'FRA',
       'Halcones UV': 'HAL', 'Leones UAC': 'LAC', 'Leones UAMN': 'LAN', 'Leones UAQ': 'LQR', 'Linces UVM LV': 'UVM', 'Lobos UAdeC': 'UAC', 'Lobos ULM': 'ULM',
       'Panteras Siglo XXI': 'PAN', 'Potros ITSON': 'ITS', 'Potros Salvajes UAEM': 'PSA', 'Pumas Acatlán': 'PAC', 'Pumas CU': 'PUM', 'Tecos UAG': 'TEC',

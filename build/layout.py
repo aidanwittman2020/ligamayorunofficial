@@ -8,7 +8,7 @@ import os
 import re
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-CSS_V = '34'
+CSS_V = '36'
 LINK = f'<link rel="stylesheet" href="/layout.css?v={CSS_V}" id="lay">'
 
 import datetime
@@ -51,6 +51,8 @@ def marca(h, lg):
     if m:
         hd = re.sub(r'(?:Liga Mayor|LFA) <span>Unofficial</span>|<picture class="brpic.*?</picture>|<img class="brimg"[^>]*>', lambda x: brand_img(lg), m.group(0), flags=re.S)
         h = h.replace(m.group(0), hd, 1)
+    h = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#5A0F0B">' if lg == 'lfa' else '<meta name="theme-color" content="#111412">', h, count=1)   # barra del navegador: LFA en rojo oscuro
+    h = re.sub(r'<html lang="es-MX"[^>]*>', '<html lang="es-MX" data-lg="lfa">' if lg == 'lfa' else '<html lang="es-MX">', h, count=1)   # LFA: interfaz en rojo
     h = re.sub(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>', '', h)
     h = re.sub(r'(<link rel="manifest"[^>]*>)', lambda x: x.group(1) + icon_links(lg), h, count=1)
     d = MARCA[lg][0]
