@@ -916,7 +916,13 @@ def lfa_game_page(TN, g, D, tv, byid, HC, rec):
           'competitor': [{'@type': 'SportsTeam', 'name': A}, {'@type': 'SportsTeam', 'name': H}],
           'performer': [{'@type': 'SportsTeam', 'name': A}, {'@type': 'SportsTeam', 'name': H}],
           'organizer': {'@type': 'SportsOrganization', 'name': 'LFA'},
-          'location': {'@type': 'Place', 'name': venue, 'address': {'@type': 'PostalAddress', 'addressLocality': tname(TN, h), 'addressCountry': 'MX'}}}
+          'location': {'@type': 'Place', 'name': venue, 'address': {'@type': 'PostalAddress', 'addressLocality': tname(TN, h), 'addressCountry': 'MX'}},
+          'image': [G.URL + '/og-lfa.png']}
+    _mn = {'ene': 1, 'feb': 2, 'mar': 3, 'abr': 4, 'may': 5, 'jun': 6, 'jul': 7, 'ago': 8, 'sep': 9, 'oct': 10, 'nov': 11, 'dic': 12}.get(mm[:3].lower())
+    if _mn and dd.isdigit():   # Google exige startDate en los eventos
+        ev['startDate'] = f'{yr}-{_mn:02d}-{int(dd):02d}'
+        ev['endDate'] = ev['startDate']
+        ev['eventStatus'] = 'https://schema.org/EventScheduled'
     return page(title, desc, path, b, [ev, bld])
 
 

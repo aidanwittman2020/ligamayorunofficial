@@ -270,7 +270,7 @@ def crumbs(items):
             parts.append(f'<span class="cur" aria-current="page">{e(n)}</span>')
     nav = '<nav class="crumbs" aria-label="Ruta">' + '<span class="sep" aria-hidden="true">/</span>'.join(parts) + '</nav>'
     ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': URL + (p or '')} for i, (n, p) in enumerate(items) if p]}
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, **({'item': URL + p} if p else {})} for i, (n, p) in enumerate(items)]}
     return nav, ld
 
 
