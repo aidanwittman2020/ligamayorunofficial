@@ -471,7 +471,7 @@ function draw(){const A=sel[0],B=sel[1],o=document.getElementById('cmp');if(!A&&
   const lowGood=r[4],win=a!=null&&b!=null&&a!==b&&r[1]!=='function'&&typeof r[1]!=='function'?((a>b)!==!!lowGood?0:1):-1;
   return`<tr><td class="${win===0?'w':''}">${f(a)}</td><th>${r[0]}</th><td class="${win===1?'w':''}">${f(b)}</td></tr>`}).join('');
   if(lines)h+=`<tr class="g"><td colspan="3">${g}</td></tr>`+lines}
- o.innerHTML=h+'</tbody></table><p class="note">Temporada regular · FBA Stats; lo que FBA no publica viene de Cover Cero. En verde, el mejor número de los dos. Si FBA no separa los TD por tierra y por recepción, solo aparece el total.</p>';
+ o.innerHTML=h+'</tbody></table><p class="note">Temporada regular · FBA Stats; lo que FBA no publica viene de Cover Cero y, si tampoco está ahí, de MexFBA (ftblscore.com). En verde, el mejor número de los dos. Si FBA no separa los TD por tierra y por recepción, solo aparece el total.</p>';
  try{history.replaceState(null,'','?a='+encodeURIComponent(A?A[8]:'')+'&b='+encodeURIComponent(B?B[8]:''))}catch(e){}}
 // búsqueda tolerante a acentos y faltas de ortografía (v/b, s/z/c, ll/y, h muda, una o dos letras de más o de menos)
 const ph=s=>nz(s).replace(/ll/g,'y').replace(/h/g,'').replace(/c([ei])/g,'s$1').replace(/z/g,'s').replace(/qu/g,'k').replace(/c/g,'k').replace(/v/g,'b').replace(/(.)\1/g,'$1');
