@@ -8,7 +8,7 @@ import sys, os
 import re
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-CSS_V = '36'
+CSS_V = '38'
 LINK = f'<link rel="stylesheet" href="/layout.css?v={CSS_V}" id="lay">'
 
 import datetime
@@ -20,14 +20,14 @@ SRCH = ('<a class="hsrch" href="/jugadores/?buscar" aria-label="Buscar jugador o
         'stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>')
 
 # Ligas del selector único. Para agregar Intermedia o Juvenil basta con sumar una línea aquí.
-LIGAS = [('14', '/', '14 Grandes', 'Liga Mayor ONEFA'), ('nac', '/nacional/', 'Nacional', 'Liga Mayor ONEFA · Conferencia Nacional'), ('lfa', '/lfa/', 'LFA', 'Liga profesional')]
-BRAND = {'14': ('/', 'Liga Mayor'), 'nac': ('/nacional/', 'Liga Mayor'), 'lfa': ('/lfa/', 'LFA')}
+LIGAS = [('14', '/', '14 Grandes', 'Liga Mayor ONEFA'), ('nac', '/nacional/', 'Nacional', 'Liga Mayor ONEFA · Conferencia Nacional'), ('lfa', '/lfa/', 'LFA', 'Liga profesional'), ('int', '/intermedia/', 'Intermedia', 'ONEFA · categoría Intermedia')]
+BRAND = {'14': ('/', 'Liga Mayor'), 'nac': ('/nacional/', 'Liga Mayor'), 'lfa': ('/lfa/', 'LFA'), 'int': ('/intermedia/', 'Intermedia')}
 
 
 # Títulos en pixel art (build/marca/titulos.py → site/img/marca/<marca>/). Siempre a tamaño entero: 1x en pantallas normales, 2x en retina.
-MARCA = {'14': ('liga-mayor', 'Liga Mayor Unofficial', 284), 'nac': ('liga-mayor', 'Liga Mayor Unofficial', 284), 'lfa': ('lfa', 'LFA Unofficial', 168)}
+MARCA = {'14': ('liga-mayor', 'Liga Mayor Unofficial', 284), 'nac': ('liga-mayor', 'Liga Mayor Unofficial', 284), 'lfa': ('lfa', 'LFA Unofficial', 168), 'int': ('intermedia', 'Intermedia Unofficial', 290)}
 # en celular va el apilado recortado (build/marca/movil.py): ancho y alto exactos para que no se escale
-MOVIL = {'liga-mayor': (88, 36), 'lfa': (83, 36)}
+MOVIL = {'liga-mayor': (88, 36), 'lfa': (83, 36), 'intermedia': (91, 36)}
 MARCA_V = '4'   # subir si se regeneran los títulos (el service worker guarda las imágenes)
 
 
@@ -51,8 +51,8 @@ def marca(h, lg):
     if m:
         hd = re.sub(r'(?:Liga Mayor|LFA) <span>Unofficial</span>|<picture class="brpic.*?</picture>|<img class="brimg"[^>]*>', lambda x: brand_img(lg), m.group(0), flags=re.S)
         h = h.replace(m.group(0), hd, 1)
-    h = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#5A0F0B">' if lg == 'lfa' else '<meta name="theme-color" content="#111412">', h, count=1)   # barra del navegador: LFA en rojo oscuro
-    h = re.sub(r'<html lang="es-MX"[^>]*>', '<html lang="es-MX" data-lg="lfa">' if lg == 'lfa' else '<html lang="es-MX">', h, count=1)   # LFA: interfaz en rojo
+    h = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#5A0F0B">' if lg == 'lfa' else '<meta name="theme-color" content="#0E2550">' if lg == 'int' else '<meta name="theme-color" content="#111412">', h, count=1)   # barra del navegador: LFA en rojo oscuro
+    h = re.sub(r'<html lang="es-MX"[^>]*>', f'<html lang="es-MX" data-lg="{lg}">' if lg in ('lfa', 'int') else '<html lang="es-MX">', h, count=1)   # LFA: interfaz en rojo
     h = re.sub(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>', '', h)
     h = re.sub(r'(<link rel="manifest"[^>]*>)', lambda x: x.group(1) + icon_links(lg), h, count=1)
     d = MARCA[lg][0]
@@ -68,12 +68,14 @@ def lgrow(lg):
         f'<a href="{u}"{" class=\"on\" aria-current=\"true\"" if k == lg else ""}>{t}</a>' for k, u, t, _ in LIGAS) + '</nav>'
 
 
-LPRE = {'lfa': 'lfa/', 'nac': 'nacional/'}   # <meta name="lmu-liga">: la página toma la liga de su equipo (perfiles y coaches)
+LPRE = {'lfa': 'lfa/', 'nac': 'nacional/', 'int': 'intermedia/'}   # <meta name="lmu-liga">: la página toma la liga de su equipo (perfiles y coaches)
 
 
 def liga(path):
     if path.startswith('lfa/'):
         return 'lfa'
+    if path.startswith('intermedia/'):
+        return 'int'
     if path.startswith('nacional/') or '/nacional/' in path:
         return 'nac'
     return '14'
@@ -82,6 +84,8 @@ def liga(path):
 def ctx_item(lg):
     """La opción del menú que cambia según el momento de la temporada."""
     hoy = datetime.date.today()
+    if lg == 'int':
+        return ('Playoffs', '/intermedia/juegos/#postemporada')
     if lg == 'lfa':
         return ('Draft', '/lfa/draft/') if hoy < datetime.date(2027, 2, 20) else ('Draft', '/lfa/draft/')
     if hoy.month in (11,) and hoy.day <= 30:
@@ -90,6 +94,8 @@ def ctx_item(lg):
 
 
 def menu(lg):
+    if lg == 'int':
+        return [('Tabla', '/intermedia/tabla/'), ('Juegos', '/intermedia/juegos/'), ('Equipos', '/intermedia/equipos/'), ('Estadísticas', '/intermedia/estadisticas/')]
     if lg == 'lfa':
         return [('Tabla', '/lfa/tabla/'), ('Juegos', '/lfa/juegos/'), ('Equipos', '/lfa/equipos/'), ('Estadísticas', '/lfa/estadisticas/')]
     if lg == 'nac':
@@ -98,6 +104,11 @@ def menu(lg):
 
 
 def mas_groups(lg):
+    if lg == 'int':
+        return [('Temporada', [('Calendario 2027', 'Las seis semanas y los playoffs', '/intermedia/juegos/'), ('Cómo funciona', 'Dos divisiones y el ascenso', '/intermedia/historia/')]),
+                ('Historia', [('Campeones', 'Quién ha ganado cada conferencia', '/intermedia/historia/#campeones'), ('¿Debe seguir la Intermedia?', 'Vota a favor o en contra', '/intermedia/historia/#debate')]),
+                ('Otras ligas', [('Liga Mayor', '14 Grandes y Conferencia Nacional', '/'), ('LFA', 'Liga profesional', '/lfa/')]),
+                ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', '/#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')])]
     if lg == 'lfa':
         return [('Temporada', [('Movimientos', 'Firmas, trades y bajas rumbo a 2027', '/lfa/movimientos/'), ('Draft 2027', 'Las selecciones de cada equipo', '/lfa/draft/'), ('Playoffs', 'Semifinales y Tazón México', '/lfa/playoffs/')]),
                 ('Historia', [('Historia de la LFA', 'Récords y equipos que ya no están', '/lfa/historia/'), ('Tazón México', 'Todos los campeones', '/lfa/historia/#campeones')]),
@@ -113,6 +124,11 @@ def mas_groups(lg):
 
 def active(path, lg):
     """Qué opción del menú se marca en cada página."""
+    if lg == 'int':
+        for pre, t in (('intermedia/tabla/', 'Tabla'), ('intermedia/juegos/', 'Juegos'), ('intermedia/equipos/', 'Equipos'), ('intermedia/estadisticas/', 'Estadísticas'), ('intermedia/historia/', 'Más')):
+            if path.startswith(pre):
+                return t
+        return ''
     if lg == 'lfa':
         for pre, t in (('lfa/tabla/', 'Tabla'), ('lfa/juegos/', 'Juegos'), ('lfa/equipos/', 'Equipos'), ('lfa/estadisticas/', 'Estadísticas'), ('lfa/lideres/', 'Estadísticas'), ('lfa/de-la-onefa/', 'Estadísticas'), ('lfa/draft/', 'ctx'), ('lfa/historia/', 'Más'), ('lfa/mas/', 'Más'), ('lfa/playoffs/', 'Más'), ('lfa/movimientos/', 'Más')):
             if path.startswith(pre):
@@ -174,14 +190,16 @@ def fit_js():
     t14, tn = team_map()
     import lfa as _L
     tl = {k: [_L.team_path(k), f'/img/lfa/{k}.png', _L.SHORT.get(k, k)] for k in _L.TSLUG}
+    import intermedia as _I
+    ti = {k: [_I.path_t(k), v[4], v[1]] for k, v in _I.TEAMS.items()}
     return ('<script id="fit-nav">document.addEventListener(\'click\',e=>{document.querySelectorAll(\'details.lgdd[open]\').forEach(d=>{if(!d.contains(e.target))d.open=false})});'
             '(function(){const n=document.getElementById(\'topnav\');if(!n)return;const cx=n.querySelector(\'a.ctx\');'
             'function fit(){n.style.gap=\'\';if(cx)cx.style.display=\'\';if(innerWidth<769)return;let g=parseFloat(getComputedStyle(n).columnGap)||28;'
             'while(n.scrollWidth>n.clientWidth+1&&g>8){g-=1;n.style.gap=g+\'px\'}if(n.scrollWidth>n.clientWidth+1&&cx){cx.style.display=\'none\'}}'
             'fit();addEventListener(\'resize\',fit);document.fonts&&document.fonts.ready.then(fit)})();'
-            '(function(){const T=' + json.dumps({'14': t14, 'nac': tn, 'lfa': tl}, ensure_ascii=False) + ';const h=document.querySelector(\'header.top\');if(!h)return;const lg=h.dataset.lg||\'14\';'
-            'let k14=null,kn=null,kl=null;try{k14=localStorage.getItem(\'lmu-fav\');kn=localStorage.getItem(\'lmu-fav-nac\');kl=localStorage.getItem(\'lmu-fav-lfa\')}catch(e){}'
-            'const t=lg===\'lfa\'?(kl&&T.lfa[kl]):lg===\'nac\'?(kn&&T.nac[kn])||(k14&&T[\'14\'][k14]):(k14&&T[\'14\'][k14])||(kn&&T.nac[kn]);if(!t)return;const c=h.querySelector(\'.confs\');if(!c||c.querySelector(\'.myt\'))return;'
+            '(function(){const T=' + json.dumps({'14': t14, 'nac': tn, 'lfa': tl, 'int': ti}, ensure_ascii=False) + ';const h=document.querySelector(\'header.top\');if(!h)return;const lg=h.dataset.lg||\'14\';'
+            'let k14=null,kn=null,kl=null,ki=null;try{k14=localStorage.getItem(\'lmu-fav\');kn=localStorage.getItem(\'lmu-fav-nac\');kl=localStorage.getItem(\'lmu-fav-lfa\');ki=localStorage.getItem(\'lmu-fav-int\')}catch(e){}'
+            'const t=lg===\'int\'?(ki&&T.int[ki]):lg===\'lfa\'?(kl&&T.lfa[kl]):lg===\'nac\'?(kn&&T.nac[kn])||(k14&&T[\'14\'][k14]):(k14&&T[\'14\'][k14])||(kn&&T.nac[kn]);if(!t)return;const c=h.querySelector(\'.confs\');if(!c||c.querySelector(\'.myt\'))return;'
             'const a=document.createElement(\'a\');a.className=\'hsrch myt\';a.href=t[0];a.title=\'Mi equipo: \'+t[2];a.setAttribute(\'aria-label\',\'Mi equipo: \'+t[2]);'
             'a.innerHTML=\'<img src="\'+t[1]+\'" alt="" width="24" height="24"><span>Mi equipo</span>\';c.insertBefore(a,c.firstChild)})();'
             '[\'pageswap\',\'pagereveal\'].forEach(t=>addEventListener(t,e=>{const v=e.viewTransition;if(v){v.ready.catch(()=>{});v.finished.catch(()=>{});v.updateCallbackDone&&v.updateCallbackDone.catch(()=>{})}}));</script>')
@@ -203,12 +221,14 @@ def bottom(path):
     lg = liga(path)
     if lg == 'lfa':
         b, st, ms = '/lfa/', '/lfa/estadisticas/', '/lfa/mas/'
+    elif lg == 'int':
+        b, st, ms = '/intermedia/', '/intermedia/estadisticas/', '/intermedia/#info'
     else:
         b = '/nacional/' if lg == 'nac' else '/'
         st, ms = ('/estadisticas/#nacional' if lg == 'nac' else '/estadisticas/'), b + '#mas'
     a = active(path, lg)
-    on = {'Equipos': 'equipos', 'Estadísticas': 'stats', 'Tabla': 'tabla', 'Juegos': 'juegos', 'Más': 'mas', 'ctx': 'mas'}.get(a, 'inicio' if path in ('lfa/index.html',) else 'mas')
-    tb, jb, eb = (('/lfa/tabla/', '/lfa/juegos/', '/lfa/equipos/') if lg == 'lfa' else (b + '#tabla', b + '#juegos', b + '#equipos'))
+    on = {'Equipos': 'equipos', 'Estadísticas': 'stats', 'Tabla': 'tabla', 'Juegos': 'juegos', 'Más': 'mas', 'ctx': 'mas'}.get(a, 'inicio' if path in ('lfa/index.html', 'intermedia/index.html') else 'mas')
+    tb, jb, eb = (('/lfa/tabla/', '/lfa/juegos/', '/lfa/equipos/') if lg == 'lfa' else ('/intermedia/tabla/', '/intermedia/juegos/', '/intermedia/equipos/') if lg == 'int' else (b + '#tabla', b + '#juegos', b + '#equipos'))
     items = [('inicio', 'Inicio', b), ('tabla', 'Tabla', tb), ('juegos', 'Juegos', jb), ('equipos', 'Equipos', eb), ('stats', STATS_LABEL, st), ('mas', 'Más', ms)]
     return ('<nav class="btm" aria-label="Secciones">' + ''.join(
         f'<a href="{u}"{" aria-current=\"page\"" if k == on else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>{t}</a>' for k, t, u in items) + '</nav>' + BTM_JS)

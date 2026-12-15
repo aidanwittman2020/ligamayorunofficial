@@ -462,12 +462,14 @@ header.top .brand>span:first-of-type{display:inline!important}
 /* la línea inferior del encabezado toma el color de la liga */
 header.top{box-shadow:inset 0 -3px 0 #3DBE73!important;border-bottom:0!important}
 header.top[data-lg="lfa"]{box-shadow:inset 0 -3px 0 #E0433A!important}
+header.top[data-lg="int"]{box-shadow:inset 0 -3px 0 #3A7BEA!important}
 /* celular: logo apilado a tamaño exacto (1x / 2x) y el selector de liga con flechita en la misma barra */
 header.top .brpic{display:block;line-height:0}
 @media (max-width:768px){
   header.top .in{flex-wrap:nowrap!important;column-gap:10px!important}
   header.top .brpic-liga-mayor .brimg{width:88px!important;height:36px!important}
   header.top .brpic-lfa .brimg{width:83px!important;height:36px!important}
+  header.top .brpic-intermedia .brimg{width:91px!important;height:36px!important}
   header.top .lgrow{display:none!important}
   header.top .confs{margin-left:auto}
   header.top .confs a.myt span{display:none}
@@ -492,6 +494,20 @@ html[data-lg="lfa"] .champb{background:var(--surface);color:var(--ink);border:1p
 html[data-lg="lfa"] .champb span{color:var(--accent)}
 html[data-lg="lfa"] .champb span+b+span,html[data-lg="lfa"] .champb span[style]{color:var(--muted)}
 html[data-lg="lfa"] .champb b,html[data-lg="lfa"] .champb a{color:var(--ink)}
+
+/* ---------- Intermedia: los mismos acentos, en azul (el azul del título «Intermedia Unofficial») ----------
+   --lg: azul de marca para rellenos, barras y bordes (#3A7BEA). --accent: azul para texto y enlaces con contraste suficiente
+   (#1F4FA8 sobre fondo claro, #6FA0F2 sobre fondo oscuro). */
+html[data-lg="int"]{--lg:#3A7BEA;--lg2:#1F4FA8;--lg-ink:#FFFFFF;--accent:#1F4FA8;--accent-ink:#FFFFFF;--bad:var(--muted)}
+@media (prefers-color-scheme:dark){html[data-lg="int"]:not([data-theme="light"]){--accent:#6FA0F2;--lg2:#6FA0F2;--accent-ink:#FFFFFF;--bad:var(--muted)}}
+html[data-lg="int"][data-theme="dark"]{--accent:#6FA0F2;--lg2:#6FA0F2;--accent-ink:#FFFFFF;--bad:var(--muted)}
+html[data-lg="int"] .cta2 a,html[data-lg="int"] .card.draftc,html[data-lg="int"] .hfav{border-left-color:#3A7BEA!important}
+html[data-lg="int"] table.lt tr.q td:first-child{box-shadow:inset 3px 0 0 #3A7BEA}
+html[data-lg="int"]{--good:var(--accent)}
+html[data-lg="int"] .lt tr.q td{background:color-mix(in srgb,#3A7BEA 7%,transparent)}
+html[data-lg="int"] .poll-bar i:first-child{background:#3A7BEA!important}
+html[data-lg="int"] .champb{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:6px solid #3A7BEA;border-radius:4px}
+html[data-lg="int"] .champb span{color:var(--accent)}
 
 /* posición en las tarjetas de líderes y récords: «T-5» en una sola línea */
 .rk .rn{white-space:nowrap}

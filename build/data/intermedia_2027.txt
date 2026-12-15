@@ -1,0 +1,40 @@
+# Intermedia ONEFA 2027 — calendario completo (fuente: Tercer Cuarto, Instagram, 25 nov 2026). local | visita
+# Conf. Jacinto Licea: TIG Auténticos Tigres UANL, PUM Pumas CU, AGU Águilas Blancas IPN, LQR Leones Anáhuac Querétaro, LAM Leones Anáhuac México, CHE Cheyennes IPN
+# Conf. Mario Borges: PAC Pumas Acatlán, FRA Frailes UT, BUH Búhos Guinda IPN, UDG Leones Negros UDG, LAG Lagartos Football, PSA Potros Salvajes UAEM
+1|vie 5 o sáb 6 mar||PAC|CHE|FES Acatlán
+1|vie 5 o sáb 6 mar||LQR|BUH|Olimpo Anáhuac
+1|vie 5 mar|18:00|LAM|UDG|Cueva del León
+1|sáb 6 mar|12:00|FRA|TIG|Jaime Labastida
+1|sáb 6 mar|12:00|AGU|PSA|Santo Tomás
+1|sáb 6 mar|18:00|LAG|PUM|El Pantano
+2|vie 12 o sáb 13 mar||PAC|FRA|FES Acatlán
+2|vie 12 mar|18:00|CHE|LQR|Zacatenco
+2|vie 12 mar|18:00|LAM|PUM|Cueva del León
+2|vie 12 mar|19:00|TIG|AGU|Gaspar Mass
+2|vie 12 mar|19:00|PSA|LAG|J.J. Pichardo
+2|dom 14 mar|11:00|UDG|BUH|CUCEA
+3|vie 19 o sáb 20 mar||LQR|TIG|Olimpo Anáhuac
+3|vie 19 mar|19:00|PSA|PAC|J.J. Pichardo
+3|sáb 20 mar|12:00|PUM|CHE|Tapatío Méndez
+3|sáb 20 mar|12:00|AGU|LAM|Santo Tomás
+3|sáb 20 mar|15:00|BUH|FRA|Zacatenco
+3|dom 21 mar|11:00|UDG|LAG|CUCEA
+4|vie 2 o sáb 3 abr||PAC|UDG|FES Acatlán
+4|vie 2 abr|19:00|TIG|LAM|Gaspar Mass
+4|sáb 3 abr|12:00|PUM|LQR|Tapatío Méndez
+4|sáb 3 abr|12:00|AGU|CHE|Santo Tomás
+4|sáb 3 abr|12:00|FRA|PSA|Jaime Labastida
+4|sáb 3 abr|19:00|LAG|BUH|El Pantano
+5|vie 9 abr|15:00|LAG|PAC|El Pantano
+5|vie 9 abr|16:00|CHE|TIG|Zacatenco
+5|vie 9 abr|18:00|LAM|LQR|Cueva del León
+5|sáb 10 abr|11:00|BUH|PSA|Santo Tomás
+5|sáb 10 abr|12:00|PUM|AGU|Tapatío Méndez
+5|dom 11 abr|11:00|UDG|FRA|CUCEA
+6|vie 16 o sáb 17 abr||LQR|AGU|Olimpo Anáhuac
+6|vie 16 abr|16:00|CHE|LAM|Zacatenco
+6|vie 16 abr|19:00|TIG|PUM|Gaspar Mass
+6|vie 16 abr|19:00|PSA|UDG|J.J. Pichardo
+6|sáb 17 abr|11:00|BUH|PAC|Santo Tomás
+6|sáb 17 abr|12:00|FRA|LAG|Jaime Labastida
+# Postemporada: semifinales 23-25 abril; final 30 abril - 2 mayo

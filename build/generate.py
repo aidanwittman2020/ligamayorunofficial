@@ -519,7 +519,7 @@ CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQNVclYf7g5WHDSejO-E_1xVXBF
 let V={},MY={};try{MY=JSON.parse(localStorage.getItem('lmu-votes')||'{}')}catch(e){}
 const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function draw(){document.querySelectorAll('[data-poll]').forEach(el=>{const id=el.dataset.poll,a=el.dataset.a,h=el.dataset.h,na=el.dataset.na,nh=el.dataset.nh,v=V[id]||{},my=MY[id];
- if(!my){el.innerHTML=`<span class="poll-q">¿Quién crees que gana?</span><div class="poll-b"><button type="button" data-vote="${a}">${esc(na)}</button><button type="button" data-vote="${h}">${esc(nh)}</button></div><span class="poll-n">Vota para ver qué piensa la afición</span>`;return}
+ if(!my){el.innerHTML=`<span class="poll-q">${esc(el.dataset.q||'¿Quién crees que gana?')}</span><div class="poll-b"><button type="button" data-vote="${a}">${esc(na)}</button><button type="button" data-vote="${h}">${esc(nh)}</button></div><span class="poll-n">Vota para ver qué piensa la afición</span>`;return}
  const x=v[a]||0,y=v[h]||0,T=x+y||1,pa=Math.round(x/T*100);
  el.innerHTML=`<span class="poll-q">Así va la afición</span><div class="poll-r"><span>${esc(na)} <b>${pa}%</b></span><span><b>${100-pa}%</b> ${esc(nh)}</span></div><div class="poll-bar"><i style="width:${pa}%"></i><i style="width:${100-pa}%"></i></div><span class="poll-n">Tu voto: ${esc(my===a?na:nh)}</span>`})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vote]');if(!b)return;const p=b.closest('[data-poll]'),id=p.dataset.poll,k=b.dataset.vote;if(MY[id])return;MY[id]=k;
