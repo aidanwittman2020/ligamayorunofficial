@@ -286,7 +286,7 @@ function renderTabla(){const el=document.getElementById('l-tabla');if(!el)return
   const rows=t?t.map(r=>[r.k,r.w,r.l,r.pf,r.pa]):PREV.table;
   el.innerHTML=`<p class="gm-meta">${t?'Temporada '+__SEASON__+' · pasan los 4 primeros a semifinales.':esc(PREV.note)+' La tabla '+__SEASON__+' aparece aquí con el primer resultado.'}</p><div class="tbl-box"><table class="lt"><thead><tr><th>#</th><th class="tm">Equipo</th><th>G-P</th><th>PF</th><th>PC</th><th class="hm">Dif</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i<4?'q':''}"><td>${i+1}</td><td class="tm"><div>${chip(r[0])}${esc(tn(r[0]))}</div></td><td>${r[1]}-${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td class="hm">${r[3]-r[4]>0?'+':''}${r[3]-r[4]}</td></tr>`).join('')}</tbody></table></div>`}
 function gm(g){const f=fin(g),lv=live(g),p=f||lv,aw=f&&g.as>g.hs,hw=f&&g.hs>g.as;
-  return`<div class="lgm"><div class="m"><span>${RN[g.r]||'Semana '+esc(g.r)}${g.d?' · '+esc(g.d):''}</span><span class="${lv?'live':''}">${lv?'● En vivo'+(g.det?' · '+esc(g.det):''):f?'Final':esc(g.t?g.t+' h':'')}</span></div>
+  return`<div class="lgm"><div class="m"><span>${RN[g.r]||'Semana '+esc(g.r)}${g.d?' · '+esc(g.d):''}</span><span class="${lv?'live':''}">${lv?'● En vivo'+(g.det?' · '+esc(g.det):''):f?'Final':esc((g.t?g.t+' h':'')+(g.det?(g.t?' · ':'')+g.det:''))}</span></div>
   <div class="r ${f&&!aw?'l':''}">${chip(g.a)}${esc(tn(g.a))}</div><div class="s ${f&&!aw?'l':''}">${p?(g.as??0):''}</div><div class="r ${f&&!hw?'l':''}">${chip(g.h)}${esc(tn(g.h))}</div><div class="s ${f&&!hw?'l':''}">${p?(g.hs??0):''}</div></div>`}
 function renderJuegos(){const el=document.getElementById('l-juegos');if(!el)return;
   if(!GAMES.length)return;
@@ -311,7 +311,7 @@ img.lch{background:none!important;object-fit:contain}
 .dcd{display:flex;gap:8px;margin:10px 0}.dcd div{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 12px;text-align:center;min-width:64px}
 .dcd b{display:block;font-family:var(--display);font-size:28px}.dcd span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .org{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-weight:600}.org:hover{text-decoration:underline}.org img{width:20px;height:20px;object-fit:contain;flex:none}
-.ox{color:var(--muted);font-size:12px;font-weight:400}.lr td,.lr th,.ls td,.ls th{white-space:normal}.lr td.tm,.ls td.tm{min-width:0}.om,.lt td.tm div.om{display:none;margin-top:3px;font-size:13px;font-weight:400}.hf div:last-child{grid-column:1/-1}
+.ox{color:var(--muted);font-size:12px;font-weight:400}.lr td,.lr th,.ls td,.ls th{white-space:normal}.lr td.tm,.ls td.tm{min-width:0}.om,.lt td.tm div.om{display:none;margin-top:3px;font-size:13px;font-weight:400}.hf div:last-child{grid-column:1/-1}.drf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.drf button{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface,transparent);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}.drf button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#rfq{display:block;width:100%;max-width:440px;margin:4px 0 8px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;background:var(--surface,#fff);color:var(--ink)}
 @media (max-width:600px){.lr .hp{display:none}.om,.lt td.tm div.om{display:block}.lr td:first-child{width:26px}.ls td,.ls th{font-size:13px}}.lr td{vertical-align:middle}.hc{margin-top:2px}.hf dd{font-weight:600;font-size:14px}
 .t10{counter-reset:none;list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.t10 li{display:grid;grid-template-columns:30px 28px 1fr;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 10px}.t10 .n{font-family:var(--display);font-weight:800;font-size:20px;text-align:right}.t10 img{width:28px;height:28px;object-fit:contain}.t10 a{color:var(--ink);font-weight:700}.t10 small{display:block;color:var(--muted);font-size:12px}
 .dord li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.dord{list-style:none;padding:0;margin:8px 0 0}.dord .n{font-family:var(--display);font-weight:800;font-size:20px;width:28px;text-align:right}
@@ -1209,18 +1209,45 @@ def roster_html(k, R):
         oh, og = origin(p['u'])
         n_onefa += 1 if og else 0
         hw = ' · '.join(x for x in ((p['h'] + ' m') if p['h'] not in ('', '-') else '', (p['w'] + ' kg') if p['w'] not in ('', '-') else '') if x)
-        rows += (f'<tr><td>{e(p["n"])}</td><td class="tm"><b>{f'<a href="{p["url"]}" style="color:inherit">{e(p["name"])}</a>' if p.get("url") else e(p["name"])}</b>{"<span class=ox> · extranjero</span>" if p["nat"] in ("usa", "can") else ""}<div class="om">{oh}</div></td>'
+        rows += (f'<tr data-u="{ {g: l for g, _, l in GRUPOS}.get(grupo(p["pos"]), "x")}" data-q="{e(G.norm(p["name"] + " " + p["pos"] + " " + re.sub("<[^>]+>", " ", oh or "")))}"><td>{e(p["n"])}</td><td class="tm"><b>{f'<a href="{p["url"]}" style="color:inherit">{e(p["name"])}</a>' if p.get("url") else e(p["name"])}</b>{"<span class=ox> · extranjero</span>" if p["nat"] in ("usa", "can") else ""}<div class="om">{oh}</div></td>'
                  f'<td>{e(p["pos"])}</td><td class="tm hp">{oh}</td><td class="hm">{hw or "—"}</td></tr>')
     return (f'<h2 id="roster" style="font-size:28px;margin-top:22px">Roster {PREV["season"]}</h2>'
             f'<p class="gm-meta">{len(P)} jugadores; {n_onefa} vienen de equipos que hoy juegan la Liga Mayor de la ONEFA (toca el equipo para ver su página). '
-            f'El roster {SEASON} se arma en el Draft del {DRAFT_DATE[1].split(",")[0]} y en la pretemporada.</p>'
-            f'<div class="tbl-box"><table class="lt lr"><thead><tr><th>#</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Procedencia</th><th class="hm">Est. · peso</th></tr></thead><tbody>{rows}</tbody></table></div>'
-            '<p class="note">Roster oficial de la LFA (stats.lfa.mx). «Procedencia» es la universidad donde jugó antes de llegar a la liga.</p>')
+            + (f'Los que llegan para {SEASON} están en <a href="#nuevos">Nuevos para {SEASON}</a>.</p>' if DRAFT_OVER else f'El roster {SEASON} se arma en el Draft del {DRAFT_DATE[1].split(",")[0]} y en la pretemporada.</p>')
+            + f'<div class="tbl-box"><table class="lt lr rf"><thead><tr><th>#</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Procedencia</th><th class="hm">Est. · peso</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            + '<p class="note">Roster oficial de la LFA (stats.lfa.mx). «Procedencia» es la universidad donde jugó antes de llegar a la liga.</p>')
 
 
-def nuevos_html(k, TN, roster=False):
-    """Roster 2027 en construcción: quién llega a este equipo (Draft, firmas, trades, renovaciones). Misma tabla que el roster.
-    roster=True: el equipo no tiene roster de la temporada pasada, así que esta tabla ES su roster (sale en su lugar, con id=roster)."""
+# Grupos de posición para armar el roster por unidad y medir lo que le falta a cada equipo
+GRUPOS = [('QB', 'Quarterback', 'of'), ('RB', 'Corredor', 'of'), ('WR/TE', 'Receptor y ala cerrada', 'of'), ('OL', 'Línea ofensiva', 'of'),
+          ('DL', 'Línea defensiva', 'de'), ('LB', 'Linebacker', 'de'), ('DB', 'Back defensivo', 'de'), ('K/P', 'Pateador', 'st')]
+LADO = [('of', 'Ofensiva'), ('de', 'Defensiva'), ('st', 'Equipos especiales')]
+
+
+def grupo(pos):
+    """Grupo de una posición ('TE/WR' → WR/TE, 'OT' → OL, 'S' → DB). None si no hay posición clara (p. ej. «Defensa»)."""
+    x = re.split(r'[/,\s]+', (pos or '').upper().strip())[0]
+    return {'QB': 'QB', 'RB': 'RB', 'FB': 'RB', 'WR': 'WR/TE', 'TE': 'WR/TE', 'OL': 'OL', 'OT': 'OL', 'OG': 'OL', 'IOL': 'OL', 'C': 'OL', 'G': 'OL',
+            'DL': 'DL', 'DE': 'DL', 'DT': 'DL', 'NT': 'DL', 'LB': 'LB', 'ILB': 'LB', 'OLB': 'LB', 'DB': 'DB', 'CB': 'DB', 'S': 'DB', 'FS': 'DB', 'SS': 'DB',
+            'K': 'K/P', 'P': 'K/P', 'LS': 'K/P'}.get(x)
+
+
+def ref_grupos(R):
+    """Cuántos jugadores tuvo en promedio cada grupo en los rosters LFA de la temporada pasada (la referencia para «le faltan»)."""
+    T = [P for P in R.values() if P]
+    if not T:
+        return {}, 0
+    c = {g: 0 for g, _, _ in GRUPOS}
+    for P in T:
+        for x in P:
+            g = grupo(x.get('pos'))
+            if g:
+                c[g] += 1
+    return {g: round(v / len(T)) for g, v in c.items()}, round(sum(len(P) for P in T) / len(T))
+
+
+def llegadas(k):
+    """Quién llega a este equipo para la temporada que viene (Draft, trades, firmas, renovaciones)."""
     def hw(h, w):
         h, w = (h or '').replace('m', '').strip(), (w or '').lower().replace('kg', '').strip()
         return ' · '.join(x for x in ((h + ' m') if h not in ('', '-') else '', (w + ' kg') if w not in ('', '-') else '') if x) or '—'
@@ -1229,27 +1256,142 @@ def nuevos_html(k, TN, roster=False):
         if d.get('k') != k or not d.get('jugador') or G.norm(d['jugador']).startswith('seleccion anulada'):
             continue
         pr = (f'<a href="{d["onefa_url"]}">{e(d["onefa"])}</a>' if d.get('onefa') and d.get('onefa_url') else e(d.get('onefa') or '—'))
-        rows.append((0, d['pick'], '', d['jugador'], d.get('url'), d.get('pos', ''), f'Draft · pick {d["pick"]} ({rnd(d["pick"] - 1)}.ª ronda)', pr, hw(d.get('h'), d.get('w'))))
+        rows.append(dict(o=0, pick=d['pick'], n='', name=d['jugador'], url=d.get('url'), pos=d.get('pos', ''), how=f'Draft · pick {d["pick"]} ({rnd(d["pick"] - 1)}.ª ronda)', pr=pr, hw=hw(d.get('h'), d.get('w')), tipo='draft'))
     for m in MOVS:
         if (m.get('a') or '').upper() != k:
             continue
         t = (m.get('tipo') or 'Firma').strip()
         de_ = (m.get('de') or '').upper()
         how = (f'Trade · de {e(SHORT[de_])}' if t.lower() == 'trade' and de_ in SHORT else 'Renovación' if t.lower().startswith('renov') else f'{e(t)} · {mov_fecha(m.get("fecha"))}')
-        rows.append((1 if t.lower() != 'trade' else 0, 999, re.sub(r'\D', '', m.get('numero', '')), m['jugador'], m.get('url'), m.get('posicion', ''), how, e(m.get('procedencia') or '—'), hw(m.get('estatura'), m.get('peso'))))
+        rows.append(dict(o=1 if t.lower() != 'trade' else 0, pick=999, n=re.sub(r'\D', '', m.get('numero', '')), name=m['jugador'], url=m.get('url'), pos=m.get('posicion', ''), how=how,
+                         pr=e(m.get('procedencia') or '—'), hw=hw(m.get('estatura'), m.get('peso')), tipo='renov' if t.lower().startswith('renov') else 'trade' if t.lower() == 'trade' else 'firma'))
+    for r in rows:
+        r['g'] = grupo(r['pos'])
+    return rows
+
+
+def nuevos_html(k, TN, roster=False):
+    """Roster 2027 en construcción: quién llega a este equipo. roster=True: el equipo no tiene roster de la temporada pasada,
+    así que esta tabla ES su roster (sale en su lugar, con id=roster) y se arma por unidad: ofensiva, defensiva y equipos especiales."""
+    rows = llegadas(k)
     if not rows:
         return ''
-    rows.sort(key=lambda r: (r[0], r[1], r[3]))
-    trs = ''.join(f'<tr><td>{n_ or "—"}</td><td class="tm"><b>{f"<a href=\"{u}\" style=\"color:inherit\">{e(n)}</a>" if u else e(n)}</b><div class="om">{how}{"" if pr == "—" else " · " + pr}</div></td><td>{e(pos)}</td>'
-                  f'<td class="tm hp">{how}</td><td class="tm hp">{pr}</td><td class="hm">{w_}</td></tr>'
-                  for _, _, n_, n, u, pos, how, pr, w_ in rows)
-    nd = sum(1 for r in rows if r[6].startswith('Draft'))
-    hd = (f'<h2 id="roster" style="font-size:28px;margin-top:22px">Roster {SEASON}</h2>' if roster else f'<h2 id="nuevos" style="font-size:28px;margin-top:22px">Nuevos para {SEASON}</h2>')
-    txt = (f'En construcción: {len(rows)} jugadores hasta ahora, {nd} del <a href="/lfa/draft/">Draft</a> y {len(rows) - nd} por firma o trade. ' if roster
-           else f'{len(rows)} jugadores llegan o renuevan para {SEASON}: {nd} del <a href="/lfa/draft/">Draft</a> y {len(rows) - nd} por firma, trade o renovación. ')
-    return (hd + f'<p class="gm-meta">{txt}El roster oficial {SEASON} lo publica la LFA en la pretemporada.</p>'
-            f'<div class="tbl-box"><table class="lt lr"><thead><tr><th>#</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Cómo llega</th><th class="tm hp">Procedencia</th><th class="hm">Est. · peso</th></tr></thead><tbody>{trs}</tbody></table></div>'
+    gi = {g: i for i, (g, _, _) in enumerate(GRUPOS)}
+    def tabla(rs):
+        rs = sorted(rs, key=lambda r: (gi.get(r['g'], 99), r['o'], r['pick'], r['name']))
+        side = {g: l for g, _, l in GRUPOS}
+        trs = ''.join(f'<tr data-u="{side.get(r["g"], "x")}" data-q="{e(G.norm(r["name"] + " " + r["pos"] + " " + re.sub("<[^>]+>", " ", r["pr"] + " " + r["how"])))}"><td>{r["n"] or "—"}</td><td class="tm"><b>{f"<a href=\"{r["url"]}\" style=\"color:inherit\">{e(r["name"])}</a>" if r["url"] else e(r["name"])}</b>'
+                      f'<div class="om">{r["how"]}{"" if r["pr"] == "—" else " · " + r["pr"]}</div></td><td>{e(r["pos"]) or "—"}</td>'
+                      f'<td class="tm hp">{r["how"]}</td><td class="tm hp">{r["pr"]}</td><td class="hm">{r["hw"]}</td></tr>' for r in rs)
+        return (f'<div class="tbl-box"><table class="lt lr rf"><thead><tr><th>#</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Cómo llega</th><th class="tm hp">Procedencia</th><th class="hm">Est. · peso</th></tr></thead><tbody>{trs}</tbody></table></div>')
+    nd = sum(1 for r in rows if r['tipo'] == 'draft')
+    if roster:
+        side = {g: l for g, _, l in GRUPOS}
+        body = ''
+        for l, nm in LADO + [('x', 'Posición por confirmar')]:
+            rs = [r for r in rows if side.get(r['g'], 'x') == l]
+            if rs:
+                body += f'<h3 class="rfh" style="font-size:20px;margin:16px 0 6px">{nm} <span class="ox" style="font-size:14px">· {len(rs)}</span></h3>' + tabla(rs)
+        return (f'<h2 id="roster" style="font-size:28px;margin-top:22px">Roster {SEASON}</h2>'
+                f'<p class="gm-meta">En construcción: {len(rows)} jugadores hasta ahora, {nd} del <a href="/lfa/draft/">Draft</a> y {len(rows) - nd} por firma o trade. '
+                f'El roster oficial {SEASON} lo publica la LFA en la pretemporada.</p>' + body +
+                '<p class="note">Fuentes: Draft y movimientos oficiales de la LFA y de los equipos. «Procedencia» es el equipo de la ONEFA o la universidad de donde viene.</p>')
+    return (f'<h2 id="nuevos" style="font-size:28px;margin-top:22px">Nuevos para {SEASON}</h2>'
+            f'<p class="gm-meta">{len(rows)} jugadores llegan o renuevan para {SEASON}: {nd} del <a href="/lfa/draft/">Draft</a> y {len(rows) - nd} por firma, trade o renovación. '
+            f'El roster oficial {SEASON} lo publica la LFA en la pretemporada.</p>' + tabla(rows) +
             '<p class="note">Fuentes: Draft y movimientos oficiales de la LFA y de los equipos. «Procedencia» es el equipo de la ONEFA o la universidad de donde viene.</p>')
+
+
+RFILTRO = ('<div class="drf" id="rfu"><button type="button" data-v="" aria-pressed="true">Todos</button><button type="button" data-v="of" aria-pressed="false">Ofensiva</button>'
+           '<button type="button" data-v="de" aria-pressed="false">Defensiva</button><button type="button" data-v="st" aria-pressed="false">Equipos especiales</button></div>'
+           '<input id="rfq" class="srch" type="search" placeholder="Buscar jugador, posición o procedencia" aria-label="Buscar en el roster" autocomplete="off"><p class="sub" id="rfn" hidden>Nadie coincide con la búsqueda.</p>'
+           r"""<script>(function(){const q=document.getElementById('rfq'),bs=[...document.querySelectorAll('#rfu button')];let u='';
+const nm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function go(){const t=nm(q.value).split(/\s+/).filter(Boolean);let any=0;document.querySelectorAll('table.rf').forEach(tb=>{let n=0;tb.querySelectorAll('tbody tr').forEach(r=>{const ok=(!u||r.dataset.u===u)&&t.every(w=>(r.dataset.q||'').includes(w));r.hidden=!ok;if(ok)n++});
+const box=tb.closest('.tbl-box');box.hidden=!n;const h=box.previousElementSibling;if(h&&h.classList.contains('rfh'))h.hidden=!n;any+=n});document.getElementById('rfn').hidden=!!any}
+q.addEventListener('input',go);bs.forEach(b=>b.addEventListener('click',()=>{u=b.dataset.v;bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));go()}))})();</script>""")
+
+
+LIDER = [('P', 2, 'líder del equipo en yardas por pase'), ('R', 1, 'líder del equipo en yardas por tierra'), ('C', 2, 'líder del equipo en yardas por recepción'),
+         ('D', 0, 'líder del equipo en tackles'), ('D', 2, 'líder del equipo en sacks'), ('D', 4, 'líder del equipo en intercepciones')]
+
+
+def faltan_html(k, R, SP):
+    """Análisis de lo que tiene el equipo para la temporada que viene y lo que le falta en la agencia libre."""
+    rows = llegadas(k)
+    REF, tot = ref_grupos(R)
+    if not REF:
+        return ''
+    nombre = {g: n for g, n, _ in GRUPOS}
+    plur = {'QB': ('quarterback', 'quarterbacks'), 'RB': ('corredor', 'corredores'), 'WR/TE': ('receptor o ala cerrada', 'receptores o alas cerradas'),
+            'OL': ('liniero ofensivo', 'linieros ofensivos'), 'DL': ('liniero defensivo', 'linieros defensivos'), 'LB': ('linebacker', 'linebackers'),
+            'DB': ('back defensivo', 'backs defensivos'), 'K/P': ('pateador', 'pateadores')}
+    pl = lambda g, n: f'{n} {plur[g][0] if n == 1 else plur[g][1]}'
+    out = f'<h3 id="faltan" style="font-size:20px;margin:18px 0 6px">Lo que tiene y lo que le falta</h3>'
+    if not R.get(k):
+        c = {g: sum(1 for r in rows if r['g'] == g) for g, _, _ in GRUPOS}
+        sinpos = sum(1 for r in rows if not r['g'])
+        falta = {g: max(REF[g] - c[g], 0) for g in c}
+        trs = ''.join(f'<tr><td class="tm">{nombre[g]}</td><td>{c[g]}</td><td>{REF[g]}</td><td><b>{falta[g] or "—"}</b></td></tr>' for g, _, _ in GRUPOS)
+        prio = sorted((g for g in falta if falta[g]), key=lambda g: (-falta[g], -(falta[g] / max(REF[g], 1))))
+        crit = [g for g in prio if g != 'QB'][:3] + [g for g in prio if c[g] == 0 and g not in ('QB',) and g not in prio[:4]]
+        txt = []
+        if c['QB'] == 0:
+            txt.append('<b>Todavía no tiene quarterback</b>: es la necesidad más urgente.')
+        elif c['QB'] < REF['QB']:
+            txt.append(f'Tiene {pl("QB", c["QB"])}; un equipo de la LFA suele llevar {REF["QB"]}.')
+        if crit:
+            txt.append('Lo que más le falta: ' + ', '.join((f'{nombre[g].lower()} ({pl(g, falta[g])} más)' if c[g] else f'{nombre[g].lower()} (todavía no tiene {plur[g][0]})') for g in crit) + '.')
+        rest = [g for g in prio if g not in crit and g != 'QB']
+        if rest:
+            txt.append('También le faltan ' + ', '.join(pl(g, falta[g]) for g in rest) + '.')
+        txt.append(f'En total tiene {len(rows)} de unos {tot} jugadores que llevó en promedio cada equipo en {PREV["season"]}; el resto llega por agencia libre y en la pretemporada.')
+        if sinpos:
+            txt.append(f'{sinpos} {"jugador" if sinpos == 1 else "jugadores"} sin posición confirmada no {"entra" if sinpos == 1 else "entran"} en la cuenta.')
+        out += (f'<p style="line-height:1.6">{" ".join(txt)}</p>'
+                f'<div class="tbl-box"><table class="lt"><thead><tr><th class="tm">Unidad</th><th>Tiene</th><th>Prom. {PREV["season"]}</th><th>Faltan</th></tr></thead><tbody>{trs}</tbody></table></div>')
+    else:
+        sal = [m for m in MOVS if (m.get('de') or '').upper() == k and (m.get('a') or '').upper() != k]
+        items = []
+        mine = [p for p in SP if p['k'] == k]
+        for m in sal:
+            g = grupo(m.get('posicion'))
+            tk = set(G.norm(m['jugador']).split())
+            sp = next((p for p in mine if len(tk & set(G.norm(p['name']).split())) >= 2), None)
+            lid = []
+            if sp:
+                for cat, i, lbl in LIDER:
+                    v = lambda p: (sum(p['s'].get(cat, [0] * 8)[:2]) if (cat, i) == ('D', 0) else p['s'].get(cat, [0] * 8)[i])
+                    if v(sp) > 0 and sp is max(mine, key=v):
+                        lid.append(lbl)
+            a_ = (m.get('a') or '').upper()
+            u = f'<a href="{m["url"]}">{e(m["jugador"])}</a>' if m.get('url') else e(m['jugador'])
+            items.append((bool(lid), g, f'<li>Se fue {u} ({e(m.get("posicion") or "")}) a {e(SHORT.get(a_, a_))}{" en un trade" if (m.get("tipo") or "").lower() == "trade" else ""}'
+                                        f'{"; en " + str(PREV["season"]) + " fue " + " y ".join(lid) if lid else ""}.</li>'))
+        nec = []
+        for lid, g, _ in items:
+            if lid and g and g not in nec:
+                nec.append(g)
+        llega = {g: sum(1 for r in rows if r['g'] == g) for g, _, _ in GRUPOS}
+        txt = ''
+        if nec:
+            txt += '<p style="line-height:1.6"><b>Necesita ' + ' y '.join(('un quarterback titular' if g == 'QB' else 'reemplazar a su ' + nombre[g].lower()) for g in nec) + '.</b> '
+            for g in nec:
+                if llega[g]:
+                    txt += f'Ya llegó {pl(g, llega[g])}, pero ninguno fue titular en la LFA. ' if g == 'QB' else f'Ya llegaron {pl(g, llega[g])}. '
+            txt += '</p>'
+        if items:
+            txt += '<ul style="line-height:1.6">' + ''.join(x for _, _, x in sorted(items, key=lambda z: not z[0])) + '</ul>'
+        if rows:
+            txt += ('<p style="line-height:1.6">Llegan: ' + ', '.join(pl(g, llega[g]) for g, _, _ in GRUPOS if llega[g]) + ' (<a href="#nuevos">ver la lista</a>).</p>')
+        if k in NEEDS:
+            txt += f'<p style="margin:10px 0 4px"><b>Lo que dijo la LFA que busca</b></p><div class="gm-meta" style="line-height:1.6">{needs_html(k)}</div><p class="note" style="margin-top:4px">Fuente: {NEED_SRC}.</p>'
+        if not txt:
+            return ''
+        out += txt
+    return out + ('<p class="note">Análisis de LFA Unofficial. «Faltan» compara con lo que llevó (Prom.) en promedio cada equipo en sus rosters oficiales de la LFA ' + str(PREV['season']) +
+                  '; los líderes salen de las estadísticas oficiales de la LFA (stats.lfa.mx).</p>' if not R.get(k) else
+                  '<p class="note">Análisis de LFA Unofficial con los movimientos oficiales y las estadísticas de la LFA ' + str(PREV['season']) + ' (stats.lfa.mx).</p>')
 
 
 def history_html(k):
@@ -1730,7 +1872,7 @@ def build(local):
     nav, ldt = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Juegos', None)])
     def lcard(g):
         fin = g['e'] == 'final' and g['as'] is not None and g['hs'] is not None
-        meta = ('Final · ' + g['d']) if fin else ' · '.join(x for x in (g['d'], g['t'] and g['t'] + ' h') if x) or 'Por definir'
+        meta = ('Final · ' + g['d']) if fin else ' · '.join(x for x in (g['d'], g['t'] and g['t'] + ' h', g.get('det')) if x) or 'Por definir'
         r = lambda k, sc, l: f'<div class="r{" l" if l else ""}"><img src="/img/lfa/{k}.png" alt="" width="26" height="26">{e(tname(TN, k))}</div><div class="s">{sc if fin else ""}</div>'
         return f'<div class="wg"><div class="m">{e(meta)}</div>{r(g["a"], g["as"], fin and g["as"] < g["hs"])}{r(g["h"], g["hs"], fin and g["hs"] < g["as"])}</div>'
     b = nav + f'<h1 class="gm-h1">Juegos LFA {SEASON}</h1>'
@@ -1879,7 +2021,14 @@ def build(local):
             b += f'<p class="gm-meta">Sin estadísticas todavía: debuta en la temporada {SEASON}.</p>'
         # Nuevos para la temporada que viene (Draft, firmas, trades) y roster de la temporada pasada
         rh = roster_html(k, R)
-        b += nuevos_html(k, TN, roster=not rh)
+        nh = nuevos_html(k, TN, roster=not rh)
+        if nh:
+            nh = nh.replace('</p>', '</p>' + RFILTRO, 1)
+        elif rh:
+            rh = rh.replace('</p>', '</p>' + RFILTRO, 1)
+        b += nh
+        if DRAFT_OVER:
+            b += faltan_html(k, R, SP)
         b += rh or ((f'<h2 id="roster" style="font-size:28px;margin-top:22px">Roster</h2><p class="gm-meta">Sin roster todavía: se arma en el <a href="/lfa/draft/">Draft</a> del '
                      f'{DRAFT_DATE[1].split(",")[0]} y en la pretemporada.</p>') if not DRAFT_OVER else '')
         # Historia (con Tazón México y Draft adentro)
