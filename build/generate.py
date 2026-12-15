@@ -556,7 +556,8 @@ def og_image(g, A, H, tv, nac=None):
     for i, k in enumerate((g['a'], g['h'])):
         x = 230 if i == 0 else W - 230
         try:
-            b = Image.open(os.path.join(SITE, 'img', f"{'N_' if nac else ''}{k}.png")).convert('RGBA').resize((216, 216), Image.NEAREST)
+            b = Image.open(os.path.join(SITE, 'img', f"{'N_' if nac else ''}{k}.png")).convert('RGBA')
+            b = b.resize((216, 216), Image.NEAREST if b.width <= 72 else Image.LANCZOS)
             im.paste(b, (x - 108, 140), b)
         except Exception:
             pass

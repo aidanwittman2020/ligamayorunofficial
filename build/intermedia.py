@@ -216,7 +216,7 @@ def escudos():
     from PIL import Image
     out = os.path.join(G.SITE, 'img', 'int')
     os.makedirs(out, exist_ok=True)
-    src = Image.open(os.path.join(G.SITE, 'img', 'LAN.png')).convert('RGBA').resize((24, 24), Image.NEAREST)
+    src = Image.open(os.path.join(os.path.dirname(__file__), 'data', 'escudos_previos', 'LAN.png')).convert('RGBA').resize((24, 24), Image.NEAREST)  # el león de antes, recoloreado para Leones Negros UDG
     rec = {(227, 82, 5): (201, 162, 39), (26, 26, 26): (122, 14, 20), (139, 74, 28): (30, 26, 26)}
     udg = Image.new('RGBA', (24, 24))
     for y in range(24):
