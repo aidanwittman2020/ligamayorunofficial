@@ -8,6 +8,7 @@ import collections, difflib, html, json, os, re, unicodedata
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'mexfba_onefa.json')
 FUENTE = 'MexFBA (ftblscore.com)'
+SITE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site')
 # nombre del equipo en MexFBA -> clave del sitio
 TM = {'Borregos México': 'CEM',   # así le decía MexFBA a Borregos CEM de 2021 a 2024
       'Auténticos Tigres': 'TIG', 'Aztecas UDLAP': 'UDL', 'Borregos Ciudad México': 'CCM', 'Borregos Estado México': 'CEM', 'Borregos Guadalajara': 'GDL',
@@ -15,6 +16,8 @@ TM = {'Borregos México': 'CEM',   # así le decía MexFBA a Borregos CEM de 202
       'Halcones UV': 'HAL', 'Leones UAC': 'LAC', 'Leones UAMN': 'LAN', 'Leones UAQ': 'LQR', 'Linces UVM LV': 'UVM', 'Lobos UAdeC': 'UAC', 'Lobos ULM': 'ULM',
       'Panteras Siglo XXI': 'PAN', 'Potros ITSON': 'ITS', 'Potros Salvajes UAEM': 'PSA', 'Pumas Acatlán': 'PAC', 'Pumas CU': 'PUM', 'Tecos UAG': 'TEC',
       'Zorros CETYS': 'CET', 'Águilas Blancas IPN': 'AGU', 'Águilas UACH': 'UCH'}
+# Equipos que ya no compiten: solo para nombrar la temporada en el perfil del jugador (no entran a líderes ni récords)
+TM_GONE = {'Borregos Querétaro': 'BQR'}
 e = lambda x: html.escape(str(x))
 
 
@@ -167,7 +170,8 @@ def attach(P, current_year):
                 if p is None:
                     continue
                 rows[id(p)]['p'] = p
-                rows[id(p)]['team'] = TM.get(M['teams'].get(r[1], ''), '')
+                _tn = M['teams'].get(r[1], '')
+                rows[id(p)]['team'] = TM.get(_tn) or TM_GONE.get(_tn, '')
                 rows[id(p)][sec] = {k: _num(v) for k, v in zip(cols, r[2:])}
         for v in rows.values():
             p = v.pop('p')
@@ -262,8 +266,11 @@ def section(p, team_fn):
         for yr, liga, k, s in rows:
             try:
                 T = team_fn(liga, k)
-                tm = f'<img src="{T["img"]}" alt="{e(T["n"])}" title="{e(T["n"])}" width="22" height="22" style="vertical-align:-5px">'
+                tm = (f'<img src="{T["img"]}" alt="{e(T["n"])}" title="{e(T["n"])}" width="22" height="22" style="vertical-align:-5px">' if T.get('img')
+                      else f'<span style="font-size:12px;color:var(--muted)">{e(T["n"])}</span>')
                 su = (f'{T["url"]}{yr}/' if yr < CUR[0] else T['url']) if T.get('url', '').endswith('/') else ''
+                if su and su != T['url'] and not os.path.exists(os.path.join(SITE_DIR, su.strip('/'), 'index.html')):
+                    su = T['url']   # esa temporada no tiene página: a la del equipo
                 if su:   # el escudo lleva a la página de esa temporada del equipo
                     tm = f'<a href="{su}" title="{e(T["n"])} {yr}">{tm}</a>'
                 yl = f'<a href="{su}">{yr}</a>' if su else str(yr)

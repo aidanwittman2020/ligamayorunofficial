@@ -418,7 +418,34 @@ def main():
                 open(fp, 'w', encoding='utf-8').write(new)
                 n += 1
     print(f'layout: {n} páginas actualizadas')
+    revisa_escudos()
     revisa_repetidas()
+
+
+def revisa_escudos():
+    """Validación: un escudo (<img src="/img/…">) que apunta a un archivo que no existe se cambia por el escudo genérico
+    y el build avisa en el log qué códigos faltan, para corregir la tabla de equivalencias."""
+    import collections
+    GEN = '/img/escudo-generico.png'
+    falta = collections.Counter()
+    pat = re.compile(r'(<img\b[^>]*?\bsrc=")(/img/[^"?#${}]+\.(?:png|svg|jpg|webp))((?:\?[^"]*)?")')
+    for dp, _, fs in os.walk(SITE):
+        for f in fs:
+            if not f.endswith('.html'):
+                continue
+            fp = os.path.join(dp, f)
+            h = open(fp, encoding='utf-8').read()
+
+            def fix(m):
+                if os.path.exists(os.path.join(SITE, m.group(2).lstrip('/'))):
+                    return m.group(0)
+                falta[m.group(2)] += 1
+                return m.group(1) + GEN + '"'
+            h2 = pat.sub(fix, h)
+            if h2 != h:
+                open(fp, 'w', encoding='utf-8').write(h2)
+    for src, k in falta.most_common():
+        print(f'AVISO escudo que no existe: {src} ({k} veces) → se usa {GEN}')
 
 
 def revisa_repetidas():

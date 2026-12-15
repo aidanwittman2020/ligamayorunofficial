@@ -68,7 +68,20 @@ NNAME = G.NFULL
 ROSTERS = json.loads(re.search(r'const ROSTERS=(\{.*?\});', G.MAIN).group(1))
 
 
+# Equipos de MexFBA que ya no tienen página en el sitio (sin escudo propio: se usa el genérico, sin link)
+GONE = {'BQR': 'Borregos Querétaro'}
+GEN_IMG = '/img/escudo-generico.png'
+
+
 def team(liga, k):
+    if not k:   # MexFBA no dice el equipo (o es uno que no reconocemos): sin escudo ni link
+        return {'k': '', 'n': 'Equipo no identificado', 'slug': '', 'img': '', 'url': '', 'conf': '', 'roster': ''}
+    if k in GONE:
+        return {'k': k, 'n': GONE[k], 'slug': '', 'img': GEN_IMG, 'url': '', 'conf': 'Conferencia Nacional', 'roster': ''}
+    if liga == 'NAC' and k not in NTEAMS and k not in G.NSLUG and k in G.TEAMS:
+        # estuvo en la Nacional y hoy juega en los 14 Grandes (Leones Anáhuac Cancún 2024-2025, Zorros CETYS 2024):
+        # su escudo y su página son los de 14 Grandes; la página de cada temporada vive ahí (/equipos/<slug>/<año>/)
+        return {'k': k, 'n': G.TEAMS[k]['n'], 'slug': G.SLUG[k], 'img': f'/img/{k}.png', 'url': f'/equipos/{G.SLUG[k]}/', 'conf': 'Conferencia Nacional', 'roster': f'/equipos/{G.SLUG[k]}/roster/'}
     if liga == '14G':
         return {'k': k, 'n': G.TEAMS[k]['n'], 'slug': G.SLUG[k], 'img': f'/img/{k}.png', 'url': f'/equipos/{G.SLUG[k]}/', 'conf': '14 Grandes', 'roster': f'/equipos/{G.SLUG[k]}/roster/'}
     t = NTEAMS.get(k, {'n': k, 's': ''})
@@ -984,8 +997,8 @@ def _player_page(p, P):
                 pass
     body += MX.section(p, team)
     body += ('<h2 style="font-size:26px;margin-top:22px">Trayectoria</h2><div class="tbl-box"><table class="qs"><thead><tr><th>Año</th><th>Equipo</th><th>Liga</th><th>Estadísticas</th></tr></thead><tbody>' + ''.join(
-        f'<tr><td>{y}</td><td class="team"><a href="{t_["url"]}" style="display:inline-flex;gap:6px;align-items:center;color:inherit">'
-        + (f'<img src="{t_["img"]}" alt="" width="22" height="22" style="image-rendering:pixelated">' if t_.get('img') else '') + f'{e(t_["n"])}</a></td><td>{lg_}</td><td>{e(st_)}</td></tr>'
+        f'<tr><td>{y}</td><td class="team"><{"a href=\"" + t_["url"] + "\"" if t_.get("url") else "span"} style="display:inline-flex;gap:6px;align-items:center;color:inherit">'
+        + (f'<img src="{t_["img"]}" alt="" width="22" height="22" style="image-rendering:pixelated">' if t_.get('img') else '') + f'{e(t_["n"])}</{"a" if t_.get("url") else "span"}></td><td>{lg_}</td><td>{e(st_)}</td></tr>'
         for y, t_, lg_, st_ in tray) + '</tbody></table></div>')
     mates = [q for q in P if q is not p and q['liga'] == p['liga'] and q['team'] == p['team'] and G.pos_cat(q['pos']) == G.pos_cat(p['pos']) and p['pos'] and not q.get('ex') and not p.get('ex')][:12]
     if mates:
