@@ -36,7 +36,7 @@ TEAMS = {
     'LAM': ('Leones Anáhuac México', 'Leones México', 'JL', 'leones-anahuac-mexico', '/img/LAN.png', ('/equipos/leones-anahuac-norte/', 'Leones Anáhuac Norte (14 Grandes)')),
     'CHE': ('Cheyennes IPN', 'Cheyennes', 'JL', 'cheyennes-ipn', '/img/int/CHE.png', None),
     'PAC': ('Pumas Acatlán', 'Pumas Acatlán', 'MB', 'pumas-acatlan', '/img/N_PAC.png', ('/nacional/equipos/pumas-acatlan/', 'Pumas Acatlán (Conferencia Nacional)')),
-    'FRA': ('Frailes UT', 'Frailes', 'MB', 'frailes-ut', '/img/N_FRA.png', ('/nacional/equipos/frailes-ut/', 'Frailes UT (Conferencia Nacional)')),
+    'FRA': ('Frailes Tepeyac', 'Frailes', 'MB', 'frailes-ut', '/img/N_FRA.png', ('/nacional/equipos/frailes-ut/', 'Frailes Tepeyac (Conferencia Nacional)')),
     'BUH': ('Búhos Guinda IPN', 'Búhos Guinda', 'MB', 'buhos-guinda', '/img/N_BUH.png', ('/nacional/equipos/buhos-guinda/', 'Búhos Guinda (Conferencia Nacional)')),
     'UDG': ('Leones Negros UDG', 'Leones Negros', 'MB', 'leones-negros-udg', '/img/int/UDG.png', None),
     'LAG': ('Lagartos Football', 'Lagartos', 'MB', 'lagartos', '/img/int/LAG.png', None),
@@ -95,19 +95,19 @@ HIST = {
             'un día después del título de Águilas Blancas: doble campeonato para el IPN.',
             [('Receptor', 'https://receptor.com.mx/2026/05/02/buhos-le-cumple-al-ipn-y-realiza-milagroso-regreso-para-vencer-34-30-a-pumas-acatlan-en-juego-de-locura-en-santo-tomas/')]),
     'UDG': ('La Universidad de Guadalajara juega en la Intermedia y la Juvenil de la ONEFA. En su segundo año en la categoría llegó a la final de la Conferencia II B Roja '
-            'y la perdió 17-6 ante Frailes del Tepeyac.',
+            'y la perdió 17-6 ante Frailes Tepeyac.',
             [('UdeG', 'https://comsoc.udg.mx/noticia/obtienen-leones-negros-subcampeonato-en-onefa')]),
     'LAG': ('Lagartos de Puebla entró a la Intermedia en 2026, en la Conferencia Mario Borges.',
             [('MVT', 'https://mvt.com.mx/potros-salvajes-reciben-uniformes-y-se-declaran-listos-para-la-temporada-2026-de-intermedia/')]),
-    'PSA': ('Campeón invicto de la Conferencia Mario Borges en 2024 (10-7 a Frailes del Tepeyac, con la remontada en los minutos finales). '
+    'PSA': ('Campeón invicto de la Conferencia Mario Borges en 2024 (10-7 a Frailes Tepeyac, con la remontada en los minutos finales). '
             'En 2019 jugó la final contra Auténticos Tigres y la perdió 14-7.',
             [('La Jornada Morelos', 'https://www.lajornadamorelos.mx/sociedad/dos-campeones-invictos-en-la-intermedia-de-onefa/')]),
 }
 # Campeones conocidos (año, Jacinto Licea, final, Mario Borges / Conferencia II, final)
 CAMPEONES = [
     (2026, 'AGU', '7-6 a Auténticos Tigres', 'BUH', '34-30 a Pumas Acatlán'),
-    (2025, 'TIG', '28-20 a Pumas CU', 'PAC', '19-7 a Frailes UT'),
-    (2024, 'TIG', '31-13 a Cheyennes', 'PSA', '10-7 a Frailes UT'),
+    (2025, 'TIG', '28-20 a Pumas CU', 'PAC', '19-7 a Frailes Tepeyac'),
+    (2024, 'TIG', '31-13 a Cheyennes', 'PSA', '10-7 a Frailes Tepeyac'),
     (2023, 'TIG', '48-11 a Pumas CU', None, ''),
     (2022, 'PUM', '21-0 a Auténticos Tigres', None, ''),
     ('2020-21', None, 'Sin temporada presencial por la pandemia', None, ''),
@@ -123,7 +123,7 @@ CAMPEONES = [
 # Títulos de Intermedia por equipo (para su página y para la de su equipo de Liga Mayor)
 TITULOS = {}
 for _y, _a, _fa, _b, _fb in CAMPEONES:
-    for _k, _c in ((_a, 'Jacinto Licea'), (_b, 'Mario Borges' if isinstance(_y, int) and _y >= 2024 else 'Conferencia II')):
+    for _k, _c in ((_a, 'Jacinto Licea'), (_b, 'Mario Borges' if isinstance(_y, int) and _y >= 2024 else 'Mario Borges, entonces Conferencia II')):
         if _k:
             TITULOS.setdefault(_k, []).append((_y, _c))
 # Página de Liga Mayor de la misma escuela (para el bloque «Categorías»)
@@ -145,9 +145,19 @@ def anios(L):
     return tr[0] if len(tr) == 1 else ', '.join(tr[:-1]) + ' y ' + tr[-1]
 
 
+def titulos_txt(k):
+    """«10 (Jacinto Licea: 2013 a 2019, 2023 a 2025)» o «2 (Jacinto Licea: 2022; Mario Borges: 2018)»."""
+    t = TITULOS.get(k, [])
+    if not t:
+        return ''
+    por = {}
+    for y, c in t:
+        por.setdefault(c, []).append((y, c))
+    return f'{len(t)} · ' + '; '.join(f'{c}: {anios(L)}' for c, L in sorted(por.items()))
+
+
 def categorias():
-    """Las otras categorías no se muestran en las páginas de Liga Mayor (ahí la gente busca el palmarés de Liga Mayor):
-    solo se ven desde la Intermedia. Esto quita el bloque si una versión anterior lo dejó."""
+    """Una sola línea en la página de Liga Mayor de cada escuela que también juega Intermedia: «Intermedia: <equipo> →»."""
     n = 0
     for k, url in MAYOR.items():
         fp = os.path.join(G.SITE, url.strip('/'), 'index.html')
@@ -155,8 +165,15 @@ def categorias():
             continue
         h = open(fp, encoding='utf-8').read()
         h0 = re.sub(r'<!--INT-CAT-->.*?<!--/INT-CAT-->', '', h, flags=re.S)
-        if h0 != h:
-            open(fp, 'w', encoding='utf-8').write(h0)
+        sec = f'<!--INT-CAT--><p class="sub" style="margin:14px 0 0">Intermedia: <a href="{path_t(k)}">{e(TEAMS[k][0])} →</a></p><!--/INT-CAT-->'
+        if '<!--HIST-->' in h0:
+            h1 = h0.replace('<!--HIST-->', sec + '<!--HIST-->', 1)
+        elif '<footer' in h0:
+            h1 = h0.replace('<footer', sec + '<footer', 1)
+        else:
+            continue
+        if h1 != h:
+            open(fp, 'w', encoding='utf-8').write(h1)
             n += 1
     return n
 
@@ -174,7 +191,7 @@ def fav_home(J):
         D[k] = {'n': v[0], 'u': path_t(k), 'i': v[4], 'r': f'{gw}-{len(wl) - gw} en {SEASON} · {CONF[v[2]]}',
                 'nx': (f'{"vs" if nx["h"] == k else "en"} {TEAMS[nx["a"] if nx["h"] == k else nx["h"]][0]}' if nx else 'Temporada terminada'),
                 'nxd': (' · '.join(x for x in (fecha(nx), nx['est']) if x) if nx else ''),
-                'tt': (f'{len(t)} {"título registrado" if len(t) == 1 else "títulos registrados"}' if t else 'Sin títulos registrados'), 'ttl': anios(t) if t else 'Busca su primer título'}
+                'tt': (f'{len(t)} {"título registrado" if len(t) == 1 else "títulos registrados"}' if t else 'Sin títulos registrados'), 'ttl': titulos_txt(k).split(' · ', 1)[1] if t else 'Busca su primer título'}
     js = ('<script>(function(){const D=' + json.dumps(D, ensure_ascii=False) + ',K="lmu-fav-int",el=document.getElementById("ifav");'
           'const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
           'const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};'
@@ -298,10 +315,17 @@ def team_cards(conf=None):
 _J = []
 
 
-def home_est(k):
+def home_est(k, todos=False):
+    """Estadio de local (el que más usa). todos=True: también los demás, con la semana («Santo Tomás · Zacatenco (S3)»)."""
     from collections import Counter
     c = Counter(g['est'] for g in _J if g['h'] == k and g['est'])
-    return c.most_common(1)[0][0] if c else ''
+    if not c:
+        return ''
+    top = c.most_common(1)[0][0]
+    if not todos:
+        return top
+    otros = [(x, [g['w'] for g in _J if g['h'] == k and g['est'] == x]) for x in c if x != top]
+    return ' · '.join([top] + [f'{x} (S{", S".join(ws)})' for x, ws in otros])
 
 
 INTRO = (f'La Intermedia es la categoría de la ONEFA entre la Juvenil y la Liga Mayor, para jugadores de 18 a 20 años. En {SEASON} juegan 12 equipos en dos conferencias de seis, '
@@ -438,9 +462,9 @@ def build():
         gw = sum(1 for g in wl if (g['hs'] > g['as']) == (g['h'] == k))
         b += (f'<div class="facts4 num"><div><b>{gw}-{len(wl) - gw}</b><span>Récord {SEASON}</span></div><div><b>{len(mine)}</b><span>Partidos</span></div>'
               f'<div><b>{sum(1 for g in mine if g["h"] == k)}</b><span>De local</span></div><div><b>{sum(1 for g in mine if g["a"] == k)}</b><span>De visita</span></div></div>')
-        facts = [('Conferencia', CONF[v[2]].replace('Conferencia ', '')), ('Estadio', e(home_est(k) or '—'))]
+        facts = [('Conferencia', CONF[v[2]].replace('Conferencia ', '')), ('Estadio', e(home_est(k, True) or '—'))]
         if TITULOS.get(k):
-            facts.append(('Títulos registrados', f'{len(TITULOS[k])} ({anios(TITULOS[k])})'))
+            facts.append(('Títulos registrados', e(titulos_txt(k))))
         if v[5]:
             facts.append(('En Liga Mayor', f'<a href="{v[5][0]}">{e(v[5][1])}</a>'))
         b += ('<h2 style="font-size:28px;margin-top:22px">El equipo</h2><div class="card"><dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{x}</dd></div>' for a, x in facts) + '</dl></div>')
