@@ -683,10 +683,11 @@ const RAW=[
 const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQNVclYf7g5WHDSejO-E_1xVXBF-KC__RWAbeSLafpfFK-5fxjCE2JegKDDBVnqalEEV97cBnF1PMzU/pub?gid=1243915347&single=true&output=csv';
 const GSK=['tierra','aire','cast','ycast','bp'],GSL=[['tierra','Yardas por tierra'],['aire','Yardas por aire'],['tot','Yardas totales'],['cast','Castigos'],['ycast','Yardas por castigo'],['bp','Balones perdidos']];
 const nn=v=>{v=String(v??'').trim();return v===''||v==='None'||isNaN(+v)?null:+v};
-const RAWG=RAW.map((s,i)=>{const[w,d,t,a,as,hs,h,...x]=s.split('|');const st={};GSK.forEach((k,j)=>st[k]=[nn(x[2+2*j]),nn(x[3+2*j])]);return{id:i,w,d,t,a,h,as:as===''?null:+as,hs:hs===''?null:+hs,ya:nn(x[0]),yh:nn(x[1]),st}});
+const REPG=g=>{if(g.w==='P'&&g.as!==null&&g.hs!==null){g.w='5';g.rep=true}return g};// reprogramado ya jugado: vuelve a su semana (S5)
+const RAWG=RAW.map((s,i)=>{const[w,d,t,a,as,hs,h,...x]=s.split('|');const st={};GSK.forEach((k,j)=>st[k]=[nn(x[2+2*j]),nn(x[3+2*j])]);return REPG({id:i,w,d,t,a,h,as:as===''?null:+as,hs:hs===''?null:+hs,ya:nn(x[0]),yh:nn(x[1]),st})});
 const GAMES=RAWG.filter(g=>!['CF','SF','F'].includes(g.w));
 const isPlayed=g=>g.as!==null;
-const WEEKS=['1','2','3','4','5','6','7','8','9','P','10'];
+const WEEKS=['1','2','3','4','5','6','7','8','9','P','10'].filter(w=>w!=='P'||RAWG.some(g=>g.w==='P'));
 const PO_NAME={CF:'Cuartos de final',SF:'Semifinal',F:'Final'};
 const wkLabel=w=>w==='P'?'Pend.':w==='CF'?'Cuartos':w==='SF'?'Semis':w==='F'?'Final':'S'+w;
 const wkLong=w=>w==='P'?'Juego pendiente':PO_NAME[w]||'Semana '+w;
@@ -847,7 +848,7 @@ function gameCard(g){
   const W=g.live||g.as===null?watch(g):{tv:''};
   const tvl=W.tv?`<div class="tv"><span class="tvl">${lv?'En vivo por':'Dónde ver'}</span><span class="tvn">${W.tv}</span>${W.lk?`<a class="tvb${lv?' live':''}" href="${W.lk}" target="_blank" rel="noopener">${lv?'Ver en vivo ▶':'Ir ▶'}</a>`:''}</div>`:'';
   const fv=FAV&&(g.a===FAV||g.h===FAV)?' fav':'';
-  return`<div class="game${fv}" data-game="${g.id}" role="button" tabindex="0"><div class="meta"><span>${g.w==='P'?'Pendiente de la S5':wkLong(g.w)} · ${g.d}</span><span>${lv?`<span class="live">● En vivo${g.det?' · '+g.det:''}</span>`:p?'Final':g.t+' h'}</span></div>
+  return`<div class="game${fv}" data-game="${g.id}" role="button" tabindex="0"><div class="meta"><span>${g.w==='P'?'Pendiente de la S5':wkLong(g.w)+(g.rep?' · reprogramado':'')} · ${g.d}</span><span>${lv?`<span class="live">● En vivo${g.det?' · '+g.det:''}</span>`:p?'Final':g.t+' h'}</span></div>
   ${side(g.a,g.as,aw,isPlayed(g)&&!aw,'Visita')}${side(g.h,g.hs,hw,isPlayed(g)&&!hw,'Local')}${tvl}${lv?'':pollHTML('G-'+g.w+'-'+g.a+'-'+g.h,g.a,g.h,!isPlayed(g),isPlayed(g)?pollRes(g.a,g.h,g.as,g.hs):'')}<span class="gdet">${p?(playsOf(g).length?'Ver anotaciones ›':'Ver partido ›'):'Ver partido ›'}</span></div>`;
 }
 
@@ -1330,7 +1331,7 @@ async function loadSheet(){
     const list=rows.map((r,i)=>{const a=r[c.a].trim().toUpperCase(),h=r[c.h].trim().toUpperCase(),st=norm(r[c.e]),A=num(r[c.as]),Hs=num(r[c.hs]);
       const fin=st==='final'&&A!==null&&Hs!==null;
       return{id:i,w:String(r[c.w]).trim().toUpperCase(),d:(t=>t.charAt(0).toUpperCase()+t.slice(1))(r[c.d].trim()),t:String(r[c.t]).trim().slice(0,5),a,h,as:fin?A:null,hs:fin?Hs:null,
-        live:st==='en vivo',las:A??0,lhs:Hs??0,det:c.det>=0?r[c.det].trim():'',tv:c.tv>=0?(r[c.tv]||'').trim():'',lk:c.lk>=0?(r[c.lk]||'').trim():'',ya:c.ya>=0?num(r[c.ya]):null,yh:c.yh>=0?num(r[c.yh]):null,st:Object.fromEntries(Object.entries(cst).map(([k,[ia,ih]])=>[k,[ia>=0?num(r[ia]):null,ih>=0?num(r[ih]):null]]))}}).filter(g=>TEAMS[g.a]&&TEAMS[g.h]);
+        live:st==='en vivo',las:A??0,lhs:Hs??0,det:c.det>=0?r[c.det].trim():'',tv:c.tv>=0?(r[c.tv]||'').trim():'',lk:c.lk>=0?(r[c.lk]||'').trim():'',ya:c.ya>=0?num(r[c.ya]):null,yh:c.yh>=0?num(r[c.yh]):null,st:Object.fromEntries(Object.entries(cst).map(([k,[ia,ih]])=>[k,[ia>=0?num(r[ia]):null,ih>=0?num(r[ih]):null]]))}}).map(REPG).filter(g=>TEAMS[g.a]&&TEAMS[g.h]);
     if(!list.length)throw new Error('vacía');
     PO_GAMES=list.filter(g=>PO_W.includes(g.w));
     GAMES.splice(0,GAMES.length,...list.filter(g=>!PO_W.includes(g.w)));

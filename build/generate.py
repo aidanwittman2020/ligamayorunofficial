@@ -355,6 +355,13 @@ def load(local):
             PL.setdefault(key, []).append({'q': q, 't': t, 'k': k, 'j': ' '.join(av(r, 'jugador').split()) or 'Sin nombre en la crónica', 'p': ' '.join(av(r, 'pase de').split()), 'y': av(r, 'yardas'), 'x': x, 'pts': pts, 'id': av(r, 'id jugador')})
     except Exception:
         pass
+    # Un partido reprogramado que ya se jugó vuelve al lugar de su semana original (S5) con la nota «reprogramado»;
+    # w0 guarda la semana de la hoja ('P') para la portada, que lee la hoja en vivo.
+    for g in G:
+        if g['w'] == 'P' and g['fin']:
+            g['w0'], g['w'], g['rep'] = 'P', PEND_FROM, True
+            if ('P', g['a'], g['h']) in PL:
+                PL[(PEND_FROM, g['a'], g['h'])] = PL.pop(('P', g['a'], g['h']))
     return G, PL
 
 
@@ -771,7 +778,7 @@ def game_page(g, G, PL, S):
         wk = g['a'] if g['as'] > g['hs'] else g['h']
         body += f'<div class="champb"><span>Campeón {YEAR} · Liga Mayor ONEFA</span><b>{e(TEAMS[wk]["n"])}</b></div>'
     body += f'<h1 class="gm-h1">{e(A["n"])} vs {e(H["n"])}</h1>'
-    body += f'<p class="gm-meta">Liga Mayor ONEFA {YEAR} · 14 Grandes · {e(wl)}{(" · " + e(g["det"])) if g["det"] and not g["live"] else ""}</p>'
+    body += f'<p class="gm-meta">Liga Mayor ONEFA {YEAR} · 14 Grandes · {e(wl)}{" · reprogramado" if g.get("rep") else ""}{(" · " + e(g["det"])) if g["det"] and not g["live"] else ""}</p>'
     body += f'<div class="gm-top">{team(g["a"], A, aL, "Visitante")}{sc}{team(g["h"], H, hL, "Local")}<div class="gm-st{" live" if g["live"] else ""}" id="gm-st">{e(status)}</div></div>'
     if tv:
         lbl = 'Ver transmisión' if g['fin'] else 'Ver partido'
@@ -824,7 +831,7 @@ def week_card(g, S):
     hL = g['fin'] and g['hs'] < g['as']
     tv = watch(g)[0]
     when = f"{g['d']} · {g['t']} h" if g['t'] else g['d']
-    meta = ' · '.join(x for x in (('Final · ' + g['d']) if g['fin'] else ('En vivo' if g['live'] else when), tv and 'TV: ' + tv) if x)
+    meta = ' · '.join(x for x in (('Final · ' + g['d']) if g['fin'] else ('En vivo' if g['live'] else when), g.get('rep') and 'reprogramado', tv and 'TV: ' + tv) if x)
     r = lambda k, sc, l: f'<div class="r{" l" if l else ""}">{badge(k, 26)}{e(TEAMS[k]["n"])}</div><div class="s">{sc if g["fin"] else ""}</div>'
     return f'<a class="wg" href="{game_path(g)}"><div class="m">{e(meta)}</div>{r(A, g["as"], aL)}{r(H, g["hs"], hL)}</a>'
 
@@ -1056,9 +1063,8 @@ def patch_team_calendars(G):
         REGW = sorted({int(x['w']) for x in G if str(x['w']).isdigit()})
         mine_w = {int(PEND_FROM if x['w'] == 'P' else x['w']) for x in G if k in (x['a'], x['h']) and (str(x['w']).isdigit() or x['w'] == 'P')}
         byes = [w for w in REGW if w not in mine_w]
-        for g in G:
-            if k not in (g['a'], g['h']):
-                continue
+        PO_ORD = {'CF': 1, 'SF': 2, 'F': 3}
+        for g in sorted((x for x in G if k in (x['a'], x['h'])), key=lambda x: (0, int(x['w'])) if str(x['w']).isdigit() else (0, int(PEND_FROM) + .5) if x['w'] == 'P' else (PO_ORD.get(x['w'], 9), 0)):
             while byes and (not str(g['w']).isdigit() or int(g['w']) > byes[0]):
                 rows += f'<tr class="descanso"><td class="pos">S{byes.pop(0)}</td><td class="team" style="color:var(--muted)">Descanso</td><td class="r" style="color:var(--muted)">—</td></tr>'
             home = g['h'] == k
@@ -1072,7 +1078,7 @@ def patch_team_calendars(G):
                 d = g['d'][:1].upper() + g['d'][1:]
                 res = f'<span style="color:var(--muted)">{e(d)} · {e(g["t"])} h</span>'
             rows += (f'<tr data-m="{g["w"]}-{g["a"]}-{g["h"]}"><td class="pos">{lbl}</td><td class="team"><div class="tname"><img class="badge" src="/img/{o}.png" alt="Escudo de {e(TEAMS[o]["n"])}" width="28" height="28" style="width:28px;height:28px">'
-                     f'<span>{"vs" if home else "en"} <a href="/equipos/{SLUG[o]}/">{e(TEAMS[o]["n"])}</a></span></div></td><td class="r">{res}</td></tr>')
+                     f'<span>{"vs" if home else "en"} <a href="/equipos/{SLUG[o]}/">{e(TEAMS[o]["n"])}</a>{" <small style=\"color:var(--muted)\">· reprogramado</small>" if g.get("rep") else ""}</span></div></td><td class="r">{res}</td></tr>')
         rows += ''.join(f'<tr class="descanso"><td class="pos">S{w}</td><td class="team" style="color:var(--muted)">Descanso</td><td class="r" style="color:var(--muted)">—</td></tr>' for w in byes)
         new = re.sub(r'(<table class="sched">.*?<tbody>).*?(</tbody>)', lambda m: m.group(1) + rows + m.group(2), h, count=1, flags=re.S)
         new = new.replace("""document.querySelector('tr[data-gid="'+id+'"] td.r')""", """document.querySelector('tr[data-m="'+(r[SW]||'').trim().toUpperCase()+'-'+a+'-'+h+'"] td.r')""")
@@ -1223,7 +1229,7 @@ def refresh_raw(G):
     fp = os.path.join(SITE, 'index.html')
     M = open(fp, encoding='utf-8').read()
     cl = lambda x: str(x if x is not None else '').replace("'", "").replace('|', ' ').replace('\\', '')
-    raw = ','.join("'" + '|'.join(cl(x) for x in (g['w'], g['d'], g['t'], g['a'], g['as'] if g['fin'] else '', g['hs'] if g['fin'] else '', g['h'], g.get('ya'), g.get('yh'),
+    raw = ','.join("'" + '|'.join(cl(x) for x in (g.get('w0', g['w']), g['d'], g['t'], g['a'], g['as'] if g['fin'] else '', g['hs'] if g['fin'] else '', g['h'], g.get('ya'), g.get('yh'),
         *[x for k, _ in GSTAT_COLS for x in (g.get('st') or {}).get(k, (None, None))])) + "'" for g in G)
     M2 = re.sub(r"const RAW=\[.*?\];", lambda _: f"const RAW=[\n{raw}];", M, count=1, flags=re.S)
     if M2 != M:
@@ -1996,6 +2002,15 @@ def main():
     for g in G:
         p, html_ = game_page(g, G, PL, S)
         out.append((p, write(p, html_)))
+    # partidos reprogramados que ya se jugaron: sus direcciones de «Pendientes» llevan a la semana original
+    RD = '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0;url={u}"><a href="{u}">{u}</a>'
+    for g in G:
+        if g.get('rep'):
+            for old_, new_ in ((game_path(dict(g, w=g['w0'])), game_path(g)), (f'/juegos/{YEAR}/{wk_slug(g["w0"])}/', f'/juegos/{YEAR}/{wk_slug(g["w"])}/')):
+                if not any(x['w'] == g['w0'] for x in G) or old_ != f'/juegos/{YEAR}/{wk_slug(g["w0"])}/':
+                    fp_ = os.path.join(SITE, old_.strip('/'), 'index.html')
+                    os.makedirs(os.path.dirname(fp_), exist_ok=True)
+                    open(fp_, 'w', encoding='utf-8').write(RD.format(u=new_))
     for w in weeks:
         p, html_ = week_page(w, byw[w], weeks, S)
         out.append((p, write(p, html_)))
