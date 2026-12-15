@@ -4,7 +4,7 @@ Se corre al final, después de generate.py y jugadores.py: reemplaza el <header 
 página por el encabezado único (menú de compu + botones 14 Grandes / Nacional) y enlaza /layout.css.
 La página de inicio (site/index.html) ya trae su propio encabezado; solo se le enlaza el CSS.
 """
-import os
+import sys, os
 import re
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
@@ -398,6 +398,30 @@ def main():
                 open(fp, 'w', encoding='utf-8').write(new)
                 n += 1
     print(f'layout: {n} páginas actualizadas')
+    revisa_repetidas()
+
+
+def revisa_repetidas():
+    """Validación: una misma oración dos o más veces en un párrafo (p. ej. la frase del Draft acumulada en el texto
+    guardado de un equipo) hace fallar el build, para que nunca se publique."""
+    import collections
+    unesc = __import__('html').unescape
+    def sents(t):
+        t = re.sub(r'\s+', ' ', unesc(re.sub(r'<[^>]+>', '', t)))
+        return [x.strip() for x in re.split(r'(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])', t) if len(x.strip()) >= 30]
+    malas = []
+    for dp, _, fs in os.walk(SITE):
+        for f in fs:
+            if not f.endswith('.html'):
+                continue
+            fp = os.path.join(dp, f)
+            for m in re.finditer(r'<p\b[^>]*>(.*?)</p>', open(fp, encoding='utf-8').read(), re.S):
+                c = collections.Counter(sents(m.group(1)))
+                malas += [(os.path.relpath(fp, SITE), x, k) for x, k in c.items() if k > 1]
+    if malas:
+        for fp, x, k in malas[:20]:
+            print(f'ERROR texto repetido ({k} veces) en {fp}: {x[:120]}')
+        sys.exit(f'layout: {len(malas)} oraciones repetidas dentro de un mismo párrafo; no se publica.')
 
 
 if __name__ == '__main__':
