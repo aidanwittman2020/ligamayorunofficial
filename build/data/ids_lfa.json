@@ -692,6 +692,13 @@
 "2027": "TOR"
 }
 },
+"dennis-barnes-mov2027": {
+"url": "/jugadores/dennis-barnes/",
+"name": "Dennis Barnes",
+"equipos": {
+"2027": "CAU"
+}
+},
 "deron-marque-maxwell": {
 "url": "/jugadores/deron-marque-maxwell/",
 "name": "Deron Marque Maxwell",
@@ -1973,6 +1980,13 @@
 "2027": "MAK"
 }
 },
+"kobe-hylton-mov2027": {
+"url": "/jugadores/kobe-hylton/",
+"name": "Kobe Hylton",
+"equipos": {
+"2027": "CAU"
+}
+},
 "kobe-miranda": {
 "url": "/jugadores/kobe-miranda/",
 "name": "Kobe Miranda",
@@ -2118,6 +2132,13 @@
 "name": "Malik Leek Hornsby",
 "equipos": {
 "2026": "MEX"
+}
+},
+"malik-stanley-mov2027": {
+"url": "/jugadores/malik-stanley/",
+"name": "Malik Stanley",
+"equipos": {
+"2027": "CAU"
 }
 },
 "manuel-eduardo-hernandez-reyes": {
@@ -2461,6 +2482,20 @@
 "name": "Pedro Banda Pérez",
 "equipos": {
 "2026": "OSO"
+}
+},
+"praise-amaewhule-mov2027": {
+"url": "/jugadores/praise-amaewhule/",
+"name": "Praise Amaewhule",
+"equipos": {
+"2027": "DIN"
+}
+},
+"quincy-wimbish-jr-mov2027": {
+"url": "/jugadores/quincy-wimbish-jr/",
+"name": "Quincy Wimbish Jr.",
+"equipos": {
+"2027": "MAK"
 }
 },
 "quintavius-workman-mov2027": {
