@@ -340,6 +340,62 @@ def res_card(TN, g):
             + side(a, sa, sa < sh) + side(h, sh, sh < sa) + f'<div class="m" style="margin-top:2px"><span>{e(G.estadio(st))}</span></div></div>')
 
 
+# ---------- Seguidores en Instagram (cortes con fecha en build/data/seguidores.json; el más reciente manda) ----------
+def seguidores():
+    try:
+        d = json.load(open(os.path.join(os.path.dirname(__file__), 'data', 'seguidores.json'), encoding='utf-8'))
+    except Exception:
+        return None
+    C = sorted(d.get('cortes', []), key=lambda c: c['fecha'])
+    if not C:
+        return None
+    for c in C:  # la cuenta de la liga va aparte, no entra al ranking de equipos
+        c['liga_n'] = c['v'].get('LFA')
+        c['v'] = {k: n for k, n in c['v'].items() if k != 'LFA'}
+    seguidores.extra = (d.get('liga'), d.get('sitio') or {})
+    return (d.get('cuentas', {}), C)
+
+
+def mil(n):
+    return f'{n / 1000:.1f}'.replace('.0', '') + ' mil' if n >= 1000 else str(n)
+
+
+def fecha_txt(f):
+    y, m, dd = f.split('-')
+    return f'{int(dd)} de {["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"][int(m) - 1]} de {y}'
+
+
+def seguidores_html(TN, top=None):
+    S = seguidores()
+    if not S:
+        return ''
+    cu, C = S
+    v, prev = C[-1]['v'], (C[-2]['v'] if len(C) > 1 else {})
+    rk = sorted(v, key=lambda k: -v[k])[:top] if top else sorted(v, key=lambda k: -v[k])
+    mx = max(v.values()) or 1
+    rows = ''
+    for i, k in enumerate(rk):
+        dif = v[k] - prev[k] if k in prev else None
+        ch = f'<small style="display:block;color:{"var(--accent)" if dif > 0 else "var(--muted)"}">{"+" if dif > 0 else ""}{dif:,}</small>' if dif not in (None, 0) else ''
+        ig = f'<a href="https://www.instagram.com/{e(cu[k])}/" rel="noopener" target="_blank"><b style="color:var(--accent)">Seguir</b> @{e(cu[k])}</a>' if k in cu else ''
+        rows += (f'<tr><td>{i + 1}</td><td class="tm"><div>{chip(k)}<span style="flex:1;min-width:0"><a href="{team_path(k)}">{e(tname(TN, k))}</a><small style="display:block;color:var(--muted);font-weight:500">{ig}</small>'
+                 f'<span style="display:block;height:4px;margin-top:5px;border-radius:2px;background:var(--line)"><i style="display:block;height:100%;width:{round(v[k] / mx * 100)}%;border-radius:2px;background:{COLOR.get(k, "var(--accent)")}"></i></span></span></div></td>'
+                 f'<td style="white-space:nowrap"><b>{mil(v[k])}</b>{ch}</td></tr>')
+    h = f'<div class="tbl-box"><table class="lt"><thead><tr><th>#</th><th class="tm">Equipo · Instagram</th><th><span class="hm">Seguidores</span><span class="om">Seg.</span></th></tr></thead><tbody>{rows}</tbody></table></div>'
+    desde = f' Cambio contra el corte del {fecha_txt(C[-2]["fecha"])}.' if len(C) > 1 else ''
+    h += f'<p class="sub" style="margin-top:6px">Corte del {fecha_txt(C[-1]["fecha"])}. Fuente: {e(C[-1]["fuente"])}.{desde}</p>'
+    if top:
+        return h
+    liga, sitio = seguidores.extra
+    cards = ''
+    if liga:
+        ln = C[-1].get('liga_n')
+        cards += (f'<a href="https://www.instagram.com/{e(liga)}/" rel="noopener" target="_blank"><b>Sigue a la LFA</b>'
+                  f'<span>@{e(liga)}{f" · {mil(ln)} seguidores" if ln else ""}: la cuenta oficial de la liga, con resultados, Draft y Tazón México.</span></a>')
+    for red, (u, url) in sitio.items():
+        cards += f'<a href="{e(url)}" rel="noopener" target="_blank"><b>Sigue a Liga Mayor Unofficial en {e(red)}</b><span>{e(u)}: avisos de fichajes, resultados y lo nuevo del sitio.</span></a>'
+    return h + (f'<div class="cta2{" one" if cards.count("<a ") == 1 else ""}" style="margin-top:14px">{cards}</div>' if cards else '')
+
 def lideres_2026_html(TN):
     """Top 5 de la temporada 2026 por categoría, con la tabla de siempre (.lt)."""
     h = '<div class="lg" style="grid-template-columns:repeat(auto-fill,minmax(290px,1fr))">'
@@ -1848,6 +1904,9 @@ def build(local):
     body += f'<h2 id="tabla" style="font-size:28px;margin-top:18px">Tabla de posiciones</h2><div id="l-tabla"><p class="gm-meta">{e(PREV["note"])}</p><div class="tbl-box"><table class="lt"><thead><tr><th>#</th><th class="tm">Equipo</th><th>G-P</th><th>PF</th><th>PC</th><th class="hm">Dif</th></tr></thead><tbody>{rows}</tbody></table></div></div>'
     body += f'<h2 id="juegos" style="font-size:28px;margin-top:22px">Juegos</h2><div id="l-juegos">{duelos_html(TN, [t["clave"] for t in teams], full=False)}</div>'
     body += f'<h2 id="equipos" style="font-size:28px;margin-top:22px">Equipos {SEASON}</h2><div class="tcs">{team_cards(teams, TN)}</div><p class="note">Toca un equipo para ver su página. Estadios y head coaches de 2026 salvo los cambios ya anunciados para {SEASON}. Los escudos son diseños propios del sitio, no los logos oficiales.</p>'
+    if seguidores():
+        body += (f'<h2 id="seguidores" style="font-size:28px;margin-top:22px">Los más seguidos en Instagram</h2>' + seguidores_html(TN, top=3)
+                 + '<p class="sub" style="margin-top:4px"><a href="/lfa/seguidores/">Los 10 equipos y dónde seguirlos →</a></p>')
     dr = ''.join(f'<tr><td class="hm">{p}</td><td class="tm"><div>{chip(k, SHORT[k])}<span class="hm">{e(SHORT[k])}</span></div></td><td class="tm"><b>{e(n)}</b><div style="font-size:12px;color:var(--muted)">{pos} · <a href="/equipos/{s}/">{e(sc)}</a></div></td></tr>' for p, k, n, pos, sc, s in DRAFT)
     body += (f'<h2 id="draft" style="font-size:28px;margin-top:22px">De la ONEFA a la LFA</h2><p class="gm-meta">La LFA arma sus equipos con jugadores que terminaron su elegibilidad en la Liga Mayor.</p>'
              f'<div class="cta2 one"><a href="/lfa/de-la-onefa/"><b>Jugadores de la ONEFA en la LFA</b><span>De qué equipo de la Liga Mayor viene cada jugador de la LFA y la primera ronda del Draft 2026</span></a></div>')
@@ -1944,6 +2003,12 @@ def build(local):
         if k in COACH:
             hc = f'<a href="{COACH[k]}">{hc}</a>'
         facts = [('Ciudad', e(t.get('ciudad') or '—')), ('Estadio', e(G.estadio(t.get('estadio')) or '—')), ('Capacidad', cap), ('Head coach', hc), ('Primera temporada', str(DEBUT.get(k, '—')))]
+        _sg = seguidores()
+        if _sg and k in _sg[0]:
+            _v = _sg[1][-1]['v']
+            _pos = sorted(_v, key=lambda x: -_v[x]).index(k) + 1 if k in _v else None
+            facts.append(('Instagram', f'<a href="https://www.instagram.com/{e(_sg[0][k])}/" rel="noopener" target="_blank">@{e(_sg[0][k])}</a>'
+                          + (f' · {mil(_v[k])} seguidores (<a href="/lfa/seguidores/">{_pos}.º de {len(_v)}</a>)' if _pos else '')))
         po = [x for x in PREV['playoffs'] if k in (x[2], x[5])]
         b += EX.fav_blk(k, 'lmu-fav-lfa', 'LFA')
         if (t.get('boletos') or '').startswith('http'):
@@ -2222,7 +2287,7 @@ def build(local):
         open(jp, 'w', encoding='utf-8').write(jh)
     # Más
     nav, ld_b = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Más', None)])
-    M = [('/lfa/draft/', f'Draft {SEASON}', 'Contador, orden de selección y candidatos'), ('/lfa/movimientos/', 'Movimientos', 'Firmas, trades y bajas de cada equipo'), ('/lfa/playoffs/', 'Playoffs', 'Semifinales y Tazón México'), ('/lfa/de-la-onefa/', 'De la ONEFA', 'De qué equipo de la Liga Mayor viene cada jugador de la LFA'),
+    M = [('/lfa/draft/', f'Draft {SEASON}', 'Contador, orden de selección y candidatos'), ('/lfa/movimientos/', 'Movimientos', 'Firmas, trades y bajas de cada equipo'), ('/lfa/seguidores/', 'Más seguidos en Instagram', 'Ranking de los equipos por seguidores y dónde seguirlos'), ('/lfa/playoffs/', 'Playoffs', 'Semifinales y Tazón México'), ('/lfa/de-la-onefa/', 'De la ONEFA', 'De qué equipo de la Liga Mayor viene cada jugador de la LFA'),
          ('/prospectos-2026/', 'La ONEFA en el Draft', f'Quién de la ONEFA fue elegido en el Draft {SEASON}'), ('/lfa/equipos/', f'Rosters {PREV["season"]}', 'El roster de cada equipo'), ('/lfa/historia/', 'Historia', 'Cómo nació la liga, récords y equipos que ya no existen'), ('/lfa/records/', 'Récords de equipo', 'Más puntos, victorias más amplias y rachas desde 2017'),
          ('/lfa/historia/#campeones', 'Tazón México', 'Todos los campeones, con su coach y el MVP'), ('/lfa/#equipos', 'Equipos', f'Los 10 equipos de {SEASON}: estadio, coach, roster e historia'),
          ('/coaches/', 'Coaches de la ONEFA', 'Head coaches y coordinadores de la Liga Mayor'), ('/', 'Liga Mayor Unofficial', 'La ONEFA: 14 Grandes y Conferencia Nacional'),
@@ -2236,6 +2301,17 @@ def build(local):
     fu = sorted({m.get('fuente') for m in MOVS if m.get('fuente')})
     bm += f'<p class="note">Fuentes: {e("; ".join(fu)) or "comunicados de los equipos"}. Sitio no oficial; no está afiliado a la LFA.</p>'
     out.append(G.write('/lfa/movimientos/', page(f'Movimientos LFA {SEASON}: firmas, trades y bajas', f'Firmas, trades y bajas de los equipos de la LFA rumbo a {SEASON}: de qué equipo viene cada jugador, a dónde va, posición y medidas.', '/lfa/movimientos/', bm, [ldm])))
+    if seguidores():
+        navs_, lds_ = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Más', '/lfa/mas/'), ('Seguidores', None)])
+        cu_, C_ = seguidores()
+        lider = max(C_[-1]['v'], key=lambda k: C_[-1]['v'][k])
+        bsg = navs_ + (f'<h1 class="gm-h1">Equipos de la LFA más seguidos en Instagram</h1><p class="gm-meta">Los 10 equipos de {SEASON} ordenados por seguidores en su cuenta oficial de Instagram. '
+                       f'Hoy el más seguido es {e(tname(TN, lider))}. Toca la cuenta para seguir a tu equipo.</p>')
+        bsg += seguidores_html(TN)
+        bsg += ('<p class="note">' + ('Se actualiza solo una vez al día con la API oficial de Instagram, y cada equipo muestra cuánto subió o bajó desde el día anterior. '
+                if C_[-1].get('auto') else 'Se actualiza por cortes: cada conteo nuevo aparece aquí, con lo que subió o bajó cada equipo desde el corte anterior. ')
+                + 'Sitio no oficial; no está afiliado a la LFA ni a sus equipos.</p>')
+        out.append(G.write('/lfa/seguidores/', page(f'Equipos de la LFA más seguidos en Instagram', f'Ranking de los 10 equipos de la LFA {SEASON} por seguidores en Instagram, con la cuenta oficial de cada uno.', '/lfa/seguidores/', bsg, [lds_])))
     out.append(G.write('/lfa/mas/', page('Más de la LFA', 'Draft, jugadores de la ONEFA en la LFA, prospectos, historia y campeones del Tazón México.', '/lfa/mas/', b, [ld_b])))
     # Historia de la liga: texto corrido y tablas (pestañas como /historia/ de Liga Mayor)
     TK = {'Caudillos': 'CAU', 'Mexicas': 'MEX', 'Fundidores': 'OSO', 'Osos': 'OSO', 'Raptors': 'RAP', 'Dinos': 'DIN', 'Gallos Negros': 'GAL', 'Reyes': 'REY',

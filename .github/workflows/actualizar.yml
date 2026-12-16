@@ -37,6 +37,11 @@ jobs:
         run: python3 build/jugadores.py
       - name: Coaches
         run: python3 build/coaches.py
+      - name: Seguidores en Instagram (una vez al día; sin los secretos no hace nada)
+        run: python3 build/seguidores.py || true
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
       - name: LFA Unofficial
         run: python3 build/lfa.py
       - name: Intermedia

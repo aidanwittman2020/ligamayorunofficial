@@ -1,6 +1,6 @@
 """Redes del sitio. Deja vacío lo que no exista; el pie de página y /contacto/ solo muestran las que tengan enlace.
 Ejemplo: INSTAGRAM = 'https://www.instagram.com/ligamayorunofficial/'"""
-INSTAGRAM = ''
+INSTAGRAM = 'https://www.instagram.com/unofficial.football.mex/'
 FACEBOOK = ''
 
 

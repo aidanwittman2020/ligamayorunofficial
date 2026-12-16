@@ -1,0 +1,39 @@
+{
+ "cuentas": {
+  "OSO": "ososlfa",
+  "CAU": "caudilloschihuahua",
+  "RAP": "raptorslfa",
+  "MEX": "mexicas_lfa",
+  "DIN": "dinoslfa",
+  "GAL": "gallosnegroslfa",
+  "REY": "reyes_lfa",
+  "TOR": "toros_edomex",
+  "PAN": "panteras_lfa",
+  "MAK": "makoscancun"
+ },
+ "cortes": [
+  {
+   "fecha": "2026-12-15",
+   "fuente": "MexFBA (Instagram)",
+   "v": {
+    "OSO": 36400,
+    "CAU": 35900,
+    "RAP": 25700,
+    "MEX": 25100,
+    "DIN": 20800,
+    "GAL": 19900,
+    "REY": 14200,
+    "TOR": 6200,
+    "PAN": 3000,
+    "MAK": 2300
+   }
+  }
+ ],
+ "liga": "lfa_mex",
+ "sitio": {
+  "Instagram": [
+   "@unofficial.football.mex",
+   "https://www.instagram.com/unofficial.football.mex/"
+  ]
+ }
+}
