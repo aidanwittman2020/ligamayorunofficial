@@ -2041,8 +2041,7 @@ def build(local):
         if _sg and k in _sg[0]:
             _v = _sg[1][-1]['v']
             _pos = sorted(_v, key=lambda x: -_v[x]).index(k) + 1 if k in _v else None
-            facts.append(('Instagram', f'<a href="https://www.instagram.com/{e(_sg[0][k])}/" rel="noopener" target="_blank">@{e(_sg[0][k])}</a>'
-                          + (f' · {mil(_v[k])} seguidores (<a href="/lfa/seguidores/">{_pos}.º de {len(_v)}</a>)' if _pos else '')))
+            facts.append(('Instagram', f'<a href="https://www.instagram.com/{e(_sg[0][k])}/" rel="noopener" target="_blank">@{e(_sg[0][k])}</a>'))
         po = [x for x in PREV['playoffs'] if k in (x[2], x[5])]
         b += EX.fav_blk(k, 'lmu-fav-lfa', 'LFA')
         if (t.get('boletos') or '').startswith('http'):
