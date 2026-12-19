@@ -216,6 +216,12 @@ def escudos():
     from PIL import Image
     out = os.path.join(G.SITE, 'img', 'int')
     os.makedirs(out, exist_ok=True)
+    nuevos = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'escudos_int')
+    if all(os.path.exists(os.path.join(nuevos, k + '.png')) for k in ('UDG', 'CHE', 'LAG')):
+        import shutil   # escudos nuevos (diseño propio en pixel art, 192 px, mismo marco que los demás)
+        for k in ('UDG', 'CHE', 'LAG'):
+            shutil.copyfile(os.path.join(nuevos, k + '.png'), os.path.join(out, k + '.png'))
+        return
     src = Image.open(os.path.join(os.path.dirname(__file__), 'data', 'escudos_previos', 'LAN.png')).convert('RGBA').resize((24, 24), Image.NEAREST)  # el león de antes, recoloreado para Leones Negros UDG
     rec = {(227, 82, 5): (201, 162, 39), (26, 26, 26): (122, 14, 20), (139, 74, 28): (30, 26, 26)}
     udg = Image.new('RGBA', (24, 24))
