@@ -290,7 +290,8 @@ function gm(g){const f=fin(g),lv=live(g),p=f||lv,aw=f&&g.as>g.hs,hw=f&&g.hs>g.as
   <div class="r ${f&&!aw?'l':''}">${chip(g.a)}${esc(tn(g.a))}</div><div class="s ${f&&!aw?'l':''}">${p?(g.as??0):''}</div><div class="r ${f&&!hw?'l':''}">${chip(g.h)}${esc(tn(g.h))}</div><div class="s ${f&&!hw?'l':''}">${p?(g.hs??0):''}</div></div>`}
 function renderJuegos(){const el=document.getElementById('l-juegos');if(!el)return;
   if(!GAMES.length)return;
-  const rs=[...new Set(GAMES.map(g=>g.r))];el.innerHTML=rs.map(r=>`<h3 style="margin-top:12px">${RN[r]||'Semana '+esc(r)}</h3><div class="lg">${GAMES.filter(g=>g.r===r).map(gm).join('')}</div>`).join('')}
+  const rs=[...new Set(GAMES.map(g=>g.r))],pend=rs.filter(r=>GAMES.some(g=>g.r===r&&!fin(g))),r=pend.length?pend[0]:rs[rs.length-1];
+  el.innerHTML=`<h3 style="margin-top:12px">${RN[r]||'Semana '+esc(r)}</h3><div class="lg">${GAMES.filter(g=>g.r===r).map(gm).join('')}</div><p class="sub" style="margin-top:8px"><a href="/lfa/juegos/">Calendario completo de la temporada →</a></p>`}
 async function loadLFA(){try{const [j,t]=await Promise.all([702700001,702700002].map(g=>fetch(LFA_B+g+'&t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'')));
   if(t){const R=csv(t),H=R.shift().map(nm);const ts=R.map(r=>Object.fromEntries(H.map((h,i)=>[h,(r[i]||'').trim()]))).filter(x=>x.clave);if(ts.length)TEAMS=ts}
   if(j){const R=csv(j),H=R.shift().map(nm),c=n=>H.indexOf(n),n2=x=>{x=String(x||'').trim();return x===''||isNaN(+x)?null:+x};
@@ -404,6 +405,37 @@ def lideres_2026_html(TN):
                        for i, (n, k, v) in enumerate(L))
         h += f'<div class="tbl-box"><table class="lt"><thead><tr><th>#</th><th class="tm">{e(cat)}</th><th>{e(un)}</th></tr></thead><tbody>{rows}</tbody></table></div>'
     return h + '</div><p class="sub" style="margin-top:8px">Temporada 2026 completa, con playoffs. Fuente: estadísticas oficiales de la LFA (stats.lfa.mx).</p>'
+
+
+def cur_round(games):
+    """Semana que se muestra en el inicio: la primera con partidos sin terminar; si ya terminaron todos, la última."""
+    rs = []
+    for g in games:
+        if g['r'] not in rs:
+            rs.append(g['r'])
+    pend = [r for r in rs if any(not (g['e'] == 'final' and g['as'] is not None and g['hs'] is not None) for g in games if g['r'] == r)]
+    return pend[0] if pend else (rs[-1] if rs else None)
+
+
+def gm_card(TN, g):
+    """Mismo componente que gm() del JS del inicio: semana y fecha, hora y sede; marcador cuando ya se jugó."""
+    fin = g['e'] == 'final' and g['as'] is not None and g['hs'] is not None
+    aw, hw = fin and g['as'] > g['hs'], fin and g['hs'] > g['as']
+    lab = {'SF': 'Semifinal', 'F': 'Tazón México'}.get(g['r'], 'Semana ' + g['r'])
+    st = 'Final' if fin else ' · '.join(x for x in ((g['t'] + ' h') if g['t'] else '', g.get('det', '')) if x)
+    side = lambda k, sc, l: f'<div class="r {"l" if l else ""}">{chip(k)}{e(tname(TN, k))}</div><div class="s {"l" if l else ""}">{sc if fin else ""}</div>'
+    return (f'<div class="lgm"><div class="m"><span>{e(lab)}{" · " + e(g["d"]) if g["d"] else ""}</span><span>{e(st)}</span></div>'
+            + side(g['a'], g['as'], fin and not aw) + side(g['h'], g['hs'], fin and not hw) + '</div>')
+
+
+def semana_html(TN, games):
+    """Juegos del inicio: solo la semana actual y el link al calendario completo."""
+    r = cur_round(games)
+    if r is None:
+        return ''
+    lab = {'SF': 'Semifinal', 'F': 'Tazón México'}.get(r, 'Semana ' + r)
+    return (f'<h3 style="margin-top:12px">{e(lab)}</h3><div class="lg">' + ''.join(gm_card(TN, g) for g in games if g['r'] == r) + '</div>'
+            '<p class="sub" style="margin-top:8px"><a href="/lfa/juegos/">Calendario completo de la temporada →</a></p>')
 
 
 def duelos_html(TN, keys, full=True):
@@ -1902,7 +1934,7 @@ def build(local):
     rows = ''.join((CUT if i == 4 else '') + f'<tr class="{"q" if i < 4 else ""}"><td>{i + 1}</td><td class="tm"><div>{chip(k)}{e(tname(TN, k))}</div></td><td>{w}-{l}</td><td>{pf}</td><td>{pa}</td><td class="hm">{"+" if pf - pa > 0 else ""}{pf - pa}</td></tr>'
                    for i, (k, w, l, pf, pa) in enumerate(PREV['table']))
     body += f'<h2 id="tabla" style="font-size:28px;margin-top:18px">Tabla de posiciones</h2><div id="l-tabla"><p class="gm-meta">{e(PREV["note"])}</p><div class="tbl-box"><table class="lt"><thead><tr><th>#</th><th class="tm">Equipo</th><th>G-P</th><th>PF</th><th>PC</th><th class="hm">Dif</th></tr></thead><tbody>{rows}</tbody></table></div></div>'
-    body += f'<h2 id="juegos" style="font-size:28px;margin-top:22px">Juegos</h2><div id="l-juegos">{duelos_html(TN, [t["clave"] for t in teams], full=False)}</div>'
+    body += f'<h2 id="juegos" style="font-size:28px;margin-top:22px">Juegos</h2><div id="l-juegos">{semana_html(TN, games) if games else duelos_html(TN, [t["clave"] for t in teams], full=False)}</div>'
     body += f'<h2 id="equipos" style="font-size:28px;margin-top:22px">Equipos {SEASON}</h2><div class="tcs">{team_cards(teams, TN)}</div><p class="note">Toca un equipo para ver su página. Estadios y head coaches de 2026 salvo los cambios ya anunciados para {SEASON}. Los escudos son diseños propios del sitio, no los logos oficiales.</p>'
     if seguidores():
         body += (f'<h2 id="seguidores" style="font-size:28px;margin-top:22px">Los más seguidos en Instagram</h2>' + seguidores_html(TN, top=3)
@@ -1940,11 +1972,13 @@ def build(local):
         for g in games:
             if g['r'] not in wk:
                 wk.append(g['r'])
+        b += f'<p class="gm-meta">{len(games)} partidos en {len(wk)} semanas de temporada regular. Arranca el {SEASON_START}. Hora del centro de México.</p>'
         for w in wk:
             b += f'<h2 style="font-size:24px;margin-top:20px">{e(w if not w.isdigit() else "Semana " + w)}</h2><div class="wlist">' + ''.join(lcard(g) for g in games if g['r'] == w) + '</div>'
+        b += f'<p class="sub" style="margin-top:14px"><a href="/lfa/juegos/{PREV["season"]}/">Resultados de la temporada {PREV["season"]} →</a></p>'
     else:
         b += duelos_html(TN, [t['clave'] for t in teams])
-    out.append(G.write('/lfa/juegos/', page(f'Juegos y resultados LFA {SEASON}', f'Juegos de la LFA {SEASON}: el calendario aún no está confirmado; los duelos a seguir y los cruces posibles entre los 10 equipos.', '/lfa/juegos/', b, [ldt])))
+    out.append(G.write('/lfa/juegos/', page(f'Juegos y resultados LFA {SEASON}', (f'Calendario de la LFA {SEASON}: fechas, horarios y estadios de los {len(games)} partidos de la temporada regular.' if games else f'Juegos de la LFA {SEASON}: el calendario aún no está confirmado; los duelos a seguir y los cruces posibles entre los 10 equipos.'), '/lfa/juegos/', b, [ldt])))
     # /lfa/playoffs/: mismo patrón que /playoffs/ y /nacional/playoffs/; la LFA aún no publica el formato de {SEASON}, así que va la postemporada 2026
     nav, ldt = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Playoffs', None)])
     po = [g for g in lfa_2026.RES if g[0] in ('SF', 'F')]
@@ -2047,7 +2081,25 @@ def build(local):
               + (f'<p class="tblurb">{e(NOTE[k])}</p>' if NOTE.get(k) else '')
               + '<dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{v}</dd></div>' for a, v in facts) + '</dl></div>')
         # Calendario y resultados
-        b += f'<h2 id="calendario" style="font-size:28px;margin-top:22px">Calendario y resultados {PREV["season"] if k in tb else SEASON}</h2>'
+        mine = [g for g in games if k in (g['a'], g['h'])]
+        if mine:
+            cal27 = ''
+            for g in mine:
+                home = g['h'] == k
+                o = g['a'] if home else g['h']
+                fin_ = g['e'] == 'final' and g['as'] is not None and g['hs'] is not None
+                if fin_:
+                    my, ot = (g['hs'], g['as']) if home else (g['as'], g['hs'])
+                    res_ = f'{"G" if my > ot else "P" if my < ot else "E"} {my}-{ot}'
+                else:
+                    res_ = e(' · '.join(x for x in (g['d'], g['t'] and g['t'] + ' h') if x))
+                lbl = {'SF': 'Semis', 'F': 'Final'}.get(g['r'], 'S' + g['r'])
+                cal27 += (f'<tr><td class="pos">{lbl}</td><td class="team"><a href="{team_path(o)}">{"vs" if home else "en"} {e(tname(TN, o))}</a>'
+                          f'<div style="font-size:12px;color:var(--muted)">{e(g.get("det", ""))}</div></td><td class="r num">{res_}</td></tr>')
+            b += (f'<h2 id="calendario" style="font-size:28px;margin-top:22px">Calendario {SEASON}</h2>'
+                  f'<div class="tbl-box"><table class="cal"><thead><tr><th>Sem</th><th>Rival</th><th>Fecha</th></tr></thead><tbody>{cal27}</tbody></table></div>'
+                  '<p class="sub" style="margin-top:6px"><a href="/lfa/juegos/">Calendario de toda la liga →</a></p>')
+        b += f'<h2 id="{"resultados" if mine else "calendario"}" style="font-size:28px;margin-top:22px">{("Resultados " + str(PREV["season"])) if mine and k in tb else ("Calendario y resultados " + str(PREV["season"] if k in tb else SEASON))}</h2>' if (k in tb or not mine) else ''
         if k in tb:
             cal, played = '', {g[0] for g in lfa_2026.RES if k in (g[2], g[5])}
             for wk in [str(i) for i in range(1, 8)] + ['SF', 'F']:
@@ -2066,7 +2118,7 @@ def build(local):
                 cal += (f'<tr><td class="pos">{lbl}</td><td class="team"><a href="{team_path(o)}">{"vs" if home else "en"} {e(tname(TN, o))}</a></td>'
                         f'<td class="r num"><a href="{gp}">{res_}</a></td></tr>')
             b += f'<div class="tbl-box"><table class="cal"><thead><tr><th>Sem</th><th>Rival</th><th>Resultado</th></tr></thead><tbody>{cal}</tbody></table></div>'
-        else:
+        elif not mine:
             b += f'<p class="gm-meta">La LFA todavía no publica el calendario {SEASON}. La temporada arranca el {SEASON_START}.</p>'
         # Cuerpo técnico
         b += '<h2 style="font-size:28px;margin-top:22px">Cuerpo técnico</h2>'
