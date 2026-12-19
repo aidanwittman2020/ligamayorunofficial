@@ -218,7 +218,7 @@ def patch_game_pages(L):
         rows = ''.join(f'<div class="kpg-r"><div>{cell(by(a, r))}</div><span>{LBL_KP[r]}</span><div>{cell(by(hm, r))}</div></div>' for r in ('pase', 'tierra', 'aire', 'defensa'))
         les = [x['p'] for k in (a, hm) for x in L.get(k, []) if x['p'].get('les')]
         note = ''.join(f'<p class="sub" style="margin:8px 0 0"><span class="inj">{e(p["les"][0])}</span> {e(p["name"])}: {e(p["les"][1])}</p>' for p in les)
-        blk = (f'<h2 style="font-size:26px;margin-top:22px">Jugadores clave</h2><div class="card kpg"><div class="kpg-r kpg-h"><b>{e(G.TEAMS[a]["n"])}</b><span></span><b>{e(G.TEAMS[hm]["n"])}</b></div>{rows}{note}</div>'
+        blk = (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Jugadores clave</h2><div class="card kpg"><div class="kpg-r kpg-h"><b>{e(G.TEAMS[a]["n"])}</b><span></span><b>{e(G.TEAMS[hm]["n"])}</b></div>{rows}{note}</div>'
                '<p class="note">Líderes de cada equipo en temporada regular según FBA Stats.</p>')
         h2 = re.sub(r'<!--KP:[A-Z]+:[A-Z]+-->.*?<!--/KP-->', lambda _: m.group(0) + blk + '<!--/KP-->', h, count=1, flags=re.S)
         if h2 != h:
@@ -308,7 +308,7 @@ def ideal_page(P, J, liga='14G'):
                 num = f' · #{p["n"]}' if p['n'] is not None else ''
                 cards += (f'<a class="xi" href="{p["url"]}"><div class="xa">{avatar(p, J)}</div><div><span class="xp">{pos}</span><b>{e(p["name"])}</b>{badge(p.get("les"))}'
                           f'<small>{e(p["T"]["n"])}{num}</small><em>{e(fn(p))}</em></div></a>')
-        return f'<h2 style="font-size:26px;margin-top:22px">{title}</h2><div class="xig">{cards}</div>' if cards else ''
+        return f'<h2 style="font-size:var(--fs-28);margin-top:22px">{title}</h2><div class="xig">{cards}</div>' if cards else ''
 
     name, of, sub = CONF[liga]
     path = f'/equipo-ideal-{YEAR}/{sub}'
@@ -406,14 +406,14 @@ def pstat(p):
     return ''
 
 
-DR_CSS = ('<style>.drnav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}.drnav a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--surface,transparent)}.drnav a b{color:var(--accent)}'
+DR_CSS = ('<style>.drnav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}.drnav a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:var(--fs-14);font-weight:700;text-decoration:none;color:var(--ink);background:var(--surface,transparent)}.drnav a b{color:var(--accent)}'
           '.dr15{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;border-top:2px solid var(--ink)}@media (max-width:760px){.dr15{grid-template-columns:1fr}}'
-          '.dr15 li{display:grid;grid-template-columns:34px 46px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.dr15 .dn{font-family:var(--display);font-size:26px;font-weight:800;text-align:center;color:var(--muted)}.dr15 li:nth-child(-n+3) .dn{color:var(--accent)}'
-          '.dr15 .av{width:46px;height:46px;overflow:hidden;border-radius:4px;background:var(--chip)}.dr15 .av svg,.dr15 .av img{width:46px;height:46px}.dr15 b{display:block;font-size:15px;line-height:1.2}.dr15 a{color:inherit}.dr15 small{display:block;font-size:12.5px;color:var(--muted)}.dr15 em{font-style:normal;font-size:12.5px;color:var(--ink)}'
-          '.dtag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px;background:var(--accent);color:var(--accent-ink,#fff)}.dtag.o{background:transparent;color:var(--muted);border:1px solid var(--line)}'
-          '.dr5g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:8px}.dr5{border:1px solid var(--line);border-radius:6px;background:var(--surface,transparent);padding:10px 12px}.dr5 h3{margin:0 0 6px;font-size:17px}.dr5 ol{margin:0;padding:0;list-style:none}'
-          '.dr5 li{display:grid;grid-template-columns:20px 1fr;gap:6px;padding:4px 0;border-top:1px solid var(--line);font-size:14px}.dr5 li>span{font-weight:800;color:var(--muted)}.dr5 li small{display:block;color:var(--muted);font-size:12px}.dr5 a{color:inherit}'
-          '.drf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.drf button{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface,transparent);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}.drf button[aria-pressed=true]{background:var(--ink);color:var(--bg)}'
+          '.dr15 li{display:grid;grid-template-columns:34px 46px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.dr15 .dn{font-family:var(--display);font-size:var(--fs-28);font-weight:800;text-align:center;color:var(--muted)}.dr15 li:nth-child(-n+3) .dn{color:var(--accent)}'
+          '.dr15 .av{width:46px;height:46px;overflow:hidden;border-radius:4px;background:var(--chip)}.dr15 .av svg,.dr15 .av img{width:46px;height:46px}.dr15 b{display:block;font-size:var(--fs-16);line-height:1.2}.dr15 a{color:inherit}.dr15 small{display:block;font-size:var(--fs-12);color:var(--muted)}.dr15 em{font-style:normal;font-size:var(--fs-12);color:var(--ink)}'
+          '.dtag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;font-size:var(--fs-11);font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px;background:var(--accent);color:var(--accent-ink,#fff)}.dtag.o{background:transparent;color:var(--muted);border:1px solid var(--line)}'
+          '.dr5g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:8px}.dr5{border:1px solid var(--line);border-radius:6px;background:var(--surface,transparent);padding:10px 12px}.dr5 h3{margin:0 0 6px;font-size:var(--fs-16)}.dr5 ol{margin:0;padding:0;list-style:none}'
+          '.dr5 li{display:grid;grid-template-columns:20px 1fr;gap:6px;padding:4px 0;border-top:1px solid var(--line);font-size:var(--fs-14)}.dr5 li>span{font-weight:800;color:var(--muted)}.dr5 li small{display:block;color:var(--muted);font-size:var(--fs-12)}.dr5 a{color:inherit}'
+          '.drf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.drf button{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface,transparent);color:var(--ink);font-weight:700;font-size:var(--fs-14);cursor:pointer}.drf button[aria-pressed=true]{background:var(--ink);color:var(--bg)}'
           'table.drt td.team small{display:block;color:var(--muted)}.dtn{display:flex;align-items:center;gap:10px}.dav{flex:none;width:30px;height:30px;border-radius:4px;overflow:hidden;background:var(--chip)}.dav img,.dav svg{width:100%;height:100%;display:block}.dr5 .dav{width:28px;height:28px}table.drt td.team,table.drt th:first-child{text-align:left}</style>')
 
 
@@ -473,7 +473,7 @@ def draft_html(D, J):
             st = pstat(p) if p else ''
             rows += (f'<li><span class="dn">{i + 1}</span><span class="av">{avatar(p, J, 46) if p else ""}</span><div><b>{name_(r)}{tags(r, ("t15",))}</b><small>{e(meta)}</small>'
                      + (f'<em>{e(st)}</em>' if st else '') + '</div></li>')
-        out += (f'<h2 id="top15" style="font-size:26px;margin-top:18px">Top 15 rumbo al {DRAFT} <small style="font-size:15px;color:var(--muted);font-weight:600">by Liga Mayor Unofficial</small></h2>'
+        out += (f'<h2 id="top15" style="font-size:var(--fs-28);margin-top:18px">Top 15 rumbo al {DRAFT} <small style="font-size:var(--fs-16);color:var(--muted);font-weight:600">by Liga Mayor Unofficial</small></h2>'
                 f'<ol class="dr15">{rows}</ol>')
     if rk:
         cards = ''
@@ -483,7 +483,7 @@ def draft_html(D, J):
                 r = R[_key(x)]
                 li += f'<li><span>{i + 1}</span><div class="dtn">{av(r, 28)}<div>{name_(r)}{tags(r)}<small>{e(tname_(r))}</small></div></div></li>'
             cards += f'<div class="dr5"><h3>{e(r_["titulo"])}{" · Top " + str(len(r_["lista"])) if len(r_["lista"]) != 5 else ""}</h3><ol>{li}</ol></div>'
-        out += (f'<h2 id="top5" style="font-size:26px;margin-top:24px">Top 5 clase {YEAR} por posición</h2>'
+        out += (f'<h2 id="top5" style="font-size:var(--fs-28);margin-top:24px">Top 5 clase {YEAR} por posición</h2>'
                 f'<div class="dr5g">{cards}</div>')
     def sortk(r):
         ps = pos_(r)
@@ -499,14 +499,14 @@ def draft_html(D, J):
         return (f'<tr data-pos="{e(G.pos_cat(pos_(r)))}"><td class="team"><div class="dtn">{av(r)}<div>{name_(r)}{tags(r, ("decl",))}{t5}<small>{e(tname_(r))}{" · #" + str(num) if num is not None else ""}'
                 f'{"" if p else " · sin perfil en el sitio"}</small></div></div></td><td><span class="abbr">{e(pos_(r))}</span></td><td class="num">{age or "—"}</td><td class="num">{h or "—"}</td><td class="num">{w or "—"}</td>{st}</tr>')
     decl = sorted([r for r in R.values() if r['decl']], key=sortk)
-    out += (f'<h2 id="declarados" style="font-size:26px;margin-top:24px">Declarados elegibles ({len(decl)})</h2>'
+    out += (f'<h2 id="declarados" style="font-size:var(--fs-28);margin-top:24px">Declarados elegibles ({len(decl)})</h2>'
             f'<p class="gm-meta">Jugadores que ya anunciaron oficialmente que entran al {DRAFT}, ordenados por posición.</p>'
             '<div class="tbl-box"><table class="roster drt"><thead><tr><th>Jugador</th><th>Pos.</th><th>Edad</th><th>Est.</th><th>Peso</th></tr></thead><tbody>'
             + ''.join(trow(r, False) for r in decl) + '</tbody></table></div>')
     allr = sorted(R.values(), key=sortk)
     cats_ = {G.pos_cat(pos_(r)) for r in allr} - {''}
     poss = [ps for ps in POS_ORD if ps in cats_] + sorted(cats_ - set(POS_ORD))
-    out += (f'<h2 id="elegibles" style="font-size:26px;margin-top:24px">Todos los elegibles ({len(allr)})</h2>'
+    out += (f'<h2 id="elegibles" style="font-size:var(--fs-28);margin-top:24px">Todos los elegibles ({len(allr)})</h2>'
             f'<p class="gm-meta">Declarados más los jugadores de la Liga Mayor en la lista de elegibles. Filtra por posición.</p>'
             '<div class="drf" id="drf"><button type="button" data-p="" aria-pressed="true">Todos</button>' + ''.join(f'<button type="button" data-p="{e(ps)}" aria-pressed="false">{e(ps)}</button>' for ps in poss) + '</div>'
             '<div class="tbl-box"><table class="roster drt" id="drt"><thead><tr><th>Jugador</th><th>Pos.</th><th>Edad</th><th>Est.</th><th>Peso</th><th>Estatus</th></tr></thead><tbody>'
@@ -558,7 +558,7 @@ def prospects_page(P, J, D=None):
         trs = ''.join(f'<tr><td class="team" style="text-align:left"><b>{(chr(60) + "a href=" + chr(34) + u + chr(34) + chr(62) + e(n) + "</a>") if u else e(n)}</b></td><td class="num">{len(L)}</td><td class="team" style="text-align:left" style="white-space:normal">'
                       + ', '.join((f'<a href="{x["url"]}">{e(DR.short(x))}</a>' if x.get('url') else e(DR.short(x))) + f' <small style="color:var(--muted)">#{x["pick"]} · {e(x["lfa"])}</small>' for x in L) + '</td></tr>'
                       for (n, u), L in top)
-        body += ('<h2 style="font-size:26px;margin-top:18px">Por equipo de la ONEFA</h2><div class="tbl-box"><table class="qs"><thead><tr><th style="text-align:left">Equipo de la ONEFA</th><th>Elegidos</th><th style="text-align:left">Jugadores · pick · equipo de la LFA</th></tr></thead>'
+        body += ('<h2 style="font-size:var(--fs-28);margin-top:18px">Por equipo de la ONEFA</h2><div class="tbl-box"><table class="qs"><thead><tr><th style="text-align:left">Equipo de la ONEFA</th><th>Elegidos</th><th style="text-align:left">Jugadores · pick · equipo de la LFA</th></tr></thead>'
                  f'<tbody>{trs}</tbody></table></div>')
         # qué pasó con cada prospecto de la lista de antes del Draft
         pr = [p for p in P if p.get('draft')]
@@ -567,16 +567,16 @@ def prospects_page(P, J, D=None):
             return (0, dp['pick'], f'Elegido en el #{dp["pick"]} por <a href="{dp["url"]}">{e(dp["team_n"])}</a>') if dp else (1, 999, 'No fue elegido')
         pr = sorted(pr, key=lambda p: res_of(p)[:2] + (p['name'],))
         trs = ''.join(f'<tr><td class="team" style="text-align:left"><a href="{p["url"]}">{e(p["name"])}</a><small style="display:block;color:var(--muted)">{e(p["T"]["n"])} · {e(p.get("pos") or "")}</small></td><td class="team" style="text-align:left" style="white-space:normal">{res_of(p)[2]}</td></tr>' for p in pr)
-        body += (f'<h2 style="font-size:26px;margin-top:22px">Los prospectos de la lista: qué pasó</h2><p class="gm-meta">{sum(1 for p in pr if J.draft_pick(p))} de los {len(pr)} jugadores de nuestra lista de prospectos fueron elegidos.</p>'
+        body += (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Los prospectos de la lista: qué pasó</h2><p class="gm-meta">{sum(1 for p in pr if J.draft_pick(p))} de los {len(pr)} jugadores de nuestra lista de prospectos fueron elegidos.</p>'
                  f'<div class="tbl-box"><table class="qs"><thead><tr><th style="text-align:left">Jugador</th><th style="text-align:left">Resultado</th></tr></thead><tbody>{trs}</tbody></table></div>')
-        body += f'<details class="fold" style="margin-top:22px"><summary><h2 style="font-size:22px;margin:0">Archivo: prospectos rumbo al {DRAFT}</h2></summary><p class="gm-meta">La lista como estaba antes del Draft.</p>'
+        body += f'<details class="fold" style="margin-top:22px"><summary><h2 style="font-size:var(--fs-20);margin:0">Archivo: prospectos rumbo al {DRAFT}</h2></summary><p class="gm-meta">La lista como estaba antes del Draft.</p>'
         body += draft_html(D or {'elegibles': [], 'rankings': []}, J) + '</details>'
     else:
         body = nav + f'<h1 class="gm-h1">Prospectos rumbo al {DRAFT}</h1>'
         body += '<p class="gm-meta">Los mejores prospectos de la Liga Mayor, de los 14 Grandes y de la Conferencia Nacional. La lista crece conforme más jugadores se declaren elegibles.</p>'
         body += draft_html(D or {'elegibles': [], 'rankings': []}, J)
     if tr:
-        body += f'<details class="fold" id="veteranos" style="margin-top:22px"><summary><h2 style="font-size:22px;margin:0">Otros veteranos a seguir ({AGE_MIN} y {AGE_MAX} años)</h2></summary>'
+        body += f'<details class="fold" id="veteranos" style="margin-top:22px"><summary><h2 style="font-size:var(--fs-20);margin:0">Otros veteranos a seguir ({AGE_MIN} y {AGE_MAX} años)</h2></summary>'
         body += ('<div class="card" style="margin:8px 0 12px"><b>Ojo:</b> esta parte no es una lista oficial: son jugadores de '
                  f'{AGE_MIN} y {AGE_MAX} años entre los líderes de FBA Stats. A esa edad la mayoría ya agotó su elegibilidad o terminó la maestría. '
                  'La edad sale de los rosters publicados por los equipos.</div>')
@@ -616,9 +616,9 @@ def y2027_page(J):
     cards.sort(key=lambda c: G.norm(c[0]))
     body += ('<style>.t27g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}@media (max-width:640px){.t27g{grid-template-columns:1fr}}'
              '.t27{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:12px;text-decoration:none;color:var(--ink)}'
-             '.t27 img{image-rendering:pixelated;flex:none}.t27 b{font-family:var(--display);font-size:18px;text-transform:uppercase;letter-spacing:.02em}.t27 p{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.4}'
-             '.t27 .xp{font-size:11px;vertical-align:middle;margin-left:4px}</style>')
-    body += ('<h2 style="font-size:26px;margin-top:22px">Los 14 Grandes en 2027</h2><p class="sub" style="margin:-2px 0 6px">Cómo les fue en 2026 y quiénes fueron elegidos en el Draft LFA 2027.</p>'
+             '.t27 img{image-rendering:pixelated;flex:none}.t27 b{font-family:var(--display);font-size:var(--fs-20);text-transform:uppercase;letter-spacing:.02em}.t27 p{margin:4px 0 0;font-size:var(--fs-14);color:var(--muted);line-height:1.4}'
+             '.t27 .xp{font-size:var(--fs-11);vertical-align:middle;margin-left:4px}</style>')
+    body += ('<h2 style="font-size:var(--fs-28);margin-top:22px">Los 14 Grandes en 2027</h2><p class="sub" style="margin:-2px 0 6px">Cómo les fue en 2026 y quiénes fueron elegidos en el Draft LFA 2027.</p>'
              '<div class="t27g">' + ''.join(c for _, c in cards) + '</div>')
     try:
         NEQ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'nacional_equipos.json'), encoding='utf-8'))
@@ -631,7 +631,7 @@ def y2027_page(J):
         nc.append((n, f'<a class="t27" href="{G.nteam_path(k)}"><img src="/img/N_{k}.png" alt="" width="40" height="40"><div><b>{e(n)}</b><p>{e((NEQ.get(k) or {}).get("txt", ""))}</p></div></a>'))
     nc.append(('Zorros CETYS', f'<a class="t27 new" href="/equipos/{G.SLUG["CET"]}/"><img src="/img/CET.png" alt="" width="40" height="40"><div><b>Zorros CETYS <span class="xp dn">Baja</span></b><p>{e((G.INFO.get("CET") or [""] * 6)[5])}</p></div></a>'))
     nc.sort(key=lambda c: G.norm(c[0]))
-    body += ('<h2 style="font-size:26px;margin-top:22px">La Conferencia Nacional en 2027</h2><p class="sub" style="margin:-2px 0 6px">Cómo les fue en 2026. Leones Anáhuac Querétaro sube y Zorros CETYS llega desde los 14 Grandes.</p>'
+    body += ('<h2 style="font-size:var(--fs-28);margin-top:22px">La Conferencia Nacional en 2027</h2><p class="sub" style="margin:-2px 0 6px">Cómo les fue en 2026. Leones Anáhuac Querétaro sube y Zorros CETYS llega desde los 14 Grandes.</p>'
              '<div class="t27g">' + ''.join(c for _, c in nc) + '</div>')
     body += ('<p class="sub" style="margin-top:12px">Zorros CETYS había subido para 2025 tras ganar la Conferencia Nacional 2024. '
              'Ver <a href="/nacional/#inicio">la final de la Nacional</a> y <a href="/#tabla">la tabla final de los 14 Grandes</a>.</p>')
@@ -877,13 +877,13 @@ fetch('/jugadores/stats.json').then(r=>r.json()).then(j=>{D=j.p;teams();draw()})
 })();
 </script>"""
 ST_CSS = ('<style>.stf{display:grid;grid-template-columns:1fr 240px;gap:8px;margin:4px 0 6px}@media (max-width:640px){.stf{grid-template-columns:1fr}}.stf .srch{margin:0}'
-          '.sttab th button{all:unset;cursor:pointer;white-space:nowrap}.sttab th.on button{color:var(--ink)}.sttab th.on button::after{content:" ▼";font-size:9px}.sttab th.on[aria-sort=ascending] button::after{content:" ▲"}'
+          '.sttab th button{all:unset;cursor:pointer;white-space:nowrap}.sttab th.on button{color:var(--ink)}.sttab th.on button::after{content:" ▼";font-size:var(--fs-11)}.sttab th.on[aria-sort=ascending] button::after{content:" ▲"}'
           '.sttab td,.sttab th{display:table-cell!important;border:0!important;border-bottom:1px solid var(--line)!important;background:transparent;padding:8px 8px;vertical-align:middle}'
-          '.sttab .sn{display:none}.sttab tr.stsep td{background:var(--surface);color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:10px 8px}'
+          '.sttab .sn{display:none}.sttab tr.stsep td{background:var(--surface);color:var(--muted);font-size:var(--fs-12);font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:10px 8px}'
           '@media (max-width:640px){.sttab td.team{min-width:0!important;max-width:150px;width:150px}.sttab td.team a,.sttab td.team small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}'
-          '.sttab .fn{display:none}.sttab .sn{display:inline}.sttab td,.sttab th{padding:7px 6px;white-space:nowrap}.sttab td.team a{font-size:14px}.sttab .stb{width:22px;height:22px}}'
+          '.sttab .fn{display:none}.sttab .sn{display:inline}.sttab td,.sttab th{padding:7px 6px;white-space:nowrap}.sttab td.team a{font-size:var(--fs-14)}.sttab .stb{width:22px;height:22px}}'
           '.sttab td.on{font-weight:800;color:var(--ink)}.sttab td.rk{color:var(--muted);font-weight:700;width:32px}.sttab .stb{flex:none;image-rendering:pixelated}'
-          '.sttab td.team{position:sticky;left:0;background:var(--surface,var(--bg))!important;min-width:180px;z-index:1}.sttab td.team a{color:inherit;font-weight:700}.sttab td.team small{display:block;color:var(--muted);font-size:12px}'
+          '.sttab td.team{position:sticky;left:0;background:var(--surface,var(--bg))!important;min-width:180px;z-index:1}.sttab td.team a{color:inherit;font-weight:700}.sttab td.team small{display:block;color:var(--muted);font-size:var(--fs-12)}'
           '.sttab th:nth-child(2){text-align:left}#stn{margin:4px 0 8px}</style>')
 
 
@@ -895,7 +895,7 @@ def stats_table_page(ssr=None):
     body = nav + f'<h1 class="gm-h1">Estadísticas de jugadores {YEAR}</h1><p class="gm-meta">Todos los jugadores de la temporada regular, no solo los líderes. Elige la categoría, filtra por equipo o busca un nombre, y toca cualquier columna para ordenar.</p>'
     body += ('<div class="drf" id="stl"><button type="button" data-v="14G" aria-pressed="true">14 Grandes</button><button type="button" data-v="NAC" aria-pressed="false">Conferencia Nacional</button></div>'
              '<div class="drf" id="sts"><button type="button" aria-pressed="true" disabled>Temporada regular</button>'
-             '<span class="sub" style="align-self:center;font-size:12.5px">Sin playoffs: FBA Stats publica solo la temporada regular.</span></div>'
+             '<span class="sub" style="align-self:center;font-size:var(--fs-12)">Sin playoffs: FBA Stats publica solo la temporada regular.</span></div>'
              '<div class="drf" id="stc">' + ''.join(f'<button type="button" data-v="{k}" aria-pressed="{str(k == "pase").lower()}">{t}</button>' for k, t in cats) + '</div>'
              '<div class="stf"><input id="stq" class="srch" type="search" placeholder="Buscar jugador" aria-label="Buscar jugador" autocomplete="off">'
              '<select id="ste" class="srch" aria-label="Equipo"><option value="">Todos los equipos</option></select></div>'
@@ -921,9 +921,9 @@ def hub_pages(P, J, local=None):
     nav, ld = G.crumbs([('Inicio', '/'), ('Tabla', None)])
     body = nav + f'<h1 class="gm-h1">Tabla de posiciones Liga Mayor ONEFA {YEAR}</h1>'
     body += f'<p class="gm-meta">{sub.group(1) if sub else ""}. <a href="/#tabla">Ver la tabla interactiva con racha y playoffs →</a></p>'
-    body += '<h2 style="font-size:26px;margin-top:14px">14 Grandes</h2>' + (tbl.group(0) if tbl else '') + TIE
+    body += '<h2 style="font-size:var(--fs-28);margin-top:14px">14 Grandes</h2>' + (tbl.group(0) if tbl else '') + TIE
     if ntbl:
-        body += '<h2 id="nacional" style="font-size:26px;margin-top:22px;scroll-margin-top:70px">Conferencia Nacional</h2>' + ''.join(ntbl) + '<p class="sub"><a href="/nacional/tabla/">Tabla y playoffs de la Nacional →</a></p>'
+        body += '<h2 id="nacional" style="font-size:var(--fs-28);margin-top:22px;scroll-margin-top:70px">Conferencia Nacional</h2>' + ''.join(ntbl) + '<p class="sub"><a href="/nacional/tabla/">Tabla y playoffs de la Nacional →</a></p>'
     body += f'<p class="sub" style="margin-top:14px"><a href="/playoffs/">Playoffs →</a> · <a href="/juegos/{YEAR}/">Calendario y resultados →</a> · <a href="/lideres/">Líderes →</a></p>'
     out.append(('/tabla/', G.page(f'Tabla de posiciones Liga Mayor ONEFA {YEAR}: 14 Grandes y Conferencia Nacional | Liga Mayor Unofficial',
                                   f'Tabla de posiciones {YEAR} de la Liga Mayor ONEFA: 14 Grandes y Conferencia Nacional, con récord, puntos a favor y en contra.', '/tabla/', J.CSS + body, [ld])))
@@ -935,7 +935,7 @@ def hub_pages(P, J, local=None):
         body = nav + f'<h1 class="gm-h1">Tabla de posiciones Conferencia Nacional {YEAR}</h1>'
         body += f'<p class="gm-meta">{nsub.group(1) if nsub else ""}. <a href="/nacional/#tabla">Ver la tabla interactiva →</a></p>' + ''.join(ntbl)
         if npo:
-            body += '<h2 style="font-size:26px;margin-top:22px">Playoffs</h2>' + npo.group(0).replace('<h3>Playoffs</h3>', '', 1)
+            body += '<h2 style="font-size:var(--fs-28);margin-top:22px">Playoffs</h2>' + npo.group(0).replace('<h3>Playoffs</h3>', '', 1)
         body += f'<p class="sub" style="margin-top:14px"><a href="/nacional/playoffs/">Playoffs →</a> · <a href="/nacional/juegos/{YEAR}/">Calendario y resultados →</a> · <a href="/nacional/lideres/">Líderes →</a></p>'
         out.append(('/nacional/tabla/', G.page(f'Tabla de posiciones Conferencia Nacional ONEFA {YEAR}: grupos Centro, Bajío y Norte | Liga Mayor Unofficial',
                                               f'Tabla de posiciones {YEAR} de la Conferencia Nacional de la Liga Mayor ONEFA por grupo (Centro, Bajío y Norte) y la llave de playoffs.',
@@ -977,7 +977,7 @@ def hub_pages(P, J, local=None):
             lis += (f'<li class="rk{" top" if n_ == 1 else ""}"><span class="rn">{rk}</span><img class="badge" src="/img/{r[1]}.png" alt="" width="36" height="36">'
                     f'<div class="who"><b>{who}</b><span class="loc">#{r[2]} · {e(T["n"])}</span><span class="sbar"><i style="width:{round(r[3] / mx * 100)}%"></i></span></div>'
                     f'<div class="vals">{vals}</div></li>')
-        body += (f'<section class="lead" id="st-{c["id"]}"><div class="lead-h"><h2 style="font-size:22px;margin:0 0 8px">{e(c["t"])}</h2><span class="tag2">{e(c.get("u", ""))}</span></div><ol class="ranks">{lis}</ol>'
+        body += (f'<section class="lead" id="st-{c["id"]}"><div class="lead-h"><h2 style="font-size:var(--fs-20);margin:0 0 8px">{e(c["t"])}</h2><span class="tag2">{e(c.get("u", ""))}</span></div><ol class="ranks">{lis}</ol>'
                  + ('<p class="sub" style="margin:4px 0 0">* TD totales: FBA no separa los de tierra y los de recepción de este jugador.</p>' if star else '') + '</section>')
     body += '<p class="sub" style="margin-top:16px"><a href="/estadisticas/jugadores/">Todas las estadísticas de jugadores, con filtros →</a> · <a href="/#stats">Líderes completos y por equipo →</a> · <a href="/nacional/#stats">Líderes de la Conferencia Nacional →</a> · <a href="/equipo-ideal-' + str(YEAR) + '/">Equipo ideal →</a></p>'
     import mexfba as MX
@@ -1023,7 +1023,7 @@ def hub_pages(P, J, local=None):
                 lis += (f'<li class="rk{" top" if n_ == 1 else ""}"><span class="rn">{rk}</span><img class="badge" src="/img/N_{k}.png" alt="" width="36" height="36">'
                         f'<div class="who"><b>{who}</b><span class="loc">{("#" + e(num_) + " · ") if num_ and num_ != "0" else ""}{e(G.NFULL[k])}</span><span class="sbar"><i style="width:{round(v0 / mx * 100)}%"></i></span></div>'
                         f'<div class="vals">{vals}</div></li>')
-            body += f'<section class="lead" id="st-{cid.lower()}"><div class="lead-h"><h2 style="font-size:22px;margin:0 0 8px">{e(t)}</h2><span class="tag2">{e(tag)}</span></div><ol class="ranks">{lis}</ol></section>'
+            body += f'<section class="lead" id="st-{cid.lower()}"><div class="lead-h"><h2 style="font-size:var(--fs-20);margin:0 0 8px">{e(t)}</h2><span class="tag2">{e(tag)}</span></div><ol class="ranks">{lis}</ol></section>'
         body += '<p class="sub" style="margin-top:16px"><a href="/estadisticas/jugadores/?liga=nac">Todas las estadísticas de la Nacional, con filtros →</a> · <a href="/nacional/#stats">Líderes en la portada de la Nacional →</a> · <a href="/lideres/">Líderes de los 14 Grandes →</a></p>'
         body += MX.past_links('NAC', YEAR)
         out.append(('/nacional/lideres/', G.page(f'Líderes estadísticos Conferencia Nacional ONEFA {YEAR}: pase, tierra, recepción y defensa | Liga Mayor Unofficial',
@@ -1033,9 +1033,9 @@ def hub_pages(P, J, local=None):
     # /equipos/
     nav, ld = G.crumbs([('Inicio', '/'), ('Equipos', None)])
     t14 = sorted(G.TEAMS.items(), key=lambda x: G.norm(x[1]['n']))
-    body = nav + f'<h1 class="gm-h1">Equipos de la Liga Mayor ONEFA {YEAR}</h1><div class="cta2"><a href="/equipos/comparar/"><b>Comparar equipos</b><span>Ofensiva, defensiva y más</span></a><a href="/equipos/estadisticas/"><b>Rankings de equipos</b><span>Los 14 Grandes en cada categoría</span></a><a href="/jugadores/comparar/"><b>Comparar jugadores</b><span>Dos jugadores lado a lado</span></a></div><h2 style="font-size:26px;margin-top:14px">14 Grandes</h2><div class="tg">'
+    body = nav + f'<h1 class="gm-h1">Equipos de la Liga Mayor ONEFA {YEAR}</h1><div class="cta2"><a href="/equipos/comparar/"><b>Comparar equipos</b><span>Ofensiva, defensiva y más</span></a><a href="/equipos/estadisticas/"><b>Rankings de equipos</b><span>Los 14 Grandes en cada categoría</span></a><a href="/jugadores/comparar/"><b>Comparar jugadores</b><span>Dos jugadores lado a lado</span></a></div><h2 style="font-size:var(--fs-28);margin-top:14px">14 Grandes</h2><div class="tg">'
     body += ''.join(f'<a href="/equipos/{G.SLUG[k]}/"><img src="/img/{k}.png" alt="" width="30" height="30">{e(v["n"])}</a>' for k, v in t14) + '</div>'
-    body += '<h2 id="nacional" style="font-size:26px;margin-top:18px;scroll-margin-top:70px">Conferencia Nacional</h2><div class="tg">' + ''.join(
+    body += '<h2 id="nacional" style="font-size:var(--fs-28);margin-top:18px;scroll-margin-top:70px">Conferencia Nacional</h2><div class="tg">' + ''.join(
         f'<a href="{G.nteam_path(k)}"><img src="/img/N_{k}.png" alt="" width="30" height="30">{e(n)}</a>' for k, n in sorted(G.NFULL.items(), key=lambda x: G.norm(x[1]))) + '</div>'
     out.append(('/equipos/', G.page(f'Equipos de la Liga Mayor ONEFA {YEAR}: 14 Grandes y Conferencia Nacional | Liga Mayor Unofficial',
                                     f'Todos los equipos de la Liga Mayor ONEFA {YEAR}: calendario, roster y estadísticas de los 14 Grandes y la Conferencia Nacional.', '/equipos/', J.CSS + body, [ld])))
@@ -1052,11 +1052,32 @@ def hub_pages(P, J, local=None):
         return '<div class="mas">' + ''.join(f'<a href="{u}"><b>{e(t)}</b><span>{e(d)}</span></a>' for t, d, u in L) + '</div>'
     nav, ld = G.crumbs([('Inicio', '/'), ('Estadísticas', None)])
     body = nav + f'<h1 class="gm-h1">Estadísticas Liga Mayor ONEFA {YEAR}</h1><p class="gm-meta">Estadísticas de cada jugador, líderes, rankings y comparadores de los 14 Grandes y la Conferencia Nacional.</p>'
-    body += '<h2 style="font-size:26px;margin-top:14px">14 Grandes</h2>' + mas([
+    # arriba: top 3 de pase, tierra, recepción y tackles con el componente de Líderes (escudo, nombre, número, barra)
+    by_ = {c['id']: c for c in st}
+    t3 = ''
+    for cid_, tt_ in (('qb', 'Yardas de pase'), ('rb', 'Yardas por tierra'), ('wr', 'Yardas por recepción'), ('tk', 'Tackles')):
+        c = by_.get(cid_)
+        if not c or not c['rows']:
+            continue
+        rr = c['rows'][:3]
+        mx = max(r[3] for r in rr) or 1
+        lis = ''
+        for r in rr:
+            n_ = 1 + sum(1 for y in rr if y[3] > r[3])
+            T = G.TEAMS.get(r[1], {'n': r[1]})
+            who = f'<a href="{url[(r[1], r[2])]}">{e(r[0])}</a>' if (r[1], r[2]) in url else e(r[0])
+            lis += (f'<li class="rk{" top" if n_ == 1 else ""}"><span class="rn">{n_}</span><img class="badge" src="/img/{r[1]}.png" alt="" width="36" height="36">'
+                    f'<div class="who"><b>{who}</b><span class="loc">#{r[2]} · {e(T["n"])}</span><span class="sbar"><i style="width:{round(r[3] / mx * 100)}%"></i></span></div>'
+                    f'<div class="vals"><div class="v1"><b class="num">{int(r[3]):,}</b><span>{e(c["cols"][0] if c.get("cols") else "")}</span></div></div></li>')
+        t3 += f'<section class="lead"><div class="lead-h"><h3 class="t3h">{e(tt_)}</h3><span class="tag2">Top 3</span></div><ol class="ranks">{lis}</ol></section>'
+    if t3:
+        body += (css + f'<h2 style="margin-top:14px">Líderes {YEAR} · 14 Grandes</h2><div class="top3g">{t3}</div>'
+                 '<p class="sub" style="margin:6px 0 0"><a href="/lideres/">Top 5 de todas las categorías →</a></p>')
+    body += '<h2 style="font-size:var(--fs-28);margin-top:14px">14 Grandes</h2>' + mas([
         ('Estadísticas de jugadores', 'Todos los jugadores, con filtros por categoría y equipo', '/estadisticas/jugadores/'), ('Líderes', 'Pase, tierra, recepción y defensa', '/lideres/'),
         ('Rankings de equipos', 'Mejor ofensiva, defensiva y disciplina', '/equipos/estadisticas/'), ('Comparar jugadores', 'Dos jugadores lado a lado', '/jugadores/comparar/'),
         ('Comparar equipos', 'Dos equipos lado a lado', '/equipos/comparar/'), (f'Equipo ideal {YEAR}', 'Los mejores por posición', f'/equipo-ideal-{YEAR}/')])
-    body += '<h2 id="nacional" style="font-size:26px;margin-top:22px;scroll-margin-top:70px">Conferencia Nacional</h2>' + mas([
+    body += '<h2 id="nacional" style="font-size:var(--fs-28);margin-top:22px;scroll-margin-top:70px">Conferencia Nacional</h2>' + mas([
         ('Estadísticas de jugadores', 'Los líderes de cada categoría, con filtros', '/estadisticas/jugadores/?liga=nac'), ('Líderes', 'Pase, tierra, recepción y defensa', '/nacional/lideres/'), ('Rankings de equipos', 'Mejor ofensiva, defensiva y disciplina', '/nacional/estadisticas/'),
         ('Comparar equipos', 'Dos equipos lado a lado', '/nacional/comparar/'), (f'Equipo ideal {YEAR}', 'Los mejores de la Nacional', f'/equipo-ideal-{YEAR}/nacional/')])
     body += '<p class="note">Estadísticas individuales de Uriel González (FBA Stats). Tablas: @statistics_football_mx.</p>'
@@ -1076,9 +1097,9 @@ def hub_pages(P, J, local=None):
     FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd11nrsvIp35EkxxWk5X6vFYmnvsgFvLHU2iaB7ZTXnxWKbTA/'
     body = (nav + '<h1 class="gm-h1">Reportar un dato o escribirnos</h1><p class="gm-meta">¿Viste un error, tienes un dato o una sugerencia para el sitio? Escríbenos, lo leemos todo. '
             'Sirve para los 14 Grandes, la Conferencia Nacional y la LFA.</p>'
-            '<style>.cform{display:grid;gap:10px;max-width:640px}.cform label{display:grid;gap:4px;font-size:13px;font-weight:600}.cform small{font-weight:400;color:var(--muted)}'
-            '.cform input,.cform select,.cform textarea{font:inherit;font-weight:400;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;padding:9px 10px;width:100%;box-sizing:border-box}'
-            '.cform textarea{resize:vertical}.cf-send{width:100%;border:0;border-radius:4px;background:var(--accent);color:#fff;font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.06em;text-transform:uppercase;padding:12px;cursor:pointer}'
+            '<style>.cform{display:grid;gap:10px;max-width:640px}.cform label{display:grid;gap:4px;font-size:var(--fs-14);font-weight:600}.cform small{font-weight:400;color:var(--muted)}'
+            '.cform input,.cform select,.cform textarea{font:inherit;font-weight:400;font-size:var(--fs-16);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;padding:9px 10px;width:100%;box-sizing:border-box}'
+            '.cform textarea{resize:vertical}.cf-send{width:100%;border:0;border-radius:4px;background:var(--accent);color:#fff;font-family:var(--display);font-weight:800;font-size:var(--fs-16);letter-spacing:.06em;text-transform:uppercase;padding:12px;cursor:pointer}'
             '.cf-send:disabled{opacity:.6}.cf-ok{color:var(--good,#1a7f37);font-weight:700;margin:4px 0 0}</style>'
             '<form class="cform card" id="cform"><label>Liga<select name="liga"><option>14 Grandes</option><option>Conferencia Nacional</option><option>LFA</option><option>Otra / el sitio</option></select></label>'
             '<label>Tipo<select name="tipo"><option>Dato o corrección</option><option>Comentario</option><option>Duda</option><option>Sugerencia</option></select></label>'
@@ -1283,7 +1304,7 @@ def team_rank_page(V, R, C=None):
         for m, lbl, hi, dec in ms:
             ks = sorted([k for k in V if m in V[k]], key=lambda k: (R[k][m], G.norm(nm(k))))
             rows = ''.join(f'<tr><td class="pos num">{R[k][m]}</td><td class="team"><a href="{url(k)}"><img src="{img(k)}" alt="" width="20" height="20" style="vertical-align:-4px;margin-right:6px">{e(nm(k))}</a></td><td class="num">{tfmt(V[k][m], dec)}</td></tr>' for k in ks)
-            body += f'<div><h2 style="font-size:20px;margin:10px 0 6px">{e(lbl)} <small style="font-size:12px;color:var(--muted);font-weight:500">{gname}{" · menos es mejor" if not hi else ""}</small></h2><div class="tbl-box"><table class="qs tsr"><thead><tr><th>#</th><th>Equipo</th><th>{"Prom." if dec else "Total"}</th></tr></thead><tbody>{rows}</tbody></table></div></div>'
+            body += f'<div><h2 style="font-size:var(--fs-20);margin:10px 0 6px">{e(lbl)} <small style="font-size:var(--fs-12);color:var(--muted);font-weight:500">{gname}{" · menos es mejor" if not hi else ""}</small></h2><div class="tbl-box"><table class="qs tsr"><thead><tr><th>#</th><th>Equipo</th><th>{"Prom." if dec else "Total"}</th></tr></thead><tbody>{rows}</tbody></table></div></div>'
     extra = ' Yardas por jugada = yardas totales entre jugadas ofensivas.' if C['conf'] == '14 Grandes' else '' if C['conf'] == 'LFA' else ' Balones perdidos = intercepciones lanzadas + fumbles perdidos. La Nacional no publica castigos ni jugadas por equipo.'
     body += f'</div><p class="note">Fuente: {C["src"]}.{extra}' + (' Balones perdidos = intercepciones lanzadas + fumbles perdidos.' if C['conf'] == '14 Grandes' else '') + '</p>'
     scope = '14 Grandes' if C['conf'] == '14 Grandes' else 'Conferencia Nacional'
@@ -1293,7 +1314,7 @@ def team_rank_page(V, R, C=None):
     return path, G.page(f'Estadísticas de equipos {scope} ONEFA {YEAR}: mejor ofensiva y defensiva | Liga Mayor Unofficial',
                         f'Rankings de equipos de {ttl} {YEAR}: yardas y puntos por juego, defensiva y balones perdidos.', path, TS_CSS + body, [ld])
 
-TS_CSS = '<style>.tsr th:nth-child(2),.tsr td.team{text-align:left!important}.tsr td.team a{display:inline-flex;align-items:center;gap:6px}.tsr td.team img{margin:0!important;flex:none}.tsr td:last-child,.tsr th:last-child{text-align:right!important}.tshg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:12px 0 16px}.tsh{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line,#d9ddd9);border-radius:8px;background:var(--surface,#fff);color:inherit;text-decoration:none;text-align:left}.tsh-r{display:flex;align-items:center;gap:10px}.tsh-r>span{display:flex;flex-direction:column;align-items:flex-start}.tsh:hover{border-color:var(--good,#1f7a3e)}.tsh-t{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#667);font-weight:700}.tsh img{flex:none}.tsh b{font-size:15px;line-height:1.15}.tsh-v{font-size:13px;color:var(--good,#1f7a3e);font-weight:700}.tsk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.tsc{padding:9px 11px;border:1px solid var(--line,#d9ddd9);border-radius:8px;background:var(--surface,#fff)}.tsc span{display:block;font-size:11px;color:var(--muted,#667);text-transform:uppercase;letter-spacing:.05em;font-weight:700}.tsc b{display:block;font-size:22px;margin:2px 0}.tsc i{font-style:normal;font-size:12px;font-weight:700;color:var(--muted,#667)}.tsc i.top{color:var(--good,#1f7a3e)}.tsc i.low{color:var(--bad,#b3261e)}.tsc.best{border-color:var(--good,#1f7a3e);box-shadow:inset 4px 0 0 var(--good,#1f7a3e);background:color-mix(in srgb,var(--good,#1f7a3e) 8%,var(--surface,#fff))}.tsc.worst{border-color:var(--bad,#b3261e);box-shadow:inset 4px 0 0 var(--bad,#b3261e);background:color-mix(in srgb,var(--bad,#b3261e) 7%,var(--surface,#fff))}.tsc em{display:block;font-style:normal;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}.tsc.best em{color:var(--good,#1f7a3e)}.tsc.worst em{color:var(--bad,#b3261e)}.tsel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}.tsel select{width:100%;padding:12px;font-size:16px;border:1px solid var(--line,#d9ddd9);border-radius:6px;background:var(--surface,#fff);color:var(--ink,#111)}.tvs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:6px 0 10px}.tvs img{width:64px;height:64px}.tvs b{display:block;font-size:18px}.tvs .vs{font-weight:800;color:var(--muted,#667)}</style>'
+TS_CSS = '<style>.tsr th:nth-child(2),.tsr td.team{text-align:left!important}.tsr td.team a{display:inline-flex;align-items:center;gap:6px}.tsr td.team img{margin:0!important;flex:none}.tsr td:last-child,.tsr th:last-child{text-align:right!important}.tshg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:12px 0 16px}.tsh{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line,#d9ddd9);border-radius:8px;background:var(--surface,#fff);color:inherit;text-decoration:none;text-align:left}.tsh-r{display:flex;align-items:center;gap:10px}.tsh-r>span{display:flex;flex-direction:column;align-items:flex-start}.tsh:hover{border-color:var(--good,#1f7a3e)}.tsh-t{font-size:var(--fs-11);letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#667);font-weight:700}.tsh img{flex:none}.tsh b{font-size:var(--fs-16);line-height:1.15}.tsh-v{font-size:var(--fs-14);color:var(--good,#1f7a3e);font-weight:700}.tsk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.tsc{padding:9px 11px;border:1px solid var(--line,#d9ddd9);border-radius:8px;background:var(--surface,#fff)}.tsc span{display:block;font-size:var(--fs-11);color:var(--muted,#667);text-transform:uppercase;letter-spacing:.05em;font-weight:700}.tsc b{display:block;font-size:var(--fs-20);margin:2px 0}.tsc i{font-style:normal;font-size:var(--fs-12);font-weight:700;color:var(--muted,#667)}.tsc i.top{color:var(--good,#1f7a3e)}.tsc i.low{color:var(--bad,#b3261e)}.tsc.best{border-color:var(--good,#1f7a3e);box-shadow:inset 4px 0 0 var(--good,#1f7a3e);background:color-mix(in srgb,var(--good,#1f7a3e) 8%,var(--surface,#fff))}.tsc.worst{border-color:var(--bad,#b3261e);box-shadow:inset 4px 0 0 var(--bad,#b3261e);background:color-mix(in srgb,var(--bad,#b3261e) 7%,var(--surface,#fff))}.tsc em{display:block;font-style:normal;font-size:var(--fs-11);font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}.tsc.best em{color:var(--good,#1f7a3e)}.tsc.worst em{color:var(--bad,#b3261e)}.tsel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}.tsel select{width:100%;padding:12px;font-size:var(--fs-16);border:1px solid var(--line,#d9ddd9);border-radius:6px;background:var(--surface,#fff);color:var(--ink,#111)}.tvs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:6px 0 10px}.tvs img{width:64px;height:64px}.tvs b{display:block;font-size:var(--fs-20)}.tvs .vs{font-weight:800;color:var(--muted,#667)}</style>'
 
 
 def team_cards_html(k, V, R, spa=False, C=None):
@@ -1322,7 +1343,7 @@ def team_block(k, V, R, C=None):
     if not c:
         return ''
     entre = 'entre los 14 Grandes' if C['conf'] == '14 Grandes' else 'entre los equipos de la Nacional'
-    return (f'<!--TS--><h2 id="estadisticas" style="font-size:28px;margin-top:22px">Estadísticas del equipo</h2><p class="sub" style="margin:-2px 0 8px">Temporada regular {YEAR} y su lugar {entre}. '
+    return (f'<!--TS--><h2 id="estadisticas" style="font-size:var(--fs-28);margin-top:22px">Estadísticas del equipo</h2><p class="sub" style="margin:-2px 0 8px">Temporada regular {YEAR} y su lugar {entre}. '
             f'<a href="{C["rank"]}">Rankings →</a> · <a href="{C["cmp"]}?a={k}">Compáralo con otro equipo →</a> · '
             f'<a href="/estadisticas/jugadores/?{"liga=nac&amp;" if C["conf"] != "14 Grandes" else ""}equipo={k}">Estadísticas de cada jugador →</a></p><div class="tsk">{c}</div>'
             f'<p class="note">Fuente: {C["src"]}.</p><!--/TS-->')
@@ -1373,9 +1394,9 @@ def patch_team_stats(V, R):
     return n
 
 
-FAV_BLK = ('<!--FAV--><style>.tfav{font:inherit;font-family:var(--display,"Barlow Condensed"),sans-serif;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;'
+FAV_BLK = ('<!--FAV--><style>.tfav{font:inherit;font-family:var(--display,"Barlow Condensed"),sans-serif;font-weight:700;font-size:var(--fs-14);letter-spacing:.05em;text-transform:uppercase;'
            'background:var(--surface,transparent);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:8px 12px;cursor:pointer;margin:12px 0 0;display:block}'
-           '.tfav.on{color:var(--accent);border-color:var(--accent)}.hero>div{min-width:0}.hero h1{overflow-wrap:break-word}@media (max-width:480px){.hero h1{font-size:32px!important}}</style>'
+           '.tfav.on{color:var(--accent);border-color:var(--accent)}.hero>div{min-width:0}.hero h1{overflow-wrap:break-word}@media (max-width:480px){.hero h1{font-size:var(--fs-28)!important}}</style>'
            '<button type="button" class="tfav" id="tfav" data-k="{k}">☆ Marcar como mi equipo</button>'
            '<script>(function(){const b=document.getElementById("tfav"),k=b.dataset.k;const get=()=>{try{return localStorage.getItem("lmu-fav")}catch(e){return null}};'
            'const paint=()=>{const on=get()===k;b.classList.toggle("on",on);b.innerHTML=on?"★ Es mi equipo":"☆ <span class=shw>Marcar como </span>mi equipo"};'

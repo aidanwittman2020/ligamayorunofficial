@@ -288,7 +288,7 @@ def tabla(J, conf):
     rows = sorted(T.values(), key=lambda r: (-r['w'], r['l'], -(r['pf'] - r['pa']), G.norm(TEAMS[r['k']][0])))
     trs = ''.join(f'<tr><td>{i + 1}</td><td class="tm"><div>{chip(r["k"])}<a href="{path_t(r["k"])}" style="color:inherit">{e(TEAMS[r["k"]][0])}</a></div></td><td>{r["w"]}-{r["l"]}</td>'
                   f'<td>{r["pf"]}</td><td>{r["pa"]}</td><td class="hm">{"+" if r["pf"] - r["pa"] > 0 else ""}{r["pf"] - r["pa"]}</td></tr>' for i, r in enumerate(rows))
-    return (f'<h3 style="font-size:20px;margin:16px 0 6px">{CONF[conf]}</h3><div class="tbl-box"><table class="lt"><thead><tr><th>#</th><th class="tm">Equipo</th><th>G-P</th>'
+    return (f'<h3 style="font-size:var(--fs-20);margin:16px 0 6px">{CONF[conf]}</h3><div class="tbl-box"><table class="lt"><thead><tr><th>#</th><th class="tm">Equipo</th><th>G-P</th>'
             f'<th>PF</th><th>PC</th><th class="hm">Dif</th></tr></thead><tbody>{trs}</tbody></table></div>')
 
 
@@ -308,7 +308,7 @@ def team_cards(conf=None):
             est = home_est(k)
             cards += (f'<a class="tc" href="{path_t(k)}">{chip(k)}<div><b>{e(v[0])}</b><div class="gm-meta" style="margin:0">{CONF[c]}</div></div>'
                       f'<dl><dt>Estadio</dt><dd>{e(est or "—")}</dd></dl></a>')
-        out += f'<h3 style="font-size:20px;margin:16px 0 6px">{CONF[c]}</h3><div class="tcs">{cards}</div>'
+        out += f'<h3 style="font-size:var(--fs-20);margin:16px 0 6px">{CONF[c]}</h3><div class="tcs">{cards}</div>'
     return out
 
 
@@ -368,11 +368,11 @@ def build():
     b = (f'<h1 class="gm-h1">Intermedia ONEFA {SEASON}</h1><p class="gm-meta">12 equipos, dos conferencias y seis semanas de temporada regular. Arranca el viernes 5 de marzo de 2027.</p>'
          '<p class="sub" style="margin:-6px 0 0"><a href="#info">Cómo funciona la Intermedia →</a></p>')
     b += fav_home(J)
-    b += f'<h2 id="juegos" style="font-size:28px;margin-top:22px">Juegos · Semana {cur}</h2>' + weeks_nav(W, cur) + '<div class="wlist">' + ''.join(card(g) for g in J if g['w'] == cur) + '</div>'
+    b += f'<h2 id="juegos" style="font-size:var(--fs-28);margin-top:22px">Juegos · Semana {cur}</h2>' + weeks_nav(W, cur) + '<div class="wlist">' + ''.join(card(g) for g in J if g['w'] == cur) + '</div>'
     b += '<p class="sub" style="margin-top:8px"><a href="/intermedia/juegos/">Calendario completo →</a></p>'
-    b += '<h2 id="tabla" style="font-size:28px;margin-top:22px">Tabla de posiciones</h2>' + tablas(J)
-    b += f'<h2 id="equipos" style="font-size:28px;margin-top:22px">Equipos {SEASON}</h2>' + team_cards()
-    b += (f'<h2 id="info" style="font-size:28px;margin-top:22px">Cómo funciona</h2><div class="card"><p style="margin:0;line-height:1.6">{e(INTRO)}</p>'
+    b += '<h2 id="tabla" style="font-size:var(--fs-28);margin-top:22px">Tabla de posiciones</h2>' + tablas(J)
+    b += f'<h2 id="equipos" style="font-size:var(--fs-28);margin-top:22px">Equipos {SEASON}</h2>' + team_cards()
+    b += (f'<h2 id="info" style="font-size:var(--fs-28);margin-top:22px">Cómo funciona</h2><div class="card"><p style="margin:0;line-height:1.6">{e(INTRO)}</p>'
           '<p class="sub" style="margin:8px 0 0"><a href="/intermedia/historia/">Las dos divisiones, el ascenso y los campeones →</a></p></div>'
           '<div class="cta2" style="margin-top:10px"><a href="/intermedia/historia/#campeones"><b>Campeones</b><span>Quién ha ganado cada conferencia</span></a>'
           '<a href="/intermedia/historia/#debate"><b>¿Debe seguir la Intermedia?</b><span>Vota a favor o en contra</span></a></div>')
@@ -384,8 +384,8 @@ def build():
     for wk in W:
         gs = [g for g in J if g['w'] == wk]
         ds = [g['d'] for g in gs]
-        b += f'<h2 id="s{wk}" style="font-size:24px;margin-top:20px">Semana {wk}</h2><div class="wlist">' + ''.join(card(g) for g in gs) + '</div>'
-    b += '<h2 id="postemporada" style="font-size:24px;margin-top:20px">Playoffs</h2><div class="card"><dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{e(v)}</dd></div>' for a, v in POST) + '</dl>'
+        b += f'<h2 id="s{wk}" style="font-size:var(--fs-28);margin-top:20px">Semana {wk}</h2><div class="wlist">' + ''.join(card(g) for g in gs) + '</div>'
+    b += '<h2 id="postemporada" style="font-size:var(--fs-28);margin-top:20px">Playoffs</h2><div class="card"><dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{e(v)}</dd></div>' for a, v in POST) + '</dl>'
     b += '<p class="sub" style="margin:8px 0 0">Los cruces se conocen al terminar la temporada regular.</p></div>' + NOTA
     w('/intermedia/juegos/', page(f'Calendario Intermedia ONEFA {SEASON}', f'Calendario completo de la Intermedia ONEFA {SEASON}: los 36 partidos de las seis semanas, con fecha, hora y estadio, y las fechas de semifinales y final.', '/intermedia/juegos/', b, [ld]))
     # Tabla
@@ -411,13 +411,13 @@ def build():
                    f'<td class="tm"><div>{chip(b_) if b_ else ""}{nm(b_) if b_ else "<span style=color:var(--muted)>Sin dato</span>"}</div>{f"<div class=om style=display:block;font-weight:400>{e(fb)}</div>" if fb else ""}</td></tr>')
                   for y, a, fa, b_, fb in CAMPEONES)
     b = nav + f'<h1 class="gm-h1">La Intermedia de la ONEFA</h1><p class="gm-meta">Qué es, cómo funciona y quién la ha ganado.</p>'
-    b += ('<h2 style="font-size:28px;margin-top:18px">Qué es</h2><div class="card"><p style="margin:0;line-height:1.65">'
+    b += ('<h2 style="font-size:var(--fs-28);margin-top:18px">Qué es</h2><div class="card"><p style="margin:0;line-height:1.65">'
           'La Intermedia es la categoría de la ONEFA entre la Juvenil y la Liga Mayor: la antesala de la Liga Mayor, para jugadores de 18 a 20 años. '
           'Ahí juegan los que salen de la Juvenil y entran a la universidad mientras se ganan un lugar en el equipo grande; en la UNAM, por ejemplo, '
           'cuentan que de una generación campeona de Juvenil 40 jugadores subieron a Intermedia, que a su vez alimenta a Liga Mayor. '
           'Se juega en primavera (marzo a mayo), cuando la Liga Mayor está en receso. '
           'Existe por lo menos desde los años setenta: los Osos Blancos del IPN empezaron a jugar en 1974 dentro de la Categoría Intermedia.</p></div>')
-    b += ('<h2 style="font-size:28px;margin-top:22px">Cómo funciona: dos divisiones</h2><div class="card"><p style="margin:0 0 8px;line-height:1.65">'
+    b += ('<h2 style="font-size:var(--fs-28);margin-top:22px">Cómo funciona: dos divisiones</h2><div class="card"><p style="margin:0 0 8px;line-height:1.65">'
           'Son 12 equipos en dos conferencias de seis, que funcionan como dos divisiones: la <b>Conferencia Jacinto Licea</b> es la primera división y la '
           '<b>Conferencia Mario Borges</b> la segunda. Llevan los nombres del Dr. Jacinto Licea Mendoza, figura del futbol americano del Politécnico, y de Mario Ángel Borges Massa.</p>'
           '<ul style="margin:0;padding-left:20px;line-height:1.65">'
@@ -426,18 +426,18 @@ def build():
           '<li>Cada conferencia tiene sus propios playoffs y su propio campeón: pasan los tres primeros; el 2.º recibe al 3.º en semifinal y el 1.º espera en la final, en su casa.</li>'
           '<li>El campeón de la Mario Borges gana el derecho de subir a la Jacinto Licea. Pumas Acatlán, campeón de 2025, decidió no ejercerlo y siguió en la Mario Borges.</li>'
           '<li>La temporada se detiene en Semana Santa.</li></ul></div>')
-    b += ('<h2 id="campeones" style="font-size:28px;margin-top:22px">Campeones</h2><p class="gm-meta">Los títulos que pudimos confirmar en notas de prensa y de las universidades. '
+    b += ('<h2 id="campeones" style="font-size:var(--fs-28);margin-top:22px">Campeones</h2><p class="gm-meta">Los títulos que pudimos confirmar en notas de prensa y de las universidades. '
           'Faltan años: si tienes los que no están, <a href="/contacto/">avísanos</a>.</p>'
           f'<div class="tbl-box"><table class="lt"><thead><tr><th>Año</th><th class="tm">Jacinto Licea (1.ª)</th><th class="tm">Segunda división</th></tr></thead><tbody>{trs}</tbody></table></div>'
           '<p class="sub" style="margin-top:6px">Auténticos Tigres ganó siete títulos seguidos, de 2013 a 2019 (el último, con el coach Rolando Piña); el campeón anterior a esa racha fue Pumas CU en 2012. '
           'El de 2023 fue su noveno título de Intermedia y con el tricampeonato de 2025 llegó a diez en 11 años. '
           'La segunda división se llamó Conferencia II (en 2018, con un grupo II B Roja) y la categoría, Liga Intermedia «Enrique Estañol Lira»; hoy la segunda división es la Conferencia Mario Borges. '
           'De 2013 a 2018 solo pudimos confirmar el campeón de la primera división, sin el marcador de la final.</p>'
-          '<h2 style="font-size:28px;margin-top:22px">Antes: las vocacionales del Politécnico</h2><div class="card"><p style="margin:0;line-height:1.65">'
+          '<h2 style="font-size:var(--fs-28);margin-top:22px">Antes: las vocacionales del Politécnico</h2><div class="card"><p style="margin:0;line-height:1.65">'
           'En los años setenta y ochenta la Intermedia se jugaba entre conferencias de escuelas. Los Osos Blancos de la Vocacional 10 del IPN fueron una potencia: '
           'con el coach Pedro «Lacandón» Casas ganaron o compartieron el título de su conferencia en 1979, 1980, 1981, 1983 (compartido con la Voca-3 y Búhos de Medicina), '
           '1984, 1986, 1990 y 1991, las dos últimas ante Águilas Blancas, y formaron jugadores para los equipos del IPN en Liga Mayor.</p></div>')
-    b += ('<h2 id="debate" style="font-size:28px;margin-top:22px">¿Debe seguir la Intermedia?</h2><div class="card">'
+    b += ('<h2 id="debate" style="font-size:var(--fs-28);margin-top:22px">¿Debe seguir la Intermedia?</h2><div class="card">'
           '<p style="margin:0 0 10px;line-height:1.65">Es una de las categorías más discutidas del futbol americano estudiantil. Quienes la quieren fuera dicen que sobra: '
           'que el camino debería ser Juvenil (prepa) y de ahí directo a Liga Mayor (universidad). Quienes la defienden dicen que es la única forma de que los jugadores de '
           '18 a 20 años jueguen partidos de verdad mientras esperan su turno en Liga Mayor. Mientras exista, hay que disfrutarla.</p>'
@@ -467,7 +467,7 @@ def build():
             facts.append(('Títulos registrados', e(titulos_txt(k))))
         if v[5]:
             facts.append(('En Liga Mayor', f'<a href="{v[5][0]}">{e(v[5][1])}</a>'))
-        b += ('<h2 style="font-size:28px;margin-top:22px">El equipo</h2><div class="card"><dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{x}</dd></div>' for a, x in facts) + '</dl></div>')
+        b += ('<h2 style="font-size:var(--fs-28);margin-top:22px">El equipo</h2><div class="card"><dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{x}</dd></div>' for a, x in facts) + '</dl></div>')
         cal = ''
         for g in mine:
             home = g['h'] == k
@@ -479,16 +479,16 @@ def build():
                 res = f'<span style="color:var(--muted)">{e(fecha(g))}</span>'
             cal += (f'<tr><td class="pos">S{g["w"]}</td><td class="team"><a href="{path_t(o)}">{"vs" if home else "en"} {e(TEAMS[o][0])}</a>'
                     f'{" <small style=\"color:var(--muted)\">· " + e(g["est"]) + "</small>" if g["est"] else ""}</td><td class="r num">{res}</td></tr>')
-        b += (f'<h2 id="calendario" style="font-size:28px;margin-top:22px">Calendario y resultados {SEASON}</h2>'
+        b += (f'<h2 id="calendario" style="font-size:var(--fs-28);margin-top:22px">Calendario y resultados {SEASON}</h2>'
               f'<div class="tbl-box"><table class="cal"><thead><tr><th>Sem</th><th>Rival</th><th>Resultado</th></tr></thead><tbody>{cal}</tbody></table></div>'
               f'<p class="sub" style="margin-top:6px">Después: semifinales {POST[0][1]} y final {POST[1][1]}.</p>')
         if k in HIST:
             tx, src = HIST[k]
-            b += (f'<h2 id="historia" style="font-size:28px;margin-top:22px">Historia en Intermedia</h2><div class="card"><p style="margin:0;line-height:1.65">{e(tx)}</p>'
+            b += (f'<h2 id="historia" style="font-size:var(--fs-28);margin-top:22px">Historia en Intermedia</h2><div class="card"><p style="margin:0;line-height:1.65">{e(tx)}</p>'
                   f'<p class="sub" style="margin:8px 0 0">Fuente: ' + ' · '.join(f'<a href="{u}" rel="noopener">{e(n_)}</a>' for n_, u in src) + ' · <a href="/intermedia/historia/">Historia de la Intermedia →</a></p></div>')
-        b += ('<h2 id="roster" style="font-size:28px;margin-top:22px">Roster</h2><p class="gm-meta">La ONEFA no publica los rosters de la Intermedia. '
+        b += ('<h2 id="roster" style="font-size:var(--fs-28);margin-top:22px">Roster</h2><p class="gm-meta">La ONEFA no publica los rosters de la Intermedia. '
               'Si el equipo publica el suyo lo agregamos con nombre, número y posición.</p>')
-        b += f'<h2 style="font-size:28px;margin-top:22px">Tabla · {CONF[v[2]]}</h2>' + tabla(J, v[2]).split('</h3>', 1)[1]
+        b += f'<h2 style="font-size:var(--fs-28);margin-top:22px">Tabla · {CONF[v[2]]}</h2>' + tabla(J, v[2]).split('</h3>', 1)[1]
         b += NOTA
         w(path_t(k), page(f'{v[0]} · Intermedia ONEFA {SEASON}', f'{v[0]} en la Intermedia ONEFA {SEASON} ({CONF[v[2]]}): calendario, resultados y estadio.', path_t(k), b, [ld]))
     categorias()

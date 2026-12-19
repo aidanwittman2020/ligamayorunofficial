@@ -686,38 +686,38 @@ CSS = '''<style>
 .ph .av{background:linear-gradient(#DDE7DF,#C7D8CB);border-radius:4px;padding:10px 8px 6px;display:grid;place-items:end center}
 .ph .sub2{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.ph .sub2 span{padding-left:1px}.ph .tl{display:inline-flex;align-items:center;gap:5px;text-decoration:none}.ph .tl img{width:24px;height:24px;image-rendering:pixelated}
 @media (max-width:420px){.ph .av svg{width:96px;height:auto}}
-.ph .num{font-family:var(--display);font-size:54px;line-height:1;color:#3DBE73}
-.ph h1{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.02;text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:none;font-size:min(34px,12.5cqi)}
+.ph .num{font-family:var(--display);font-size:var(--fs-40);line-height:1;color:#3DBE73}
+.ph h1{font-family:var(--display);font-weight:800;font-size:var(--fs-40);line-height:1.02;text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:none;font-size:min(34px,12.5cqi)}
 .ph>div:last-child{container-type:inline-size;min-width:0}.ph h1.lng{font-size:min(30px,10.5cqi)}
-.ph .sub2{opacity:.75;font-size:14px;margin-top:4px}
+.ph .sub2{opacity:.75;font-size:var(--fs-14);margin-top:4px}
 .ph a{color:inherit}
 .pf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
 .pf div{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px;text-align:center}
-.pf b{display:block;font-family:var(--display);font-weight:800;font-size:28px;line-height:1.05}
-.pf span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.pf small{display:block;font-size:12px;color:var(--muted)}
+.pf b{display:block;font-family:var(--display);font-weight:800;font-size:var(--fs-28);line-height:1.05}
+.pf span{font-size:var(--fs-11);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pf small{display:block;font-size:var(--fs-12);color:var(--muted)}
 @media (max-width:480px){.pf{grid-template-columns:repeat(2,1fr)}}
 .st{display:grid;gap:8px;margin-top:8px}
 .st .c{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:10px 12px}
-.st .c .ct{margin:0 0 6px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.st .c .ct{margin:0 0 6px;font-family:var(--display);font-weight:700;font-size:var(--fs-16);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .st .v{display:flex;flex-wrap:wrap;gap:14px}
-.st .v b{font-family:var(--display);font-weight:800;font-size:28px;line-height:1}
-.st .v span{font-size:12px;color:var(--muted);display:block}
-.st .rnk{font-size:13px;margin-top:6px;font-weight:600}
+.st .v b{font-family:var(--display);font-weight:800;font-size:var(--fs-28);line-height:1}
+.st .v span{font-size:var(--fs-12);color:var(--muted);display:block}
+.st .rnk{font-size:var(--fs-14);margin-top:6px;font-weight:600}
 .qs td{white-space:normal}
-.st .c{min-width:0}.st .tbl-box{margin:0;overflow-x:auto}@media (max-width:520px){table.cc td{font-size:17px}table.cc th,table.cc td{padding-left:6px;padding-right:6px}}table.cc{width:100%}table.cc th,table.cc td{text-align:center;font-variant-numeric:tabular-nums}table.cc td{font-family:var(--display);font-weight:800;font-size:20px}
+.st .c{min-width:0}.st .tbl-box{margin:0;overflow-x:auto}@media (max-width:520px){table.cc td{font-size:var(--fs-16)}table.cc th,table.cc td{padding-left:6px;padding-right:6px}}table.cc{width:100%}table.cc th,table.cc td{text-align:center;font-variant-numeric:tabular-nums}table.cc td{font-family:var(--display);font-weight:800;font-size:var(--fs-20)}
 .pl2{display:grid;gap:6px}
 .pl2 a{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 10px;text-decoration:none;color:inherit}
 .pl2 a:hover{border-color:var(--accent)}
-.pl2 .n{font-family:var(--display);font-weight:800;font-size:22px;color:var(--accent);text-align:center}
-.pl2 small{color:var(--muted);font-size:12px;display:block}
+.pl2 .n{font-family:var(--display);font-weight:800;font-size:var(--fs-20);color:var(--accent);text-align:center}
+.pl2 small{color:var(--muted);font-size:var(--fs-12);display:block}
 .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.tg a{display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px;text-decoration:none;color:inherit;font-weight:600;font-size:14px}
+.tg a{display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px;text-decoration:none;color:inherit;font-weight:600;font-size:var(--fs-14)}
 .tg img{width:30px;height:30px;image-rendering:pixelated}
-.srch{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);margin:8px 0}
-.note{font-size:12px;color:var(--muted);margin-top:14px}
+.srch{width:100%;font:inherit;font-size:var(--fs-16);padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);margin:8px 0}
+.note{font-size:var(--fs-12);color:var(--muted);margin-top:14px}
 table.roster th:nth-child(n+3),table.roster td:nth-child(n+3){text-align:right}table.roster td.team a{color:inherit}table.roster td.num{color:var(--muted);font-variant-numeric:tabular-nums}
-@media (max-width:420px){table.roster th,table.roster td{padding-left:5px;padding-right:5px}table.roster td.team{font-size:14px}}
+@media (max-width:420px){table.roster th,table.roster td{padding-left:5px;padding-right:5px}table.roster td.team{font-size:var(--fs-14)}}
 </style>'''
 
 
@@ -906,14 +906,14 @@ def _player_page(p, P):
     if p.get('draft') and not dp:
         body += '<div class="card draftc" style="margin-top:10px"><b>' + EX.DRAFT + '</b><ul class="pv">' + ''.join(f'<li>{e(x.strip())}</li>' for x in p['draft']) + f'</ul><p class="sub" style="margin:6px 0 0"><a href="/prospectos-{YEAR}/">Ver todos los prospectos →</a>' + ('' if p['draft'][0].endswith(' ') else ' Fuente: ' + ('Liga Mayor Unofficial' if 'by Liga Mayor Unofficial' in p['draft'][0] else 'Cover Cero' if 'Cover Cero' in p['draft'][0] else 'LFA' if 'la LFA)' in p['draft'][0] else 'e-consulta' if '(e-consulta)' in p['draft'][0] else 'MEXFBA, con ajustes de Liga Mayor Unofficial') + '.') + '</p></div>'
     cur = p['seasons'].get(str(YEAR))
-    body += f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2>'
+    body += f'<h2 style="font-size:var(--fs-28);margin-top:22px">Temporada {YEAR}</h2>'
     if cur and cur['cats']:
         body += f'<p class="gm-meta">Temporada regular · FBA Stats (Uriel González). Si está entre los primeros lugares, se indica en cada categoría.</p><div class="st">{stat_cards(cur, "los 14 Grandes" if T["conf"] == "14 Grandes" else "la Conferencia Nacional", bool((p.get("mb") or {}).get("tdt")))}</div>'
     if p.get('star'):
         body += f'<div class="card" style="margin-top:8px"><b>Líder de {e(T["n"])}:</b> {e(p["star"])}</div>'
     mb = p.get('mb') or {}
     if mb:
-        body += f'<h3 style="font-size:20px;margin:18px 0 0">Estadísticas completas {YEAR}</h3><p class="gm-meta">Temporada regular · FBA Stats. JJ = juegos jugados.</p><div class="st">{mb_tables(mb, p.get("cc"))}</div>'
+        body += f'<h3 style="font-size:var(--fs-20);margin:18px 0 0">Estadísticas completas {YEAR}</h3><p class="gm-meta">Temporada regular · FBA Stats. JJ = juegos jugados.</p><div class="st">{mb_tables(mb, p.get("cc"))}</div>'
     # Cover Cero solo para lo que FBA Stats no trae
     fcats = set(cur['cats']) if cur else set()
     tapado = {'passing': 'QB' in fcats or 'passing' in mb, 'rushing': 'RB' in fcats or 'rushing' in mb, 'receiving': 'WR' in fcats or 'receiving' in mb,
@@ -945,7 +945,7 @@ def _player_page(p, P):
     ccx = {k: v for k, v in ccall.items() if not tapado[k]}
     if ccall:
         ttl = f'Más estadísticas {YEAR}' if (fcats or mb) else f'Estadísticas {YEAR}'
-        body += f'<h3 style="font-size:20px;margin:18px 0 0">{ttl}</h3><p class="gm-meta">Temporada regular · Cover Cero, solo lo que FBA no publica.</p><div class="st">{cc_tables(ccall, hide)}</div>'
+        body += f'<h3 style="font-size:var(--fs-20);margin:18px 0 0">{ttl}</h3><p class="gm-meta">Temporada regular · Cover Cero, solo lo que FBA no publica.</p><div class="st">{cc_tables(ccall, hide)}</div>'
     # MexFBA: categorías que ni FBA ni Cover Cero tienen para este jugador (en la Nacional, casi todo)
     cov = {'passing': 'passing' in mb or 'passing' in (p.get('cc') or {}) or 'QB' in fcats, 'rushing': 'rushing' in mb or 'rushing' in (p.get('cc') or {}) or 'RB' in fcats,
            'receiving': 'receiving' in mb or 'receiving' in (p.get('cc') or {}) or 'WR' in fcats,
@@ -955,15 +955,15 @@ def _player_page(p, P):
     cce.update(p.get('cc') or {})
     if mxm:
         ttl = f'Más estadísticas {YEAR}' if (fcats or mb or ccall) else f'Estadísticas {YEAR}'
-        body += (f'<h3 style="font-size:20px;margin:18px 0 0">{ttl}</h3><p class="gm-meta">Temporada regular · {MX.FUENTE}, para lo que FBA Stats y Cover Cero no publican.'
+        body += (f'<h3 style="font-size:var(--fs-20);margin:18px 0 0">{ttl}</h3><p class="gm-meta">Temporada regular · {MX.FUENTE}, para lo que FBA Stats y Cover Cero no publican.'
                  + (' Los tackles de MexFBA suelen quedar por debajo de los de otras fuentes.' if 'defense' in mxm else '') + '</p>'
                  f'<div class="st">{cc_tables(mxm, {"passing": {"JJ", "RTG", "Y/J"}, "rushing": {"JJ", "Y/J"}, "receiving": {"JJ", "Y/J"}, "defense": {"JJ"}})}</div>')
     if difs:
         body += f'<p class="note">Las yardas salen de FBA Stats, la misma fuente de «Yardas totales», para que todo cuadre. Cover Cero da otra cifra ({"; ".join(difs)}), por eso aquí no se muestra su tabla.</p>'
     if not (cur and cur['cats']) and (mb or ccall or mxm) and main_line(p.get('pos'), mb, cce):
         # sin lugar entre los líderes: arriba va su estadística principal, para que la sección no empiece vacía
-        body = body.replace(f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2>',
-                            f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2><div class="card" style="margin-top:6px"><b>Resumen {YEAR}:</b> {e(main_line(p.get("pos"), mb, cce))}</div>', 1)
+        body = body.replace(f'<h2 style="font-size:var(--fs-28);margin-top:22px">Temporada {YEAR}</h2>',
+                            f'<h2 style="font-size:var(--fs-28);margin-top:22px">Temporada {YEAR}</h2><div class="card" style="margin-top:6px"><b>Resumen {YEAR}:</b> {e(main_line(p.get("pos"), mb, cce))}</div>', 1)
     if not (cur and cur['cats']) and not p.get('star') and not ccall and not mb and not mxm:
         body += f'<p class="gm-meta">Sin estadísticas individuales publicadas en {YEAR}.</p>'
     if mb or ccall or mxm or (cur and cur['cats']):
@@ -986,7 +986,7 @@ def _player_page(p, P):
     if p.get('draft') and not LFAJ.get(p['id']):
         tray.insert(0, (str(YEAR + 1), {'n': 'Draft LFA ' + str(YEAR + 1), 'url': '/lfa/draft/', 'img': ''}, 'LFA', ('Declarado · no fue seleccionado' if EX.DRAFT_DONE else 'Declarado al Draft') if any(x.startswith('Declarado') for x in p['draft']) else 'Prospecto al Draft'))
     if p.get('ex'):   # prospecto que ya no está en un roster: sin temporada actual; trayectoria solo con lo que se sabe
-        body = body[:body.index(f'<h2 style="font-size:26px;margin-top:22px">Temporada {YEAR}</h2>')]
+        body = body[:body.index(f'<h2 style="font-size:var(--fs-28);margin-top:22px">Temporada {YEAR}</h2>')]
         tray = tray[:1] + [(r_[0], team(r_[2], r_[1]), 'ONEFA', r_[3] if len(r_) > 3 else '—') for r_ in p.get('tray') or [('Último equipo', p['team'], p['liga'])]]
     ya = {y for y, *_ in tray}
     for yr_, lg_mx, k_mx, st_mx in sorted(p.get('mx') or [], reverse=True):
@@ -996,13 +996,13 @@ def _player_page(p, P):
             except Exception:
                 pass
     body += MX.section(p, team)
-    body += ('<h2 style="font-size:26px;margin-top:22px">Trayectoria</h2><div class="tbl-box"><table class="qs"><thead><tr><th>Año</th><th>Equipo</th><th>Liga</th><th>Estadísticas</th></tr></thead><tbody>' + ''.join(
+    body += ('<h2 style="font-size:var(--fs-28);margin-top:22px">Trayectoria</h2><div class="tbl-box"><table class="qs"><thead><tr><th>Año</th><th>Equipo</th><th>Liga</th><th>Estadísticas</th></tr></thead><tbody>' + ''.join(
         f'<tr><td>{y}</td><td class="team"><{"a href=\"" + t_["url"] + "\"" if t_.get("url") else "span"} style="display:inline-flex;gap:6px;align-items:center;color:inherit">'
         + (f'<img src="{t_["img"]}" alt="" width="22" height="22" style="image-rendering:pixelated">' if t_.get('img') else '') + f'{e(t_["n"])}</{"a" if t_.get("url") else "span"}></td><td>{lg_}</td><td>{e(st_)}</td></tr>'
         for y, t_, lg_, st_ in tray) + '</tbody></table></div>')
     mates = [q for q in P if q is not p and q['liga'] == p['liga'] and q['team'] == p['team'] and G.pos_cat(q['pos']) == G.pos_cat(p['pos']) and p['pos'] and not q.get('ex') and not p.get('ex')][:12]
     if mates:
-        body += f'<h2 style="font-size:24px;margin-top:22px">Otros {e(G.pos_cat(p["pos"]))} de {e(T["n"])}</h2><div class="pl2">' + ''.join(
+        body += f'<h2 style="font-size:var(--fs-28);margin-top:22px">Otros {e(G.pos_cat(p["pos"]))} de {e(T["n"])}</h2><div class="pl2">' + ''.join(
             f'<a href="{q["url"]}"><span class="n">{q["n"] if q["n"] is not None else ""}</span><span>{e(q["name"])}</span><small>{e(q["pos"])}</small></a>' for q in mates) + '</div>'
     if p.get('ex'):
         if p.get('bio'):
@@ -1060,8 +1060,8 @@ def index_page(P, teams):
     g = lambda conf: '<div class="tg">' + ''.join(f'<a href="{T["roster"]}"><img src="{T["img"]}" alt="" width="30" height="30">{e(T["n"])}</a>' for T in teams if T['conf'] == conf) + '</div>'
     body = nav + f'<h1 class="gm-h1">Jugadores de la Liga Mayor {YEAR}</h1><p class="gm-meta">Perfil de {len(P)} jugadores de los 14 Grandes y la Conferencia Nacional: número, posición, edad, estatura, peso y estadísticas. <a href="/estadisticas/jugadores/">Ver las estadísticas de todos, con filtros →</a></p>'
     body += '<div class="cta2"><a href="/jugadores/comparar/"><b>Comparar jugadores</b><span>Dos jugadores lado a lado</span></a><a href="/equipos/comparar/"><b>Comparar equipos</b><span>Ofensiva, defensiva y más</span></a><a href="/equipos/estadisticas/"><b>Rankings de equipos</b><span>Los 14 Grandes en cada categoría</span></a></div><input id="q" class="srch" type="search" placeholder="Busca un jugador, equipo o sección (ej. equipo ideal)" aria-label="Buscar jugador"><div id="res" class="pl2"></div>'
-    body += '<h2 style="font-size:26px;margin-top:18px">14 Grandes</h2>' + g('14 Grandes')
-    body += '<h2 style="font-size:26px;margin-top:18px">Conferencia Nacional</h2>' + g('Conferencia Nacional')
+    body += '<h2 style="font-size:var(--fs-28);margin-top:18px">14 Grandes</h2>' + g('14 Grandes')
+    body += '<h2 style="font-size:var(--fs-28);margin-top:18px">Conferencia Nacional</h2>' + g('Conferencia Nacional')
     body += '<p class="note">De la Conferencia Nacional solo hay perfil de los líderes estadísticos y de Águilas UACH, porque los demás equipos no publican roster.</p>'
     PAGES = [['Calendario y resultados 2026', '14 Grandes', 'calendario juegos resultados partidos marcadores semanas donde ver transmision tv canal', f'/juegos/{YEAR}/'],
              ['Calendario y resultados · Nacional', 'Conferencia Nacional', 'calendario juegos resultados partidos marcadores nacional donde ver transmision tv canal', f'/nacional/juegos/{YEAR}/'],

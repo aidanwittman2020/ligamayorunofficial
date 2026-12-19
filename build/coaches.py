@@ -25,14 +25,14 @@ NSTAFF = {k: (a, b) for k, a, b in re.findall(r"(\w{3}):\['([^']*)','([^']*)'\]"
 CSS = '''<style>
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 .cc{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 10px;color:var(--ink);text-decoration:none}
-.cc:hover{border-color:var(--accent)}.cc img.pxp{width:56px;height:56px}.cc b{display:block;font-size:15px}.cc span{display:block;font-size:12.5px;color:var(--muted)}
+.cc:hover{border-color:var(--accent)}.cc img.pxp{width:56px;height:56px}.cc b{display:block;font-size:var(--fs-16)}.cc span{display:block;font-size:var(--fs-12);color:var(--muted)}
 .cstaff{display:grid;gap:6px;margin-top:8px}
 .bio p{margin:0 0 10px;line-height:1.55}
-.src{font-size:12px;color:var(--muted)}
-.cnote{font-size:12px;color:var(--muted);margin-top:10px}
-.ct{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);font-size:14px}
-.ct th,.ct td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ct th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.ct td{white-space:normal!important}.ct .cr{display:block;color:var(--muted);font-size:13px;margin-top:2px}.ct td:first-child{width:1%;white-space:nowrap!important;padding-right:18px;font-variant-numeric:tabular-nums}
+.src{font-size:var(--fs-12);color:var(--muted)}
+.cnote{font-size:var(--fs-12);color:var(--muted);margin-top:10px}
+.ct{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);font-size:var(--fs-14)}
+.ct th,.ct td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ct th{font-size:var(--fs-12);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.ct td{white-space:normal!important}.ct .cr{display:block;color:var(--muted);font-size:var(--fs-14);margin-top:2px}.ct td:first-child{width:1%;white-space:nowrap!important;padding-right:18px;font-variant-numeric:tabular-nums}
 .pal{margin:6px 0 0;padding-left:20px;line-height:1.55}.pal li{margin:3px 0}
 </style>'''
 
@@ -91,7 +91,7 @@ def coach_page(c, C):
             f'<h1{" class=lng" if max(len(x) for x in full.split()) >= 9 else ""}>{e(full)}</h1><div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24">{e(T["n"])}</a>'
             f'<span>{e(c["role"])} · {T["conf"]}</span></div></div></div>')
     tiles = [(e(role_short(c['role'])), 'Cargo 2026')] + ([(e(B['desde']), 'En el puesto desde')] if B.get('desde') else []) + [(e(T['conf']), 'Conferencia')]
-    body = nav + head + '<div class="pf">' + ''.join(f'<div><b style="font-size:17px">{v}</b><span>{l}</span></div>' for v, l in tiles) + '</div>'
+    body = nav + head + '<div class="pf">' + ''.join(f'<div><b style="font-size:var(--fs-16)">{v}</b><span>{l}</span></div>' for v, l in tiles) + '</div>'
     if B.get('nac') or B.get('origen'):
         t_ = ("Nació " + B["nac"]) if B.get("nac") else "Originario de " + B["origen"]
         body += f'<p class="gm-meta" style="margin-top:10px">{e(t_ if t_.endswith(".") else t_ + ".")}</p>'
@@ -99,12 +99,12 @@ def coach_page(c, C):
         body += '<div class="bio" style="margin-top:14px">' + ''.join(f'<p>{e(x)}</p>' for x in B['bio']) + '</div>'
     if B.get('carrera'):
         rows = ''.join(f'<tr><td style="white-space:nowrap">{e("—" if a.strip() in ("?", "") else a.replace("?", "—"))}</td><td class="tm"><b>{e(t)}</b><span class="cr">{e(r)}</span></td></tr>' for a, t, r in B['carrera'])
-        body += ('<h2 style="font-size:26px;margin-top:20px">Como coach</h2><div class="tbl-box"><table class="ct"><thead><tr><th>Años</th><th class="tm">Equipo y cargo</th></tr></thead>'
+        body += ('<h2 style="font-size:var(--fs-28);margin-top:20px">Como coach</h2><div class="tbl-box"><table class="ct"><thead><tr><th>Años</th><th class="tm">Equipo y cargo</th></tr></thead>'
                  f'<tbody>{rows}</tbody></table></div><p class="src">«—» = año sin confirmar en las fuentes.</p>')
     if B.get('palmares'):
-        body += '<h2 style="font-size:26px;margin-top:20px">Palmarés</h2><ul class="pal">' + ''.join(f'<li>{e(x)}</li>' for x in B['palmares']) + '</ul>'
+        body += '<h2 style="font-size:var(--fs-28);margin-top:20px">Palmarés</h2><ul class="pal">' + ''.join(f'<li>{e(x)}</li>' for x in B['palmares']) + '</ul>'
     if B.get('jugador'):
-        body += '<h2 style="font-size:22px;margin-top:20px">Como jugador</h2><ul class="pal">' + ''.join(f'<li>{e(x)}</li>' for x in B['jugador']) + '</ul>'
+        body += '<h2 style="font-size:var(--fs-20);margin-top:20px">Como jugador</h2><ul class="pal">' + ''.join(f'<li>{e(x)}</li>' for x in B['jugador']) + '</ul>'
     if B.get('src'):
         body += '<p class="src">Fuentes: ' + ', '.join((f'<a href="{e(u)}" rel="noopener">{e(t)}</a>' if u else e(t)) for t, u in B.get('src', [])) + '.</p>'
     if B.get('bio'):
@@ -117,7 +117,7 @@ def coach_page(c, C):
                  + (f', en el staff del head coach <a href="{hc["url"]}">{e(hc["name"])}</a>' if hc and hc is not c else '') + '. Su trayectoria se agrega aquí en cuanto la tengamos.</p>')
     staff = [x for x in C if x['team'] == c['team'] and x['liga'] == c['liga'] and x is not c]
     if staff:
-        body += f'<h2 style="font-size:22px;margin-top:20px">Cuerpo técnico de {e(T["n"])}</h2><div class="cstaff cgrid">' + ''.join(card(x) for x in staff) + '</div>'
+        body += f'<h2 style="font-size:var(--fs-20);margin-top:20px">Cuerpo técnico de {e(T["n"])}</h2><div class="cstaff cgrid">' + ''.join(card(x) for x in staff) + '</div>'
     body += f'<div class="cta2 one" style="margin-top:14px"><a href="{T["url"]}"><b>Página de {e(T["n"])}</b><span>Calendario, roster, estadísticas e historia</span></a></div>'
     body += '<p class="cnote">El muñequito es un diseño provisional del sitio, no una foto. ¿Ves un dato equivocado? <a href="/contacto/">Avísanos</a>.</p>'
     desc = f'{full}, {c["role"].lower()} de {T["n"]} ({T["conf"]}): trayectoria, cuerpo técnico y equipo en la Liga Mayor ONEFA 2026.'
@@ -130,9 +130,9 @@ def index_page(C):
     nav, ld_b = G.crumbs([('Inicio', '/'), ('Coaches', None)])
     body = nav + '<h1 class="gm-h1">Coaches de la Liga Mayor 2026</h1>'
     body += '<p class="gm-meta">Head coaches y coordinadores de los 14 Grandes, y head coaches de la Conferencia Nacional. Toca a cualquiera para ver su perfil.</p>'
-    body += '<h2 style="font-size:26px;margin-top:18px">14 Grandes · head coaches</h2><div class="cgrid">' + ''.join(card(c) for c in C if c['liga'] == '14G' and c['hc']) + '</div>'
-    body += '<h2 style="font-size:26px;margin-top:22px">14 Grandes · coordinadores</h2><div class="cgrid">' + ''.join(card(c) for c in C if c['liga'] == '14G' and not c['hc']) + '</div>'
-    body += '<h2 style="font-size:26px;margin-top:22px">Conferencia Nacional · head coaches</h2><div class="cgrid">' + ''.join(card(c) for c in C if c['liga'] == 'NAC') + '</div>'
+    body += '<h2 style="font-size:var(--fs-28);margin-top:18px">14 Grandes · head coaches</h2><div class="cgrid">' + ''.join(card(c) for c in C if c['liga'] == '14G' and c['hc']) + '</div>'
+    body += '<h2 style="font-size:var(--fs-28);margin-top:22px">14 Grandes · coordinadores</h2><div class="cgrid">' + ''.join(card(c) for c in C if c['liga'] == '14G' and not c['hc']) + '</div>'
+    body += '<h2 style="font-size:var(--fs-28);margin-top:22px">Conferencia Nacional · head coaches</h2><div class="cgrid">' + ''.join(card(c) for c in C if c['liga'] == 'NAC') + '</div>'
     body += '<p class="cnote">Los muñequitos son un diseño provisional del sitio. Cuerpos técnicos de la temporada 2026.</p>'
     return G.page('Coaches de la Liga Mayor 2026: head coaches y coordinadores | Liga Mayor Unofficial',
                   'Head coaches y coordinadores ofensivos y defensivos de los 14 Grandes y la Conferencia Nacional de la Liga Mayor ONEFA 2026, con su trayectoria.',

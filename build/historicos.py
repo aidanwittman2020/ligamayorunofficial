@@ -178,7 +178,7 @@ def page(G, J, MX, g, YEAR):
             f'<h1{" class=lng" if max(len(x) for x in g["name"].split()) >= 10 else ""}>{e(g["name"])}</h1>'
             f'<div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24">{e(T["n"])}</a>'
             f'<span>{"Temporada " + str(YEAR) if actual else "Jugador histórico"} · {T["conf"]}</span></div></div></div>')
-    tiles = [(rng, 'Temporadas', f'{len(ys)} con datos'), (len(eq), 'Equipos' if len(eq) > 1 else 'Equipo', ''), (f'<span style="font-size:20px;line-height:1.15;display:block;color:var(--ink)">{e(T["n"])}</span>', 'Último equipo', str(yr))]
+    tiles = [(rng, 'Temporadas', f'{len(ys)} con datos'), (len(eq), 'Equipos' if len(eq) > 1 else 'Equipo', ''), (f'<span style="font-size:var(--fs-20);line-height:1.15;display:block;color:var(--ink)">{e(T["n"])}</span>', 'Último equipo', str(yr))]
     body = nav + head + '<div class="pf">' + ''.join(f'<div><b>{v}</b>{f"<small>{s}</small>" if s else ""}<span>{l}</span></div>' for v, l, s in tiles) + '</div>'
     body += (f'<p class="note">Perfil armado solo con las estadísticas de {MX.FUENTE} de 2021 en adelante'
              + (', porque su equipo no tiene roster en nuestra hoja' if actual else ', porque ya no aparece en ningún roster de la ONEFA ni de la LFA') +
@@ -193,7 +193,7 @@ def page(G, J, MX, g, YEAR):
         su = f'{TT["url"]}{y}/' if y < YEAR and TT['url'].endswith('/') else TT['url']
         trs += (f'<tr><td>{y}</td><td class="team"><a href="{su}" style="display:inline-flex;gap:6px;align-items:center;color:inherit"><img src="{TT["img"]}" alt="" width="22" height="22">{e(TT["n"])}</a></td>'
                 f'<td>{"ONEFA" if l == "14G" else "ONEFA Nac."}</td><td>{e(MX.summary(st) or "—")}</td></tr>')
-    body += (f'<h2 style="font-size:26px;margin-top:22px">Trayectoria</h2><div class="tbl-box"><table class="qs"><thead><tr><th>Año</th><th>Equipo</th><th>Liga</th><th>Estadísticas</th></tr></thead>'
+    body += (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Trayectoria</h2><div class="tbl-box"><table class="qs"><thead><tr><th>Año</th><th>Equipo</th><th>Liga</th><th>Estadísticas</th></tr></thead>'
              f'<tbody>{trs}</tbody></table></div>')
     body += f'<p class="sub" style="margin-top:14px"><a href="{T["url"]}">{e(T["n"])} →</a> · <a href="/jugadores/historicos/">Todos los jugadores históricos →</a></p>'
     names = ', '.join(_team(J, l, kk)['n'] for l, kk in eq)
@@ -223,7 +223,7 @@ def index(G, J, players, YEAR):
         for g in L:
             ys = sorted(y for (y, l, kk) in g['rows'] if kk == k)
             items += f'<li><a href="{g["url"]}">{e(g["name"])}</a> <span style="color:var(--muted)">{ys[0] if len(ys) == 1 else f"{ys[0]}-{ys[-1]}"}</span></li>'
-        b += (f'<h2 id="h-{k.lower()}" style="font-size:22px;margin-top:20px;scroll-margin-top:70px"><a class="org" href="{T["url"]}" style="font-size:inherit"><img src="{T["img"]}" alt="" width="28" height="28">{e(T["n"])}</a> <span class="ox" style="font-size:15px">{len(L)}</span></h2>'
+        b += (f'<h2 id="h-{k.lower()}" style="font-size:var(--fs-20);margin-top:20px;scroll-margin-top:70px"><a class="org" href="{T["url"]}" style="font-size:inherit"><img src="{T["img"]}" alt="" width="28" height="28">{e(T["n"])}</a> <span class="ox" style="font-size:var(--fs-16)">{len(L)}</span></h2>'
               f'<div class="card"><ul style="margin:0;padding-left:18px;line-height:1.7;columns:3 200px">{items}</ul></div>')
     b += '<p class="note">Datos: MexFBA (ftblscore.com). Pueden no coincidir con las cifras oficiales de la ONEFA. Sitio no oficial; no está afiliado a la ONEFA.</p>'
     return G.page('Jugadores históricos de la Liga Mayor ONEFA (2021 en adelante) | Liga Mayor Unofficial',

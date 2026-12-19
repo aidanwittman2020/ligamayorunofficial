@@ -4,11 +4,11 @@ Se corre al final, después de generate.py y jugadores.py: reemplaza el <header 
 página por el encabezado único (menú de compu + botones 14 Grandes / Nacional) y enlaza /layout.css.
 La página de inicio (site/index.html) ya trae su propio encabezado; solo se le enlaza el CSS.
 """
-import sys, os
+import sys, os, json
 import re
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-CSS_V = '38'
+CSS_V = '39'
 LINK = f'<link rel="stylesheet" href="/layout.css?v={CSS_V}" id="lay">'
 
 import datetime
@@ -174,6 +174,41 @@ def header(path):
             f'{topnav(path, lg)}<div class="confs">{SRCH}</div>{lgrow(lg)}</div></header>')
 
 
+_CM = None
+
+
+def color_map():
+    """Color principal de cada equipo, por prefijo de su escudo: '' (14 Grandes), 'N_' (Nacional), 'lfa/' (LFA)."""
+    global _CM
+    if _CM is None:
+        _CM = {}
+        try:
+            M = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
+            _CM.update({('', k): v for k, v in json.loads(re.search(r'const TCOL=(\{.*?\});', M).group(1)).items()})
+            N = open(os.path.join(SITE, 'nacional', 'index.html'), encoding='utf-8').read()
+            _CM.update({('N_', k): v for k, v in json.loads(re.search(r'const COL=(\{.*?\});', N).group(1)).items()})
+            L = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lfa.py'), encoding='utf-8').read()
+            _CM.update({('lfa/', k): v for k, v in re.findall(r"'([A-Z]{3})': '(#[0-9A-Fa-f]{6})'", re.search(r'^COLOR = \{.*?\}', L, re.M).group(0))})
+        except Exception as ex:
+            print('aviso colores de equipo:', ex)
+    return _CM
+
+
+def team_color(h):
+    """Encabezado de las páginas de equipo (.hero / .lh) y de jugador (.ph): degradado con el color del equipo (--tc)."""
+    m = re.search(r'<div class="(hero|lh|ph)"(?: style="--tc:#[0-9A-Fa-f]{6}")?>', h)
+    if not m:
+        return h
+    seg = h[m.end():m.end() + 1500]
+    b = re.search(r'class="tl" href="[^"]*"><img src="/img/(N_|lfa/)?([A-Z0-9]+)\.png' if m.group(1) == 'ph' else r'<img[^>]*src="/img/(N_|lfa/)?([A-Z0-9]+)\.png', seg)
+    if not b:
+        return h
+    c = color_map().get((b.group(1) or '', b.group(2)))
+    if not c:
+        return h
+    return h[:m.start()] + f'<div class="{m.group(1)}" style="--tc:{c}">' + h[m.end():]
+
+
 def team_map():
     """Código → (página, escudo, nombre) para el acceso «Mi equipo», leído de /equipos/."""
     fp = os.path.join(SITE, 'equipos', 'index.html')
@@ -252,7 +287,7 @@ FOOT_LINKS = ('<p class="sub flinks"><a href="/#info">Acerca de</a> · <a href="
 TEAM_TABS = [('Estadísticas del equipo', 'estadisticas', 'Estadísticas'), ('Calendario', 'calendario', 'Calendario'), ('Cuerpo técnico', 'staff', 'Staff'),
              ('Roster', 'roster', 'Roster'), ('Historia', 'historia', 'Historia')]
 TABS_CSS = ('<style id="ttabs-css">.ttabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;background:var(--bg);'
-            'border-bottom:1px solid var(--line);margin:16px 0 4px}.ttabs::-webkit-scrollbar{display:none}.ttabs a{flex:none;font-family:var(--display);font-weight:700;font-size:15px;'
+            'border-bottom:1px solid var(--line);margin:16px 0 4px}.ttabs::-webkit-scrollbar{display:none}.ttabs a{flex:none;font-family:var(--display);font-weight:700;font-size:var(--fs-16);'
             'letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:10px 12px;border-bottom:3px solid transparent}'
             '.ttabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}main h2[id]{scroll-margin-top:120px}'
             '@media (min-width:769px){.ttabs{top:65px}}</style>')
@@ -313,8 +348,8 @@ SHARE_JS = ('<script id="share-bar">(function(){const m=document.querySelector(\
             'box.querySelector("[data-s]").addEventListener("click",async()=>{try{if(navigator.share){let d={title:t,url:u};'
             'try{const r=await fetch(new URL(img).pathname);const bl=await r.blob();const fl=new File([bl],f,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[fl]}))d.files=[fl]}catch(e){}'
             'await navigator.share(d);return}await navigator.clipboard.writeText(u);const ok=box.querySelector(".shok");ok.hidden=false;setTimeout(()=>ok.hidden=true,2000)}catch(e){}})})()</script>'
-            '<style id="share-css">.shbar{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:12px 0 4px}.shbar .tfav{margin:0!important;display:inline-flex!important;align-items:center;gap:.3em}@media (max-width:480px){.shbar .shw{display:none}.shbar{gap:6px;flex-wrap:nowrap}.shb,.shbar .tfav{padding:8px 9px!important;font-size:12.5px!important;letter-spacing:.03em!important;white-space:nowrap}.shb svg{width:14px;height:14px}}@media (max-width:400px){.shbar{flex-wrap:wrap}}.shb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-family:var(--display,"Barlow Condensed"),sans-serif;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;'
-            'background:var(--surface,transparent);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 12px;cursor:pointer;text-decoration:none}.shb:hover{border-color:var(--accent)}.shok{font-size:13px;color:var(--accent);font-weight:700}</style>')
+            '<style id="share-css">.shbar{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:12px 0 4px}.shbar .tfav{margin:0!important;display:inline-flex!important;align-items:center;gap:.3em}@media (max-width:480px){.shbar .shw{display:none}.shbar{gap:6px;flex-wrap:nowrap}.shb,.shbar .tfav{padding:8px 9px!important;font-size:var(--fs-12)!important;letter-spacing:.03em!important;white-space:nowrap}.shb svg{width:14px;height:14px}}@media (max-width:400px){.shbar{flex-wrap:wrap}}.shb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-family:var(--display,"Barlow Condensed"),sans-serif;font-weight:700;font-size:var(--fs-14);letter-spacing:.05em;text-transform:uppercase;'
+            'background:var(--surface,transparent);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 12px;cursor:pointer;text-decoration:none}.shb:hover{border-color:var(--accent)}.shok{font-size:var(--fs-14);color:var(--accent);font-weight:700}</style>')
 
 
 # Escudos y caché: cada /img/XXX.png (y /img/lfa/XXX.png) se pide con ?v=<huella de sus pixeles>.
@@ -411,6 +446,8 @@ def main():
                 new = new.replace('</body>', NAC_JS + '</body>', 1)
             lg_ = liga(LPRE.get((re.search(r'<meta name="lmu-liga" content="(\w+)">', new) or [None, ''])[1], '') + rel) if rel != 'index.html' else '14'
             new = marca(new, lg_)
+            if rel != 'index.html' and rel != 'nacional/index.html':
+                new = team_color(new)
             new = skip_link(new)
             new = sing(new)
             new = version_escudos(new)

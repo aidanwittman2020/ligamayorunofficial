@@ -77,7 +77,7 @@ def final_page(i, f):
     nth = sum(1 for x in FINALS if x['c'] == c and x['y'] <= y)
     path = f'/historia/finales/{y}/'
     nav, ld_b = G.crumbs([('Inicio', '/'), ('Historia', '/historia/'), ('Finales ONEFA', '/historia/#onefa'), (str(y), None)])
-    top = ('<style>.gm-top>*{min-width:0}.gm-t b{font-size:17px;overflow-wrap:break-word}.gm-sc{font-size:40px}</style>'
+    top = ('<style>.gm-top>*{min-width:0}.gm-t b{font-size:var(--fs-16);overflow-wrap:break-word}.gm-sc{font-size:var(--fs-40)}</style>'
            f'<div class="gm-top">{tlink(c, bimg(c) + f"<b>{e(c)}</b><small>Campeón</small>")}'
            f'<div class="gm-sc"><span>{a}</span><span class="d">–</span><span>{b}</span></div>'
            f'{tlink(r, bimg(r) + f"<b>{e(r)}</b><small>Subcampeón</small>")}'
@@ -90,13 +90,13 @@ def final_page(i, f):
     same = [x for x in FINALS if {x['c'], x['r']} == {c, r} and x['y'] != y]
     rel = ''
     if same:
-        rel = f'<h2 style="font-size:24px;margin-top:22px">Otras finales entre {e(c)} y {e(r)}</h2><div class="more">' + ''.join(
+        rel = f'<h2 style="font-size:var(--fs-28);margin-top:22px">Otras finales entre {e(c)} y {e(r)}</h2><div class="more">' + ''.join(
             f'<a href="/historia/finales/{x["y"]}/">{x["y"]}: {e(x["c"])} {x["s"]} {e(x["r"])}</a>' for x in same) + '</div>'
     prev_ = FINALS[i - 1] if i > 0 else None
     next_ = FINALS[i + 1] if i + 1 < len(FINALS) else None
     pn = '<div class="wnav">' + (f'<a href="/historia/finales/{prev_["y"]}/">← Final {prev_["y"]}</a>' if prev_ else '') + \
          '<a href="/historia/#onefa">Todos los campeones</a>' + (f'<a href="/historia/finales/{next_["y"]}/">Final {next_["y"]} →</a>' if next_ else '') + '</div>'
-    allf = '<h2 style="font-size:24px;margin-top:22px">Todas las finales ONEFA</h2><div class="wnav">' + ''.join(
+    allf = '<h2 style="font-size:var(--fs-28);margin-top:22px">Todas las finales ONEFA</h2><div class="wnav">' + ''.join(
         f'<a href="/historia/finales/{x["y"]}/"{" class=\"on\"" if x["y"] == y else ""}>{x["y"]}</a>' for x in reversed(FINALS)) + '</div>'
     body = nav + f'<h1 class="gm-h1">Final ONEFA {y}: {e(c)} {a}-{b} {e(r)}</h1><p class="gm-meta">Campeonato de la Liga Mayor de fútbol americano universitario</p>' + top + txt + pn + rel + allf
     title = f'Final ONEFA {y}: {c} {a}-{b} {r} | Liga Mayor Unofficial'
@@ -140,9 +140,9 @@ def team_card(slug):
         lines.append('<p>Todavía no gana un campeonato de Liga Mayor. Su primer título puede llegar en cualquier temporada.</p>')
     pg = PROG.get(slug)
     if pg:
-        lines.append('<h3 style="margin:16px 0 6px;font-size:20px">El programa</h3>' + ''.join(f'<p>{e(t)}</p>' for t in pg['txt'])
-                     + '<p class="sub" style="font-size:12px;margin-top:4px">Fuentes: ' + ' · '.join(f'<a href="{e(u)}" rel="noopener">{e(n)}</a>' for n, u in pg['src']) + '</p>')
-    return ('<!--HIST--><h2 style="font-size:28px;margin-top:22px">Historia</h2><div class="card">'
+        lines.append('<h3 style="margin:16px 0 6px;font-size:var(--fs-20)">El programa</h3>' + ''.join(f'<p>{e(t)}</p>' for t in pg['txt'])
+                     + '<p class="sub" style="font-size:var(--fs-12);margin-top:4px">Fuentes: ' + ' · '.join(f'<a href="{e(u)}" rel="noopener">{e(n)}</a>' for n, u in pg['src']) + '</p>')
+    return ('<!--HIST--><h2 style="font-size:var(--fs-28);margin-top:22px">Historia</h2><div class="card">'
             '<div class="facts4 num">' + ''.join(f'<div><b>{v}</b><span>{l}</span></div>' for v, l in tiles) + '</div>'
             + ''.join(lines) + '<p><a href="/historia/#onefa">Todos los campeones de la Liga Mayor →</a></p></div><!--/HIST-->')
 
@@ -164,7 +164,7 @@ def main():
         if '<!--HIST-->' in s:
             new = re.sub(r'<!--HIST-->.*?<!--/HIST-->', lambda m: card, s, flags=re.S)
         else:
-            anchor = s.find('<h2 style="font-size:28px;margin-top:22px">Otros equipos de los 14 Grandes</h2>')
+            anchor = s.find('<h2 style="font-size:var(--fs-28);margin-top:22px">Otros equipos de los 14 Grandes</h2>')
             if anchor < 0:
                 continue
             new = s[:anchor] + card + '\n' + s[anchor:]

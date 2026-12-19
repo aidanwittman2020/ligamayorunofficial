@@ -267,7 +267,7 @@ def section(p, team_fn):
             try:
                 T = team_fn(liga, k)
                 tm = (f'<img src="{T["img"]}" alt="{e(T["n"])}" title="{e(T["n"])}" width="22" height="22" style="vertical-align:-5px">' if T.get('img')
-                      else f'<span style="font-size:12px;color:var(--muted)">{e(T["n"])}</span>')
+                      else f'<span style="font-size:var(--fs-12);color:var(--muted)">{e(T["n"])}</span>')
                 su = (f'{T["url"]}{yr}/' if yr < CUR[0] else T['url']) if T.get('url', '').endswith('/') else ''
                 if su and su != T['url'] and not os.path.exists(os.path.join(SITE_DIR, su.strip('/'), 'index.html')):
                     su = T['url']   # esa temporada no tiene página: a la del equipo
@@ -287,13 +287,13 @@ def section(p, team_fn):
                 trs += '<tr style="font-weight:700;border-top:2px solid var(--line)"><td>Total</td><td></td>' + ''.join(f'<td>{e(f"{v:,}" if isinstance(v, int) else (f"{v:g}" if isinstance(v, float) else v))}</td>' for v in vals(tot)) + '</tr>'
             except Exception:
                 pass
-        out += (f'<h3 style="font-size:18px;margin:14px 0 4px">{title}</h3><div class="tbl-box"><table class="qs"><thead><tr><th>Año</th><th>Eq.</th>'
+        out += (f'<h3 style="font-size:var(--fs-20);margin:14px 0 4px">{title}</h3><div class="tbl-box"><table class="qs"><thead><tr><th>Año</th><th>Eq.</th>'
                 + ''.join(f'<th>{h}</th>' for h in heads) + f'</tr></thead><tbody>{trs}</tbody></table></div>')
     if not out:
         return ''
     yrs = sorted({x[0] for x in mx})
     rng = f'{yrs[0]}' if len(yrs) == 1 else f'{yrs[0]} a {yrs[-1]}'
-    return (f'<h2 style="font-size:26px;margin-top:22px">Estadísticas por temporada</h2><p class="gm-meta">Temporadas anteriores en la Liga Mayor ({rng}), '
+    return (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Estadísticas por temporada</h2><p class="gm-meta">Temporadas anteriores en la Liga Mayor ({rng}), '
             f'calculadas jugada por jugada por {FUENTE}. Incluyen todos los partidos que MexFBA tiene capturados.</p>' + out
             + f'<p class="note">Estadísticas {rng}: {FUENTE}. Pueden no coincidir con las cifras oficiales de la ONEFA.</p>')
 
@@ -341,17 +341,17 @@ def team_html(code, current_year):
             rs.sort(key=lambda x: key(x[1]))
             trs = ''.join(f'<tr><td class="tm" style="text-align:left;white-space:normal;min-width:120px">{_name(M, pid)}</td>' + ''.join(f'<td>{e(f"{v:,}" if isinstance(v, int) else (f"{v:g}" if isinstance(v, float) else v))}</td>' for v in vals(d)) + '</tr>'
                           for pid, d in rs[:top])
-            body += (f'<h3 style="font-size:16px;margin:12px 0 4px">{title}</h3><div class="tbl-box"><table class="qs"><thead><tr><th style="text-align:left">Jugador</th>'
+            body += (f'<h3 style="font-size:var(--fs-16);margin:12px 0 4px">{title}</h3><div class="tbl-box"><table class="qs"><thead><tr><th style="text-align:left">Jugador</th>'
                      + ''.join(f'<th>{h}</th>' for h in heads) + f'</tr></thead><tbody>{trs}</tbody></table></div>')
         if body:
             blocks.append((yr, body))
     if not blocks:
         return ''
-    out = ''.join(f'<details class="card" style="margin:8px 0"{" open" if i == 0 else ""}><summary style="cursor:pointer;font-weight:700;font-size:18px">Temporada {yr}</summary>{b}</details>'
+    out = ''.join(f'<details class="card" style="margin:8px 0"{" open" if i == 0 else ""}><summary style="cursor:pointer;font-weight:700;font-size:var(--fs-20)">Temporada {yr}</summary>{b}</details>'
                   for i, (yr, b) in enumerate(blocks))
     yrs = sorted(y for y, _ in blocks)
     rng = f'{yrs[0]}' if len(yrs) == 1 else f'{yrs[0]} a {yrs[-1]}'
-    return (f'<!--MXH--><h2 id="historicas" style="font-size:28px;margin-top:22px">Estadísticas por temporada</h2><p class="gm-meta">Líderes del equipo en cada temporada anterior ({rng}). '
+    return (f'<!--MXH--><h2 id="historicas" style="font-size:var(--fs-28);margin-top:22px">Estadísticas por temporada</h2><p class="gm-meta">Líderes del equipo en cada temporada anterior ({rng}). '
             f'Los nombres con enlace tienen perfil en el sitio.</p>{out}<p class="note">Estadísticas {rng}: {FUENTE}, calculadas jugada por jugada. Pueden no coincidir con las cifras oficiales de la ONEFA.</p><!--/MXH-->')
 
 
@@ -366,7 +366,7 @@ def patch_teams(site, slugs, nslugs, current_year):
             if not blk:
                 continue
             h = re.sub(r'<!--MXH-->.*?<!--/MXH-->', '', open(fp, encoding='utf-8').read(), flags=re.S)
-            for mark in ('<h2 id="historia"', '<h2 style="font-size:28px;margin-top:22px">Otros equipos', '</main>'):
+            for mark in ('<h2 id="historia"', '<h2 style="font-size:var(--fs-28);margin-top:22px">Otros equipos', '</main>'):
                 if mark in h:
                     h = h.replace(mark, blk + mark, 1)
                     n += 1
@@ -448,7 +448,7 @@ def leaders_pages(G, css, JCSS, current_year):
                 lis += (f'<li class="rk{" top" if n_ == 1 else ""}"><span class="rn">{rk}</span><img class="badge" src="{img}" alt="" width="36" height="36">'
                         f'<div class="who"><b>{who}</b><span class="loc">{("#" + e(nu) + " · ") if nu and nu != "0" else ""}{e(tname)}</span><span class="sbar"><i style="width:{round(v / mx * 100)}%"></i></span></div>'
                         f'<div class="vals">{vals}</div></li>')
-            body += f'<section class="lead" id="st-{cid}"><div class="lead-h"><h2 style="font-size:22px;margin:0 0 8px">{e(t)}</h2><span class="tag2">{e(tag)}</span></div><ol class="ranks">{lis}</ol></section>'
+            body += f'<section class="lead" id="st-{cid}"><div class="lead-h"><h2 style="font-size:var(--fs-20);margin:0 0 8px">{e(t)}</h2><span class="tag2">{e(tag)}</span></div><ol class="ranks">{lis}</ol></section>'
         if not body:
             continue
         path = f'{base}{yr}/'

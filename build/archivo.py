@@ -44,9 +44,9 @@ def pages(y):
     return out
 
 
-WNAV_CSS = ('<style>.wnav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.wnav a,.wnav span{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.04em;'
+WNAV_CSS = ('<style>.wnav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.wnav a,.wnav span{font-family:var(--display);font-weight:700;font-size:var(--fs-14);letter-spacing:.04em;'
             'text-transform:uppercase;text-decoration:none;padding:6px 10px;border:1px solid var(--line);border-radius:4px;color:var(--ink);background:var(--surface)}'
-            '.wnav .on{background:var(--accent);border-color:var(--accent);color:#fff}.wnav b{font-family:var(--display);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:center;margin-right:4px}</style>')
+            '.wnav .on{background:var(--accent);border-color:var(--accent);color:#fff}.wnav b{font-family:var(--display);font-size:var(--fs-14);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:center;margin-right:4px}</style>')
 
 
 def season_nav(live, y, on_archive):
@@ -88,9 +88,9 @@ def hub(y, P):
     nav, ld = G.crumbs([('Inicio', '/'), (f'Temporada {y}', None)])
     mas = lambda L: '<div class="mas">' + ''.join(f'<a href="{u}"><b>{e(t)}</b><span>{e(d)}</span></a>' for t, d, u in L) + '</div>'
     b = nav + f'<h1 class="gm-h1">Temporada {y} de la Liga Mayor ONEFA</h1><p class="gm-meta">Así terminó la temporada {y}: campeones, tabla final, playoffs, líderes y la página de cada equipo.</p>'
-    b += (f'<div class="facts4"><div><b style="font-size:22px">{e(S["campeon"][0])}</b><span>Campeón 14 Grandes</span></div><div><b style="font-size:22px">27-14</b><span>{e(S["final"])}</span></div>'
-          f'<div><b style="font-size:22px">{e(S["nac"][0])}</b><span>Campeón Conferencia Nacional</span></div><div><b style="font-size:22px">{len([p for p in P if "equipos/" in p[0] and "estadisticas" not in p[0]])}</b><span>Equipos</span></div></div>')
-    b += '<h2 style="font-size:26px;margin-top:20px">Temporada</h2>' + mas([
+    b += (f'<div class="facts4"><div><b style="font-size:var(--fs-20)">{e(S["campeon"][0])}</b><span>Campeón 14 Grandes</span></div><div><b style="font-size:var(--fs-20)">27-14</b><span>{e(S["final"])}</span></div>'
+          f'<div><b style="font-size:var(--fs-20)">{e(S["nac"][0])}</b><span>Campeón Conferencia Nacional</span></div><div><b style="font-size:var(--fs-20)">{len([p for p in P if "equipos/" in p[0] and "estadisticas" not in p[0]])}</b><span>Equipos</span></div></div>')
+    b += '<h2 style="font-size:var(--fs-28);margin-top:20px">Temporada</h2>' + mas([
         ('Tabla final', '14 Grandes y Conferencia Nacional', f'/{y}/tabla/'), ('Playoffs y final', 'Cuartos, semifinales y la final', f'/juegos/{y}/final/'),
         ('Calendario y resultados', 'Las 10 semanas, juego por juego', f'/juegos/{y}/'), ('Líderes', 'Pase, tierra, recepción y defensa', f'/{y}/lideres/'),
         ('Rankings de equipos', 'Mejor ofensiva, defensiva y disciplina', f'/{y}/equipos/estadisticas/'), (f'Equipo ideal {y}', 'Los mejores por posición', f'/equipo-ideal-{y}/')])
@@ -102,9 +102,9 @@ def hub(y, P):
         return f'<a href="/{dst}">' + (f'<img src="{im.group(1)}" alt="" width="30" height="30">' if im else '') + f'{e(n.group(1).strip() if n else dst)}</a>'
     tg = lambda base: '<div class="tg">' + ''.join(card(dst) for src, dst in P if src.startswith(base) and src.count('/') == base.count('/') + 1 and 'estadisticas' not in src) + '</div>'
     b += ('<style>.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.tg a{display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);'
-          'border-radius:4px;padding:8px;text-decoration:none;color:inherit;font-weight:600;font-size:14px}.tg img{width:30px;height:30px;image-rendering:pixelated}</style>')
-    b += f'<h2 style="font-size:26px;margin-top:20px">Equipos 14 Grandes</h2>' + tg('equipos/')
-    b += f'<h2 style="font-size:26px;margin-top:20px">Conferencia Nacional</h2>' + tg('nacional/equipos/')
+          'border-radius:4px;padding:8px;text-decoration:none;color:inherit;font-weight:600;font-size:var(--fs-14)}.tg img{width:30px;height:30px;image-rendering:pixelated}</style>')
+    b += f'<h2 style="font-size:var(--fs-28);margin-top:20px">Equipos 14 Grandes</h2>' + tg('equipos/')
+    b += f'<h2 style="font-size:var(--fs-28);margin-top:20px">Conferencia Nacional</h2>' + tg('nacional/equipos/')
     if (y - 1) in PAST:
         b += f'<p class="sub" style="margin-top:14px"><a href="/{y - 1}/">← Temporada {y - 1}</a></p>'
     b += f'<p class="note">Copia congelada al terminar la temporada {y}. Las páginas actuales se actualizan con la temporada en curso.</p>'
@@ -144,17 +144,17 @@ def past(y):
     b = nav + f'<h1 class="gm-h1">Temporada {y} de la Liga Mayor ONEFA</h1><p class="gm-meta">Así terminó la temporada {y} de los 14 Grandes: campeón, tabla final y hasta dónde llegó cada equipo. <a href="/{PAST[y]["sig"]}/">Temporada {PAST[y]["sig"]} →</a></p>'
     b += '<div class="facts4">'
     if champ:
-        b += f'<div><b style="font-size:22px">{e(tn(champ[1]))}</b><span>Campeón 14 Grandes</span></div>'
+        b += f'<div><b style="font-size:var(--fs-20)">{e(tn(champ[1]))}</b><span>Campeón 14 Grandes</span></div>'
     if fm:
-        b += f'<div><b style="font-size:22px">{e(fm.group(1))}</b><span>Final contra {e(fm.group(2))}</span></div>'
+        b += f'<div><b style="font-size:var(--fs-20)">{e(fm.group(1))}</b><span>Final contra {e(fm.group(2))}</span></div>'
     if nac:
-        b += f'<div><b style="font-size:22px">{e(tn(nac))}</b><span>Campeón Conferencia Nacional (sube a los 14 Grandes)</span></div>'
-    b += f'<div><b style="font-size:22px">{len(rows)}</b><span>Equipos en los 14 Grandes</span></div></div>'
+        b += f'<div><b style="font-size:var(--fs-20)">{e(tn(nac))}</b><span>Campeón Conferencia Nacional (sube a los 14 Grandes)</span></div>'
+    b += f'<div><b style="font-size:var(--fs-20)">{len(rows)}</b><span>Equipos en los 14 Grandes</span></div></div>'
     tr = ''.join(f'<tr><td class="pos num">{pos}</td><td class="team"><div class="tname"><img src="/img/{k}.png" alt="" width="28" height="28" style="width:28px;height:28px">'
-                 f'<a href="/equipos/{G.SLUG[k]}/">{e(tn(k))}</a></div><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">{e(res[:1].upper() + res[1:])}</small></td><td class="num">{rec}</td></tr>'
-                 if k in G.SLUG else f'<tr><td class="pos num">{pos}</td><td class="team">{e(tn(k))}<small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">{e(res[:1].upper() + res[1:])}</small></td><td class="num">{rec}</td></tr>'
+                 f'<a href="/equipos/{G.SLUG[k]}/">{e(tn(k))}</a></div><small style="display:block;color:var(--muted);font-size:var(--fs-14);margin-top:2px">{e(res[:1].upper() + res[1:])}</small></td><td class="num">{rec}</td></tr>'
+                 if k in G.SLUG else f'<tr><td class="pos num">{pos}</td><td class="team">{e(tn(k))}<small style="display:block;color:var(--muted);font-size:var(--fs-14);margin-top:2px">{e(res[:1].upper() + res[1:])}</small></td><td class="num">{rec}</td></tr>'
                  for pos, k, rec, res in rows)
-    b += (f'<h2 style="font-size:26px;margin-top:20px">Tabla final</h2><div class="tbl-box"><table><thead><tr><th>#</th><th>Equipo</th><th>G-P</th></tr></thead>'
+    b += (f'<h2 style="font-size:var(--fs-28);margin-top:20px">Tabla final</h2><div class="tbl-box"><table><thead><tr><th>#</th><th>Equipo</th><th>G-P</th></tr></thead>'
           f'<tbody>{tr}</tbody></table></div>')
     b += f'<div class="more" style="margin-top:14px"><a href="{PAST[y]["final"]}">La final {y} →</a><a href="/historia/">Campeones desde 1978 →</a><a href="/{PAST[y]["sig"]}/">Temporada {PAST[y]["sig"]} →</a></div>'
     if PAST[y].get('extra'):
