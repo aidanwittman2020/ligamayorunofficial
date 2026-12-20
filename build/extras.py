@@ -1054,30 +1054,40 @@ def hub_pages(P, J, local=None):
     body = nav + f'<h1 class="gm-h1">Estadísticas Liga Mayor ONEFA {YEAR}</h1><p class="gm-meta">Estadísticas de cada jugador, líderes, rankings y comparadores de los 14 Grandes y la Conferencia Nacional.</p>'
     # arriba: top 3 de pase, tierra, recepción y tackles con el componente de Líderes (escudo, nombre, número, barra)
     by_ = {c['id']: c for c in st}
-    t3 = ''
+    B14 = []
     for cid_, tt_ in (('qb', 'Yardas de pase'), ('rb', 'Yardas por tierra'), ('wr', 'Yardas por recepción'), ('tk', 'Tackles')):
         c = by_.get(cid_)
-        if not c or not c['rows']:
-            continue
-        rr = c['rows'][:3]
-        mx = max(r[3] for r in rr) or 1
-        lis = ''
-        for r in rr:
-            n_ = 1 + sum(1 for y in rr if y[3] > r[3])
-            T = G.TEAMS.get(r[1], {'n': r[1]})
-            who = f'<a href="{url[(r[1], r[2])]}">{e(r[0])}</a>' if (r[1], r[2]) in url else e(r[0])
-            lis += (f'<li class="rk{" top" if n_ == 1 else ""}"><span class="rn">{n_}</span><img class="badge" src="/img/{r[1]}.png" alt="" width="36" height="36">'
-                    f'<div class="who"><b>{who}</b><span class="loc">#{r[2]} · {e(T["n"])}</span><span class="sbar"><i style="width:{round(r[3] / mx * 100)}%"></i></span></div>'
-                    f'<div class="vals"><div class="v1"><b class="num">{int(r[3]):,}</b><span>{e(c["cols"][0] if c.get("cols") else "")}</span></div></div></li>')
-        t3 += f'<section class="lead"><div class="lead-h"><h3 class="t3h">{e(tt_)}</h3><span class="tag2">Top 3</span></div><ol class="ranks">{lis}</ol></section>'
+        if c and c['rows']:
+            B14.append((tt_, c['cols'][0] if c.get('cols') else '', [((f'<a href="{url[(r[1], r[2])]}">{e(r[0])}</a>' if (r[1], r[2]) in url else e(r[0])), f'/img/{r[1]}.png',
+                                                                    f'#{r[2]} · {G.TEAMS.get(r[1], {"n": r[1]})["n"]}', r[3]) for r in c['rows'][:3]]))
+    t3 = top3_html(B14)
     if t3:
-        body += (css + f'<h2 style="margin-top:14px">Líderes {YEAR} · 14 Grandes</h2><div class="top3g">{t3}</div>'
+        body += (css + f'<h2 style="margin-top:14px">Líderes {YEAR} · 14 Grandes</h2>{t3}'
                  '<p class="sub" style="margin:6px 0 0"><a href="/lideres/">Top 5 de todas las categorías →</a></p>')
     body += '<h2 style="font-size:var(--fs-28);margin-top:14px">14 Grandes</h2>' + mas([
         ('Estadísticas de jugadores', 'Todos los jugadores, con filtros por categoría y equipo', '/estadisticas/jugadores/'), ('Líderes', 'Pase, tierra, recepción y defensa', '/lideres/'),
         ('Rankings de equipos', 'Mejor ofensiva, defensiva y disciplina', '/equipos/estadisticas/'), ('Comparar jugadores', 'Dos jugadores lado a lado', '/jugadores/comparar/'),
         ('Comparar equipos', 'Dos equipos lado a lado', '/equipos/comparar/'), (f'Equipo ideal {YEAR}', 'Los mejores por posición', f'/equipo-ideal-{YEAR}/')])
-    body += '<h2 id="nacional" style="font-size:var(--fs-28);margin-top:22px;scroll-margin-top:70px">Conferencia Nacional</h2>' + mas([
+    BN = []
+    try:
+        _nl, _nc = lr, lc
+        _nv = lambda r, n: (r[_nc[n]] if n in _nc and _nc[n] < len(r) else '').strip()
+        _nu = {(p['team'], str(p['n'])): p['url'] for p in P if p['liga'] == 'NAC'}
+        _num = lambda x: float(str(x).replace(',', '') or 0) if str(x).replace(',', '').replace('.', '', 1).isdigit() else None
+        for cid_, tt_, col_, lab_ in (('QB', 'Yardas de pase', 'yds', 'YDS'), ('RB', 'Yardas por tierra', 'yds', 'YDS'), ('WR', 'Yardas por recepción', 'yds', 'YDS'), ('TK', 'Tackles', 'tack', 'TACK')):
+            rr = [r for r in _nl if _nv(r, 'categoria').upper() == cid_ and _nv(r, 'equipo').upper() in G.NFULL and _num(_nv(r, col_)) is not None]
+            rr.sort(key=lambda r: -_num(_nv(r, col_)))
+            rows_ = []
+            for r in rr[:3]:
+                k_, n_ = _nv(r, 'equipo').upper(), _nv(r, 'numero')
+                u_ = _nu.get((k_, n_))
+                rows_.append(((f'<a href="{u_}">{e(_nv(r, "jugador"))}</a>' if u_ else e(_nv(r, 'jugador'))), f'/img/N_{k_}.png', (f'#{n_} · ' if n_ and n_ != '0' else '') + G.NFULL[k_], _num(_nv(r, col_))))
+            if rows_:
+                BN.append((tt_, lab_, rows_))
+    except Exception as ex:
+        print('top 3 Nacional:', ex)
+    tn3 = top3_html(BN)
+    body += '<h2 id="nacional" style="font-size:var(--fs-28);margin-top:22px;scroll-margin-top:70px">Conferencia Nacional</h2>' + ((f'<h3 class="t3k">Líderes {YEAR} · Nacional</h3>{tn3}<p class="sub" style="margin:6px 0 12px"><a href="/nacional/lideres/">Top 5 de todas las categorías →</a></p>') if tn3 else '') + mas([
         ('Estadísticas de jugadores', 'Los líderes de cada categoría, con filtros', '/estadisticas/jugadores/?liga=nac'), ('Líderes', 'Pase, tierra, recepción y defensa', '/nacional/lideres/'), ('Rankings de equipos', 'Mejor ofensiva, defensiva y disciplina', '/nacional/estadisticas/'),
         ('Comparar equipos', 'Dos equipos lado a lado', '/nacional/comparar/'), (f'Equipo ideal {YEAR}', 'Los mejores de la Nacional', f'/equipo-ideal-{YEAR}/nacional/')])
     body += '<p class="note">Estadísticas individuales de Uriel González (FBA Stats). Tablas: @statistics_football_mx.</p>'
@@ -1315,6 +1325,30 @@ def team_rank_page(V, R, C=None):
                         f'Rankings de equipos de {ttl} {YEAR}: yardas y puntos por juego, defensiva y balones perdidos.', path, TS_CSS + body, [ld])
 
 TS_CSS = '<style>.tsr th:nth-child(2),.tsr td.team{text-align:left!important}.tsr td.team a{display:inline-flex;align-items:center;gap:6px}.tsr td.team img{margin:0!important;flex:none}.tsr td:last-child,.tsr th:last-child{text-align:right!important}.tshg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:12px 0 16px}.tsh{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line,#d9ddd9);border-radius:8px;background:var(--surface,#fff);color:inherit;text-decoration:none;text-align:left}.tsh-r{display:flex;align-items:center;gap:10px}.tsh-r>span{display:flex;flex-direction:column;align-items:flex-start}.tsh:hover{border-color:var(--good,#1f7a3e)}.tsh-t{font-size:var(--fs-11);letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#667);font-weight:700}.tsh img{flex:none}.tsh b{font-size:var(--fs-16);line-height:1.15}.tsh-v{font-size:var(--fs-14);color:var(--good,#1f7a3e);font-weight:700}.tsk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.tsc{padding:9px 11px;border:1px solid var(--line,#d9ddd9);border-radius:8px;background:var(--surface,#fff)}.tsc span{display:block;font-size:var(--fs-11);color:var(--muted,#667);text-transform:uppercase;letter-spacing:.05em;font-weight:700}.tsc b{display:block;font-size:var(--fs-20);margin:2px 0}.tsc i{font-style:normal;font-size:var(--fs-12);font-weight:700;color:var(--muted,#667)}.tsc i.top{color:var(--good,#1f7a3e)}.tsc i.low{color:var(--bad,#b3261e)}.tsc.best{border-color:var(--good,#1f7a3e);box-shadow:inset 4px 0 0 var(--good,#1f7a3e);background:color-mix(in srgb,var(--good,#1f7a3e) 8%,var(--surface,#fff))}.tsc.worst{border-color:var(--bad,#b3261e);box-shadow:inset 4px 0 0 var(--bad,#b3261e);background:color-mix(in srgb,var(--bad,#b3261e) 7%,var(--surface,#fff))}.tsc em{display:block;font-style:normal;font-size:var(--fs-11);font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}.tsc.best em{color:var(--good,#1f7a3e)}.tsc.worst em{color:var(--bad,#b3261e)}.tsel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}.tsel select{width:100%;padding:12px;font-size:var(--fs-16);border:1px solid var(--line,#d9ddd9);border-radius:6px;background:var(--surface,#fff);color:var(--ink,#111)}.tvs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:6px 0 10px}.tvs img{width:64px;height:64px}.tvs b{display:block;font-size:var(--fs-20)}.tvs .vs{font-weight:800;color:var(--muted,#667)}</style>'
+
+
+def top3_html(blocks):
+    """Bloque «Líderes · top 3» de /estadisticas/ (mismo componente en Liga Mayor, Nacional y LFA).
+    blocks: [(título, unidad, [(nombre_html, escudo, línea_de_equipo, valor), ...])]"""
+    t3 = ''
+    for tt_, un_, rr in blocks:
+        if not rr:
+            continue
+        mx = max(r[3] for r in rr) or 1
+        lis = ''
+        for nm_, img_, loc_, v_ in rr:
+            n_ = 1 + sum(1 for y in rr if y[3] > v_)
+            lis += (f'<li class="rk{" top" if n_ == 1 else ""}"><span class="rn">{n_}</span><img class="badge" src="{img_}" alt="" width="36" height="36">'
+                    f'<div class="who"><b>{nm_}</b><span class="loc">{e(loc_)}</span><span class="sbar"><i style="width:{round(v_ / mx * 100)}%"></i></span></div>'
+                    f'<div class="vals"><div class="v1"><b class="num">{int(v_):,}</b><span>{e(un_)}</span></div></div></li>')
+        t3 += f'<section class="lead"><div class="lead-h"><h3 class="t3h">{e(tt_)}</h3><span class="tag2">Top 3</span></div><ol class="ranks">{lis}</ol></section>'
+    return f'<div class="top3g">{t3}</div>' if t3 else ''
+
+
+def lead_css():
+    """CSS de las tarjetas de líderes, copiado de la portada (para páginas que no lo traen)."""
+    M = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
+    return '<style>' + ''.join(l.strip() for l in M.split('\n') if re.match(r'\s*(\.badge\{|\.loc\{|\.lead|\.tag2|\.ranks|\.rk|\.rn|\.who|\.sbar|\.vals|@media \(max-width:420px\)\{\.rk)', l)) + '.rk{cursor:default}.rk .who a{color:inherit}</style>'
 
 
 def team_cards_html(k, V, R, spa=False, C=None):

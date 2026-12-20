@@ -407,6 +407,60 @@ def lideres_2026_html(TN):
     return h + '</div><p class="sub" style="margin-top:8px">Temporada 2026 completa, con playoffs. Fuente: estadísticas oficiales de la LFA (stats.lfa.mx).</p>'
 
 
+def home_side(TN, games):
+    """Barra lateral del inicio (desde 1024 px): tabla compacta y líderes, mismos componentes que los 14 Grandes.
+    Hasta que haya resultados de la temporada nueva se usan la tabla y los líderes de la anterior."""
+    S = {}
+    for g in games:
+        if not str(g['r']).isdigit() or g['e'] != 'final' or g['as'] is None or g['hs'] is None:
+            continue
+        for k, m, o in ((g['a'], g['as'], g['hs']), (g['h'], g['hs'], g['as'])):
+            x = S.setdefault(k, [0, 0, 0, 0])
+            x[2] += m; x[3] += o
+            x[0 if m > o else 1] += 1
+    if S:
+        tab = sorted(([k] + v for k, v in S.items()), key=lambda r: (-(r[1] / max(1, r[1] + r[2])), -(r[3] - r[4])))
+        ttl, yr = f'Tabla {SEASON}', SEASON
+    else:
+        tab, ttl, yr = PREV['table'], f'Tabla {PREV["season"]}', PREV['season']
+    rows = ''.join(f'<tr><td>{i + 1}</td><td class="tq"><img src="/img/lfa/{k}.png" alt="" width="20" height="20"><a href="{team_path(k)}">{e(tname(TN, k))}</a></td><td>{w}-{l}</td>'
+                   f'<td class="{"pos" if pf - pa > 0 else "neg" if pf - pa < 0 else ""}">{"+" if pf - pa > 0 else ""}{pf - pa}</td></tr>' for i, (k, w, l, pf, pa) in enumerate(tab))
+    tbl = f'<table class="mt"><thead><tr><th>#</th><th>Equipo</th><th>G-P</th><th>Dif</th></tr></thead><tbody>{rows}</tbody></table>'
+    ld = ''
+    for tt, un, rr in lideres_top3(TN, 1):
+        if not rr:
+            continue
+        nm_, img_, team_, v = rr[0]
+        ld += f'<div class="ldr2"><img src="{img_}" alt="" width="28" height="28"><div><span>{e(tt)}</span><b>{nm_}</b><small>{e(team_)}</small></div><em>{v:,}</em></div>'
+    return (f'<section class="hb hb-t lside-t"><div class="hb-h"><h3>{e(ttl)}</h3><a href="/lfa/tabla/">Completa →</a></div>{tbl}</section>'
+            f'<section class="hb hb-d"><div class="hb-h"><h3>Líderes {PREV["season"]}</h3><a href="/lfa/lideres/">Todas →</a></div>{ld}</section>')
+
+
+def lfa_purl(k, name):
+    """Perfil de un jugador de la LFA por equipo y nombre (para los bloques de líderes)."""
+    nn = G.norm(name)
+    for q in R_ALL.get(k, []):
+        if q.get('url') and G.norm(q.get('name', '')) == nn:
+            return q['url']
+    return None
+
+
+def lideres_top3(TN, n=3):
+    """Pase, tierra, recepción y tackles de 2026 para el bloque «Líderes · top 3» y la barra lateral del inicio."""
+    by = {cat: (un, L) for cat, un, L in lfa_2026.LIDERES}
+    out = []
+    for cat, tt in (('Yardas por pase', 'Yardas de pase'), ('Yardas por tierra', 'Yardas por tierra'), ('Yardas por recepción', 'Yardas por recepción'), ('Tackles totales', 'Tackles')):
+        if cat not in by:
+            continue
+        un, L = by[cat]
+        rows = []
+        for nm_, k, v in L[:n]:
+            u = lfa_purl(k, nm_)
+            rows.append(((f'<a href="{u}">{e(nm_)}</a>' if u else e(nm_)), f'/img/lfa/{k}.png', tname(TN, k), v))
+        out.append((tt, un.upper() if un != 'tac' else 'TAC', rows))
+    return out
+
+
 def cur_round(games):
     """Semana que se muestra en el inicio: la primera con partidos sin terminar; si ya terminaron todos, la última."""
     rs = []
@@ -1285,7 +1339,12 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
     person = {'@context': 'https://schema.org', '@type': 'Person', 'name': p['name'], 'url': G.URL + p['url'], 'memberOf': {'@type': 'SportsTeam', 'name': T['n'], 'sport': 'Fútbol americano'}}
     title = f"{p['name']} · {pos} de {T['n']} (LFA) | LFA Unofficial"
     desc = f"{p['name']}: {pos} de {T['n']} en la LFA" + (f', #{num}' if num is not None else '') + (f', {h_} m' if h_ else '') + (f', {w_} kg' if w_ else '') + '. Perfil y trayectoria.'
-    html_ = G.page(title, desc, p['url'], JCSS + body, [ld_b, person], og_type='profile')
+    # imagen para compartir (mismo formato que los equipos): habilita Compartir y Descargar imagen como en los perfiles de la ONEFA
+    _av = re.search(r'src="(/img/av/[0-9a-f]+\.png)"', av)
+    _og = G.team_og(p['url'], _av.group(1) if _av else T['img'], p['name'], f'{pos} · {T["n"]}', f'#{num}' if num is not None else (p['pos'] or 'LFA'),
+                    f'LFA {SEASON if (draft or mov) else PREV["season"]}', ' · '.join(x for x in ((h_ + ' m') if h_ else '', (w_ + ' kg') if w_ else '') if x), '',
+                    color='#F26A5F', brand='LFA UNOFFICIAL', accent='#F26A5F')
+    html_ = G.page(title, desc, p['url'], JCSS + body, [ld_b, person], og_type='profile', og_img=_og)
     return html_.replace('</head>', '<meta name="lmu-liga" content="lfa"></head>', 1)
 
 
@@ -1700,7 +1759,7 @@ def fav_home(teams, TN):
           '<a class="hfav-g" href="/lfa/draft/"><span class="tvl">Draft LFA ' + str(SEASON) + '</span><b>${t.dp} ${t.dp===1?"selección":"selecciones"}</b><span>${esc(t.dpl)}</span></a></div>'
           '<div class="hfav-l"><a href="${t.u}">Página del equipo →</a><a href="${t.u}#roster">Roster →</a>${t.b?`<a href="${t.b}" rel="noopener" target="_blank">Boletos →</a>`:""}<button type="button" data-clear>Cambiar de equipo</button></div>`;'
           'el.querySelector("[data-clear]").addEventListener("click",()=>set(null))}paint()})()</script>')
-    return HFAV_CSS + '<section class="hfav" id="lfav"><div class="hfav-t">★ Elige tu equipo</div></section>' + js
+    return HFAV_CSS + '<section class="hfav hfs" id="lfav"><div class="hfav-t">★ Elige tu equipo</div></section>' + js
 
 
 def draft_resultados(TN):
@@ -1914,6 +1973,7 @@ def build(local):
     body = f'<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">LFA {SEASON}: Liga de Fútbol Americano Profesional</h1><div style="height:8px"></div>'
     body += (f'<p style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Tabla, juegos y marcadores en vivo de la liga profesional de México, los {max(10, len(teams))} equipos de {SEASON} y los jugadores que llegan desde la ONEFA. '
              f'La temporada {SEASON} arranca el {SEASON_START}; ' + (f'el Draft fue {DRAFT_RANGO}: <a href="/lfa/draft/">resumen del Draft {SEASON}</a>.</p>' if datetime.datetime.now(datetime.timezone.utc) > datetime.datetime.fromisoformat(DRAFT_DATE[0]) + datetime.timedelta(days=3) else f'el Draft es el {DRAFT_DATE[1]}.</p>'))
+    _h0 = len(body)
     body += fav_home(teams, TN)
     order = draft_order()
     if datetime.datetime.now(datetime.timezone.utc) < datetime.datetime.fromisoformat(DRAFT_DATE[0]) + datetime.timedelta(days=1):
@@ -1951,6 +2011,7 @@ def build(local):
     body += (f'<h2 id="historia" style="font-size:var(--fs-28);margin-top:22px">Campeones del Tazón México</h2><p class="gm-meta">Caudillos de Chihuahua es el equipo con más títulos (3). Fundidores es hoy Osos de Monterrey. No hubo temporada en 2020 ni 2021. <a href="/lfa/historia/">Historia de la LFA y récords</a>.</p>'
              f'<div class="tbl-box"><table class="lt"><thead><tr><th class="hm">Tazón</th><th>Año</th><th class="tm">Campeón</th><th>Final</th><th class="tm">Rival</th><th class="tm hm">Sede</th></tr></thead><tbody>{tz}</tbody></table></div>')
     body += '<p class="note">Sitio no oficial hecho por aficionados; no está afiliado a la LFA. Fuentes: LFA, Wikipedia, Récord, ESPN, ClaroSports, Infobae y Por Esto. ¿Ves un dato equivocado? <a href="/contacto/">Avísanos</a>.</p>'
+    body = body[:_h0] + f'<div class="home lhome"><div class="hlay"><div class="hmain">{body[_h0:]}</div><aside class="hside">{home_side(TN, games)}</aside></div></div>'
     js = (JS.replace('__COLOR__', json.dumps(COLOR)).replace('__PREV__', json.dumps(PREV, ensure_ascii=False))
           .replace('__TEAMS__', json.dumps(teams, ensure_ascii=False)).replace('__GAMES__', json.dumps(games, ensure_ascii=False)).replace('__SEASON__', str(SEASON)).replace('__LOGO__', json.dumps(list(lfa_logos.LOGOS))))
     desc = f'LFA {SEASON}: tabla, calendario, resultados y marcadores en vivo de la Liga de Fútbol Americano Profesional de México. Los 10 equipos, el Draft {SEASON} y los campeones del Tazón México.'
@@ -2035,8 +2096,13 @@ def build(local):
         if k not in TSLUG:
             continue
         nav, ld_b = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Equipos', '/lfa/equipos/'), (t['equipo'], None)])
-        b = nav + (f'<div class="lh"><img src="/img/lfa/{k}.png" alt="Escudo (diseño del sitio) de {e(t["equipo"])}" width="96" height="96"><div><h1>{e(t["equipo"])}</h1>'
-                   f'<div class="sub">{e(t.get("ciudad", ""))} · LFA {SEASON}{" · equipo de expansión" if k in EXP else ""}</div></div></div>')
+        # mismo encabezado que los 14 Grandes (.hero: escudo, nombre en mayúsculas, Compartir y Descargar imagen)
+        b = nav + (f'<div class="hero"><img class="badge" src="/img/lfa/{k}.png" alt="Escudo (diseño del sitio) de {e(t["equipo"])}" width="72" height="72" style="width:72px;height:72px;image-rendering:pixelated"><div><h1>{e(t["equipo"])}</h1>'
+                   f'<div class="sub" style="margin:4px 0 0">{e(t.get("ciudad", ""))} · LFA {SEASON}{" · equipo de expansión" if k in EXP else ""}</div></div></div>')
+        _rk = next(((i + 1, w_, l_) for i, (k_, w_, l_, pf_, pa_) in enumerate(PREV['table']) if k_ == k), None)
+        _og = G.team_og(team_path(k), f'/img/lfa/{k}.png', t['equipo'], f'{t.get("ciudad", "")} · LFA {SEASON}',
+                        f'{_rk[1]}-{_rk[2]}' if _rk else 'NUEVO', f'{_rk[0]}.º en {PREV["season"]}' if _rk else f'Expansión {SEASON}',
+                        f'Temporada {SEASON}: arranca el {SEASON_START}', t.get('head coach') or '', color='#F26A5F', brand='LFA UNOFFICIAL', accent='#F26A5F')
         cap = f'{int(t["capacidad"]):,}' if (t.get('capacidad') or '').isdigit() else '—'
         hc = e(t.get('head coach') or '—')
         if k in COACH:
@@ -2185,7 +2251,7 @@ def build(local):
         b += f'<h2 style="font-size:var(--fs-28);margin-top:22px">Otros equipos de la LFA</h2><div class="tcs">{others}</div>'
         b += '<p class="note">El escudo es un diseño propio del sitio, no el logo oficial del equipo. Sitio no oficial; no está afiliado a la LFA.</p>'
         ldt = {'@context': 'https://schema.org', '@type': 'SportsTeam', 'name': t['equipo'], 'sport': 'Fútbol americano', 'memberOf': {'@type': 'SportsOrganization', 'name': 'LFA'}}
-        out.append(G.write(team_path(k), page(f'{t["equipo"]}: equipo de la LFA {SEASON}', f'{t["equipo"]} en la LFA {SEASON}: roster, historia, temporada por temporada, estadio, head coach, Tazón México y Draft.', team_path(k), b, [ld_b, ldt])))
+        out.append(G.write(team_path(k), page(f'{t["equipo"]}: equipo de la LFA {SEASON}', f'{t["equipo"]} en la LFA {SEASON}: roster, historia, temporada por temporada, estadio, head coach, Tazón México y Draft.', team_path(k), b, [ld_b, ldt], og_img=_og or '/og-lfa.png')))
     # Draft
     nav, ld_b = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), (f'Draft {SEASON}', None)])
     if DRAFT_OVER:
@@ -2314,6 +2380,8 @@ def build(local):
     nav, ld_b = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Estadísticas', None)])
     b = nav + (f'<h1 class="gm-h1">Estadísticas LFA</h1><p class="gm-meta">Líderes, rankings de equipos y resultados de la temporada {PREV["season"]}. '
                f'Las estadísticas de {SEASON} aparecen aquí cuando arranque la temporada ({SEASON_START}).</p>')
+    b += (EX.lead_css() + f'<h2 style="margin-top:14px">Líderes {PREV["season"]} · LFA</h2>' + EX.top3_html(lideres_top3(TN))
+          + '<p class="sub" style="margin:6px 0 0"><a href="/lfa/lideres/">Top 5 de todas las categorías →</a></p>')
     b += f'<h2 style="font-size:var(--fs-28);margin-top:14px">Temporada {PREV["season"]}</h2><div class="mas">' + ''.join(f'<a href="{u}"><b>{e(t_)}</b><span>{e(d_)}</span></a>' for t_, d_, u in [
         ('Estadísticas de jugadores', 'Todos los jugadores, con filtros por categoría y equipo', '/lfa/estadisticas/jugadores/'),
         ('Líderes', 'Pase, tierra, recepción y defensa', '/lfa/lideres/'), ('Rankings de equipos', 'Mejor ofensiva, defensiva y balance', '/lfa/estadisticas/equipos/'),

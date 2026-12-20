@@ -674,3 +674,40 @@ table.gst td.m{white-space:normal!important;overflow:visible!important;text-over
 @media (min-width:769px){.home .hero-b{grid-template-columns:1fr 1fr}.home .hero-b>section:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
 .wb2 a{font-size:var(--fs-14)}
 @media (max-width:480px){.wb2{flex-wrap:wrap}.wb2>div{flex:1 1 180px}}
+
+/* Auditoría 19 dic: los componentes de la portada de los 14 Grandes, compartidos con Nacional, LFA e Intermedia */
+.hb{min-width:0}
+.hb-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hb-h h3{margin:0 0 10px;border:0;padding:0;font-size:var(--fs-20)}
+.hb-h a{font-size:var(--fs-14);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.mt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mt th{background:none;font-size:var(--fs-12);color:var(--muted);padding:6px 4px;text-align:right}
+.mt th:nth-child(-n+2),.mt td:nth-child(-n+2){text-align:left}
+.mt td{padding:8px 4px;font-size:var(--fs-14);border-bottom:1px solid var(--line);text-align:right;cursor:pointer}
+.mt td:first-child{color:var(--muted);width:26px}
+.mt td.pos{color:var(--good)}.mt td.neg{color:var(--bad)}
+.mt tbody tr:hover td{background:var(--chip)}
+.mt tr.mt-g th{text-align:left!important;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding-top:14px}
+.mt thead+tbody tr.mt-g th{padding-top:6px}
+.mt a{color:inherit;text-decoration:none}
+.hb-res{margin-bottom:22px}
+.res-l{display:grid;gap:8px}
+/* en el celular el partido destacado va antes de «Temporada baja» */
+@media (max-width:1023px){.home .hero{order:0}.home .hb-off{order:1}.home .hero~.hb-off,.home .hb-off{margin-top:22px}}
+/* 6) «Elige tu equipo» en el celular: una fila de escudos que se desliza de lado */
+@media (max-width:768px){
+  .hfav.hfs .hfg{display:flex!important;overflow-x:auto;gap:8px;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:4px;grid-template-columns:none!important}
+  .hfav.hfs .hfg::-webkit-scrollbar{display:none}
+  .hfav.hfs .hfg>*{flex:0 0 84px;scroll-snap-align:start}
+}
+/* 7) Lugar en los cuadros de estadísticas: gris, y el top 3 en dorado (nunca el color de la liga) */
+.tsc i,.tsc i.low{color:var(--muted)!important}
+.tsc i.top{color:#9A7200!important}
+.tsc i.top::before{color:#D9A300}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .tsc i.top{color:#E9BE3F!important}}
+html[data-theme="dark"] .tsc i.top{color:#E9BE3F!important}
+@media (max-width:1023px){.lhome .lside-t,.ihome .lside-t{display:none}}
+.lhome .hmain>h2:first-child,.ihome .hmain>h2:first-child{margin-top:0}
+/* LFA e Intermedia: la columna principal conserva su orden (el bloque «Elige tu equipo» va primero) */
+.lhome .hmain>*,.ihome .hmain>*{order:0!important}
+@media (max-width:1023px){.lhome .hfav,.ihome .hfav{order:0!important}}

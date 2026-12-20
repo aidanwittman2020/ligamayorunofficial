@@ -205,7 +205,7 @@ def fav_home(J):
           '<a class="hfav-g" href="/intermedia/historia/#campeones"><span class="tvl">Títulos de Intermedia</span><b>${esc(t.tt)}</b><span>${esc(t.ttl)}</span></a></div>'
           '<div class="hfav-l"><a href="${t.u}">Página del equipo →</a><a href="${t.u}#calendario">Calendario →</a><button type="button" data-clear>Cambiar de equipo</button></div>`;'
           'el.querySelector("[data-clear]").addEventListener("click",()=>set(null))}paint()})()</script>')
-    return L.HFAV_CSS + '<section class="hfav" id="ifav"><div class="hfav-t">★ Elige tu equipo</div></section>' + js
+    return L.HFAV_CSS + '<section class="hfav hfs" id="ifav"><div class="hfav-t">★ Elige tu equipo</div></section>' + js
 
 
 POST = [('Semifinales', 'del 23 al 25 de abril de 2027'), ('Final', 'del 30 de abril al 2 de mayo de 2027')]
@@ -298,6 +298,24 @@ def tabla(J, conf):
             f'<th>PF</th><th>PC</th><th class="hm">Dif</th></tr></thead><tbody>{trs}</tbody></table></div>')
 
 
+def home_side(J):
+    """Barra lateral del inicio (desde 1024 px): la tabla compacta (mismo componente que los 14 Grandes), por conferencia. Sin líderes hasta que haya datos."""
+    body = ''
+    for conf in ('JL', 'MB'):
+        T = {k: {'k': k, 'w': 0, 'l': 0, 'pf': 0, 'pa': 0} for k, v in TEAMS.items() if v[2] == conf}
+        for g in J:
+            if g['fin']:
+                for k, me, ot in ((g['h'], g['hs'], g['as']), (g['a'], g['as'], g['hs'])):
+                    if k in T:
+                        T[k]['pf'] += me; T[k]['pa'] += ot; T[k]['w' if me > ot else 'l'] += 1
+        rows = sorted(T.values(), key=lambda r: (-r['w'], r['l'], -(r['pf'] - r['pa']), G.norm(TEAMS[r['k']][0])))
+        body += f'<tbody><tr class="mt-g"><th colspan="4">{e(CONF[conf])}</th></tr>' + ''.join(
+            f'<tr><td>{i + 1}</td><td class="tq"><img src="{TEAMS[r["k"]][4]}" alt="" width="20" height="20"><a href="{path_t(r["k"])}">{e(TEAMS[r["k"]][0])}</a></td><td>{r["w"]}-{r["l"]}</td>'
+            f'<td class="{"pos" if r["pf"] - r["pa"] > 0 else "neg" if r["pf"] - r["pa"] < 0 else ""}">{"+" if r["pf"] - r["pa"] > 0 else ""}{r["pf"] - r["pa"]}</td></tr>' for i, r in enumerate(rows)) + '</tbody>'
+    return (f'<section class="hb hb-t lside-t"><div class="hb-h"><h3>Tabla {SEASON}</h3><a href="/intermedia/tabla/">Completa →</a></div>'
+            f'<table class="mt"><thead><tr><th>#</th><th>Equipo</th><th>G-P</th><th>Dif</th></tr></thead>{body}</table></section>')
+
+
 def tablas(J):
     jugados = sum(1 for g in J if g['fin'])
     nota = (f'Temporada {SEASON}: {jugados} partidos jugados.' if jugados else f'La temporada {SEASON} arranca el viernes 5 de marzo; la tabla se llena con el primer resultado.')
@@ -342,8 +360,8 @@ NOTA = (f'<p class="note">Sitio no oficial hecho por aficionados; no está afili
         '¿Tienes un resultado, un roster o ves un dato equivocado? <a href="/contacto/">Avísanos</a>.</p>')
 
 
-def page(title, desc, path, body, lds):
-    h = G.page(title + ' | Intermedia Unofficial', desc, path, L.CSS + L.PCSS + body, lds)
+def page(title, desc, path, body, lds, og_img=None):
+    h = G.page(title + ' | Intermedia Unofficial', desc, path, L.CSS + L.PCSS + body, lds, og_img=og_img)
     return h.replace('<meta property="og:site_name" content="Liga Mayor Unofficial">', '<meta property="og:site_name" content="Intermedia Unofficial">')
 
 
@@ -373,6 +391,7 @@ def build():
     nav, ld = G.crumbs([('Inicio', '/'), ('Intermedia', None)])
     b = (f'<h1 class="gm-h1">Intermedia ONEFA {SEASON}</h1><p class="gm-meta">12 equipos, dos conferencias y seis semanas de temporada regular. Arranca el viernes 5 de marzo de 2027.</p>'
          '<p class="sub" style="margin:-6px 0 0"><a href="#info">Cómo funciona la Intermedia →</a></p>')
+    _h0 = len(b)
     b += fav_home(J)
     b += f'<h2 id="juegos" style="font-size:var(--fs-28);margin-top:22px">Juegos · Semana {cur}</h2>' + weeks_nav(W, cur) + '<div class="wlist">' + ''.join(card(g) for g in J if g['w'] == cur) + '</div>'
     b += '<p class="sub" style="margin-top:8px"><a href="/intermedia/juegos/">Calendario completo →</a></p>'
@@ -383,6 +402,7 @@ def build():
           '<div class="cta2" style="margin-top:10px"><a href="/intermedia/historia/#campeones"><b>Campeones</b><span>Quién ha ganado cada conferencia</span></a>'
           '<a href="/intermedia/historia/#debate"><b>¿Debe seguir la Intermedia?</b><span>Vota a favor o en contra</span></a></div>')
     b += NOTA
+    b = b[:_h0] + f'<div class="home ihome"><div class="hlay"><div class="hmain">{b[_h0:]}</div><aside class="hside">{home_side(J)}</aside></div></div>'
     w('/intermedia/', page(f'Intermedia ONEFA {SEASON}: calendario, tabla y equipos', f'Intermedia ONEFA {SEASON}: calendario completo, tabla por conferencia (Jacinto Licea y Mario Borges) y los 12 equipos. La temporada arranca el 5 de marzo de 2027.', '/intermedia/', b, [ld]))
     # Calendario
     nav, ld = G.crumbs([('Inicio', '/'), ('Intermedia', '/intermedia/'), ('Juegos', None)])
@@ -459,8 +479,8 @@ def build():
     # Cada equipo
     for k, v in TEAMS.items():
         nav, ld = G.crumbs([('Inicio', '/'), ('Intermedia', '/intermedia/'), ('Equipos', '/intermedia/equipos/'), (v[0], None)])
-        b = nav + (f'<div class="lh"><img src="{v[4]}" alt="Escudo (diseño del sitio) de {e(v[0])}" width="96" height="96"><div><h1>{e(v[0])}</h1>'
-                   f'<div class="sub">{CONF[v[2]]} · Intermedia ONEFA {SEASON}</div></div></div>')
+        b = nav + (f'<div class="hero"><img class="badge" src="{v[4]}" alt="Escudo (diseño del sitio) de {e(v[0])}" width="72" height="72" style="width:72px;height:72px;image-rendering:pixelated"><div><h1>{e(v[0])}</h1>'
+                   f'<div class="sub" style="margin:4px 0 0">{CONF[v[2]]} · Intermedia ONEFA {SEASON}</div></div></div>')
         import extras as EX
         b += EX.fav_blk(k, 'lmu-fav-int', 'Intermedia')
         mine = [g for g in J if k in (g['h'], g['a'])]
@@ -496,7 +516,9 @@ def build():
               'Si el equipo publica el suyo lo agregamos con nombre, número y posición.</p>')
         b += f'<h2 style="font-size:var(--fs-28);margin-top:22px">Tabla · {CONF[v[2]]}</h2>' + tabla(J, v[2]).split('</h3>', 1)[1]
         b += NOTA
-        w(path_t(k), page(f'{v[0]} · Intermedia ONEFA {SEASON}', f'{v[0]} en la Intermedia ONEFA {SEASON} ({CONF[v[2]]}): calendario, resultados y estadio.', path_t(k), b, [ld]))
+        _og = G.team_og(path_t(k), v[4].split('?')[0], v[0], f'{CONF[v[2]]} · Intermedia {SEASON}', f'{gw}-{len(wl) - gw}', f'Récord {SEASON}',
+                        'Arranca el viernes 5 de marzo' if not wl else f'{len(wl)} de {len(mine)} partidos jugados', '', color='#6FA0F2', brand='INTERMEDIA UNOFFICIAL', accent='#6FA0F2')
+        w(path_t(k), page(f'{v[0]} · Intermedia ONEFA {SEASON}', f'{v[0]} en la Intermedia ONEFA {SEASON} ({CONF[v[2]]}): calendario, resultados y estadio.', path_t(k), b, [ld], og_img=_og))
     categorias()
     # sitemap
     sp = os.path.join(G.SITE, 'sitemap.xml')

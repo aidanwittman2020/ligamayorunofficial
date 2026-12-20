@@ -8,7 +8,7 @@ import sys, os, json
 import re
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-CSS_V = '39'
+CSS_V = '40'
 LINK = f'<link rel="stylesheet" href="/layout.css?v={CSS_V}" id="lay">'
 
 import datetime
@@ -130,7 +130,7 @@ def active(path, lg):
                 return t
         return ''
     if lg == 'lfa':
-        for pre, t in (('lfa/tabla/', 'Tabla'), ('lfa/juegos/', 'Juegos'), ('lfa/equipos/', 'Equipos'), ('lfa/estadisticas/', 'Estadísticas'), ('lfa/lideres/', 'Estadísticas'), ('lfa/de-la-onefa/', 'Estadísticas'), ('lfa/draft/', 'ctx'), ('lfa/historia/', 'Más'), ('lfa/mas/', 'Más'), ('lfa/playoffs/', 'Más'), ('lfa/movimientos/', 'Más')):
+        for pre, t in (('lfa/tabla/', 'Tabla'), ('lfa/juegos/', 'Juegos'), ('lfa/equipos/', 'Equipos'), ('lfa/jugadores/', 'Equipos'), ('lfa/estadisticas/', 'Estadísticas'), ('lfa/lideres/', 'Estadísticas'), ('lfa/de-la-onefa/', 'Estadísticas'), ('lfa/draft/', 'ctx'), ('lfa/historia/', 'Más'), ('lfa/mas/', 'Más'), ('lfa/playoffs/', 'Más'), ('lfa/movimientos/', 'Más')):
             if path.startswith(pre):
                 return t
         return ''
@@ -194,18 +194,64 @@ def color_map():
     return _CM
 
 
+_BC = {}
+
+
+def badge_color(rel):
+    """Equipos sin color registrado (Intermedia): el color más usado del escudo que no sea negro, blanco ni gris."""
+    if rel not in _BC:
+        _BC[rel] = None
+        try:
+            from PIL import Image
+            im = Image.open(os.path.join(SITE, rel)).convert('RGBA').resize((48, 48), Image.NEAREST)
+            cnt = {}
+            for r, g, b, a in (im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata()):
+                if a < 200 or max(r, g, b) - min(r, g, b) < 40 or (r + g + b) / 3 < 50:
+                    continue
+                q = (r // 24 * 24, g // 24 * 24, b // 24 * 24)
+                cnt[q] = cnt.get(q, 0) + 1
+            if cnt:
+                _BC[rel] = '#%02X%02X%02X' % max(cnt, key=cnt.get)
+        except Exception:
+            pass
+    return _BC[rel]
+
+
+def _lum(c):
+    c = c.lstrip('#')
+    return sum(int(c[i:i + 2], 16) for i in (0, 2, 4)) / 3
+
+
+def visible_color(c, pre, k):
+    """Color del degradado: si el principal es casi negro o azul marino (Panteras, Caudillos), no se ve sobre el encabezado oscuro;
+    entonces se usa el color de acento del uniforme del equipo (verde de Panteras, dorado de Caudillos), para que todos tengan la misma intensidad."""
+    if _lum(c) >= 70:
+        return c
+    try:
+        import avatar as AV
+        u = AV.uniform({'': '14G', 'N_': 'NAC', 'lfa/': 'LFA'}[pre], k)   # Intermedia (int/) no tiene uniforme: se queda su color
+        for f in ('ss', 'n', 'hd', 'h', 'p', 'j'):
+            x = u.get(f)
+            if x and 70 <= _lum(x) <= 225:
+                return x
+    except Exception:
+        pass
+    return c
+
+
 def team_color(h):
     """Encabezado de las páginas de equipo (.hero / .lh) y de jugador (.ph): degradado con el color del equipo (--tc)."""
     m = re.search(r'<div class="(hero|lh|ph)"(?: style="--tc:#[0-9A-Fa-f]{6}")?>', h)
     if not m:
         return h
     seg = h[m.end():m.end() + 1500]
-    b = re.search(r'class="tl" href="[^"]*"><img src="/img/(N_|lfa/)?([A-Z0-9]+)\.png' if m.group(1) == 'ph' else r'<img[^>]*src="/img/(N_|lfa/)?([A-Z0-9]+)\.png', seg)
+    b = re.search(r'class="tl" href="[^"]*"><img src="/img/(N_|lfa/|int/)?([A-Z0-9]+)\.png' if m.group(1) == 'ph' else r'<img[^>]*src="/img/(N_|lfa/|int/)?([A-Z0-9]+)\.png', seg)
     if not b:
         return h
-    c = color_map().get((b.group(1) or '', b.group(2)))
+    c = color_map().get((b.group(1) or '', b.group(2))) or badge_color(f'img/{b.group(1) or ""}{b.group(2)}.png')
     if not c:
         return h
+    c = visible_color(c, b.group(1) or '', b.group(2))
     return h[:m.start()] + f'<div class="{m.group(1)}" style="--tc:{c}">' + h[m.end():]
 
 

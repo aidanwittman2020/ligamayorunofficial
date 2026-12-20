@@ -588,7 +588,7 @@ def og_image(g, A, H, tv, nac=None):
     return rel
 
 
-def team_og(path, badge, name, sub, rec, place, status, hc, color='#3DBE73'):
+def team_og(path, badge, name, sub, rec, place, status, hc, color='#3DBE73', brand='LIGA MAYOR UNOFFICIAL', accent='#3DBE73'):
     """Imagen para compartir de la página de un equipo (1200x630): escudo, récord, lugar y cómo terminó."""
     try:
         from PIL import Image, ImageDraw, ImageFont
@@ -605,14 +605,14 @@ def team_og(path, badge, name, sub, rec, place, status, hc, color='#3DBE73'):
     W, Hh = 1200, 630
     im = Image.new('RGB', (W, Hh), '#0E1511')
     d = SingDraw(ImageDraw.Draw(im))
-    d.rectangle([0, Hh - 14, W, Hh], fill='#3DBE73')
+    d.rectangle([0, Hh - 14, W, Hh], fill=accent)
     try:
         b = Image.open(os.path.join(SITE, badge.lstrip('/'))).convert('RGBA').resize((340, 340), Image.NEAREST)
         im.paste(b, (70, 130), b)
     except Exception:
         pass
     x = 480
-    d.text((x, 52), 'LIGA MAYOR UNOFFICIAL', font=F(28, 800, 100), fill='#3DBE73')
+    d.text((x, 52), brand, font=F(28, 800, 100), fill=accent)
     words, lines, cur = name.upper().split(), [], ''
     for wd in words:
         t = (cur + ' ' + wd).strip()
