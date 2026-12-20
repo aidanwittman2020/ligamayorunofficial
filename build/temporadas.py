@@ -18,6 +18,12 @@ TM2 = dict(MX.TM, **{'Correcaminos UAT': 'UAT', 'Correcaminos UATN': 'UAT', 'Cim
 TMARK = ('<!--TMP-->', '<!--/TMP-->')
 
 
+
+# escudos de equipos que ya no están (diseños propios; los demás esperan en build/assets/escudos_reserva/)
+OTROS_IMG = {'Borregos Querétaro': '/img/otros/BQRO.png', 'Lobos BUAP': '/img/otros/LBUAP.png', 'Leones Negros UdeG': '/img/int/UDG.png',
+             'Borregos Toluca': '/img/TOL.png', 'Centinela CGP': '/img/H_CEN.png'}
+LFA_EPOCA = {'Fundidores': '/img/otros/FUN.png', 'Eagles': '/img/otros/EAG.png'}
+
 def _css(SITE):
     M = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
     return '<style>' + ''.join(l.strip() for l in M.split('\n') if re.match(r'\s*(\.badge\{|\.loc\{|\.credit-top|\.lead|\.tag2|\.ranks|\.rk|\.rn|\.who|\.sbar|\.vals|@media \(max-width:420px\)\{\.rk)', l)) + '.rk{cursor:default}.rk .who a{color:inherit}</style>'
@@ -121,7 +127,9 @@ def onefa(G, SITE, YEAR, JCSS):
     def tlink(code, fallback):
         t = T(code) if code else None
         if not t:
-            return e(fallback or '—')
+            img = OTROS_IMG.get(fallback or '')   # equipos que ya no están: su escudo, sin link
+            return (f'<span style="display:inline-flex;gap:6px;align-items:center"><img src="{img}" alt="" width="22" height="22" style="image-rendering:pixelated">{e(fallback)}</span>'
+                    if img else e(fallback or '—'))
         return f'<a href="{t["base"]}" style="display:inline-flex;gap:6px;align-items:center;color:inherit"><img src="{t["img"]}" alt="" width="22" height="22">{e(t["n"])}</a>'
 
     def rows_for(c, code, sec):
@@ -731,6 +739,8 @@ def lfa(G, SITE, L):
                     opl = f'<a href="{L.team_path(oc)}" style="display:inline-flex;gap:6px;align-items:center;color:inherit"><img src="/img/lfa/{oc}.png" alt="" width="22" height="22" style="image-rendering:pixelated">{e(L.SHORT.get(oc, op))}</a>'
                 if oc and oc in L.TSLUG and op != L.SHORT.get(oc):   # nombre de esa temporada (p. ej. Fundidores), con enlace al equipo de hoy
                     opl = opl.replace(f'>{e(L.SHORT.get(oc, op))}</a>', f'>{e(op)}</a>')
+                    if op in LFA_EPOCA:   # y con el escudo de esa época
+                        opl = opl.replace(f'/img/lfa/{oc}.png', LFA_EPOCA[op])
                 if not (oc and oc in L.TSLUG):
                     gc, gn = LFA_GONE.get(op, (None, op)) if op != 'Osos' else ('OST', 'Osos de Toluca')
                     opl = (f'<span style="display:inline-flex;gap:6px;align-items:center"><img src="/img/lfa/{gc}.png" alt="" width="22" height="22" style="image-rendering:pixelated">{e(gn)}</span>' if gc else e(gn))
