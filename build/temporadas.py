@@ -79,6 +79,7 @@ def onefa(G, SITE, YEAR, JCSS):
     if not M:
         return []
     import historia as HI
+    HI.finals_og()   # imagen para compartir de cada final histórica
     css = _css(SITE)
     cols = {'of': M['O'], 'df': M['D'], 'kk': M['K']}
 
@@ -318,7 +319,14 @@ def onefa(G, SITE, YEAR, JCSS):
         b += f'<p class="note">Campeonatos: <a href="/historia/">Historia de la Liga Mayor</a>. Temporadas {yrs[-1]}-{yrs[0]}: {MX.FUENTE}. Sitio no oficial; no está afiliado a la ONEFA.</p>'
         title = f'Historia de {t["n"]}: campeonatos, temporadas y líderes históricos | Liga Mayor Unofficial'
         desc = f'Historia de {t["n"]} en la Liga Mayor ONEFA: campeonatos, récord temporada por temporada desde {yrs[-1]} y líderes históricos del equipo.'
-        out.append((path, G.write(path, G.page(title, desc, path, JCSS + b, [ld], 'article'))))
+        import ogcards as O   # plantilla EQUIPO: récord acumulado y sus títulos
+        _ch = sorted(f['y'] for f in HI.FINALS if HI.SLUGOF.get(f['c']) == slug)
+        _nc = sorted(y_ for (sl_, y_), v_ in finals.items() if sl_ == slug and v_[0] == 'Campeón Nacional')
+        _tx = ' · '.join(x for x in ((f'{len(_ch)} títulos de Liga Mayor (ONEFA), el último en {_ch[-1]}' if _ch else ''),
+                                      (f'{len(_nc)} títulos de la Conferencia Nacional, el último en {_nc[-1]}' if _nc else '')) if x) or f'Récord de temporada regular {yrs[-1]}-{yrs[0]}'
+        og = O.team(path + 'og.png', '14' if t['liga'] == '14G' else 'nac', t['img'], t['n'], 'Historia · Liga Mayor ONEFA', f'{tw}-{tl}',
+                    f'{yrs[-1]}-{yrs[0]}', _tx)
+        out.append((path, G.write(path, G.page(title, desc, path, JCSS + b, [ld], 'article', og_img=og))))
         # en la ficha del equipo: selector de temporadas + enlace a la historia completa
         blk = TMARK[0] + _chips(t['base'], yrs, YEAR, here=YEAR, nodata=nod.get(code, ())) + TMARK[1]
         _patch(fp, blk, ('<h2 id="historia"', '<h2 style="font-size:var(--fs-28);margin-top:22px">Otros equipos', '</main>'))
@@ -784,8 +792,14 @@ def lfa(G, SITE, L):
             nav, ld = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Equipos', '/lfa/equipos/'), (name, base), ('Historia', None)])
             b = nav + head(f'Historia de {name}', 'LFA · fundación, temporada por temporada, Tazón México y draft') + chips(None, False) + hist
             b += f'<h2 style="font-size:var(--fs-28);margin-top:22px">Más</h2><div class="more"><a href="{base}">{e(name)} {L.SEASON} →</a><a href="/lfa/historia/">Historia de la LFA →</a></div>'
+            import ogcards as O
+            _rows = [x for x in past if str(x[3]).isdigit() and str(x[4]).isdigit()]
+            _tw, _tl = sum(int(x[3]) for x in _rows), sum(int(x[4]) for x in _rows)
+            _tz = sorted(x[0] for x in past if re.search(r'campe[oó]n', str(x[6] or ''), re.I) and not re.search(r'subcampe', str(x[6] or ''), re.I))
+            og = O.team(path + 'og.png', 'lfa', img, name, 'Historia · LFA', f'{_tw}-{_tl}' if _rows else '—', f'{min(yrs)}-{max(yrs)}' if yrs else '',
+                        (f'Campeón del Tazón México: {", ".join(map(str, _tz))}' if _tz else 'Récord de temporada regular en la LFA'))
             out.append((path, G.write(path, L.page(f'Historia de {name}: temporadas, títulos y draft · LFA',
-                                                   f'Historia de {name} en la LFA: fundación, dueños, estadios, récord temporada por temporada, Tazón México y draft.', path, b, [ld]))))
+                                                   f'Historia de {name} en la LFA: fundación, dueños, estadios, récord temporada por temporada, Tazón México y draft.', path, b, [ld], og_img=og or '/og-lfa.png'))))
         # ficha: selector + enlace
         blk = TMARK[0] + chips(L.SEASON) + TMARK[1]
         mh = re.search(r'<h2[^>]*>Historia</h2>', h)

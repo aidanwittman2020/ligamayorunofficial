@@ -627,6 +627,29 @@ def origin(u):
     return (e(u) if u else '<span class="ox">—</span>'), None
 
 
+def onefa_cell(u):
+    """Equipo ONEFA de procedencia en la tabla del Draft: escudo + nombre (sin link, para no recargar la tabla)."""
+    key = (u or '').strip().lower()
+    img = nm = None
+    if key in H.ORIGIN:
+        T = jteam(*H.ORIGIN[key])
+        img, nm = T['img'], T['n']
+    elif key in H.OLD:
+        img, nm = OLD_IMG.get(H.OLD[key]), H.OLD[key]
+    if not img and re.sub(r'\s*\(.*\)$', '', u or '') in OLD_IMG:   # «Borregos Querétaro (ya no compite)»
+        img, nm = OLD_IMG[re.sub(r'\s*\(.*\)$', '', u)], u
+    if not img and key:   # por nombre: «Auténticos Tigres», «Águilas Blancas» (el comienzo del nombre completo, si es único)
+        nk = G.norm(u)
+        C = [(f'/img/{k}.png', v['n']) for k, v in G.TEAMS.items()] + [(f'/img/N_{k}.png', v) for k, v in G.NFULL.items()]
+        hit = [c for c in C if G.norm(c[1]) == nk] or [c for c in C if G.norm(c[1]).startswith(nk + ' ')]
+        if len({h[0] for h in hit}) == 1:
+            img, nm = hit[0][0], u
+    if not img:
+        return e(u or '')
+    return (f'<span style="display:inline-flex;gap:6px;align-items:center"><img src="{img}" alt="" width="22" height="22" style="image-rendering:pixelated;flex:none">'
+            f'{e(nm)}</span>')
+
+
 IDS_LFA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'ids_lfa.json')
 IDS_ONEFA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'ids_jugadores.json')
 AUTO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'lfa_jugadores_auto.json')
@@ -1049,7 +1072,7 @@ def lfa_games_pages(TN, SP, GM, teams):
         b += (f'<h2 style="font-size:var(--fs-28);margin-top:20px"><a href="/lfa/juegos/{yr}/{wslug(w)}/" style="color:inherit;text-decoration:none">{e(lab(w))} →</a></h2><div class="wlist">'
               + ''.join(lfa_week_card(TN, g, TV.get((g[0], g[2], g[5]), '')) for g in lfa_2026.RES if g[0] == w) + '</div>')
     b += f'<p class="sub" style="margin-top:14px"><a href="/lfa/tabla/">Tabla de posiciones →</a> · <a href="/juegos/{G.YEAR}/">Calendario de los 14 Grandes →</a> · <a href="/nacional/juegos/{G.YEAR}/">Calendario de la Nacional →</a></p>'
-    out.append(G.write(f'/lfa/juegos/{yr}/', page(f'Calendario y resultados LFA {yr}', f'Calendario completo y resultados de la temporada {yr} de la LFA, semana por semana, con semifinales y Tazón México.', f'/lfa/juegos/{yr}/', b, [bld])))
+    out.append(G.write(f'/lfa/juegos/{yr}/', page(f'Calendario y resultados LFA {yr}', f'Calendario completo y resultados de la temporada {yr} de la LFA, semana por semana, con semifinales y Tazón México.', f'/lfa/juegos/{yr}/', b, [bld], og_img=_season_og(TN, yr))))
     for w in weeks:
         gs = [g for g in lfa_2026.RES if g[0] == w]
         path = f'/lfa/juegos/{yr}/{wslug(w)}/'
@@ -1057,10 +1080,24 @@ def lfa_games_pages(TN, SP, GM, teams):
         b = nav + f'<h1 class="gm-h1">LFA {yr} · {e(lab(w))}</h1><p class="gm-meta">Resultados y dónde se vieron los partidos de la LFA.</p>'
         b += wn(w) + '<div class="wlist">' + ''.join(lfa_week_card(TN, g, TV.get((g[0], g[2], g[5]), '')) for g in gs) + '</div>'
         b += '<p class="sub" style="margin-top:14px"><a href="/lfa/tabla/">Ver la tabla de posiciones →</a></p>'
-        out.append(G.write(path, page(f'Resultados LFA {yr} · {lab(w)}', f'Resultados de la {lab(w).lower()} de la LFA {yr}: ' + '; '.join(f'{SHORT[g[2]]} {g[3]}-{g[4]} {SHORT[g[5]]}' for g in gs) + '.', path, b, [bld])))
+        import ogcards as O
+        og = O.section(path + 'og.png', 'lfa', f'{lab(w)} · {yr}', f'{len(gs)} partidos · resultados', O.week_rows([(tname(TN, g[2]), tname(TN, g[5]), f'/img/lfa/{g[2]}.png', f'/img/lfa/{g[5]}.png', g[3], g[4]) for g in gs]))
+        out.append(G.write(path, page(f'Resultados LFA {yr} · {lab(w)}', f'Resultados de la {lab(w).lower()} de la LFA {yr}: ' + '; '.join(f'{SHORT[g[2]]} {g[3]}-{g[4]} {SHORT[g[5]]}' for g in gs) + '.', path, b, [bld], og_img=og)))
         for g in gs:
             out.append(G.write(lfa_game_path(g), lfa_game_page(TN, g, PD.get((g[0], g[2], g[5])), TV.get((g[0], g[2], g[5]), ''), byid, HC, rec)))
     return out
+
+
+def _season_og(TN, yr):
+    """/lfa/juegos/<año>/ (plantilla SECCIÓN): el campeón y el marcador del Tazón México."""
+    import ogcards as O
+    f = next((g for g in lfa_2026.RES if g[0] == 'F'), None)
+    if not f:
+        return None
+    r, d, a, sa, sh, h, venue = f
+    w_, l_ = (a, h) if sa > sh else (h, a)
+    return O.section(f'/lfa/juegos/{yr}/og.png', 'lfa', f'Temporada {yr}', 'Calendario y resultados · temporada regular y playoffs',
+                     feature=(f'/img/lfa/{w_}.png', f'Campeón {yr}', tname(TN, w_), f'Venció a {tname(TN, l_)} en el Tazón México', f'{max(sa, sh)}-{min(sa, sh)}', 'la final'))
 
 
 def lfa_game_page(TN, g, D, tv, byid, HC, rec):
@@ -1758,7 +1795,7 @@ def live_js():
             'const c=n=>h.findIndex(x=>x.indexOf(n)===0);const iP=c("pick"),iK=c("clave"),iJ=c("jugador"),iO=c("posic"),iU=c("equipo onefa");let last=null,n=0;const LV=[];'
             'R.slice(1).forEach(r=>{const p=r[iP],j=(r[iJ]||"").trim();if(!p)return;document.querySelectorAll(\'[data-pick="\'+p+\'"]\').forEach(tr=>{const k=(r[iK]||"").trim().toUpperCase();'
             'const dk=tr.querySelector(".dk");if(dk&&N[k]&&dk.dataset.k!==k){dk.dataset.k=k;dk.textContent=N[k]}let im=tr.querySelector("img.lch");if(!im&&N[k]){im=document.createElement("img");im.className="lch";im.width=32;im.height=32;im.alt="";const sp=tr.querySelector("td.tm>span");sp&&sp.prepend(im)}if(im&&N[k]&&!im.src.includes("/"+k+".png"))im.src="/img/lfa/"+k+".png";if(!j)return;const dj=tr.querySelector(".dj");if(dj)dj.textContent=j;'
-            'const dp=tr.querySelector(".dp");if(dp)dp.textContent=r[iO]||"";const du=tr.querySelector(".du");if(du)du.textContent=r[iU]||"";tr.classList.add("q")});'
+            'const dp=tr.querySelector(".dp");if(dp)dp.textContent=r[iO]||"";const du=tr.querySelector(".du");if(du&&!du.querySelector("img"))du.textContent=r[iU]||"";tr.classList.add("q")});'
             'if(j){n++;last={p,k:(r[iK]||"").trim().toUpperCase(),j,o:r[iO]||"",u:r[iU]||""};LV.push({p:+p,k:last.k,j,o:last.o,u:last.u})}});window.DRAFT_LIVE=LV;try{dispatchEvent(new Event("draftlive"))}catch(_){}const L=document.getElementById("dlast");'
             'if(L&&last){L.textContent=(PR?"PRUEBA · ":"")+"Última selección · #"+last.p;const cd=L.closest(".cd"),cn=cd&&cd.querySelector(".cd-n");'
             'if(cn){cn.style.gridTemplateColumns="1fr";cn.innerHTML=\'<div><b style="font-size:clamp(22px,5vw,34px);line-height:1.1">\'+E(last.j)+\'</b><span>\'+E([N[last.k]||last.k,last.o,last.u].filter(Boolean).join(" · "))+\'</span></div>\'}}'
@@ -2346,7 +2383,7 @@ def build(local):
         jl = f'<a href="{d["url"]}">{e(jg)}</a>' if d.get('url') else e(jg)
 
         trs += (f'<tr data-pick="{i + 1}"{" class=q" if jg else ""}><td>{i + 1}</td><td class="hm">{rnd(i)}</td><td class="tm">{tm_}</td>'
-                f'<td class="tm dj">{jl or "—"}</td><td class="dp">{e(d.get("pos", ""))}</td><td class="tm hp du">{e(d.get("onefa", ""))}</td><td class="dimg"></td></tr>')
+                f'<td class="tm dj">{jl or "—"}</td><td class="dp">{e(d.get("pos", ""))}</td><td class="tm hp du">{onefa_cell(d.get("onefa", ""))}</td><td class="dimg"></td></tr>')
     b += (f'<h2 id="selecciones" style="font-size:var(--fs-28);margin-top:18px;scroll-margin-top:80px">Selecciones</h2><p class="gm-meta"><span id="dcount">{sum(1 for d in DPICKS if d["jugador"] and not G.norm(d["jugador"]).startswith("seleccion anulada"))}</span> selecciones válidas{(" y " + str(sum(1 for d in DPICKS if G.norm(d.get("jugador") or "").startswith("seleccion anulada"))) + " anuladas") if any(G.norm(d.get("jugador") or "").startswith("seleccion anulada") for d in DPICKS) else ""}. El Draft terminó: Fase 1 (rondas 1 a 3), Fase 2 (rondas 4 a 6) y Fase 3, el draft de expansión (rondas 7 a 21).</p>'
           f'<div class="tbl-box"><table class="lt lr"><thead><tr><th>#</th><th class="hm">Ronda</th><th class="tm">Equipo</th><th class="tm">Jugador</th><th>Pos</th><th class="tm hp">Equipo ONEFA</th><th aria-label="Imagen"></th></tr></thead><tbody>{trs}</tbody></table></div>'
           '<p class="note">Orden oficial de la LFA, ya con los cambios. Toros, Makos y Panteras rotan al frente de cada ronda. Las marcadas TRADE vinieron de un cambio (ver <a href="#cambios">Cambios</a>).</p>')

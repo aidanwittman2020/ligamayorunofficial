@@ -105,7 +105,37 @@ def final_page(i, f):
           'startDate': str(y), 'eventStatus': 'https://schema.org/EventScheduled',
           'competitor': [{'@type': 'SportsTeam', 'name': c}, {'@type': 'SportsTeam', 'name': r}],
           'description': f'{c} {a}-{b} {r}', 'url': URL + path}
-    return path, G.page(title, desc, path, body, [ld_b, ld], og_type='article')
+    return path, G.page(title, desc, path, body, [ld_b, ld], og_type='article', og_img=final_og(f, nth_txt))
+
+
+def final_og(f, nth_txt):
+    """Imagen para compartir de una final (plantilla PARTIDO): campeón en blanco, subcampeón en gris."""
+    import ogcards as O
+    y, c, r, (a, b) = f['y'], f['c'], f['r'], f['s'].split('-')
+    bp = lambda n: f'/img/{BADGE[n]}.png' if BADGE.get(n) else None
+    return O.game(f'/historia/finales/{y}/og.png', '14', (c, bp(c)), (r, bp(r)), int(a), int(b), f'Historia · final {y}',
+                  f'Campeón {y} · {c}' if len(c) <= 22 else f'Campeón {y}', True, 'Final' + (f' · {f["note"]}' if f['note'] and len(f['note']) < 40 else ''),
+                  [f'{nth_txt[:1].upper() + nth_txt[1:]} de Liga Mayor en la era ONEFA'])
+
+
+def finals_og():
+    """Las páginas de finales se generan a mano (este script); el build de cada corrida solo les pone su imagen para compartir."""
+    ord_ = {1: 'primer', 2: 'segundo', 3: 'tercer', 4: 'cuarto', 5: 'quinto', 6: 'sexto', 7: 'séptimo', 8: 'octavo', 9: 'noveno', 10: 'décimo'}
+    n = 0
+    for f in FINALS:
+        fp = os.path.join(SITE, 'historia', 'finales', str(f['y']), 'index.html')
+        if not os.path.exists(fp):
+            continue
+        nth = sum(1 for x in FINALS if x['c'] == f['c'] and x['y'] <= f['y'])
+        og = final_og(f, f'su {ord_[nth]} título' if nth in ord_ else f'su título número {nth}')
+        if not og:
+            continue
+        h = open(fp, encoding='utf-8').read()
+        new = re.sub(r'(<meta (?:property="og:image(?::secure_url)?"|name="twitter:image") content=")https://ligamayorunofficial\.com/[^"]*"', lambda m: m.group(1) + URL + og + '"', h)
+        if new != h:
+            open(fp, 'w', encoding='utf-8').write(new)
+            n += 1
+    return n
 
 
 # ---------------------------------------------------------------- ficha de historia de cada equipo

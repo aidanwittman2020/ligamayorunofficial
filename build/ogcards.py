@@ -311,6 +311,9 @@ def section(rel, liga, title, sub='', rows=(), feature=None):
             c.text((x + c.d.textlength(big, font=font(sz)) + 20, yy + 92), bigl.upper(), 26, 800, 100, fill=MUTED)
         return c.save()
     rows = list(rows)[:4]
+    if not rows:   # página sin top ni dato: el ícono de la liga para que no quede vacía
+        c.img(f'/img/marca/{LIGAS[c.liga][0]}/icono-256.png', (W - M - 230, H - 14 - 260, 230))
+        return c.save()
     rh = min(84, (H - 40 - y) // max(1, len(rows)))
     tagw = 0   # etiqueta a la izquierda de cada fila (p. ej. el grupo) en lugar del lugar
     if any(isinstance(r[0], str) and r[0] for r in rows):
@@ -352,6 +355,20 @@ def avisos():
         print(f'og.png: {len(AVISOS)} avisos de texto')
         for a in AVISOS[:20]:
             print('  ', a)
+
+
+def week_rows(games, n=4):
+    """Partidos de una semana para la plantilla SECCIÓN: (visitante, local, escudo v, escudo l, marcador v, marcador l).
+    Con resultado, la fila lleva el escudo del ganador y el marcador; sin resultado, «vs»."""
+    out = []
+    for a, h, ia, ih, sa, sh in games[:n]:
+        if sa is not None and sh is not None and str(sa) != '' and str(sh) != '':
+            sa, sh = int(sa), int(sh)
+            win = ia if sa > sh else ih
+            out.append(['', win, f'{a} – {h}', f'Ganó {a if sa > sh else h}' if sa != sh else 'Empate', f'{sa}-{sh}'])
+        else:
+            out.append(['', ih, f'{a} vs {h}', '', ''])
+    return out
 
 
 def table_rows(html_, n=4):

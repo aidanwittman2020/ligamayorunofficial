@@ -389,12 +389,12 @@ SHARE_JS = ('<script id="share-bar">(function(){const m=document.querySelector(\
             'const box=document.createElement("div");box.className="shbar";'
             'const t=document.title.split(" | ")[0],u=location.href.split("#")[0],f=(new URL(img).pathname.split("/").filter(Boolean).slice(-2,-1)[0]||"liga-mayor")+".png";'
             'box.innerHTML=\'<button type="button" class="shb" data-s="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button>\'+'
-            '\'<a class="shb" download="\'+f+\'" href="\'+new URL(img).pathname+\'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar<span class="shw"> imagen</span></a><span class="shok" hidden>Link copiado</span>\';'
+            '\'<a class="shb" download="\'+f+\'" href="\'+new URL(img).pathname+new URL(img).search+\'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar<span class="shw"> imagen</span></a><span class="shok" hidden>Link copiado</span>\';'
             'const fv=document.getElementById("tfav");if(fv){fv.parentNode.insertBefore(box,fv);box.insertBefore(fv,box.firstChild)}else anc.insertAdjacentElement("afterend",box);'
             'box.querySelector("[data-s]").addEventListener("click",async()=>{try{if(navigator.share){let d={title:t,url:u};'
-            'try{const r=await fetch(new URL(img).pathname);const bl=await r.blob();const fl=new File([bl],f,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[fl]}))d.files=[fl]}catch(e){}'
+            'try{const r=await fetch(new URL(img).pathname+new URL(img).search);const bl=await r.blob();const fl=new File([bl],f,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[fl]}))d.files=[fl]}catch(e){}'
             'await navigator.share(d);return}await navigator.clipboard.writeText(u);const ok=box.querySelector(".shok");ok.hidden=false;setTimeout(()=>ok.hidden=true,2000)}catch(e){}})})()</script>'
-            '<style id="share-css">.shbar{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:12px 0 4px}.shbar .tfav{margin:0!important;display:inline-flex!important;align-items:center;gap:.3em}@media (max-width:480px){.shbar .shw{display:none}.shbar{gap:6px;flex-wrap:nowrap}.shb,.shbar .tfav{padding:8px 9px!important;font-size:var(--fs-12)!important;letter-spacing:.03em!important;white-space:nowrap}.shb svg{width:14px;height:14px}}@media (max-width:400px){.shbar{flex-wrap:wrap}}.shb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-family:var(--display,"Barlow Condensed"),sans-serif;font-weight:700;font-size:var(--fs-14);letter-spacing:.05em;text-transform:uppercase;'
+            '<style id="share-css">.shbar{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:12px 0 4px}.shbar .tfav{margin:0!important;display:inline-flex!important;align-items:center;gap:.3em}@media (max-width:480px){.shbar .shw{display:none}.shbar{gap:6px;flex-wrap:nowrap}.shb,.shbar .tfav{padding:8px 9px!important;font-size:var(--fs-12)!important;letter-spacing:.03em!important;white-space:nowrap}.shb svg{width:14px;height:14px}}@media (max-width:400px){.shb,.shbar .tfav{padding:8px 7px!important;font-size:11px!important;letter-spacing:.02em!important;gap:4px!important}.shb svg{width:13px;height:13px}}.shb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-family:var(--display,"Barlow Condensed"),sans-serif;font-weight:700;font-size:var(--fs-14);letter-spacing:.05em;text-transform:uppercase;'
             'background:var(--surface,transparent);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 12px;cursor:pointer;text-decoration:none}.shb:hover{border-color:var(--accent)}.shok{font-size:var(--fs-14);color:var(--accent);font-weight:700}</style>')
 
 
@@ -497,6 +497,7 @@ def main():
             new = skip_link(new)
             new = sing(new)
             new = version_escudos(new)
+            new = auto_og(new, rel, lg_)
             new = version_og(new)
             if new != h:
                 open(fp, 'w', encoding='utf-8').write(new)
@@ -507,6 +508,36 @@ def main():
 
 
 _OGV = {}
+SIN_OG = {'index.html', 'nacional/index.html', 'lfa/index.html', 'intermedia/index.html', 'contacto/index.html', '404.html'}
+
+
+def auto_og(h, rel, lg):
+    """Páginas que todavía no tienen imagen propia (récords, playoffs, comparar, movimientos, índices…): plantilla SECCIÓN
+    con el título y la descripción de la página. Las portadas y contacto se quedan con la imagen de la marca."""
+    m = re.search(r'<meta property="og:image" content="https://ligamayorunofficial\.com/img/marca/[^"]*"', h)
+    if not m or rel in SIN_OG or not rel.endswith('index.html') or 'http-equiv="refresh"' in h:
+        return h
+    t = re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S)
+    if not t:
+        return h
+    import html as H_
+    import ogcards as O
+    title = H_.unescape(re.sub(r'<[^>]+>', '', t.group(1))).strip()
+    sm = re.search(r'</h1>\s*<p class="gm-meta"[^>]*>(.*?)</p>', h, re.S)
+    sub = H_.unescape(re.sub(r'<[^>]+>', '', sm.group(1))).strip() if sm else ''
+    sub = re.split(r'(?<=[.;:])\s', sub)[0].rstrip('.:')   # la primera frase
+    if not sub or len(sub) > 90:   # si no, la primera frase de la descripción
+        dm = re.search(r'<meta name="description" content="([^"]*)"', h)
+        sub = re.split(r'(?<=[.;:])\s', H_.unescape(dm.group(1)))[0].rstrip('.:') if dm else ''
+        if len(sub) > 90:
+            sub = re.split(r',\s', sub)[0] if len(re.split(r',\s', sub)[0]) <= 90 else ''
+    d = rel[:-len('index.html')]
+    og = O.section('/' + d + 'og.png', lg, title, sub)
+    if not og:
+        return h
+    url = 'https://ligamayorunofficial.com' + og
+    h = re.sub(r'(<meta (?:property="og:image(?::secure_url)?"|name="twitter:image") content=")https://ligamayorunofficial\.com/img/marca/[^"]*"', lambda x: x.group(1) + url + '"', h)
+    return h
 
 
 def version_og(h):

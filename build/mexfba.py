@@ -417,6 +417,7 @@ def leaders_pages(G, css, JCSS, current_year):
         conf = '14 Grandes' if liga == '14G' else 'Conferencia Nacional'
         base = '/lideres/' if liga == '14G' else '/nacional/lideres/'
         body = ''
+        OGR = []   # líder de pase, tierra y recepción para la imagen para compartir
         for cid, tag, t, sec, key, vcols in LCATS:
             rs = []
             for r in c[sec]:
@@ -448,6 +449,10 @@ def leaders_pages(G, css, JCSS, current_year):
                 lis += (f'<li class="rk{" top" if n_ == 1 else ""}"><span class="rn">{rk}</span><img class="badge" src="{img}" alt="" width="36" height="36">'
                         f'<div class="who"><b>{who}</b><span class="loc">{("#" + e(nu) + " · ") if nu and nu != "0" else ""}{e(tname)}</span><span class="sbar"><i style="width:{round(v / mx * 100)}%"></i></span></div>'
                         f'<div class="vals">{vals}</div></li>')
+            if cid in ('pase', 'tierra', 'recepcion') and rr:
+                pid0, code0, d0, v0 = rr[0]
+                p0 = LINK.get(pid0)
+                OGR.append((t, p0, M['P'].get(pid0, ['?'])[0], code0, v0))
             body += f'<section class="lead" id="st-{cid}"><div class="lead-h"><h2 style="font-size:var(--fs-20);margin:0 0 8px">{e(t)}</h2><span class="tag2">{e(tag)}</span></div><ol class="ranks">{lis}</ol></section>'
         if not body:
             continue
@@ -458,6 +463,13 @@ def leaders_pages(G, css, JCSS, current_year):
                 f'que calcula las estadísticas jugada por jugada. Pueden no coincidir con las cifras oficiales de la ONEFA.</p>' + css
                 + f'<div class="credit-top">Estadísticas {yr}: {FUENTE}.</div>')
         body = head + body + past_links(liga, current_year, here=yr)
+        import ogcards as O
+        rows = []
+        for t, p0, nm0, code0, v0 in OGR:
+            tn0 = G.TEAMS.get(code0, {}).get('n') if liga == '14G' and code0 in G.TEAMS else G.NFULL.get(code0) or G.TEAMS.get(code0, {}).get('n') or code0
+            img0 = f'/img/{code0}.png' if code0 in G.TEAMS else f'/img/N_{code0}.png'
+            rows.append(['', (O.avatar_of(p0['url']) if p0 and p0.get('url') else None) or img0, (p0 or {}).get('name') or nm0, f'{t} · {tn0}', f'{int(v0):,}'])
+        og = O.section(path + 'og.png', '14' if liga == '14G' else 'nac', f'Líderes {yr}', f'{conf} · pase, tierra y recepción · MexFBA', rows)
         out.append((path, G.page(f'Líderes estadísticos {conf} ONEFA {yr}: pase, tierra, recepción y defensa | Liga Mayor Unofficial',
-                                 f'Los líderes de la Liga Mayor ONEFA {yr} ({conf}) en yardas de pase, por tierra, recepción, tackles, sacks, intercepciones y puntos. Datos de MexFBA.', path, JCSS + body, [ld])))
+                                 f'Los líderes de la Liga Mayor ONEFA {yr} ({conf}) en yardas de pase, por tierra, recepción, tackles, sacks, intercepciones y puntos. Datos de MexFBA.', path, JCSS + body, [ld], og_img=og)))
     return out

@@ -1657,7 +1657,10 @@ def nac_week_pages(GS):
         body += '<p class="sub" style="margin-top:14px"><a href="/nacional/tabla/">Ver la tabla de posiciones →</a></p>'
         lst = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': title, 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'url': URL + nac_path(g['w'], g['a'], g['h']), 'name': f"{NFULL[g['a']]} vs {NFULL[g['h']]}"} for i, g in enumerate(gs)]}
-        out.append((path, write(path, page(title, desc, path, body, [lst, bld]))))
+        import ogcards as O   # plantilla SECCIÓN: los partidos de la semana (ganador con su escudo)
+        og = O.section(path + 'og.png', 'nac', f'{wl} · {YEAR}', f'{len(gs)} partidos · {len(done)} con resultado' if done else f'{len(gs)} partidos · horarios y dónde ver', O.week_rows(
+            [(NFULL[g['a']], NFULL[g['h']], f"/img/N_{g['a']}.png", f"/img/N_{g['h']}.png", g['as'] if g['fin'] else None, g['hs'] if g['fin'] else None) for g in gs]))
+        out.append((path, write(path, page(title, desc, path, body, [lst, bld], og_img=og))))
     return out
 
 
