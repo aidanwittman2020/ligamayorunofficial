@@ -385,7 +385,7 @@ def home_header(h, rel):
 
 
 SHARE_JS = ('<script id="share-bar">(function(){const m=document.querySelector(\'meta[property="og:image"]\');if(!m)return;const img=m.content;if(new URL(img).pathname==="/og.png"||new URL(img).pathname.startsWith("/img/marca/"))return;'
-            'const anc=document.getElementById("tfav")||document.querySelector(".ph,.gm-top,.hero");if(!anc)return;'
+            'const h1=document.querySelector("h1.gm-h1"),anc=document.getElementById("tfav")||document.querySelector(".ph,.gm-top,.hero")||(h1&&(h1.nextElementSibling&&h1.nextElementSibling.matches(".gm-meta")?h1.nextElementSibling:h1));if(!anc)return;'
             'const box=document.createElement("div");box.className="shbar";'
             'const t=document.title.split(" | ")[0],u=location.href.split("#")[0],f=(new URL(img).pathname.split("/").filter(Boolean).slice(-2,-1)[0]||"liga-mayor")+".png";'
             'box.innerHTML=\'<button type="button" class="shb" data-s="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button>\'+'

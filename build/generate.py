@@ -532,127 +532,28 @@ fetch(CSV+'&t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=
 
 
 def og_image(g, A, H, tv, nac=None):
-    """Imagen para compartir del partido (1200x630): escudos, ronda, fecha y canal o marcador final."""
-    try:
-        from PIL import Image, ImageDraw, ImageFont
-    except Exception:
-        rel = game_path(g) + 'og.png'
-        return rel if os.path.exists(os.path.join(SITE, rel.strip('/'))) else None
-    fp_font = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'Roboto.ttf')
-    def F(sz, wt=800, wd=75):
-        f = ImageFont.truetype(fp_font, sz)
-        try:
-            f.set_variation_by_axes([wt, wd])
-        except Exception:
-            pass
-        return f
-    W, Hh = 1200, 630
-    im = Image.new('RGB', (W, Hh), '#0E1511')
-    d = SingDraw(ImageDraw.Draw(im))
-    d.rectangle([0, Hh - 14, W, Hh], fill='#3DBE73')
-    d.text((60, 46), 'LIGA MAYOR UNOFFICIAL', font=F(30, 800, 100), fill='#3DBE73')
-    lbl = {'CF': 'CUARTOS DE FINAL', 'SF': 'SEMIFINAL', 'F': 'LA FINAL'}.get(g['w'], wk_label(g['w']).upper())
-    if nac:
-        lbl = 'NACIONAL · ' + lbl
-    d.text((W - 60, 46), f'{lbl} · {YEAR}', font=F(30, 800, 100), fill='#F1F3F2', anchor='ra')
-    for i, k in enumerate((g['a'], g['h'])):
-        x = 230 if i == 0 else W - 230
-        try:
-            b = Image.open(os.path.join(SITE, 'img', f"{'N_' if nac else ''}{k}.png")).convert('RGBA')
-            b = b.resize((216, 216), Image.NEAREST if b.width <= 72 else Image.LANCZOS)
-            im.paste(b, (x - 108, 140), b)
-        except Exception:
-            pass
-        nm = (nac['ns'](k) if nac else SHORT.get(k, TEAMS[k]['n'])).upper()
-        d.text((x, 384), nm, font=F(46 if len(nm) < 14 else 38), fill='#F1F3F2', anchor='ma')
-    if g['fin']:
-        d.text((W // 2, 200), f"{g['as']}  -  {g['hs']}", font=F(120), fill='#F1F3F2', anchor='ma')
-        wk = g['a'] if g['as'] > g['hs'] else g['h']
-        win = nac['ns'](wk) if nac else TEAMS[wk]['n']
-        sub = (f'{win.upper()} CAMPEÓN {YEAR}' if g['w'] == 'F' else 'FINAL') + (f" · {g['det'].upper()}" if g.get('det') else '')
-        d.text((W // 2, 350), sub, font=F(34), fill='#3DBE73', anchor='ma')
-    else:
-        d.text((W // 2, 210), 'VS', font=F(110), fill='#F1F3F2', anchor='ma')
-        d.text((W // 2, 470), (long_date(g['d']) + (f" · {g['t']} h" if g['t'] else '')).upper(), font=F(40), fill='#F1F3F2', anchor='ma')
-        if tv:
-            d.text((W // 2, 528), f'TV: {tv}'.upper(), font=F(32, 600), fill='#9FB3A7', anchor='ma')
+    """Imagen para compartir del partido (plantilla PARTIDO de build/ogcards.py): escudo – marcador – escudo, nombres completos abajo y la fase o «Campeón» arriba."""
+    import ogcards as O
     rel = (nac['path'] if nac else game_path(g)) + 'og.png'
-    out = os.path.join(SITE, rel.strip('/'))
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    import io as _io
-    buf = _io.BytesIO()
-    im.save(buf, 'PNG', optimize=True)
-    data = buf.getvalue()
-    if not os.path.exists(out) or open(out, 'rb').read() != data:
-        open(out, 'wb').write(data)
-    return rel
+    lbl = {'CF': 'Cuartos de final', 'SF': 'Semifinal', 'F': 'La final'}.get(g['w'], wk_label(g['w']))
+    nm = (lambda k: NFULL.get(k, nac['ns'](k))) if nac else (lambda k: TEAMS[k]['n'])
+    bd = lambda k: f"/img/{'N_' if nac else ''}{k}.png"
+    fin = g['fin'] and g['as'] is not None and g['hs'] is not None
+    champ = fin and g['w'] == 'F'
+    chip = (f'Campeón {"Nacional " if nac else ""}{YEAR}' if champ else lbl)
+    status = ('Final' + (f" · {g['det']}" if g.get('det') else '')) if fin else ''
+    when = (long_date(g['d']) + (f" · {g['t']} h" if g['t'] else '')) if g.get('d') else ''
+    lines = [when, (f'TV: {tv}' if tv and not fin else '')]
+    r = O.game(rel, 'nac' if nac else '14', (nm(g['a']), bd(g['a'])), (nm(g['h']), bd(g['h'])), g['as'] if fin else None, g['hs'] if fin else None,
+               f"{'Nacional' if nac else '14 Grandes'} · {YEAR}", chip, champ, status, lines)
+    return r if r or not os.path.exists(os.path.join(SITE, rel.strip('/'))) else rel
 
 
-def team_og(path, badge, name, sub, rec, place, status, hc, color='#3DBE73', brand='LIGA MAYOR UNOFFICIAL', accent='#3DBE73'):
-    """Imagen para compartir de la página de un equipo (1200x630): escudo, récord, lugar y cómo terminó."""
-    try:
-        from PIL import Image, ImageDraw, ImageFont
-    except Exception:
-        return None
-    fp_font = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'Roboto.ttf')
-    def F(sz, wt=800, wd=75):
-        f = ImageFont.truetype(fp_font, sz)
-        try:
-            f.set_variation_by_axes([wt, wd])
-        except Exception:
-            pass
-        return f
-    W, Hh = 1200, 630
-    im = Image.new('RGB', (W, Hh), '#0E1511')
-    d = SingDraw(ImageDraw.Draw(im))
-    d.rectangle([0, Hh - 14, W, Hh], fill=accent)
-    try:
-        b = Image.open(os.path.join(SITE, badge.lstrip('/'))).convert('RGBA').resize((340, 340), Image.NEAREST)
-        im.paste(b, (70, 130), b)
-    except Exception:
-        pass
-    x = 480
-    d.text((x, 52), brand, font=F(28, 800, 100), fill=accent)
-    words, lines, cur = name.upper().split(), [], ''
-    for wd in words:
-        t = (cur + ' ' + wd).strip()
-        if d.textlength(t, font=F(70)) > 660 and cur:
-            lines.append(cur); cur = wd
-        else:
-            cur = t
-    lines.append(cur)
-    y = 100
-    for ln in lines[:2]:
-        d.text((x, y), ln, font=F(70), fill='#F1F3F2'); y += 76
-    d.text((x, y + 4), sub, font=F(28, 600), fill='#C9D3CD')
-    y += 64
-    d.text((x, y), rec, font=F(96), fill='#F1F3F2')
-    rw = d.textlength(rec, font=F(96))
-    d.text((x + rw + 28, y + 18), place.upper(), font=F(30, 800, 100), fill='#9FB3A7')
-    y += 120
-    st = re.sub(r'\s*Ver la (previa|llave)\s*→?', '', status).strip()
-    if d.textlength(st, font=F(30, 700)) > 680 and ':' in st:
-        st = st.split(':')[0].strip()
-    status = st
-    while d.textlength(st, font=F(30, 700)) > 680 and ' ' in st:
-        st = st.rsplit(' ', 1)[0]
-    if st != status:
-        st = st.rstrip(',:;·') + '…'
-    if st:
-        d.text((x, y), st, font=F(30, 700), fill=color)
-        y += 48
-    if hc:
-        d.text((x, y), f'HEAD COACH: {hc.upper()}', font=F(24, 700, 100), fill='#9FB3A7')
-    rel = path + 'og.png'
-    out = os.path.join(SITE, rel.strip('/'))
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    import io as _io
-    buf = _io.BytesIO()
-    im.convert('P', palette=Image.ADAPTIVE, colors=96).save(buf, 'PNG', optimize=True)
-    data = buf.getvalue()
-    if not os.path.exists(out) or open(out, 'rb').read() != data:
-        open(out, 'wb').write(data)
-    return rel
+def team_og(path, badge, name, sub, rec, place, status, hc, color='#3DBE73', brand='LIGA MAYOR UNOFFICIAL', accent='#3DBE73', liga=None):
+    """Imagen para compartir de la página de un equipo (plantilla EQUIPO de build/ogcards.py)."""
+    import ogcards as O
+    liga = liga or ('lfa' if 'LFA' in brand else 'int' if 'INTERMEDIA' in brand else '14')
+    return O.team(path + 'og.png', liga, badge, name, sub, rec, place, status, hc)
 
 
 def patch_og(fp, rel):
@@ -863,6 +764,19 @@ def week_page(w, gs, weeks, S):
     return path, page(title, desc, path, body, [lst, bld])
 
 
+def season_og(path, liga, games, nm, bd, fw):
+    """Página de temporada (plantilla SECCIÓN): el campeón y la final; si aún no hay final, cuántos partidos van."""
+    import ogcards as O
+    fin = [g for g in games if g['w'] == fw and g.get('fin') and g['as'] is not None]
+    if fin:
+        g = fin[0]
+        w_, l_ = (g['a'], g['h']) if g['as'] > g['hs'] else (g['h'], g['a'])
+        return O.section(path + 'og.png', liga, f'Temporada {YEAR}', 'Calendario y resultados',
+                         feature=(bd(w_), f'Campeón {YEAR}', nm(w_), f'Venció a {nm(l_)} en la final', f"{max(g['as'], g['hs'])}-{min(g['as'], g['hs'])}", 'la final'))
+    jug = sum(1 for g in games if g.get('fin'))
+    return O.section(path + 'og.png', liga, f'Temporada {YEAR}', 'Calendario y resultados', feature=(None, 'Temporada en curso', f'{jug} partidos jugados', f'de {len(games)}', '', ''))
+
+
 def season_page(weeks, byw):
     path = f'/juegos/{YEAR}/'
     title = f"Calendario y resultados Liga Mayor ONEFA {YEAR} · 14 Grandes"
@@ -871,7 +785,7 @@ def season_page(weeks, byw):
     body = nav + f'<h1 class="gm-h1">Calendario y resultados {YEAR}</h1><p class="gm-meta">Liga Mayor ONEFA · Conferencia de los 14 Grandes</p>'
     for w in weeks:
         body += f'<h2 style="font-size:var(--fs-28);margin-top:20px"><a href="/juegos/{YEAR}/{wk_slug(w)}/" style="color:inherit;text-decoration:none">{e(wk_label(w))} →</a></h2><div class="wlist">' + ''.join(week_card(g, None) for g in byw[w]) + '</div>'
-    return path, page(title, desc, path, body, [bld])
+    return path, page(title, desc, path, body, [bld], og_img=season_og(path, '14', [g for w in weeks for g in byw[w]], lambda k: TEAMS[k]['n'], lambda k: f'/img/{k}.png', 'F'))
 
 
 def sort_g(T, games):
@@ -1712,7 +1626,7 @@ def nac_season_page(GS):
         body += (f'<h2 style="font-size:var(--fs-28);margin-top:20px"><a href="/nacional/juegos/{YEAR}/{NWK.get(w, "semana-" + str(w))}/" style="color:inherit;text-decoration:none">{e(NRN.get(w, "Semana " + str(w)))} →</a></h2>'
                  '<div class="wlist">' + ''.join(card(g) for g in GS if g['w'] == w) + '</div>')
     body += '<p class="sub" style="margin-top:14px"><a href="/nacional/tabla/">Tabla de posiciones de la Nacional →</a> · <a href="/juegos/' + str(YEAR) + '/">Calendario de los 14 Grandes →</a></p>'
-    return path, page(title, desc, path, body, [bld])
+    return path, page(title, desc, path, body, [bld], og_img=season_og(path, 'nac', GS, lambda k: NFULL.get(k, k), lambda k: f'/img/N_{k}.png', 'F'))
 
 
 def nac_week_pages(GS):
@@ -1937,7 +1851,7 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
         if S:
             team['coach'] = {'@type': 'Person', 'name': S[0]}
         sub = f'CONFERENCIA NACIONAL {YEAR} · GRUPO {t["g"].upper()}'
-        og = team_og(path, f'/img/N_{k}.png', n, sub, rec, f'{pos}.º del grupo', re.sub(r'<[^>]+>', '', st).replace(' Ver la llave →', '').strip(), S[0] if S else '')
+        og = team_og(path, f'/img/N_{k}.png', n, sub, rec, f'{pos}.º del grupo', re.sub(r'<[^>]+>', '', st).replace(' Ver la llave →', '').strip(), S[0] if S else '', liga='nac')
         out.append((path, write(path, page(title, desc, path, body, [team, ld_b], 'website', og_img=og))))
     return out
 

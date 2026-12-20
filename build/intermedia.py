@@ -413,11 +413,22 @@ def build():
         b += f'<h2 id="s{wk}" style="font-size:var(--fs-28);margin-top:20px">Semana {wk}</h2><div class="wlist">' + ''.join(card(g) for g in gs) + '</div>'
     b += '<h2 id="postemporada" style="font-size:var(--fs-28);margin-top:20px">Playoffs</h2><div class="card"><dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{e(v)}</dd></div>' for a, v in POST) + '</dl>'
     b += '<p class="sub" style="margin:8px 0 0">Los cruces se conocen al terminar la temporada regular.</p></div>' + NOTA
-    w('/intermedia/juegos/', page(f'Calendario Intermedia ONEFA {SEASON}', f'Calendario completo de la Intermedia ONEFA {SEASON}: los 36 partidos de las seis semanas, con fecha, hora y estadio, y las fechas de semifinales y final.', '/intermedia/juegos/', b, [ld]))
+    import ogcards as O   # plantillas SECCIÓN
+    jug = sum(1 for g in J if g['fin'])
+    og_j = O.section('/intermedia/juegos/og.png', 'int', f'Temporada {SEASON}', 'Calendario, horarios y estadios',
+                     feature=('/img/marca/intermedia/icono-256.png', 'Arranca el viernes 5 de marzo' if not jug else f'{jug} de {len(J)} partidos jugados', f'{len(TEAMS)} equipos',
+                              f'{len(W)} semanas · dos conferencias', str(len(J)), 'partidos'))
+    w('/intermedia/juegos/', page(f'Calendario Intermedia ONEFA {SEASON}', f'Calendario completo de la Intermedia ONEFA {SEASON}: los 36 partidos de las seis semanas, con fecha, hora y estadio, y las fechas de semifinales y final.', '/intermedia/juegos/', b, [ld], og_img=og_j))
     # Tabla
     nav, ld = G.crumbs([('Inicio', '/'), ('Intermedia', '/intermedia/'), ('Tabla', None)])
     b = nav + f'<h1 class="gm-h1">Tabla Intermedia {SEASON}</h1>' + tablas(J) + NOTA
-    w('/intermedia/tabla/', page(f'Tabla de posiciones Intermedia ONEFA {SEASON}', f'Tabla de posiciones de la Intermedia ONEFA {SEASON} por conferencia: Jacinto Licea y Mario Borges.', '/intermedia/tabla/', b, [ld]))
+    _tr = []
+    for cf in ('JL', 'MB'):   # los dos primeros de cada conferencia
+        for r in O.table_rows(tabla(J, cf), 2):
+            r[0], r[3] = len(_tr) + 1, CONF[cf]
+            _tr.append(r)
+    og_t = O.section('/intermedia/tabla/og.png', 'int', f'Tabla de posiciones {SEASON}', 'Conferencias Jacinto Licea y Mario Borges', _tr)
+    w('/intermedia/tabla/', page(f'Tabla de posiciones Intermedia ONEFA {SEASON}', f'Tabla de posiciones de la Intermedia ONEFA {SEASON} por conferencia: Jacinto Licea y Mario Borges.', '/intermedia/tabla/', b, [ld], og_img=og_t))
     # Equipos
     nav, ld = G.crumbs([('Inicio', '/'), ('Intermedia', '/intermedia/'), ('Equipos', None)])
     b = nav + f'<h1 class="gm-h1">Equipos Intermedia {SEASON}</h1><p class="gm-meta">Los 12 equipos por conferencia. Toca uno para ver su calendario.</p>' + team_cards() + NOTA

@@ -436,6 +436,31 @@ def home_side(TN, games):
             f'<section class="hb hb-d"><div class="hb-h"><h3>Líderes {PREV["season"]}</h3><a href="/lfa/lideres/">Todas →</a></div>{ld}</section>')
 
 
+def draft_og(TN):
+    """/lfa/draft/og.png (plantilla SECCIÓN, logo horizontal de la LFA y acento rojo): el pick #1 con su muñequito y el total de selecciones."""
+    import ogcards as O
+    P_ = [d for d in sorted(DPICKS, key=lambda d: d['pick']) if d.get('jugador') and not G.norm(d['jugador']).startswith('seleccion anulada')]
+    if not P_:
+        return O.section('/lfa/draft/og.png', 'lfa', f'Draft LFA {SEASON}', DRAFT_DATE[1])
+    d1 = P_[0]
+    return O.section('/lfa/draft/og.png', 'lfa', f'Draft LFA {SEASON}', 'Resultados · todas las selecciones',
+                     feature=((O.avatar_of(d1['url']) if d1.get('url') else None) or f'/img/lfa/{d1["k"]}.png', f'Pick #1 · {SHORT.get(d1["k"], d1["k"])}', d1['jugador'],
+                              ' · '.join(x for x in (d1.get('pos'), d1.get('onefa')) if x), str(len(P_)), 'selecciones'))
+
+
+def lideres_og():
+    """/lfa/lideres/og.png (plantilla SECCIÓN): el líder de pase, tierra y recepción, con su muñequito."""
+    import ogcards as O
+    by = {cat: L for cat, un, L in lfa_2026.LIDERES}
+    rows = []
+    for cat, tt in (('Yardas por pase', 'Yardas de pase'), ('Yardas por tierra', 'Yardas por tierra'), ('Yardas por recepción', 'Yardas por recepción')):
+        if by.get(cat):
+            nm_, k, v = by[cat][0]
+            u = lfa_purl(k, nm_)
+            rows.append(['', (O.avatar_of(u) if u else None) or f'/img/lfa/{k}.png', nm_, f'{tt} · {SHORT.get(k, k)}', f'{v:,}'])
+    return O.section('/lfa/lideres/og.png', 'lfa', f'Líderes {PREV["season"]}', 'Pase, tierra y recepción · incluye playoffs', rows)
+
+
 def lfa_purl(k, name):
     """Perfil de un jugador de la LFA por equipo y nombre (para los bloques de líderes)."""
     nn = G.norm(name)
@@ -1119,7 +1144,11 @@ def lfa_game_page(TN, g, D, tv, byid, HC, rec):
         ev['startDate'] = f'{yr}-{_mn:02d}-{int(dd):02d}'
         ev['endDate'] = ev['startDate']
         ev['eventStatus'] = 'https://schema.org/EventScheduled'
-    return page(title, desc, path, b, [ev, bld])
+    import ogcards as O   # plantilla PARTIDO: también habilita Compartir y Descargar imagen en la página
+    _og = O.game(path + 'og.png', 'lfa', (A, f'/img/lfa/{a}.png'), (H, f'/img/lfa/{h}.png'), sa, sh, f'LFA · {yr}',
+                 f'Campeón {yr}' if r == 'F' else wl, r == 'F', 'Final', [f"{dd} de {dict(ene='enero', feb='febrero', mar='marzo', abr='abril', may='mayo', jun='junio', jul='julio', ago='agosto', sep='septiembre', oct='octubre', nov='noviembre', dic='diciembre').get(mm[:3].lower(), mm)} de {yr}", venue or ''])
+    ev['image'] = [G.URL + _og] if _og else ev['image']
+    return page(title, desc, path, b, [ev, bld], og_img=_og or '/og-lfa.png')
 
 
 PBUILD = {'OL': 'big', 'DL': 'big', 'QB': 'skill', 'WR': 'skill', 'DB': 'skill', 'CB': 'skill', 'S': 'skill', 'K': 'skill', 'P': 'skill', 'LS': 'skill'}
@@ -1259,6 +1288,27 @@ def posible_onefa(name):
     return hits[0] if len(hits) == 1 else None
 
 
+SPURL = {}   # perfil → estadísticas 2026 (load_stats), para la línea de la imagen para compartir
+
+
+def sp_line(sp, pos):
+    """Una línea con la estadística principal de la temporada según la posición (como EX.pstat de la ONEFA)."""
+    s = sp.get('s', {})
+    f = lambda x: f'{int(x):,}'
+    out = {}
+    if 'P' in s and s['P'][1]:
+        out['P'] = f'{f(s["P"][2])} yds de pase · {int(s["P"][3])} TD'
+    if 'R' in s and s['R'][0]:
+        out['R'] = f'{f(s["R"][1])} yds por tierra · {int(s["R"][2])} TD'
+    if 'C' in s and s['C'][1]:
+        out['C'] = f'{f(s["C"][2])} yds de recepción · {int(s["C"][3])} TD'
+    if 'D' in s and sum(s['D']):
+        d = s['D']
+        out['D'] = f'{int(d[0] + d[1])} tackles' + (f' · {d[2]:g} sacks' if d[2] else '') + (f' · {int(d[4])} INT' if d[4] else '')
+    pref = {'QB': 'P', 'RB': 'R', 'FB': 'R', 'WR': 'C', 'TE': 'C'}.get((pos or '').upper(), 'D')
+    return out.get(pref) or next(iter(out.values()), '')
+
+
 def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
     """Perfil de jugador de la LFA: mismo diseño que el perfil de la ONEFA (muñequito, cifras y trayectoria)."""
     T = {'n': tname(TN, k), 'url': team_path(k), 'img': f'/img/lfa/{k}.png'}
@@ -1339,11 +1389,13 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
     person = {'@context': 'https://schema.org', '@type': 'Person', 'name': p['name'], 'url': G.URL + p['url'], 'memberOf': {'@type': 'SportsTeam', 'name': T['n'], 'sport': 'Fútbol americano'}}
     title = f"{p['name']} · {pos} de {T['n']} (LFA) | LFA Unofficial"
     desc = f"{p['name']}: {pos} de {T['n']} en la LFA" + (f', #{num}' if num is not None else '') + (f', {h_} m' if h_ else '') + (f', {w_} kg' if w_ else '') + '. Perfil y trayectoria.'
-    # imagen para compartir (mismo formato que los equipos): habilita Compartir y Descargar imagen como en los perfiles de la ONEFA
+    # imagen para compartir: plantilla JUGADOR (la misma de los 14 Grandes)
+    import ogcards as O
     _av = re.search(r'src="(/img/av/[0-9a-f]+\.png)"', av)
-    _og = G.team_og(p['url'], _av.group(1) if _av else T['img'], p['name'], f'{pos} · {T["n"]}', f'#{num}' if num is not None else (p['pos'] or 'LFA'),
-                    f'LFA {SEASON if (draft or mov) else PREV["season"]}', ' · '.join(x for x in ((h_ + ' m') if h_ else '', (w_ + ' kg') if w_ else '') if x), '',
-                    color='#F26A5F', brand='LFA UNOFFICIAL', accent='#F26A5F')
+    _sp = SPURL.get(p.get('url'))
+    _st = sp_line(_sp, p.get('pos')) if _sp else ''
+    _og = O.player(p['url'] + 'og.png', 'lfa', p['name'], _av.group(1) if _av else None, AV.uniform('LFA', k).get('j'), num, T['img'], T['n'], pos,
+                   f'{PREV["season"]}: {_st}' if _st else '', [(ag, 'Años'), (f'{h_} m' if h_ else None, 'Estatura'), (f'{w_} kg' if w_ else None, 'Peso')])
     html_ = G.page(title, desc, p['url'], JCSS + body, [ld_b, person], og_type='profile', og_img=_og)
     return html_.replace('</head>', '<meta name="lmu-liga" content="lfa"></head>', 1)
 
@@ -1968,6 +2020,7 @@ def build(local):
     assign_lfa(R, TN, DP)
     draft_resultados(TN)
     _sp0, _gm0 = load_stats(R)
+    SPURL.update({x['url']: x for x in _sp0 if x.get('url') and '/jugadores/' in x['url']})
     TV26.update(load_partidos(_gm0)[1])
     nav, ld_b = G.crumbs([('Inicio', '/'), ('LFA', None)])
     body = f'<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">LFA {SEASON}: Liga de Fútbol Americano Profesional</h1><div style="height:8px"></div>'
@@ -2025,7 +2078,8 @@ def build(local):
          f'<div class="tbl-box"><table class="lt"><thead><tr><th>#</th><th class="tm">Equipo</th><th>G-P</th><th>PF</th><th>PC</th><th class="hm">Dif</th></tr></thead><tbody>{rows}</tbody></table></div>'
          '<p class="sub" style="margin-top:8px">Los cuatro primeros pasaron a semifinales. <a href="/lfa/historia/">Campeones del Tazón México →</a></p>'
          f'<p class="sub" style="margin-top:14px"><a href="/lfa/playoffs/">Playoffs →</a> · <a href="/lfa/juegos/{PREV["season"]}/">Calendario y resultados →</a> · <a href="/lfa/lideres/">Líderes →</a></p>')
-    out.append(G.write('/lfa/tabla/', page(f'Tabla de posiciones LFA {PREV["season"]}', f'Tabla de posiciones final de la LFA {PREV["season"]}: récord, puntos a favor y en contra de los 7 equipos. La temporada {SEASON} arranca el {SEASON_START}.', '/lfa/tabla/', b, [ldt])))
+    import ogcards as O   # plantillas SECCIÓN de tabla, juegos, líderes y Draft
+    out.append(G.write('/lfa/tabla/', page(f'Tabla de posiciones LFA {PREV["season"]}', f'Tabla de posiciones final de la LFA {PREV["season"]}: récord, puntos a favor y en contra de los 7 equipos. La temporada {SEASON} arranca el {SEASON_START}.', '/lfa/tabla/', b, [ldt], og_img=O.section('/lfa/tabla/og.png', 'lfa', f'Tabla de posiciones {PREV["season"]}', f'Temporada regular · la tabla {SEASON} arranca el {SEASON_START}', [[i + 1, f'/img/lfa/{k}.png', tname(TN, k), '', f'{w}-{l}'] for i, (k, w, l, pf, pa) in enumerate(PREV['table'][:4])]))))
     nav, ldt = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Juegos', None)])
     def lcard(g):
         fin = g['e'] == 'final' and g['as'] is not None and g['hs'] is not None
@@ -2044,7 +2098,7 @@ def build(local):
         b += f'<p class="sub" style="margin-top:14px"><a href="/lfa/juegos/{PREV["season"]}/">Resultados de la temporada {PREV["season"]} →</a></p>'
     else:
         b += duelos_html(TN, [t['clave'] for t in teams])
-    out.append(G.write('/lfa/juegos/', page(f'Juegos y resultados LFA {SEASON}', (f'Calendario de la LFA {SEASON}: fechas, horarios y estadios de los {len(games)} partidos de la temporada regular.' if games else f'Juegos de la LFA {SEASON}: el calendario aún no está confirmado; los duelos a seguir y los cruces posibles entre los 10 equipos.'), '/lfa/juegos/', b, [ldt])))
+    out.append(G.write('/lfa/juegos/', page(f'Juegos y resultados LFA {SEASON}', (f'Calendario de la LFA {SEASON}: fechas, horarios y estadios de los {len(games)} partidos de la temporada regular.' if games else f'Juegos de la LFA {SEASON}: el calendario aún no está confirmado; los duelos a seguir y los cruces posibles entre los 10 equipos.'), '/lfa/juegos/', b, [ldt], og_img=O.section('/lfa/juegos/og.png', 'lfa', f'Temporada {SEASON}', 'Calendario, horarios y estadios', feature=('/img/marca/lfa/icono-256.png', f'Arranca el {SEASON_START}', f'{len(TN)} equipos', f'{len({g['r'] for g in games})} semanas de temporada regular', str(len(games)), 'partidos') if games else None, rows=[]))))
     # /lfa/playoffs/: mismo patrón que /playoffs/ y /nacional/playoffs/; la LFA aún no publica el formato de {SEASON}, así que va la postemporada 2026
     nav, ldt = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Playoffs', None)])
     po = [g for g in lfa_2026.RES if g[0] in ('SF', 'F')]
@@ -2320,7 +2374,7 @@ def build(local):
     if DRAFT_OVER:
         out.append(G.write('/lfa/draft/', page(f'Draft LFA {SEASON}: resultados, las {len([d for d in DPICKS if d.get("jugador") and "anulad" not in G.norm(d.get("jugador",""))])} selecciones y de qué equipo de la ONEFA vino cada una',
                                                f'Resultados del Draft LFA {SEASON} ({DRAFT_RANGO}): pick por pick, la clase de cada equipo, cuántos jugadores aportó cada equipo de la ONEFA y los cambios.',
-                                               '/lfa/draft/', b, [ld_b, ld_ev], og_img=make_og('/lfa/draft/og.png', f'Draft LFA {SEASON} · resultados · las selecciones', 'DRAFT 2027'))))
+                                               '/lfa/draft/', b, [ld_b, ld_ev], og_img=draft_og(TN))))
     else:
       out.append(G.write('/lfa/draft/', page(f'Draft LFA {SEASON} en vivo: selecciones, orden y prospectos', f'Draft LFA {SEASON} en vivo: {DRAFT_DATE[1]}, Foro Total Play, transmisión en YouTube. Selecciones pick por pick, orden oficial con cambios, Top 15 de prospectos de la ONEFA y draft de expansión de Toros, Makos y Panteras.', '/lfa/draft/', b, [ld_b, ld_ev], og_img=make_og('/lfa/draft/og.png', f'Draft LFA {SEASON} · selecciones en vivo · Top 15 · prospectos', 'DRAFT 2027'))))
     # perfiles de jugadores de la LFA (los que ya tenían perfil de la ONEFA conservan ese)
@@ -2393,7 +2447,7 @@ def build(local):
     bl += lideres_2026_html(TN)
     bl += '<p class="sub" style="margin-top:16px"><a href="/lfa/estadisticas/equipos/">Rankings de equipos →</a> · <a href="/lideres/">Líderes de los 14 Grandes →</a> · <a href="/nacional/lideres/">Líderes de la Nacional →</a></p>'
     bl += '<p class="note">Estadísticas oficiales de la LFA (stats.lfa.mx).</p>'
-    out.append(G.write('/lfa/lideres/', page(f'Líderes estadísticos LFA {PREV["season"]}: pase, tierra, recepción y defensa', f'Los líderes de la LFA {PREV["season"]} en yardas de pase, por tierra, recepción, tackles, sacks e intercepciones.', '/lfa/lideres/', bl, [ldl])))
+    out.append(G.write('/lfa/lideres/', page(f'Líderes estadísticos LFA {PREV["season"]}: pase, tierra, recepción y defensa', f'Los líderes de la LFA {PREV["season"]} en yardas de pase, por tierra, recepción, tackles, sacks e intercepciones.', '/lfa/lideres/', bl, [ldl], og_img=lideres_og())))
     b += '<p class="note">Estadísticas oficiales de la LFA (stats.lfa.mx). Rosters y jugadores de la ONEFA en la LFA: <a href="/lfa/mas/">Más</a>. Sitio no oficial; no está afiliado a la LFA.</p>'
     out.append(G.write('/lfa/estadisticas/', page(f'Estadísticas LFA: líderes, rankings de equipos y resultados', f'Estadísticas de la LFA: líderes {PREV["season"]}, rankings de equipos por puntos y resultados.', '/lfa/estadisticas/', b, [ld_b])))
     # buscador: los jugadores de la LFA también salen en /jugadores/?buscar

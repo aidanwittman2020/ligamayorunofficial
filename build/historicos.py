@@ -147,11 +147,29 @@ def build(G, J, MX, pool, used, reserved, YEAR, absorbed=None, posible=None):
 
 
 def _teams_line(J, g):
-    seen = []
+    seen = []   # un equipo una sola vez aunque haya jugado en las dos conferencias (p. ej. Leones Anáhuac Cancún)
     for (yr, lg, k) in sorted(g['rows']):
-        if (lg, k) not in seen:
+        if k not in [x[1] for x in seen]:
             seen.append((lg, k))
     return seen
+
+
+def _best(MX, g, YEAR):
+    """Línea de la imagen para compartir: la temporada actual si juega hoy; si no, su mejor temporada."""
+    def score(st):
+        of, df, kk = st.get('of') or {}, st.get('df') or {}, st.get('kk') or {}
+        return (of.get('yds', 0) + of.get('ydsA', 0) + of.get('ydsR', 0) + 15 * (df.get('tackle', 0) + df.get('assT', 0))
+                + 40 * df.get('sack', 0) + 50 * df.get('int', 0) + 3 * kk.get('pts', 0))
+    rows = sorted(g['rows'].items())
+    cur = [(k_, st) for k_, st in rows if k_[0] >= YEAR]
+    if cur:
+        sm = MX.summary(cur[-1][1])
+        return f'{YEAR}: {sm}' if sm else ''
+    if not rows:
+        return ''
+    (y, l, kk), st = max(rows, key=lambda x: score(x[1]))
+    sm = MX.summary(st)
+    return f'Mejor temporada: {y} · {sm}' if sm else ''
 
 
 def page(G, J, MX, g, YEAR):
@@ -200,7 +218,11 @@ def page(G, J, MX, g, YEAR):
     title = f"{g['name']} · {names} ({rng}) | Liga Mayor Unofficial"
     desc = f"{g['name']}: {'jugó' if not actual else 'juega'} en {names} en la Liga Mayor ONEFA ({rng}). Estadísticas por temporada de MexFBA."
     person = {'@context': 'https://schema.org', '@type': 'Person', 'name': g['name'], 'url': G.URL + g['url'], 'memberOf': [{'@type': 'SportsTeam', 'name': _team(J, l, kk)['n']} for l, kk in eq]}
-    h = G.page(title, desc, g['url'], J.CSS + body, [ld_b, person], og_type='profile')
+    import ogcards as O   # plantilla JUGADOR (versión simple: nombre, equipo(s), años y su mejor temporada)
+    _av = re.search(r'src="(/img/av/[0-9a-f]+\.png)"', av)
+    og = O.player(g['url'] + 'og.png', lg, g['name'], _av.group(1) if _av else None, uni.get('j'), nn, T['img'], names, '',
+                  _best(MX, g, YEAR), [(rng, 'Temporadas' if len(ys) > 1 else 'Temporada'), (len(eq), 'Equipos' if len(eq) > 1 else 'Equipo')])
+    h = G.page(title, desc, g['url'], J.CSS + body, [ld_b, person], og_type='profile', og_img=og)
     return J.liga_meta(h, 'nac' if lg == 'NAC' else None)
 
 

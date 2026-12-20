@@ -583,8 +583,13 @@ def prospects_page(P, J, D=None):
         body += '<div class="tbl-box"><table class="roster"><thead><tr><th>Jugador</th><th>Pos.</th><th>Edad</th><th>Est.</th><th>Peso</th><th>Por qué</th></tr></thead><tbody>' + tr + '</tbody></table></div></details>'
     body += '<p class="note">Estadísticas: Uriel González (FBA Stats). Edad, estatura (m) y peso (kg): rosters publicados por los equipos.</p>'
     if res:
+        import ogcards as O   # plantilla SECCIÓN: el primer jugador de la ONEFA elegido y cuántos fueron
+        f1 = min(res, key=lambda x: x['pick'])
+        og = O.section(path + 'og.png', '14', f'La ONEFA en el {DRAFT}', f'{len(by)} equipos de la Liga Mayor con jugadores elegidos',
+                       feature=((O.avatar_of(f1['url']) if f1.get('url') else None) or '/img/marca/lfa/icono-256.png', f'Primero de la ONEFA · pick #{f1["pick"]}',
+                                f1.get('jugador', ''), f'{f1.get("onefa", "")}, elegido por {f1.get("lfa", "")}', str(len(res)), 'jugadores elegidos'))
         return path, G.page(f'Resultados del {DRAFT} para la ONEFA: quién fue elegido | Liga Mayor Unofficial',
-                            f'{len(res)} jugadores de la ONEFA elegidos en el {DRAFT}: por equipo de la Liga Mayor, con el pick y el equipo de la LFA de cada uno, y qué pasó con cada prospecto.', path, J.CSS + body, [ld_b])
+                            f'{len(res)} jugadores de la ONEFA elegidos en el {DRAFT}: por equipo de la Liga Mayor, con el pick y el equipo de la LFA de cada uno, y qué pasó con cada prospecto.', path, J.CSS + body, [ld_b], og_img=og)
     return path, G.page(f'Prospectos al {DRAFT}: elegibles de la Liga Mayor ONEFA | Liga Mayor Unofficial',
                         f'Prospectos de la Liga Mayor ONEFA rumbo al {DRAFT}: declarados elegibles, top 5 por posición, lista completa de elegibles y veteranos líderes en estadísticas.', path, J.CSS + body, [ld_b])
 
@@ -925,8 +930,10 @@ def hub_pages(P, J, local=None):
     if ntbl:
         body += '<h2 id="nacional" style="font-size:var(--fs-28);margin-top:22px;scroll-margin-top:70px">Conferencia Nacional</h2>' + ''.join(ntbl) + '<p class="sub"><a href="/nacional/tabla/">Tabla y playoffs de la Nacional →</a></p>'
     body += f'<p class="sub" style="margin-top:14px"><a href="/playoffs/">Playoffs →</a> · <a href="/juegos/{YEAR}/">Calendario y resultados →</a> · <a href="/lideres/">Líderes →</a></p>'
+    import ogcards as O   # plantilla SECCIÓN: top 4 con escudos
+    og_t = O.section('/tabla/og.png', '14', f'Tabla de posiciones {YEAR}', sub.group(1) if sub else '14 Grandes', O.table_rows(tbl.group(0)) if tbl else [])
     out.append(('/tabla/', G.page(f'Tabla de posiciones Liga Mayor ONEFA {YEAR}: 14 Grandes y Conferencia Nacional | Liga Mayor Unofficial',
-                                  f'Tabla de posiciones {YEAR} de la Liga Mayor ONEFA: 14 Grandes y Conferencia Nacional, con récord, puntos a favor y en contra.', '/tabla/', J.CSS + body, [ld])))
+                                  f'Tabla de posiciones {YEAR} de la Liga Mayor ONEFA: 14 Grandes y Conferencia Nacional, con récord, puntos a favor y en contra.', '/tabla/', J.CSS + body, [ld], og_img=og_t)))
     # /nacional/tabla/: tabla de los grupos y llave de playoffs de la Nacional (antes solo existía como /nacional/#tabla)
     if ntbl:
         nsub = re.search(r'<p class="sub">([^<]*)</p>', npre)
@@ -937,9 +944,18 @@ def hub_pages(P, J, local=None):
         if npo:
             body += '<h2 style="font-size:var(--fs-28);margin-top:22px">Playoffs</h2>' + npo.group(0).replace('<h3>Playoffs</h3>', '', 1)
         body += f'<p class="sub" style="margin-top:14px"><a href="/nacional/playoffs/">Playoffs →</a> · <a href="/nacional/juegos/{YEAR}/">Calendario y resultados →</a> · <a href="/nacional/lideres/">Líderes →</a></p>'
+        _nr = []
+        for t_ in ntbl:   # el líder de cada grupo
+            r_ = O.table_rows(t_, 1)
+            g_ = re.search(r'<h4 class="br-round">([^<]*)</h4>', t_)
+            if r_:
+                r_[0][0] = len(_nr) + 1
+                r_[0][3] = g_.group(1).strip() if g_ else ''
+                _nr.append(r_[0])
+        og_n = O.section('/nacional/tabla/og.png', 'nac', f'Tabla de posiciones {YEAR}', 'Líderes de los grupos Centro, Bajío y Norte', _nr)
         out.append(('/nacional/tabla/', G.page(f'Tabla de posiciones Conferencia Nacional ONEFA {YEAR}: grupos Centro, Bajío y Norte | Liga Mayor Unofficial',
                                               f'Tabla de posiciones {YEAR} de la Conferencia Nacional de la Liga Mayor ONEFA por grupo (Centro, Bajío y Norte) y la llave de playoffs.',
-                                              '/nacional/tabla/', J.CSS + body, [ld])))
+                                              '/nacional/tabla/', J.CSS + body, [ld], og_img=og_n)))
     # /lideres/
     M = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
     m = re.search(r'let STATS=(\[.*?\]);\n', M, re.S)
@@ -982,8 +998,17 @@ def hub_pages(P, J, local=None):
     body += '<p class="sub" style="margin-top:16px"><a href="/estadisticas/jugadores/">Todas las estadísticas de jugadores, con filtros →</a> · <a href="/#stats">Líderes completos y por equipo →</a> · <a href="/nacional/#stats">Líderes de la Conferencia Nacional →</a> · <a href="/equipo-ideal-' + str(YEAR) + '/">Equipo ideal →</a></p>'
     import mexfba as MX
     body += MX.past_links('14G', YEAR)
+    _lr = []
+    _by = {c['id']: c for c in st}
+    for cid_, tt_ in (('qb', 'Yardas de pase'), ('rb', 'Yardas por tierra'), ('wr', 'Yardas por recepción')):
+        c = _by.get(cid_)
+        if c and c['rows']:
+            r = c['rows'][0]
+            u_ = url.get((r[1], r[2]))
+            _lr.append(['', (O.avatar_of(u_) if u_ else None) or f'/img/{r[1]}.png', r[0], f'{tt_} · {G.TEAMS.get(r[1], {"n": r[1]})["n"]}', f'{int(r[3]):,}'])
+    og_l = O.section('/lideres/og.png', '14', f'Líderes {YEAR}', 'Pase, tierra y recepción · FBA Stats', _lr)
     out.append(('/lideres/', G.page(f'Líderes estadísticos Liga Mayor ONEFA {YEAR}: pase, tierra, recepción y defensa | Liga Mayor Unofficial',
-                                    f'Los líderes de la Liga Mayor ONEFA {YEAR} en yardas de pase, por tierra, recepción, tackles, sacks e intercepciones.', '/lideres/', J.CSS + body, [ld])))
+                                    f'Los líderes de la Liga Mayor ONEFA {YEAR} en yardas de pase, por tierra, recepción, tackles, sacks e intercepciones.', '/lideres/', J.CSS + body, [ld], og_img=og_l)))
     # /nacional/lideres/: mismo componente, con la pestaña nlideres de la hoja (la que usa /nacional/#stats)
     try:
         lr, lc = G.rows_of(G.fetch('nlideres', local))
@@ -1026,9 +1051,18 @@ def hub_pages(P, J, local=None):
             body += f'<section class="lead" id="st-{cid.lower()}"><div class="lead-h"><h2 style="font-size:var(--fs-20);margin:0 0 8px">{e(t)}</h2><span class="tag2">{e(tag)}</span></div><ol class="ranks">{lis}</ol></section>'
         body += '<p class="sub" style="margin-top:16px"><a href="/estadisticas/jugadores/?liga=nac">Todas las estadísticas de la Nacional, con filtros →</a> · <a href="/nacional/#stats">Líderes en la portada de la Nacional →</a> · <a href="/lideres/">Líderes de los 14 Grandes →</a></p>'
         body += MX.past_links('NAC', YEAR)
+        _lr = []
+        for cid_, tt_ in (('QB', 'Yardas de pase'), ('RB', 'Yardas por tierra'), ('WR', 'Yardas por recepción')):
+            rr = sorted([r for r in lr if lv(r, 'categoria').upper() == cid_ and lv(r, 'equipo').upper() in G.NFULL and nu(lv(r, 'yds')) is not None], key=lambda r: -nu(lv(r, 'yds')))
+            if rr:
+                r = rr[0]
+                k_ = lv(r, 'equipo').upper()
+                u_ = nurl.get((k_, lv(r, 'numero')))
+                _lr.append(['', (O.avatar_of(u_) if u_ else None) or f'/img/N_{k_}.png', lv(r, 'jugador'), f'{tt_} · {G.NFULL[k_]}', f'{nu(lv(r, "yds")):,}'])
+        og_nl = O.section('/nacional/lideres/og.png', 'nac', f'Líderes {YEAR}', 'Pase, tierra y recepción · FBA Stats', _lr)
         out.append(('/nacional/lideres/', G.page(f'Líderes estadísticos Conferencia Nacional ONEFA {YEAR}: pase, tierra, recepción y defensa | Liga Mayor Unofficial',
                                                  f'Los líderes de la Conferencia Nacional de la Liga Mayor ONEFA {YEAR} en yardas de pase, por tierra, recepción, tackles, sacks, intercepciones y puntos.',
-                                                 '/nacional/lideres/', J.CSS + body, [ld])))
+                                                 '/nacional/lideres/', J.CSS + body, [ld], og_img=og_nl)))
     out += MX.leaders_pages(G, css, J.CSS, YEAR)
     # /equipos/
     nav, ld = G.crumbs([('Inicio', '/'), ('Equipos', None)])
