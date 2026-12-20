@@ -531,6 +531,9 @@ def jteam(liga, k):
     return _J.team(liga, k)
 
 
+OLD_IMG = {'Borregos Toluca': '/img/TOL.png', 'Borregos Querétaro': '/img/otros/BQRO.png', 'Leones Negros UdeG': '/img/int/UDG.png', 'Fire GDL': '/img/otros/FIRE.png'}
+
+
 def origin(u):
     """Procedencia del roster de la LFA -> (html, (liga, clave) o None)"""
     key = u.strip().lower()
@@ -539,7 +542,9 @@ def origin(u):
         T = jteam(lg, k)
         return (f'<a class="org" href="{T["url"]}"><img src="{T["img"]}" alt="" width="20" height="20">{e(T["n"])}</a>', (lg, k))
     if key in H.OLD:
-        return e(H.OLD[key]) + ' <span class="ox">(ya no está en la Liga Mayor)</span>', None
+        img = OLD_IMG.get(H.OLD[key])   # equipos que ya no están: su escudo, sin link
+        nm = f'<span class="org" style="font-weight:400"><img src="{img}" alt="" width="20" height="20">{e(H.OLD[key])}</span>' if img else e(H.OLD[key])
+        return nm + ' <span class="ox">(ya no está en la Liga Mayor)</span>', None
     return (e(u) if u else '<span class="ox">—</span>'), None
 
 
