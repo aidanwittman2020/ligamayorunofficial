@@ -244,7 +244,10 @@ def onefa(G, SITE, YEAR, JCSS):
               + '. Finales: <a href="/historia/">Historia de la Liga Mayor</a>. Sitio no oficial.</p>')
         title = f'{t["n"]} {yr}: récord {rec}, resultados' + (' y estadísticas' if has_stats else '') + ' | Liga Mayor Unofficial'
         desc = f'{t["n"]} en la temporada {yr} de la Liga Mayor ONEFA ({s["conf"]}): récord {rec}, {pf} puntos a favor y {pc} en contra, todos los resultados' + (', líderes y estadísticas de cada jugador.' if has_stats else '.')
-        out.append((path, G.write(path, G.page(title, desc, path, JCSS + b, [ld], 'article'))))
+        import ogcards as O   # plantilla EQUIPO con el récord de ese año
+        og = O.team(path + 'og.png', '14' if s['conf'] == '14 Grandes' else 'nac', t['img'], t['n'], f'Temporada {yr} · {s["conf"]}', rec,
+                    f'Campeón {yr}' if fin else f'Temporada {yr}', f'{pf} puntos a favor · {pc} en contra · temporada regular')
+        out.append((path, G.write(path, G.page(title, desc, path, JCSS + b, [ld], 'article', og_img=og))))
 
     # ---------- historia completa de cada equipo
     for code, yrs in years_of.items():
@@ -658,6 +661,21 @@ def lfa_records(G, SITE, L):
     return [(path, G.write(path, L.page(f'Récords de equipo de la LFA ({y0}-{y1})', f'Récords de equipo de la LFA de {y0} a {y1}: más puntos en un partido, victoria más amplia, mejores temporadas y rachas de victorias.', path, b, [ld])))]
 
 
+def _lfa_og(path, img, name, yr, row, rec_all):
+    """Temporada pasada de un equipo de la LFA (plantilla EQUIPO): récord de temporada regular, lugar y cómo le fue en playoffs."""
+    import ogcards as O
+    if row:
+        _l = re.match(r'\s*(\d+)', str(row[5] or ''))
+        rec, place = f'{row[3]}-{row[4]}', (f'{_l.group(1)}.º lugar' if _l else str(row[5] or ''))
+        po = str(row[6] or '')
+        if re.search(r'campe[oó]n', po, re.I) and not re.search(r'subcampe', po, re.I):
+            place = f'Campeón {yr}'
+        status = f'Playoffs: {po}' if po else 'Temporada regular'
+    else:
+        rec, place, status = rec_all or '', f'Temporada {yr}', 'Todos los partidos (incluye playoffs)'
+    return O.team(path + 'og.png', 'lfa', img, name, f'Temporada {yr} · LFA', rec, place, status, (row[2] if row and len(row) > 2 else '') or '')
+
+
 def lfa(G, SITE, L):
     """L: módulo lfa (SHORT, TSLUG, PREV, SEASON). Arma la temporada anterior y la historia con las secciones de la ficha."""
     import lfa_hist as LH
@@ -711,8 +729,9 @@ def lfa(G, SITE, L):
             b += f'<h2 style="font-size:var(--fs-28);margin-top:22px">Más</h2><div class="more"><a href="{base}">{e(name)} {L.SEASON} →</a><a href="{base}historia/">Historia de {e(name)} →</a><a href="/lfa/historia/">Historia de la LFA →</a></div>'
             b += f'<p class="note">Resultados, líderes y roster {yr}: estadísticas oficiales de la LFA (stats.lfa.mx) y anuncios de la liga. Sitio no oficial; no está afiliado a la LFA.</p>'
             rec = f' (récord {row[3]}-{row[4]})' if row else ''
+            og = _lfa_og(path, img, name, yr, row, None)
             out.append((path, G.write(path, L.page(f'{name} {yr}: resultados, líderes y roster · LFA',
-                                                   f'{name} en la temporada {yr} de la LFA{rec}: calendario y resultados, líderes del equipo y roster completo.', path, b, [ld]))))
+                                                   f'{name} en la temporada {yr} de la LFA{rec}: calendario y resultados, líderes del equipo y roster completo.', path, b, [ld], og_img=og or '/og-lfa.png'))))
         # ---- temporadas anteriores con los resultados de MexFBA
         for y0 in mx_years:
             gs = [x for x in GM[y0] if k in (_lfa_code(x[3], y0), _lfa_code(x[5], y0)) and str(x[4]).strip() != '' and str(x[6]).strip() != '']
@@ -755,8 +774,10 @@ def lfa(G, SITE, L):
             b += f'<h2 style="font-size:var(--fs-28);margin-top:22px">Más</h2><div class="more"><a href="{base}">{e(name)} {L.SEASON} →</a><a href="{base}historia/">Historia de {e(name)} →</a><a href="/lfa/historia/">Historia de la LFA →</a></div>'
             b += f'<p class="note">Resultados {y0}: {MX.FUENTE}. Récord, lugar, head coach y playoffs: historia de la LFA del sitio. Sitio no oficial; no está afiliado a la LFA.</p>'
             rec = f' (récord {row0[3]}-{row0[4]})' if row0 else ''
+            _w = sum(1 for x in gs if (int(x[4]) > int(x[6])) == (_lfa_code(x[3], y0) == k) and int(x[4]) != int(x[6]))
+            og = _lfa_og(path, LFA_EPOCA.get(nm0, img), name if nm0 in (name, L.SHORT.get(k)) else nm0, y0, row0, f'{_w}-{len(gs) - _w}')
             out.append((path, G.write(path, L.page(f'{nm0} {y0}: resultados de la temporada · LFA',
-                                                   f'{nm0} en la temporada {y0} de la LFA{rec}: todos los resultados, playoffs y head coach.', path, b, [ld]))))
+                                                   f'{nm0} en la temporada {y0} de la LFA{rec}: todos los resultados, playoffs y head coach.', path, b, [ld], og_img=og or '/og-lfa.png'))))
         # ---- historia completa
         if hist:
             path = f'{base}historia/'

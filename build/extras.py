@@ -948,11 +948,12 @@ def hub_pages(P, J, local=None):
         for t_ in ntbl:   # el líder de cada grupo
             r_ = O.table_rows(t_, 1)
             g_ = re.search(r'<h4 class="br-round">([^<]*)</h4>', t_)
-            if r_:
-                r_[0][0] = len(_nr) + 1
-                r_[0][3] = g_.group(1).strip() if g_ else ''
+            if r_:   # el grupo va como etiqueta a la izquierda (CENTRO, BAJÍO, NORTE), no como lugar
+                r_[0][0] = re.sub(r'^Grupo\s+', '', g_.group(1).strip()) if g_ else ''
                 _nr.append(r_[0])
-        og_n = O.section('/nacional/tabla/og.png', 'nac', f'Tabla de posiciones {YEAR}', 'Líderes de los grupos Centro, Bajío y Norte', _nr)
+        _wl = lambda r: tuple(int(x) for x in re.findall(r'\d+', r[4])[:2]) if re.match(r'\d+-\d+', r[4] or '') else (0, 99)
+        _nr.sort(key=lambda r: (-_wl(r)[0], _wl(r)[1]))   # ordenadas por récord
+        og_n = O.section('/nacional/tabla/og.png', 'nac', f'Tabla de posiciones {YEAR}', 'Líderes de los grupos Centro, Bajío y Norte, por récord', _nr)
         out.append(('/nacional/tabla/', G.page(f'Tabla de posiciones Conferencia Nacional ONEFA {YEAR}: grupos Centro, Bajío y Norte | Liga Mayor Unofficial',
                                               f'Tabla de posiciones {YEAR} de la Conferencia Nacional de la Liga Mayor ONEFA por grupo (Centro, Bajío y Norte) y la llave de playoffs.',
                                               '/nacional/tabla/', J.CSS + body, [ld], og_img=og_n)))

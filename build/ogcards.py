@@ -21,6 +21,15 @@ AVISOS = []
 _F = {}
 
 
+def sing(t):
+    """«1 tackles» → «1 tackle»: la misma regla de singular que el texto del sitio (generate.SING)."""
+    try:
+        import generate as G
+        return G.sing(t)
+    except Exception:
+        return t
+
+
 def font(sz, wt=800, wd=75):
     k = (sz, wt, wd)
     if k not in _F:
@@ -68,7 +77,7 @@ class Card:
 
     def text(self, xy, s, size, wt=800, wd=75, fill=INK, anchor='la', max_w=None, min_size=None):
         """Una línea. max_w por defecto: lo que queda hasta el margen según el ancla."""
-        s = str(s or '').replace('→', '·')   # Roboto no trae la flecha
+        s = sing(str(s or '').replace('→', '·'))   # Roboto no trae la flecha
         if not s:
             return 0
         x, y = xy
@@ -82,7 +91,7 @@ class Card:
 
     def lines(self, xy, s, size, max_w, max_lines=2, wt=800, wd=75, fill=INK, anchor='la', gap=1.08, min_size=None):
         """Texto en varias líneas: busca el tamaño más grande en el que cabe en max_lines líneas sin cortar palabras. Devuelve la y siguiente."""
-        s = str(s or '').strip().replace('→', '·')
+        s = sing(str(s or '').strip().replace('→', '·'))
         if not s:
             return xy[1]
         words = s.split()
@@ -157,9 +166,10 @@ class Card:
             if b.width != s and b.height != s:
                 k = s / max(b.width, b.height)
                 b = b.resize((round(b.width * k), round(b.height * k)), self.Image.NEAREST)
-            self.im.paste(b, (x + (s - b.width) // 2, y + (s - b.height) // 2), b)
+            self.im.paste(b, (int(x + (s - b.width) // 2), int(y + (s - b.height) // 2)), b)
             return True
-        except Exception:
+        except Exception as ex:
+            AVISOS.append(f'{self.rel}: no se pudo dibujar {path} ({ex})')
             return False
 
     def save(self):
@@ -183,6 +193,7 @@ def _ok():
 
 # ---------------- PARTIDO ----------------
 def game(rel, liga, a, h, sa=None, sh=None, label='', chip='', gold=False, status='', lines=()):
+    """Con marcador, el nombre del perdedor va en gris (el ganador en blanco)."""
     """a / h: (nombre completo, escudo). sa/sh: marcador (None si no se ha jugado).
     chip: etiqueta arriba del marcador (fase o «Campeón 2026», dorado con gold=True).
     status: «Final», «Final · tiempo extra»… debajo del marcador. lines: texto de apoyo abajo (gris)."""
@@ -190,10 +201,13 @@ def game(rel, liga, a, h, sa=None, sh=None, label='', chip='', gold=False, statu
         return None
     c = Card(liga, rel)
     c.head(label)
+    lose = None
+    if sa is not None and sh is not None and sa != sh:
+        lose = 1 if sa > sh else 0
     for i, (nm, bd) in enumerate((a, h)):
         x = 230 if i == 0 else W - 230
         c.img(bd, (x - 105, 128, 210))
-        c.lines((x, 362), nm.upper(), 44, 360, 2, anchor='ma', min_size=24)
+        c.lines((x, 362), nm.upper(), 44, 360, 2, anchor='ma', min_size=24, fill=MUTED if lose == i else INK)
     y = 140
     if chip:
         y = c.chip(W // 2, 132, chip, gold=gold) + 18
@@ -225,7 +239,7 @@ def team(rel, liga, badge, name, sub, rec, place, status, hc=''):
     y += 64
     sz = c.text((x, y), rec, 96, max_w=330)
     rw = c.d.textlength(rec, font=font(sz))
-    c.text((x + rw + 28, y + 18), (place or '').upper(), 30, 800, 100, fill=MUTED)
+    c.text((x + rw + 28, y + 18), (place or '').upper(), 30, 800, 100, fill=GOLD if (place or '').upper().startswith('CAMPE') else MUTED)
     y += 120
     if status:
         c.lines((x, y), status, 30, W - M - x, 2, 700, fill=GRAY, min_size=22)
@@ -265,7 +279,7 @@ def player(rel, liga, name, avatar=None, panel='#1F4FC1', num=None, team_badge=N
         c.lines((x, y), stat, 30, W - M - x, 2, 700, fill=INK, min_size=20)
     fx = [f for f in facts if f and f[0] not in (None, '', '—')]
     if fx:
-        cw = (W - M - x) // max(3, len(fx))
+        cw = (W - M - x) // max(2, len(fx))
         for i, (v, l_) in enumerate(fx):
             c.text((x + i * cw, 492), str(v), 48, max_w=cw - 34)
             c.text((x + i * cw, 552), l_.upper(), 20, 700, 100, fill=MUTED, max_w=cw - 16)
@@ -298,13 +312,21 @@ def section(rel, liga, title, sub='', rows=(), feature=None):
         return c.save()
     rows = list(rows)[:4]
     rh = min(84, (H - 40 - y) // max(1, len(rows)))
+    tagw = 0   # etiqueta a la izquierda de cada fila (p. ej. el grupo) en lugar del lugar
+    if any(isinstance(r[0], str) and r[0] for r in rows):
+        tagw = int(max(c.d.textlength(str(r[0]).upper(), font=font(24, 800, 100)) for r in rows)) + 24
     for i, (n, im_, nm, line, val) in enumerate(rows):
         yy = y + i * rh
         if i:
             c.d.line([M, yy - 6, W - M, yy - 6], fill='#26302A', width=1)
-        c.text((M, yy + 8), str(n), 40, fill=MUTED, max_w=50)
-        c.img(im_, (M + 60, yy, rh - 14))
-        x = M + 60 + rh
+        if tagw:
+            c.text((M, yy + 20), str(n).upper(), 24, 800, 100, fill=MUTED, max_w=tagw - 12)
+            x0 = M + tagw
+        else:
+            c.text((M, yy + 8), str(n), 40, fill=MUTED, max_w=50)
+            x0 = M + 60
+        c.img(im_, (x0, yy, rh - 14))
+        x = x0 + rh
         vw = 0
         if val not in (None, ''):
             sz = c.text((W - M, yy + 4), str(val), 44, anchor='ra', max_w=260)

@@ -365,6 +365,9 @@ def load(local):
     return G, PL
 
 
+REC = {}   # (liga, clave) -> récord de la temporada regular; lo usan las imágenes para compartir de los coaches
+
+
 def standings(G):
     S = {k: {'w': 0, 'l': 0} for k in TEAMS}
     for g in G:
@@ -540,7 +543,8 @@ def og_image(g, A, H, tv, nac=None):
     bd = lambda k: f"/img/{'N_' if nac else ''}{k}.png"
     fin = g['fin'] and g['as'] is not None and g['hs'] is not None
     champ = fin and g['w'] == 'F'
-    chip = (f'Campeón {"Nacional " if nac else ""}{YEAR}' if champ else lbl)
+    wk_ = (g['a'] if g['as'] > g['hs'] else g['h']) if champ else None
+    chip = (f'Campeón {"Nacional " if nac else ""}{YEAR}' + (f' · {nm(wk_)}' if len(nm(wk_)) <= 22 else '') if champ else lbl)   # dice quién; el perdedor va en gris
     status = ('Final' + (f" · {g['det']}" if g.get('det') else '')) if fin else ''
     when = (long_date(g['d']) + (f" · {g['t']} h" if g['t'] else '')) if g.get('d') else ''
     lines = [when, (f'TV: {tv}' if tv and not fin else '')]
@@ -1844,6 +1848,7 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
         body += ('<h2 style="font-size:var(--fs-28);margin-top:22px">Otros equipos de la Nacional</h2><div class="more">'
                  + ''.join(f'<a href="{nteam_path(o)}"><img src="/img/N_{o}.png" alt="" width="24" height="24" style="image-rendering:pixelated;vertical-align:middle;margin-right:6px">{e(NFULL[o])}</a>' for o in keys if o != k and o in T) + '</div>')
         rec = f"{t['w']}-{t['l']}"
+        REC['NAC', k] = rec
         title = f'{n} {YEAR}: calendario, resultados y estadísticas · Conferencia Nacional ONEFA | Liga Mayor Unofficial'
         desc = f'{n} ({t["s"]}) en la Conferencia Nacional de la Liga Mayor ONEFA {YEAR}: récord {rec}, {pos}° del grupo {t["g"]}, calendario, resultados, estadísticas, head coach e historia.'
         team = {'@context': 'https://schema.org', '@type': 'SportsTeam', 'name': n, 'sport': 'Fútbol americano', 'url': URL + path,
@@ -1982,6 +1987,14 @@ def main():
     except Exception as ex:
         print('aviso: no se pudo generar el HTML de portada/nacional:', ex)
     print(f'{len(out)} páginas, {sum(c for _, c in out)} cambiaron')
+    REC.update({('14G', k): f"{v['w']}-{v['l']}" for k, v in S.items()})
+    try:
+        fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'records.json')
+        new = json.dumps({f'{a}:{b}': v for (a, b), v in sorted(REC.items())}, ensure_ascii=False, indent=0)
+        if not os.path.exists(fp) or open(fp, encoding='utf-8').read() != new:
+            open(fp, 'w', encoding='utf-8').write(new)
+    except Exception as ex:
+        print('records.json:', ex)
 
 
 if __name__ == '__main__':

@@ -984,8 +984,11 @@ def team_list_page(T, ps):
     body += f'<div class="tbl-box"><table class="roster"><thead><tr><th>#</th><th>Nombre</th><th>Pos.</th><th>Edad</th><th>Est.</th><th>Peso</th></tr></thead><tbody>{rows}</tbody></table></div><p class="note" style="margin-top:6px">Estatura en metros y peso en kilos.</p>'
     body += f'<div class="more" style="margin-top:14px"><a href="{T["url"]}">Página de {e(T["n"])} →</a><a href="/jugadores/">Todos los equipos →</a></div>'
     body += '<p class="note">Roster: Guía ONEFA 2026 de Lucio Trucíos. Edad, estatura y peso: rosters publicados por los equipos.</p>' if T['conf'] == '14 Grandes' else '<p class="note">Edad, estatura y peso: rosters publicados por los equipos. Estadísticas: Uriel González (FBA Stats).</p>'
+    import ogcards as O   # plantilla SECCIÓN: escudo, equipo y cuántos jugadores
+    og = O.section(path + 'og.png', '14' if T['conf'] == '14 Grandes' else 'nac', f'Roster {T["n"]} {YEAR}', 'Número, posición, edad, estatura y peso',
+                   feature=(T['img'], T['conf'], T['n'], 'Plantel de la temporada', str(len(ps)), 'jugadores'))
     return path, G.page(f"Roster {T['n']} {YEAR}: jugadores, edad, estatura y peso | Liga Mayor Unofficial",
-                        f"Los {len(ps)} jugadores de {T['n']} en la Liga Mayor ONEFA {YEAR} con número, posición, edad, estatura y peso.", path, CSS + body, [ld_b])
+                        f"Los {len(ps)} jugadores de {T['n']} en la Liga Mayor ONEFA {YEAR} con número, posición, edad, estatura y peso.", path, CSS + body, [ld_b], og_img=og)
 
 
 def index_page(P, teams):

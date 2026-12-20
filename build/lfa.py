@@ -1146,7 +1146,7 @@ def lfa_game_page(TN, g, D, tv, byid, HC, rec):
         ev['eventStatus'] = 'https://schema.org/EventScheduled'
     import ogcards as O   # plantilla PARTIDO: también habilita Compartir y Descargar imagen en la página
     _og = O.game(path + 'og.png', 'lfa', (A, f'/img/lfa/{a}.png'), (H, f'/img/lfa/{h}.png'), sa, sh, f'LFA · {yr}',
-                 f'Campeón {yr}' if r == 'F' else wl, r == 'F', 'Final', [f"{dd} de {dict(ene='enero', feb='febrero', mar='marzo', abr='abril', may='mayo', jun='junio', jul='julio', ago='agosto', sep='septiembre', oct='octubre', nov='noviembre', dic='diciembre').get(mm[:3].lower(), mm)} de {yr}", venue or ''])
+                 f'Campeón {yr} · {SHORT.get(a if sa > sh else h, "")}' if r == 'F' else wl, r == 'F', 'Final', [f"{dd} de {dict(ene='enero', feb='febrero', mar='marzo', abr='abril', may='mayo', jun='junio', jul='julio', ago='agosto', sep='septiembre', oct='octubre', nov='noviembre', dic='diciembre').get(mm[:3].lower(), mm)} de {yr}", venue or ''])
     ev['image'] = [G.URL + _og] if _og else ev['image']
     return page(title, desc, path, b, [ev, bld], og_img=_og or '/og-lfa.png')
 
@@ -1307,6 +1307,11 @@ def sp_line(sp, pos):
         out['D'] = f'{int(d[0] + d[1])} tackles' + (f' · {d[2]:g} sacks' if d[2] else '') + (f' · {int(d[4])} INT' if d[4] else '')
     pref = {'QB': 'P', 'RB': 'R', 'FB': 'R', 'WR': 'C', 'TE': 'C'}.get((pos or '').upper(), 'D')
     return out.get(pref) or next(iter(out.values()), '')
+
+
+def _ppos(m):
+    """« (LB)» después del nombre; nada si el movimiento no trae posición (sin «()» vacío)."""
+    return f' ({e(m["posicion"])})' if (m.get('posicion') or '').strip() else ''
 
 
 def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
@@ -1570,7 +1575,7 @@ def faltan_html(k, R, SP):
                         lid.append(lbl)
             a_ = (m.get('a') or '').upper()
             u = f'<a href="{m["url"]}">{e(m["jugador"])}</a>' if m.get('url') else e(m['jugador'])
-            items.append((bool(lid), g, f'<li>Se fue {u} ({e(m.get("posicion") or "")}) a {e(SHORT.get(a_, a_))}{" en un trade" if (m.get("tipo") or "").lower() == "trade" else ""}'
+            items.append((bool(lid), g, f'<li>Se fue {u}{_ppos(m)} a {e(SHORT.get(a_, a_))}{" en un trade" if (m.get("tipo") or "").lower() == "trade" else ""}'
                                         f'{"; en " + str(PREV["season"]) + " fue " + " y ".join(lid) if lid else ""}.</li>'))
         nec = []
         for lid, g, _ in items:
@@ -2631,7 +2636,7 @@ def build(local):
     sp = os.path.join(G.SITE, 'sitemap.xml')
     sm = open(sp, encoding='utf-8').read()
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'/lfa/[^<]*</loc>.*?</url>\n?', '', sm, flags=re.S)
-    urls = ['/lfa/', '/lfa/tabla/', '/lfa/juegos/', '/lfa/playoffs/', '/lfa/estadisticas/equipos/', '/lfa/lideres/', '/lfa/estadisticas/jugadores/', '/lfa/equipos/', '/lfa/draft/', '/lfa/movimientos/', '/lfa/de-la-onefa/', '/lfa/historia/', '/lfa/mas/', '/lfa/estadisticas/', f'/lfa/juegos/{PREV["season"]}/'] + [team_path(t['clave']) for t in teams if t['clave'] in TSLUG] + sorted({f'/lfa/juegos/{PREV["season"]}/{wslug(g[0])}/' for g in lfa_2026.RES}) + [lfa_game_path(g) for g in lfa_2026.RES]
+    urls = (['/lfa/seguidores/'] if os.path.exists(os.path.join(G.SITE, 'lfa', 'seguidores', 'index.html')) else []) + ['/lfa/', '/lfa/tabla/', '/lfa/juegos/', '/lfa/playoffs/', '/lfa/estadisticas/equipos/', '/lfa/lideres/', '/lfa/estadisticas/jugadores/', '/lfa/equipos/', '/lfa/draft/', '/lfa/movimientos/', '/lfa/de-la-onefa/', '/lfa/historia/', '/lfa/mas/', '/lfa/estadisticas/', f'/lfa/juegos/{PREV["season"]}/'] + [team_path(t['clave']) for t in teams if t['clave'] in TSLUG] + sorted({f'/lfa/juegos/{PREV["season"]}/{wslug(g[0])}/' for g in lfa_2026.RES}) + [lfa_game_path(g) for g in lfa_2026.RES]
     prof = sorted({p['url'] for P_ in R.values() for p in P_ if p.get('url') and not p.get('onefa')})
     sm = re.sub(r'<url><loc>' + re.escape(G.URL) + r'(' + '|'.join(re.escape(u) for u in prof) + r')</loc>.*?</url>\n?', '', sm, flags=re.S) if prof else sm
     prof2 = sorted({x['url'] for x in list(MOVS) + list(DPICKS) if x.get('propio') and x.get('url')} - set(prof))

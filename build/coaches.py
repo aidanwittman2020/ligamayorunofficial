@@ -37,6 +37,10 @@ CSS = '''<style>
 </style>'''
 
 
+_RF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'records.json')
+REC = json.load(open(_RF, encoding='utf-8')) if os.path.exists(_RF) else {}   # lo escribe generate.py
+
+
 def role_short(r):
     r = r.lower()
     if r.startswith('head coach'):
@@ -122,7 +126,13 @@ def coach_page(c, C):
     body += '<p class="cnote">El muñequito es un diseño provisional del sitio, no una foto. ¿Ves un dato equivocado? <a href="/contacto/">Avísanos</a>.</p>'
     desc = f'{full}, {c["role"].lower()} de {T["n"]} ({T["conf"]}): trayectoria, cuerpo técnico y equipo en la Liga Mayor ONEFA 2026.'
     ld = {'@context': 'https://schema.org', '@type': 'Person', 'name': full, 'jobTitle': c['role'], 'worksFor': {'@type': 'SportsTeam', 'name': T['n']}}
-    return J.liga_meta(G.page(f'{full}, {role_short(c["role"]).lower()} de {T["n"]} | Liga Mayor Unofficial', desc, c['url'], J.CSS + CSS + body, [ld_b, ld]),
+    # imagen para compartir: plantilla JUGADOR simple (nombre, equipo, cargo y récord del equipo si es head coach)
+    import ogcards as O
+    _av = re.search(r'src="([^"]+\.png)"', avatar(c))
+    _rec = REC.get(f'{c["liga"]}:{c["team"]}') if c['hc'] else None
+    og = O.player(c['url'] + 'og.png', c['liga'], full, _av.group(1) if _av else None, AV.uniform(c['liga'], c['team']).get('j'), None, T['img'], T['n'], c['role'],
+                  (B.get('palmares') or [''])[0], [(_rec, f'Récord {G.YEAR}'), (B.get('desde'), 'En el puesto desde')])
+    return J.liga_meta(G.page(f'{full}, {role_short(c["role"]).lower()} de {T["n"]} | Liga Mayor Unofficial', desc, c['url'], J.CSS + CSS + body, [ld_b, ld], og_img=og),
                        'nac' if c['liga'] == 'NAC' else None)
 
 

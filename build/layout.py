@@ -497,12 +497,31 @@ def main():
             new = skip_link(new)
             new = sing(new)
             new = version_escudos(new)
+            new = version_og(new)
             if new != h:
                 open(fp, 'w', encoding='utf-8').write(new)
                 n += 1
     print(f'layout: {n} páginas actualizadas')
     revisa_escudos()
     revisa_repetidas()
+
+
+_OGV = {}
+
+
+def version_og(h):
+    """og:image y twitter:image propios llevan ?v=<huella del archivo>: al cambiar la imagen cambia la dirección,
+    y el navegador, WhatsApp, Facebook y X dejan de mostrar la versión vieja guardada."""
+    import hashlib
+
+    def rep(m):
+        rel = m.group(2)
+        fp = os.path.join(SITE, rel)
+        if rel not in _OGV:
+            _OGV[rel] = hashlib.md5(open(fp, 'rb').read()).hexdigest()[:8] if os.path.exists(fp) else None
+        v = _OGV[rel]
+        return m.group(1) + rel + (f'?v={v}' if v else '') + '"'
+    return re.sub(r'(content="https://ligamayorunofficial\.com/)([^"?]+\.png)(?:\?v=[0-9a-f]+)?"', rep, h)
 
 
 def revisa_escudos():
