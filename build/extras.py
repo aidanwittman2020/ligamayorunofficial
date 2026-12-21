@@ -1029,7 +1029,7 @@ def hub_pages(P, J, local=None):
         c = _by.get(cid_)
         if c and c['rows']:
             r = c['rows'][0]
-            u_ = url.get((r[1], r[2]))
+            u_ = purl(r[1], r[2], r[0])
             _lr.append(['', (O.avatar_of(u_) if u_ else None) or f'/img/{r[1]}.png', r[0], f'{tt_} · {G.TEAMS.get(r[1], {"n": r[1]})["n"]}', f'{int(r[3]):,}'])
     og_l = O.section('/lideres/og.png', '14', f'Líderes {YEAR}', 'Pase, tierra y recepción · FBA Stats', _lr)
     out.append(('/lideres/', G.page(f'Líderes estadísticos Liga Mayor ONEFA {YEAR}: pase, tierra, recepción y defensa | Liga Mayor Unofficial',
