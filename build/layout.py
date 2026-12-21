@@ -103,23 +103,27 @@ def menu(lg):
     return [('Tabla', '/tabla/'), ('Juegos', '/juegos/2026/'), ('Equipos', '/equipos/'), ('Estadísticas', '/estadisticas/')]
 
 
+import social as _soc
+SIGUENOS = [(f'Síguenos en {n}', _soc.DESC[n][0], u) for n, u in _soc.links()]
+
+
 def mas_groups(lg):
     if lg == 'int':
         return [('Temporada', [('Calendario 2027', 'Las seis semanas y los playoffs', '/intermedia/juegos/'), ('Cómo funciona', 'Dos divisiones y el ascenso', '/intermedia/historia/')]),
                 ('Historia', [('Campeones', 'Quién ha ganado cada conferencia', '/intermedia/historia/#campeones'), ('¿Debe seguir la Intermedia?', 'Vota a favor o en contra', '/intermedia/historia/#debate')]),
                 ('Otras ligas', [('Liga Mayor', '14 Grandes y Conferencia Nacional', '/'), ('LFA', 'Liga profesional', '/lfa/')]),
-                ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', '/#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')])]
+                ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', '/#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')] + SIGUENOS)]
     if lg == 'lfa':
         return [('Temporada', [('Movimientos', 'Firmas, trades y bajas rumbo a 2027', '/lfa/movimientos/'), ('Draft 2027', 'Las selecciones de cada equipo', '/lfa/draft/'), ('Playoffs', 'Semifinales y Tazón México', '/lfa/playoffs/')]),
                 ('Historia', [('Historia de la LFA', 'Récords y equipos que ya no están', '/lfa/historia/'), ('Tazón México', 'Todos los campeones', '/lfa/historia/#campeones')]),
                 ('Jugadores', [('De la ONEFA', 'De qué equipo viene cada jugador', '/lfa/de-la-onefa/'), ('Draft y la ONEFA', 'Quién fue elegido y por qué equipo', '/prospectos-2026/')]),
-                ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', '/#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')])]
+                ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', '/#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')] + SIGUENOS)]
     b = '/nacional/' if lg == 'nac' else '/'
     return [('Temporada', [('Playoffs 2026', 'Cuartos, semifinales y final', b + 'playoffs/'), ('Qué cambia en 2027', 'Quién sube y quién baja', '/2027/')]),
             ('Equipos', [('Coaches', 'Head coaches y coordinadores de cada equipo', '/coaches/')]),
             ('Historia', [('Temporada 2026', 'Archivo: campeón, tabla final y equipos', '/2026/'), ('Temporada 2025', 'Campeón y tabla final', '/2025/'), ('Campeones desde 1978', 'Todas las finales', '/historia/'), ('Récords', 'Lo mejor desde 2021: jugadores y equipos', b + 'records/')]),
             ('LFA', [('Draft LFA 2027', 'Quién de la ONEFA fue elegido y por qué equipo', '/prospectos-2026/'), ('Movimientos LFA', 'Firmas y trades rumbo a 2027', '/lfa/movimientos/')]),
-            ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', b + '#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')])]
+            ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', b + '#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')] + SIGUENOS)]
 
 
 def active(path, lg):
@@ -152,7 +156,7 @@ def selector(lg):
 
 
 def mas_dd(lg, on):
-    g = ''.join(f'<p class="lgh">{t}</p>' + ''.join(f'<a href="{u}"><b>{x}</b><small>{d}</small></a>' for x, d, u in L) for t, L in mas_groups(lg))
+    g = ''.join(f'<p class="lgh">{t}</p>' + ''.join(f'<a href="{u}"{" target=\"_blank\" rel=\"noopener\"" if u.startswith("http") else ""}><b>{x}</b><small>{d}</small></a>' for x, d, u in L) for t, L in mas_groups(lg))
     return (f'<details class="lgdd mdd"><summary{" class=\"on\"" if on else ""}>Más{CARET}</summary><div class="lgmenu">{g}</div></details>')
 
 
@@ -479,8 +483,11 @@ def main():
             new = re.sub(r'<script id="fit-nav">.*?</script>', '', new, flags=re.S)
             new = new.replace('</body>', FJ + '</body>', 1)
             new = re.sub(r'<p class="sub flinks">.*?</p>', '', new, flags=re.S)
+            new = re.sub(r'<section class="follow".*?</section>', '', new, flags=re.S)
             if '</footer>' in new:
-                new = new.replace('</footer>', FOOT_LINKS + '</footer>', 1)
+                new = new.replace('</footer>', social.follow_html() + FOOT_LINKS + '</footer>', 1)
+            elif '</main>' in new and 'http-equiv="refresh"' not in new:   # páginas sin pie (inicio de la Nacional): al final del contenido
+                new = new.replace('</main>', social.follow_html() + '</main>', 1)
             new = re.sub(r'<script id="share-bar">.*?</script><style id="share-css">.*?</style>', '', new, flags=re.S)
             if rel not in ('index.html', 'nacional/index.html'):
                 new = new.replace('</body>', SHARE_JS + '</body>', 1)
