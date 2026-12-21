@@ -202,6 +202,15 @@ def estadio_lugar(txt):
     return (estadio(m.group(1)) + m.group(2)) if m and estadio(m.group(1)) != m.group(1) else estadio(txt)
 
 
+def es_video(u):
+    """¿El enlace es el video de ese partido (y no la página o el canal)? Si no, el botón dice «Ir al canal»."""
+    return bool(re.search(r'youtube\.com/(?:watch|live/|shorts/)|youtu\.be/|facebook\.com/(?:[^/]+/videos/|watch|reel/)|fb\.watch/|twitch\.tv/videos/|tiktok\.com/@[^/]+/video/', u or ''))
+
+
+def lbl_tx(fin, u):
+    return ('Ver repetición' if es_video(u) else 'Ir al canal') if fin else 'Ver partido'
+
+
 def rows_of(text):
     R = [r for r in csv.reader(io.StringIO(text)) if any(x.strip() for x in r)]
     if not R:
@@ -687,7 +696,7 @@ def game_page(g, G, PL, S):
     body += f'<p class="gm-meta">Liga Mayor ONEFA {YEAR} · 14 Grandes · {e(wl)}{" · reprogramado" if g.get("rep") else ""}{(" · " + e(g["det"])) if g["det"] and not g["live"] else ""}</p>'
     body += f'<div class="gm-top">{champ}{team(g["a"], A, aL, "Visitante")}{sc}{team(g["h"], H, hL, "Local")}<div class="gm-st{" live" if g["live"] else ""}" id="gm-st">{e(status)}</div></div>'
     if tv:
-        lbl = 'Ver transmisión' if g['fin'] else 'Ver partido'
+        lbl = lbl_tx(g['fin'], lk)
         body += f'<div class="wb2"><div><span>{"Se transmitió por" if g["fin"] else "Dónde ver"}</span><b>{e(tv)}</b></div>{f"<a href=\"{e(lk)}\" target=\"_blank\" rel=\"noopener\">{lbl} ▶</a>" if lk else ""}</div>'
     facts = f'<div><dt>Fecha</dt><dd>{e(long_date(g["d"]))}{" · " + e(g["t"]) + " h" if g["t"] else ""}</dd></div>'
     if stadium:
@@ -1706,7 +1715,8 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
             continue
         g = v(r, 'grupo')
         order.setdefault(g, []).append(k)
-        T[k] = {'g': g, 'w': num(v(r, 'g')) or 0, 'l': num(v(r, 'p')) or 0, 'pf': num(v(r, 'pf')) or 0, 'pa': num(v(r, 'pc')) or 0, 's': v(r, 'escuela')}
+        T[k] = {'g': g, 'w': num(v(r, 'g')) or 0, 'l': num(v(r, 'p')) or 0, 'pf': num(v(r, 'pf')) or 0, 'pa': num(v(r, 'pc')) or 0, 's': v(r, 'escuela'),
+                'gd': num(v(r, 'g por default')) or 0}   # victorias por default: ya vienen dentro de G (récord oficial)
     m = re.search(r'let TSTATS=(\{.*?\}\})[,;]', M)
     TS = json.loads(m.group(1)) if m else {}
     L = {}
@@ -1799,6 +1809,10 @@ def nac_team_pages(GS, tr, tc, STAFF, paths, M, local):
             res = f'<a href="{gp}">{res}</a>' if gp else res
             cal += f'<tr><td class="pos">{e(lbl)}</td><td class="team"><a href="{nteam_path(o)}">{"vs" if home else "en"} {e(NFULL[o])}</a></td><td class="r num">{res}</td></tr>'
         cal += ''.join(bye_row(w) for w in nbyes)
+        gd = T.get(k, {}).get('gd', 0)
+        if gd:   # el récord oficial cuenta victorias que no aparecen como partido (el rival no se presentó)
+            cal += (f'<tr class="descanso"><td class="pos">—</td><td class="team">Victoria por default (no se jugó)</td>'
+                    f'<td class="r num">G por default{" ×" + str(gd) if gd > 1 else ""}</td></tr>')
         cal_html = (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Calendario y resultados {YEAR}</h2><div class="tbl-box"><table class="cal"><thead><tr><th>Sem</th><th>Rival</th><th>Resultado</th></tr></thead><tbody>{cal}</tbody></table></div>')
         NE = dict(NEQ.get(k, {}))
         if NE.get('txt'):
@@ -1896,7 +1910,7 @@ def nac_game_page(g, P, rec, STAFF, path):
         facts += f'<div><dt>Estadio</dt><dd>{e(stadium)}</dd></div>'
     lk_ = g.get('lk') if re.match(r'https?://', g.get('lk') or '') else ''
     facts += (f'<div><dt>Transmisión</dt><dd>{e(g["tv"]) if g.get("tv") else "Sin información"}'
-              + (f' · <a href="{e(lk_)}" target="_blank" rel="noopener">{"Ver transmisión" if g["fin"] else "Ver partido"} ▶</a>' if lk_ else '') + '</dd></div>')
+              + (f' · <a href="{e(lk_)}" target="_blank" rel="noopener">{lbl_tx(g["fin"], lk_)} ▶</a>' if lk_ else '') + '</dd></div>')
     for k, lbl in ((g['a'], 'Head coach visita'), (g['h'], 'Head coach local')):
         if STAFF.get(k):
             facts += f'<div><dt>{lbl}</dt><dd>{e(STAFF[k][0])}</dd></div>'

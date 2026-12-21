@@ -16,6 +16,30 @@ e = G.e if hasattr(G, 'e') else (lambda x: str(x).replace('&', '&amp;').replace(
 ROLES = [('pase', 'passing', 'YDS'), ('tierra', 'rushing', 'YDS'), ('aire', 'receiving', 'YDS'), ('total', None, None), ('defensa', 'tackles', 'TAC'), ('sacks', 'tackles', 'SACKS')]
 
 
+def player_resolver(P, liga):
+    """Enlace al perfil de un jugador de las tablas de líderes. Nunca solo por equipo + número: en un mismo equipo
+    puede haber dos jugadores con el mismo número (Puebla #7: Patricio Hernández y Johan Heredia), así que el nombre decide."""
+    tok = lambda x: [t for t in re.findall(r'[a-z]+', G.norm(x)) if len(t) > 1]
+    idx = {}
+    for p in P:
+        if p['liga'] == liga:
+            idx.setdefault(p['team'], []).append(p)
+
+    def res(team, n, name):
+        cands = idx.get(team, [])
+        same = [p for p in cands if str(p['n']) == str(n)] if str(n or '').strip() not in ('', '0') else []
+        nt = set(tok(name))
+        score = lambda p: len(nt & set(tok(p['name'])))
+        if len(same) == 1 and (not nt or score(same[0]) > 0):
+            return same[0]['url']
+        pool = same or cands
+        best = sorted(((score(p), p) for p in pool), key=lambda x: -x[0])
+        if best and best[0][0] > 0 and (len(best) == 1 or best[0][0] > best[1][0]):
+            return best[0][1]['url']
+        return None
+    return res
+
+
 def scrim(p):
     """Yardas totales: tierra + recepción + regresos (tabla 'allpurpose' de FBA; si no está, tierra + recepción)."""
     m = p.get('xs') or {}
@@ -962,7 +986,7 @@ def hub_pages(P, J, local=None):
     m = re.search(r'let STATS=(\[.*?\]);\n', M, re.S)
     cut = re.search(r"let STATS_CUTOFF='([^']*)'", M)
     st = json.loads(m.group(1)) if m else []
-    url = {(p['team'], p['n']): p['url'] for p in P if p['liga'] == '14G'}
+    purl = player_resolver(P, '14G')
     nav, ld = G.crumbs([('Inicio', '/'), ('Líderes', None)])
     body = nav + f'<h1 class="gm-h1">Líderes estadísticos Liga Mayor ONEFA {YEAR}</h1><p class="gm-meta">14 Grandes · {"temporada regular completa" if cut and re.search(r"(\d+)", cut.group(1)) and int(re.search(r"(\d+)", cut.group(1)).group(1)) >= 10 else "temporada regular" + (" · " + e(cut.group(1)) if cut else "")} · FBA Stats.</p>'
     LX = lx_data(P)
@@ -985,7 +1009,7 @@ def hub_pages(P, J, local=None):
             n_ = 1 + sum(1 for y in rr if y[3] > r[3])
             rk = ('T-' if sum(1 for y in rr if y[3] == r[3]) > 1 else '') + str(n_)
             T = G.TEAMS.get(r[1], {'n': r[1]})
-            who = f'<a href="{url[(r[1], r[2])]}">{e(r[0])}</a>' if (r[1], r[2]) in url else e(r[0])
+            who = (lambda u: f'<a href="{u}">{e(r[0])}</a>' if u else e(r[0]))(purl(r[1], r[2], r[0]))
             vals = ''
             for j, col in enumerate(c['cols']):
                 ast = col == 'TD' and c['id'] in ('rb', 'wr') and f"{r[1]}|{r[2]}" in LX['tdt']
@@ -1022,7 +1046,7 @@ def hub_pages(P, J, local=None):
               ('WR', 'Recepción', 'Yardas por recepción', [('yds', 'YDS'), ('rec', 'REC')]), ('YM', 'Total', 'Yardas totales', [('yds', 'YDS')]),
               ('TK', 'Defensa', 'Tackles', [('tack', 'TAC')]), ('SK', 'Defensa', 'Sacks', [('sack', 'SACKS')]), ('IN', 'Defensa', 'Intercepciones', [('int', 'INT')]),
               ('PT', 'Pateo', 'Puntos', [('pts', 'PTS')]), ('FG', 'Pateo', 'Goles de campo', [('fg', 'FG')])]
-        nurl = {(p['team'], str(p['n'])): p['url'] for p in P if p['liga'] == 'NAC'}
+        nurl = player_resolver(P, 'NAC')
         ncut = next((lv(r, 'jugador') for r in lr if lv(r, 'categoria').lower() == 'corte'), '')
         try:   # si ya hay juegos de playoffs en la Nacional, la temporada regular terminó
             nfin = any(r and r[0].strip() in ('CF', 'SF', 'F') for r in G.rows_of(G.fetch('njuegos', local))[0])
@@ -1043,7 +1067,7 @@ def hub_pages(P, J, local=None):
                 n_ = 1 + sum(1 for y in rr if nu(lv(y, cols[0][0])) > v0)
                 rk = ('T-' if sum(1 for y in rr if nu(lv(y, cols[0][0])) == v0) > 1 else '') + str(n_)
                 num_ = lv(r, 'numero')
-                u = nurl.get((k, num_))
+                u = nurl(k, num_, lv(r, 'jugador'))
                 who = f'<a href="{u}">{e(lv(r, "jugador"))}</a>' if u else e(lv(r, 'jugador'))
                 vals = ''.join(f'<div class="{"v2" if j else "v1"}"><b class="num">{(nu(lv(r, c)) or 0):,}</b><span>{e(lab)}</span></div>' for j, (c, lab) in enumerate(cols))
                 lis += (f'<li class="rk{" top" if n_ == 1 else ""}"><span class="rn">{rk}</span><img class="badge" src="/img/N_{k}.png" alt="" width="36" height="36">'
@@ -1058,7 +1082,7 @@ def hub_pages(P, J, local=None):
             if rr:
                 r = rr[0]
                 k_ = lv(r, 'equipo').upper()
-                u_ = nurl.get((k_, lv(r, 'numero')))
+                u_ = nurl(k_, lv(r, 'numero'), lv(r, 'jugador'))
                 _lr.append(['', (O.avatar_of(u_) if u_ else None) or f'/img/N_{k_}.png', lv(r, 'jugador'), f'{tt_} · {G.NFULL[k_]}', f'{nu(lv(r, "yds")):,}'])
         og_nl = O.section('/nacional/lideres/og.png', 'nac', f'Líderes {YEAR}', 'Pase, tierra y recepción · FBA Stats', _lr)
         out.append(('/nacional/lideres/', G.page(f'Líderes estadísticos Conferencia Nacional ONEFA {YEAR}: pase, tierra, recepción y defensa | Liga Mayor Unofficial',
@@ -1093,7 +1117,7 @@ def hub_pages(P, J, local=None):
     for cid_, tt_ in (('qb', 'Yardas de pase'), ('rb', 'Yardas por tierra'), ('wr', 'Yardas por recepción'), ('tk', 'Tackles')):
         c = by_.get(cid_)
         if c and c['rows']:
-            B14.append((tt_, c['cols'][0] if c.get('cols') else '', [((f'<a href="{url[(r[1], r[2])]}">{e(r[0])}</a>' if (r[1], r[2]) in url else e(r[0])), f'/img/{r[1]}.png',
+            B14.append((tt_, c['cols'][0] if c.get('cols') else '', [((lambda u: f'<a href="{u}">{e(r[0])}</a>' if u else e(r[0]))(purl(r[1], r[2], r[0])), f'/img/{r[1]}.png',
                                                                     f'#{r[2]} · {G.TEAMS.get(r[1], {"n": r[1]})["n"]}', r[3]) for r in c['rows'][:3]]))
     t3 = top3_html(B14)
     if t3:
@@ -1107,7 +1131,7 @@ def hub_pages(P, J, local=None):
     try:
         _nl, _nc = lr, lc
         _nv = lambda r, n: (r[_nc[n]] if n in _nc and _nc[n] < len(r) else '').strip()
-        _nu = {(p['team'], str(p['n'])): p['url'] for p in P if p['liga'] == 'NAC'}
+        _nu = player_resolver(P, 'NAC')
         _num = lambda x: float(str(x).replace(',', '') or 0) if str(x).replace(',', '').replace('.', '', 1).isdigit() else None
         for cid_, tt_, col_, lab_ in (('QB', 'Yardas de pase', 'yds', 'YDS'), ('RB', 'Yardas por tierra', 'yds', 'YDS'), ('WR', 'Yardas por recepción', 'yds', 'YDS'), ('TK', 'Tackles', 'tack', 'TACK')):
             rr = [r for r in _nl if _nv(r, 'categoria').upper() == cid_ and _nv(r, 'equipo').upper() in G.NFULL and _num(_nv(r, col_)) is not None]
@@ -1115,7 +1139,7 @@ def hub_pages(P, J, local=None):
             rows_ = []
             for r in rr[:3]:
                 k_, n_ = _nv(r, 'equipo').upper(), _nv(r, 'numero')
-                u_ = _nu.get((k_, n_))
+                u_ = _nu(k_, n_, _nv(r, 'jugador'))
                 rows_.append(((f'<a href="{u_}">{e(_nv(r, "jugador"))}</a>' if u_ else e(_nv(r, 'jugador'))), f'/img/N_{k_}.png', (f'#{n_} · ' if n_ and n_ != '0' else '') + G.NFULL[k_], _num(_nv(r, col_))))
             if rows_:
                 BN.append((tt_, lab_, rows_))

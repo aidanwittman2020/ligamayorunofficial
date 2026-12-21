@@ -32,7 +32,8 @@ def _fz(a, b):
 
 
 # MexFBA con otro nombre de pila (confirmados en Cover Cero): (equipo, número, nombre en MexFBA) -> nombre del perfil
-MX_ALIAS = {('LAN', '18', 'Emmanuel Premio'): 'Tonathiu Premio', ('LAN', '2', 'Manuel Rivera'): 'Roberto Rivera'}
+MX_ALIAS = {('LAN', '18', 'Emmanuel Premio'): 'Tonathiu Premio', ('LAN', '2', 'Manuel Rivera'): 'Roberto Rivera',
+            ('AGU', '7', 'Andrés Bautista'): 'Emiliano Bautista Leyva'}   # Andrés Emiliano Bautista Leyva: un solo perfil
 
 
 def _loose(a, b):

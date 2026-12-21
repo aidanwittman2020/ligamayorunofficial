@@ -711,3 +711,5 @@ html[data-theme="dark"] .tsc i.top{color:#E9BE3F!important}
 /* LFA e Intermedia: la columna principal conserva su orden (el bloque «Elige tu equipo» va primero) */
 .lhome .hmain>*,.ihome .hmain>*{order:0!important}
 @media (max-width:1023px){.lhome .hfav,.ihome .hfav{order:0!important}}
+/* menú «Más»: se puede subir y bajar cuando no cabe en la pantalla */
+.lgmenu{max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3A4540 transparent}.lgmenu::-webkit-scrollbar{width:8px}.lgmenu::-webkit-scrollbar-thumb{background:#3A4540;border-radius:4px}

@@ -657,7 +657,7 @@ function nacFav(tk2){
   <div class="hfav-l"><button type="button" class="lk" data-team="${FAV}">Ver el equipo →</button><a href="/nacional/comparar/?a=${FAV}">Compáralo con otro equipo →</a><button type="button" data-favclear="1">Cambiar equipo</button></div></section>`}
 function nacInicio(){
   const RR={};GAMES.forEach(x=>{if(!/^\d+$/.test(x.r)||!gFin(x))return;[[x.a,x.as,x.hs],[x.h,x.hs,x.as]].forEach(([k,m,o])=>{const s=RR[k]=RR[k]||{w:0,l:0,pf:0,pa:0};s.pf+=m;s.pa+=o;m>o?s.w++:s.l++})});
-  const tk2=k=>{const t=tk(k),s=RR[k];return s?Object.assign({},t,s):t};
+  const tk2=k=>tk(k); // récord oficial de la tabla (Nacional_Tabla): incluye las victorias por default
   const g=nacHero();const off=typeof OFF==='string'&&Date.now()<OFF_HASTA?OFF:'';let h='';
   if(g){const fin=gFin(g),lv=gLive(g),A=tk(g.a),H=tk(g.h),aw=fin&&g.as>g.hs,hw=fin&&g.hs>g.as;
     const champ=fin&&g.r==='F'?(aw?A:H):null,runner=champ?(aw?H:A):null;

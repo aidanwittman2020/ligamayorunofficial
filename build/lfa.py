@@ -202,10 +202,11 @@ def movs_html(M, k=None):
         tag = (f'<b style="background:{MOV_COLOR.get(G.norm(t), "#555")};color:#fff;font-size:var(--fs-11);letter-spacing:.06em;padding:1px 5px;border-radius:3px">{e(t.upper())}</b>' if t else '')
         med = ' · '.join(x for x in (m.get('estatura', ''), m.get('peso', '')) if x)
         sub = ' · '.join(e(x) for x in (m.get('procedencia', ''), m.get('detalle', '')) if x)
-        rows += (f'<tr><td class="hm" style="white-space:nowrap">{mov_fecha(m.get("fecha"))}</td><td>{tag}</td>'
-                 f'<td class="tm"><b>{f'<a href="{m["url"]}" style="color:inherit">{e(m["jugador"])}</a>' if m.get("url") else e(m["jugador"])}</b> <small style="color:var(--muted)">{e(m.get("posicion", ""))}</small>'
-                 + (f'<div style="font-size:var(--fs-12);font-weight:400;color:var(--muted);white-space:normal">{sub}</div>' if sub else '') + '</td>'
-                 f'<td class="tm">{mov_lado(m.get("de"))}</td><td class="tm">{mov_lado(m.get("a"))}</td><td class="hm">{e(med) or "—"}</td></tr>')
+        sub2 = ' · '.join(x for x in (sub, e(med)) if x)
+        rows += (f'<tr><td class="mvd">{mov_fecha(m.get("fecha"))}</td><td class="mvk">{tag}</td>'
+                 f'<td class="mvj"><b>{f'<a href="{m["url"]}" style="color:inherit">{e(m["jugador"])}</a>' if m.get("url") else e(m["jugador"])}</b> <small style="color:var(--muted)">{e(m.get("posicion", ""))}</small>'
+                 + (f'<div class="mvs">{sub2}</div>' if sub2 else '') + '</td>'
+                 f'<td class="mvm"><span>{mov_lado(m.get("de"))}</span><span class="mva" aria-label="a">→</span><span>{mov_lado(m.get("a"))}</span></td></tr>')
     cards = ''
     for m in M:
         t = m.get('tipo', '')
@@ -219,8 +220,14 @@ def movs_html(M, k=None):
            '.mvc li{padding:10px 12px;border-top:1px solid var(--line);display:grid;gap:4px}.mvc li:first-child{border-top:0}'
            '.mvc-1{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:var(--fs-16)}.mvc-1 small{color:var(--muted)}.mvc-1 img{width:22px;height:22px}'
            '.mvc-2{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:var(--fs-12);color:var(--muted)}.mvc-2 img{width:18px;height:18px}.mvc-2 a{color:var(--muted)!important}'
-           '.mvc-3{font-size:var(--fs-12);color:var(--muted)}@media (max-width:640px){.mvt{display:none}.mvc{display:block}}</style>')
-    return (css + f'<ul class="mvc">{cards}</ul><div class="tbl-box mvt"><table class="lt"><thead><tr><th class="hm">Fecha</th><th>Tipo</th><th class="tm">Jugador</th><th class="tm">De</th><th class="tm">A</th><th class="hm">Est. · peso</th></tr></thead>'
+           '.mvc-3{font-size:var(--fs-12);color:var(--muted)}@media (max-width:640px){.mvt{display:none}.mvc{display:block}}'
+           # tabla compacta: 4 columnas que caben en el recuadro, sin barra horizontal
+           '.mvt{overflow-x:visible}.mvt .lt{table-layout:auto}.mvt .lt td,.mvt .lt th{text-align:left;vertical-align:middle;padding:8px 10px}'
+           '.mvt .mvd{white-space:nowrap;color:var(--muted);font-size:var(--fs-14)}.mvt .mvk{white-space:nowrap}'
+           '.mvt .mvj{font-size:var(--fs-14)}.mvt .mvs{font-size:var(--fs-12);font-weight:400;color:var(--muted);white-space:normal;margin-top:2px}'
+           '.mvt .mvm{white-space:nowrap}.mvt .mvm>span{display:inline-flex;align-items:center;vertical-align:middle}.mvt .mva{margin:0 8px;color:var(--muted)}'
+           '.mvt .lch{width:24px;height:24px}</style>')
+    return (css + f'<ul class="mvc">{cards}</ul><div class="tbl-box mvt"><table class="lt"><thead><tr><th>Fecha</th><th>Tipo</th><th>Jugador</th><th>De → A</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
 
 
