@@ -1363,7 +1363,7 @@ def patch_team_facts(G):
             y += ('<span class="yhist">' + ''.join(f'<span><b>{yr}:</b> {e(t)}</span>' for yr, t in sorted(hy.items(), reverse=True))
                   + '<small>Años anteriores: <a href="https://www.clarosports.com/futbol-americano/calendario-completo-onefa-2025/" rel="noopener">Claro Sports</a> y <a href="https://receptor.com.mx/2023/09/17/standings-liga-mayor-onefa-2023/" rel="noopener">Receptor</a>.</small></span>')
         new = re.sub(r'<p class="y26">.*?</p>', '', new, count=1, flags=re.S)
-        new = re.sub(r'(<h2 style="font-size:var(--fs-28);margin-top:22px">El equipo</h2>\s*<div class="card">)', lambda m: m.group(1) + f'<p class="y26">{y}</p>', new, count=1)
+        new = re.sub(r'(<h2 style="font-size:(?:var\(--fs-28\)|28px);margin-top:22px">El equipo</h2>\s*<div class="card">)', lambda m: m.group(1) + f'<p class="y26">{y}</p>', new, count=1)
         bl = (INFO.get(r['k']) or [None] * 6)[5]
         if bl:  # la descripción del equipo (rumbo a la siguiente temporada) sale de INFO en site/index.html
             new = re.sub(r'(<p class="y26">.*?</p>)\s*<p(?: class="tblurb")?>.*?</p>', lambda m: m.group(1) + f'<p class="tblurb">{e(bl)}</p>', new, count=1, flags=re.S)
