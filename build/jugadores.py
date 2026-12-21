@@ -930,7 +930,7 @@ def _player_page(p, P):
             except Exception:
                 pass
     body += MX.section(p, team)
-    body += ('<h2 style="font-size:var(--fs-28);margin-top:22px">Trayectoria</h2><div class="tbl-box"><table class="qs"><thead><tr><th>Año</th><th>Equipo</th><th>Liga</th><th>Estadísticas</th></tr></thead><tbody>' + ''.join(
+    body += ('<h2 style="font-size:var(--fs-28);margin-top:22px">Trayectoria</h2><div class="tbl-box"><table class="qs tray"><thead><tr><th>Año</th><th class="team">Equipo</th><th>Liga</th><th>Estadísticas</th></tr></thead><tbody>' + ''.join(
         f'<tr><td>{y}</td><td class="team"><{"a href=\"" + t_["url"] + "\"" if t_.get("url") else "span"} style="display:inline-flex;gap:6px;align-items:center;color:inherit">'
         + (f'<img src="{t_["img"]}" alt="" width="22" height="22" style="image-rendering:pixelated">' if t_.get('img') else '') + f'{e(t_["n"])}</{"a" if t_.get("url") else "span"}></td><td>{lg_}</td><td>{e(st_)}</td></tr>'
         for y, t_, lg_, st_ in tray) + '</tbody></table></div>')

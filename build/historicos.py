@@ -211,7 +211,7 @@ def page(G, J, MX, g, YEAR):
         su = f'{TT["url"]}{y}/' if y < YEAR and TT['url'].endswith('/') else TT['url']
         trs += (f'<tr><td>{y}</td><td class="team"><a href="{su}" style="display:inline-flex;gap:6px;align-items:center;color:inherit"><img src="{TT["img"]}" alt="" width="22" height="22">{e(TT["n"])}</a></td>'
                 f'<td>{"ONEFA" if l == "14G" else "ONEFA Nac."}</td><td>{e(MX.summary(st) or "—")}</td></tr>')
-    body += (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Trayectoria</h2><div class="tbl-box"><table class="qs"><thead><tr><th>Año</th><th>Equipo</th><th>Liga</th><th>Estadísticas</th></tr></thead>'
+    body += (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Trayectoria</h2><div class="tbl-box"><table class="qs tray"><thead><tr><th>Año</th><th class="team">Equipo</th><th>Liga</th><th>Estadísticas</th></tr></thead>'
              f'<tbody>{trs}</tbody></table></div>')
     body += f'<p class="sub" style="margin-top:14px"><a href="{T["url"]}">{e(T["n"])} →</a> · <a href="/jugadores/historicos/">Todos los jugadores históricos →</a></p>'
     names = ', '.join(_team(J, l, kk)['n'] for l, kk in eq)

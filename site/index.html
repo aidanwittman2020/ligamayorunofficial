@@ -1207,7 +1207,7 @@ function heroHTML(g,rk,R){
     return`<div class="ht${r?' r':''}${fin&&((k===g.a)!==(g.as>g.hs))?' lose':''}" data-team="${k}">${abbr(k)}<div><small>#${rk[k]} · ${home?'Local':'Visitante'}</small><b>${TEAMS[k].n}</b><small>${rc.w}-${rc.l} temp. regular${unb}</small></div></div>`};
   const meta=[`${g.d} · ${g.t} h`,I?I[1]:'',W.tv?'TV: '+W.tv:''].filter(Boolean).join(' · ');
   const cal=(!fin&&!lv&&gDate(g))?calHTML(g):'';
-  const btn=W.lk?`<a class="h-tv" href="${W.lk}" target="_blank" rel="noopener">${lv?'Ver en vivo':fin?'Ver repetición':'Dónde verla'}</a>`:W.tv?`<span class="h-tvt">${fin?'Se transmitió por':'Por'} ${W.tv}</span>`:'';
+  const btn=W.lk?`<a class="h-tv" href="${W.lk}" target="_blank" rel="noopener">${lv?'Ver en vivo':fin?(/youtube\.com\/(watch|live\/|shorts\/)|youtu\.be\/|\/videos\/|fb\.watch\/|facebook\.com\/(watch|reel\/)/.test(W.lk)?'Ver repetición':'Ir al canal'):'Dónde verla'}</a>`:W.tv?`<span class="h-tvt">${fin?'Se transmitió por':'Por'} ${W.tv}</span>`:'';
   const gp=k=>Math.max(1,R[k].w+R[k].l);
   const cmp=[['Pts a favor / juego',k=>R[k].pf/gp(k),1],['Pts en contra / juego',k=>R[k].pa/gp(k),1],['Diferencia',k=>R[k].pf-R[k].pa,0]].map(([l,f,dec])=>{
     const a=f(g.a),h=f(g.h),fm=v=>dec?v.toFixed(1):(v>0?'+':'')+v;const sa=Math.abs(a),sh=Math.abs(h),pa=sa+sh?sa/(sa+sh)*100:50;

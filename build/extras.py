@@ -657,7 +657,7 @@ def y2027_page(J):
     for k, n in G.NFULL.items():
         if k == 'LQR':
             continue
-        nc.append((n, f'<a class="t27" href="{G.nteam_path(k)}"><img src="/img/N_{k}.png" alt="" width="40" height="40"><div><b>{e(n)}</b><p>{e((NEQ.get(k) or {}).get("txt", ""))}</p></div></a>'))
+        nc.append((n, f'<a class="t27" href="{G.nteam_path(k)}"><img src="/img/N_{k}.png" alt="" width="40" height="40"><div><b>{e(n)}</b><p>{e(G.DR.clean((NEQ.get(k) or {}).get("txt", ""), G.nteam_path(k)))}</p></div></a>'))
     nc.append(('Zorros CETYS', f'<a class="t27 new" href="/equipos/{G.SLUG["CET"]}/"><img src="/img/CET.png" alt="" width="40" height="40"><div><b>Zorros CETYS <span class="xp dn">Baja</span></b><p>{e((G.INFO.get("CET") or [""] * 6)[5])}</p></div></a>'))
     nc.sort(key=lambda c: G.norm(c[0]))
     body += ('<h2 style="font-size:var(--fs-28);margin-top:22px">La Conferencia Nacional en 2027</h2><p class="sub" style="margin:-2px 0 6px">Cómo les fue en 2026. Leones Anáhuac Querétaro sube y Zorros CETYS llega desde los 14 Grandes.</p>'
@@ -753,8 +753,8 @@ def stats_ssr(out):
         v = vals[i]; k = vals.index(v)
         rk = '' if v is None else ('T-' if k + 1 < len(vals) and vals[k + 1] == v else '') + str(k + 1)
         tr += (f'<tr><td class="num rk">{rk}</td><td class="team"><div class="dtn"><img class="stb" src="/img/{e(p[1])}.png" alt="" width="28" height="28" loading="lazy"><div>'
-               f'<a href="{e(p[8])}" title="{e(p[0])}"><span class="fn">{e(p[0])}</span><span class="sn">{e(p[13] if len(p) > 13 else p[0])}</span></a>'
-               f'<small><span class="fn">{e(p[2])}</span><span class="sn">{e(p[1])}</span> · {e(p[3])}{" #" + str(p[4]) if p[4] != "" else ""}</small></div></div></td>'
+               + (f'<a href="{e(p[8])}" title="{e(p[0])}">' if p[8] else f'<b title="{e(p[0])}" style="font-weight:inherit">') + f'<span class="fn">{e(p[0])}</span><span class="sn">{e(p[13] if len(p) > 13 else p[0])}</span>' + ('</a>' if p[8] else '</b>')
+               + f'<small><span class="fn">{e(p[2])}</span><span class="sn">{e(p[1])}</span> · {e(p[3])}{" #" + str(p[4]) if p[4] != "" else ""}</small></div></div></td>'
                + ''.join(f'<td class="num{" on" if kk == "yds" else ""}">{fmt(f(p), d)}</td>' for kk, (lab, t, f, d) in zip(keys, cols)) + '</tr>')
     table = f'<thead><tr><th class="num">#</th><th>Jugador</th>{th}</tr></thead><tbody>{tr}</tbody>'
     note = f'{len(R)} jugadores · ordenados por yardas'
@@ -890,7 +890,7 @@ function draw(){
  const th=C.cols.map(c=>`<th class="num${c[0]===col[0]?' on':''}" aria-sort="${c[0]===col[0]?(S.dir<0?'descending':'ascending'):'none'}"><button type="button" data-c="${E(c[0])}" title="${E(c[1])}">${E(c[5]||c[0])}</button></th>`).join('');
  const tr=R.map((p,i)=>{const v=vals[i];let k=vals.indexOf(v);const tie=v!=null&&(vals[k+1]===v);const rk=v==null?'':(tie?'T-':'')+(k+1);
   const sep=v==null&&(i===0||vals[i-1]!=null)?`<tr class="stsep"><td colspan="${C.cols.length+2}">Sin ${E(col[1].toLowerCase())} registrados</td></tr>`:'';
-  return sep+`<tr><td class="num rk">${rk}</td><td class="team"><div class="dtn"><img class="stb" src="/img/${p[10]==='NAC'?'N_':''}${E(p[1])}.png" alt="" width="28" height="28" loading="lazy"><div><a href="${E(p[8])}" title="${E(p[0])}"><span class="fn">${E(p[0])}</span><span class="sn">${E(SHORT(p))}</span></a><small><span class="fn">${E(p[2])}</span><span class="sn">${E(p[1])}</span> · ${E(p[3])}${p[4]!==''?' #'+E(p[4]):''}</small></div></div></td>`+
+  return sep+`<tr><td class="num rk">${rk}</td><td class="team"><div class="dtn"><img class="stb" src="/img/${p[10]==='NAC'?'N_':''}${E(p[1])}.png" alt="" width="28" height="28" loading="lazy"><div>${p[8]?`<a href="${E(p[8])}" title="${E(p[0])}">`:`<b title="${E(p[0])}" style="font-weight:inherit">`}<span class="fn">${E(p[0])}</span><span class="sn">${E(SHORT(p))}</span>${p[8]?`</a>`:`</b>`}<small><span class="fn">${E(p[2])}</span><span class="sn">${E(p[1])}</span> · ${E(p[3])}${p[4]!==''?' #'+E(p[4]):''}</small></div></div></td>`+
   C.cols.map(c=>`<td class="num${c[0]===col[0]?' on':''}">${fmt(c[2](p),c[3])}</td>`).join('')+'</tr>'}).join('');
  $('stt').innerHTML=`<thead><tr><th class="num">#</th><th>Jugador</th>${th}</tr></thead><tbody>${tr||`<tr><td colspan="${C.cols.length+2}" class="sub">Sin jugadores con ese filtro.</td></tr>`}</tbody>`;
  $('stn').textContent=`${R.length} jugador${R.length===1?'':'es'} · ordenados por ${col[1].toLowerCase()}`+(min?` · mínimo ${min[2]}${out?` (${out} con menos no aparecen)`:''}`:'')+(S.liga==='NAC'?' · de la Nacional: líderes de FBA y, para el resto, MexFBA'+(S.cat==='pateo'?'; «Puntos» son los puntos totales que publica la Nacional (pateo y touchdowns), sin desglose de goles de campo':''):'');
@@ -1045,7 +1045,7 @@ def hub_pages(P, J, local=None):
         NC = [('QB', 'Pase', 'Yardas de pase', [('yds', 'YDS'), ('td', 'TD')]), ('RB', 'Tierra', 'Yardas por tierra', [('yds', 'YDS'), ('td', 'TD')]),
               ('WR', 'Recepción', 'Yardas por recepción', [('yds', 'YDS'), ('rec', 'REC')]), ('YM', 'Total', 'Yardas totales', [('yds', 'YDS')]),
               ('TK', 'Defensa', 'Tackles', [('tack', 'TAC')]), ('SK', 'Defensa', 'Sacks', [('sack', 'SACKS')]), ('IN', 'Defensa', 'Intercepciones', [('int', 'INT')]),
-              ('PT', 'Pateo', 'Puntos', [('pts', 'PTS')]), ('FG', 'Pateo', 'Goles de campo', [('fg', 'FG')])]
+              ('PT', 'Anotaciones', 'Puntos totales', [('pts', 'PTS')]), ('FG', 'Pateo', 'Goles de campo', [('fg', 'FG')])]
         nurl = player_resolver(P, 'NAC')
         ncut = next((lv(r, 'jugador') for r in lr if lv(r, 'categoria').lower() == 'corte'), '')
         try:   # si ya hay juegos de playoffs en la Nacional, la temporada regular terminó

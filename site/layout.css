@@ -606,7 +606,7 @@ a.wg:hover{border-color:var(--accent)}
   .home .cd-sc{font-size:var(--fs-40)}
 }
 /* tabla y líderes de la barra lateral */
-.mt td.tq{display:flex;align-items:center;gap:8px}
+.mt td{vertical-align:middle}.mt td.tq{display:table-cell;white-space:nowrap}.mt td.tq img{vertical-align:middle;margin-right:8px}   /* celda normal de tabla: así la línea de corte y las de cada renglón quedan rectas */
 .mt td.tq img{width:20px;height:20px;flex:none;image-rendering:pixelated}
 .ldr2{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .ldr2>img{width:28px;height:28px;image-rendering:pixelated}
@@ -720,3 +720,8 @@ footer.seo:has(>.wrap-f)>.follow,footer.seo:has(>.wrap-f)>.flinks{max-width:640p
 @media (min-width:769px){footer.seo:has(>.wrap-f)>.follow,footer.seo:has(>.wrap-f)>.flinks{max-width:1280px;padding-left:32px;padding-right:32px}}
 footer.seo:has(>.wrap-f)>.flinks{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}@media (min-width:769px){footer.seo:has(>.wrap-f)>.flinks{padding-bottom:24px}}
 footer.seo:has(>.wrap-f)>.flinks{margin-left:auto!important;margin-right:auto!important}
+
+/* Trayectoria (perfiles LFA): el escudo de la ONEFA del mismo tamaño y alineado con el nombre, igual que los de la LFA */
+table.qs td.team .org{display:inline-flex;gap:6px;align-items:center;color:inherit;font-weight:inherit}table.qs td.team .org img{width:22px!important;height:22px!important;flex:none;margin:0;vertical-align:middle;image-rendering:pixelated}table.qs td{vertical-align:middle}
+/* Trayectoria: el encabezado «Equipo» alineado con los nombres de los equipos (en todos los perfiles) */
+table.qs:has(td.team) th:nth-child(2),table.qs.tray th.team,table.qs:has(td.team) td.team{text-align:left!important}

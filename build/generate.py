@@ -1561,7 +1561,7 @@ def nac_card(g):
     aL = g['fin'] and g['as'] < g['hs']
     hL = g['fin'] and g['hs'] < g['as']
     when = f"{g['d']} · {g['t']} h" if g.get('t') else g['d']
-    meta = ('Final · ' + g['d']) if g['fin'] else (when or 'Por definir')
+    meta = (('Final · ' + g['d']) if g['d'] else 'Final') if g['fin'] else (when or 'Por definir')
     if g['fin'] and re.search(r'tiempo extra|\bOT\b|\bTE\b', g.get('det') or '', re.I):
         meta += ' · Tiempo extra'
     if g.get('tv'):
@@ -1905,7 +1905,7 @@ def nac_game_page(g, P, rec, STAFF, path):
     body += f'<p class="gm-meta">Liga Mayor ONEFA {YEAR} · Conferencia Nacional · {e(wl)}{(" · " + e(g["det"])) if g["det"] and not g["live"] else ""}</p>'
     ns = lambda k: NFULL[k]
     body += f'<div class="gm-top">{champ}{team(g["a"], ns(g["a"]), aL, "Visitante")}{sc}{team(g["h"], ns(g["h"]), hL, "Local")}<div class="gm-st{" live" if g["live"] else ""}">{e(status)}</div></div>'
-    facts = f'<div><dt>Fecha</dt><dd>{e(long_date(g["d"])) if g["d"] else "Por definir"}{" · " + e(g["t"]) + " h" if g["t"] else ""}</dd></div>'
+    facts = f'<div><dt>Fecha</dt><dd>{e(long_date(g["d"])) if g["d"] else ("Fecha no registrada" if g["fin"] else "Por definir")}{" · " + e(g["t"]) + " h" if g["t"] else ""}</dd></div>'
     if stadium:
         facts += f'<div><dt>Estadio</dt><dd>{e(stadium)}</dd></div>'
     lk_ = g.get('lk') if re.match(r'https?://', g.get('lk') or '') else ''
