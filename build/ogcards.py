@@ -163,7 +163,8 @@ class Card:
             x, y, s = box
             r = max(1, s // max(b.width, b.height))
             b = b.resize((b.width * r, b.height * r), self.Image.NEAREST) if r >= 1 and b.width * r <= s else b
-            if b.width != s and b.height != s:
+            fits = b.width <= s and b.height <= s
+            if b.width != s and b.height != s and not (fits and (r >= 2 or max(b.width, b.height) >= s * .6)):   # si ya cabe (múltiplo exacto ×2, ×3… o ya grande) se queda así, nítido; si no cabe, se ajusta a la caja
                 k = s / max(b.width, b.height)
                 b = b.resize((round(b.width * k), round(b.height * k)), self.Image.NEAREST)
             self.im.paste(b, (int(x + (s - b.width) // 2), int(y + (s - b.height) // 2)), b)
@@ -250,7 +251,7 @@ def team(rel, liga, badge, name, sub, rec, place, status, hc=''):
 
 
 # ---------------- JUGADOR ----------------
-def player(rel, liga, name, avatar=None, panel='#1F4FC1', num=None, team_badge=None, team_name='', pos='', stat='', facts=()):
+def player(rel, liga, name, avatar=None, panel='#1F4FC1', num=None, team_badge=None, team_name='', pos='', stat='', facts=(), kicker='', note=''):
     """facts: [(valor, ETIQUETA)]; las que no tienen valor se omiten. Sin avatar: sin panel, el texto ocupa todo el ancho."""
     if not _ok():
         return None
@@ -270,6 +271,9 @@ def player(rel, liga, name, avatar=None, panel='#1F4FC1', num=None, team_badge=N
     if num not in (None, ''):
         c.text((x, y), f'#{num}', 44, fill=GRAY)
         y += 54
+    if kicker:   # etiqueta arriba del nombre, en el color de la liga (p. ej. «NUEVO HEAD COACH»)
+        c.text((x, y), kicker.upper(), 30, 800, 100, fill=c.acc)
+        y += 44
     y = c.lines((x, y), name.upper(), 64, W - M - x, 2, min_size=34, gap=1.08) + 6
     if team_badge:
         c.img(team_badge, (x, y, 48))
@@ -283,6 +287,8 @@ def player(rel, liga, name, avatar=None, panel='#1F4FC1', num=None, team_badge=N
         for i, (v, l_) in enumerate(fx):
             c.text((x + i * cw, 492), str(v), 48, max_w=cw - 34)
             c.text((x + i * cw, 552), l_.upper(), 20, 700, 100, fill=MUTED, max_w=cw - 16)
+    if note:   # letra chica arriba de la barra (p. ej. la fuente)
+        c.text((x, 586), note, 18, 600, fill=MUTED, max_w=W - M - x)
     return c.save()
 
 

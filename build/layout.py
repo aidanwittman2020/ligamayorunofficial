@@ -119,7 +119,7 @@ def mas_groups(lg):
                 ('Jugadores', [('De la ONEFA', 'De qué equipo viene cada jugador', '/lfa/de-la-onefa/'), ('Draft y la ONEFA', 'Quién fue elegido y por qué equipo', '/prospectos-2026/')]),
                 ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', '/#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')] + SIGUENOS)]
     b = '/nacional/' if lg == 'nac' else '/'
-    return [('Temporada', [('Playoffs 2026', 'Cuartos, semifinales y final', b + 'playoffs/'), ('Qué cambia en 2027', 'Quién sube y quién baja', '/2027/')]),
+    return [('Temporada', [('Movimientos', 'Coaches y jugadores de la ONEFA rumbo a 2027', '/movimientos/'), ('Playoffs 2026', 'Cuartos, semifinales y final', b + 'playoffs/'), ('Qué cambia en 2027', 'Quién sube y quién baja', '/2027/')]),
             ('Equipos', [('Coaches', 'Head coaches y coordinadores de cada equipo', '/coaches/')]),
             ('Historia', [('Temporada 2026', 'Archivo: campeón, tabla final y equipos', '/2026/'), ('Temporada 2025', 'Campeón y tabla final', '/2025/'), ('Campeones desde 1978', 'Todas las finales', '/historia/'), ('Récords', 'Lo mejor desde 2021: jugadores y equipos', b + 'records/')]),
             ('LFA', [('Draft LFA 2027', 'Quién de la ONEFA fue elegido y por qué equipo', '/prospectos-2026/'), ('Movimientos LFA', 'Firmas y trades rumbo a 2027', '/lfa/movimientos/')]),

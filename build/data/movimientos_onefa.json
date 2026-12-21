@@ -1,0 +1,8 @@
+{
+ "_nota": "Movimientos de la ONEFA (14 Grandes y Conferencia Nacional) rumbo a 2027: coaches y jugadores. Un renglón por movimiento, del más reciente al más viejo. tipo: HEAD COACH, COORDINADOR o TRANSFERENCIA. de/a: clave del equipo (UDL, CCM, PAC…) o texto libre. Siempre con fuente; la oficial si existe.",
+ "movs": [
+  {"fecha": "2026-12-21", "tipo": "HEAD COACH", "nombre": "Brian Guzmán", "cargo": "Head coach", "liga_de": "14G", "de": "CCM", "de_cargo": "coordinador ofensivo", "liga_a": "14G", "a": "UDL", "a_cargo": "head coach",
+   "detalle": "Nuevo head coach de los Aztecas para 2027; la presentación oficial será en enero de 2027",
+   "fuente": "UDLAP", "link": "https://blog.udlap.mx/blog/2026/12/21/brian-guzman-nuevo-head-coach-aztecas-udlap-2027/", "og": true}
+ ]
+}

@@ -37,6 +37,8 @@ jobs:
         run: python3 build/jugadores.py
       - name: Coaches
         run: python3 build/coaches.py
+      - name: Movimientos de la ONEFA (/movimientos/)
+        run: python3 build/movimientos.py
       - name: Seguidores en Instagram (una vez al día; sin los secretos no hace nada)
         run: python3 build/seguidores.py || true
         env:

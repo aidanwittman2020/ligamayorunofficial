@@ -84,7 +84,7 @@ SKIN0 = (252, 172, 104)
 def _lum(c): return 0.299 * c[..., 0] + 0.587 * c[..., 1] + 0.114 * c[..., 2]
 
 
-def render_pose(u, skin, pose):
+def render_pose(u, skin, pose, out=None):
     """Muñequito de la hoja del usuario: polo y gorra al color del equipo, piel al tono elegido."""
     import numpy as np
     global _sheet
@@ -112,7 +112,7 @@ def render_pose(u, skin, pose):
     side = max(im.width, im.height) + 8
     can = Image.new('RGBA', (side, side), (0, 0, 0, 0))
     can.paste(im, ((side - im.width) // 2, side - im.height), im)
-    return can.resize((OUT, OUT), Image.LANCZOS)
+    return can.resize((out or OUT, out or OUT), Image.LANCZOS)
 
 
 def img(u, skin, size=112, title='', hair='#2A1C14', pose=0):
@@ -123,3 +123,14 @@ def img(u, skin, size=112, title='', hair='#2A1C14', pose=0):
         os.makedirs(os.path.dirname(fp), exist_ok=True)
         render_pose(u, skin, pose).save(fp, optimize=True)
     return f'<img class="pxp" src="{rel}" width="{size}" height="{size}" alt="{title}" loading="lazy">'
+
+
+def big(u, skin, pose=0, size=440):
+    """El mismo muñequito, dibujado directo desde la hoja al tamaño de la tarjeta para compartir (sin pasar por 128 px)."""
+    key = hashlib.md5(repr((VERSION, sorted(u.items()), skin, pose, size)).encode()).hexdigest()[:12]
+    rel = f'/img/av/c{key}-xl.png'
+    fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site', 'img', 'av', 'c' + key + '-xl.png')
+    if not os.path.exists(fp):
+        os.makedirs(os.path.dirname(fp), exist_ok=True)
+        render_pose(u, skin, pose, size).save(fp, optimize=True)
+    return rel

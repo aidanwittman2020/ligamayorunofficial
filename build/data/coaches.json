@@ -129,54 +129,73 @@
   ]
  },
  "UDL": {
-  "nombre": "Luis Alberto Monroy Flores",
-  "corto": "Luis Alberto Monroy",
-  "desde": "octubre de 2026 (interino)",
+  "nombre": "Brian Jefferson Quirino de Guzmán",
+  "corto": "Brian Guzmán",
+  "desde": "diciembre de 2026",
+  "cargo_anio": "2027",
   "bio": [
-   "Egresado de la UDLAP que ha hecho su carrera en el programa de los Aztecas; tomó el equipo de forma interina a media temporada de 2026, tras la salida de Raúl Rivera."
+   "El 21 de diciembre de 2026 la UDLAP lo nombró head coach de los Aztecas para la temporada 2027 de los 14 Grandes; su presentación oficial será en una conferencia de prensa en enero de 2027.",
+   "Su historia con los Aztecas empezó en 2016, cuando llegó de Brasil como voluntario; fue coach de running backs y coordinador de video hasta 2020. Es egresado de la maestría en Globalización y Gobernanza de la UDLAP.",
+   "Después fue coordinador ofensivo de Pumas Acatlán (2022–2024) y, desde febrero de 2025, de Borregos CCM con Hugo Lira. En Brasil fue head coach de João Pessoa Espectros y de la selección brasileña."
   ],
   "src": [
    [
-    "Prensa Mercosur",
-    "https://prensamercosur.org/2026/10/08/raul-rivera-queda-fuera-de-los-aztecas-de-la-udlap/"
+    "UDLAP (21 dic 2026)",
+    "https://blog.udlap.mx/blog/2026/12/21/brian-guzman-nuevo-head-coach-aztecas-udlap-2027/"
    ],
    [
-    "Grada",
-    "https://grada.mx/articles/universitario/2026/08/10/9185/inicio-limpia-de-garduno-en-aztecas-udlap-asi-despidio-a-raul-rivera"
+    "CONADEIP (Aztecas UDLAP)",
+    "https://www.conadeipfba.org.mx/equipos/aztecas-udlap-7"
    ],
    [
-    "Escuelas Aztecas",
-    "https://escuelasaztecas.udlap.mx/entrenadores/"
+    "Tercer Cuarto (Facebook)",
+    ""
    ],
    [
-    "e-consulta",
-    "https://www.e-consulta.com/deportes/raul-rivera-deja-a-los-aztecas"
+    "Colosos (Facebook)",
+    ""
+   ],
+   [
+    "Pumas Acatlán Football (Facebook)",
+    ""
    ]
   ],
   "carrera": [
    [
     "?",
-    "Escuelas Aztecas UDLAP",
-    "Coordinador ofensivo y head coach de la categoría juvenil"
+    "João Pessoa Espectros (Brasil)",
+    "Head coach"
    ],
    [
     "?",
-    "Aztecas UDLAP (flag football)",
-    "Coach"
+    "Selección de Brasil",
+    "Head coach"
    ],
    [
-    "2023–2026",
-    "Aztecas UDLAP (Liga Mayor)",
-    "Coach de línea defensiva y coordinador de reclutamiento"
-   ],
-   [
-    "2026–hoy",
+    "2016–2020",
     "Aztecas UDLAP",
-    "Head coach interino"
+    "Coach de running backs y coordinador de video"
+   ],
+   [
+    "2022–2024",
+    "Pumas Acatlán",
+    "Coord. ofensivo"
+   ],
+   [
+    "2025–2026",
+    "Borregos CCM",
+    "Coord. ofensivo"
+   ],
+   [
+    "2027–",
+    "Aztecas UDLAP",
+    "Head coach"
    ]
   ],
   "palmares": [],
-  "jugador": []
+  "jugador": [
+   "Receptor del João Pessoa Espectros (Brasil), 2006–2011"
+  ]
  },
  "CCM": {
   "nombre": "Hugo Israel Lira Hernández",
@@ -1198,39 +1217,6 @@
     ]
    ]
   },
-  "Brian Guzmán": {
-   "nombre": "Brian Quirino de Guzmán",
-   "bio": [
-    "Fue coordinador ofensivo de Pumas Acatlán en la Liga Mayor (ya lo era en 2022). Su última temporada ahí fue la de 2024, en la que Acatlán solo ganó un partido.",
-    "En febrero de 2025 fue presentado como coordinador ofensivo de Borregos CCM, en el staff de Hugo Lira."
-   ],
-   "carrera": [
-    [
-     "2022–2024",
-     "Pumas Acatlán",
-     "Coord. ofensivo"
-    ],
-    [
-     "2025–hoy",
-     "Borregos CCM",
-     "Coord. ofensivo"
-    ]
-   ],
-   "src": [
-    [
-     "Tercer Cuarto (Facebook)",
-     ""
-    ],
-    [
-     "Colosos (Facebook)",
-     ""
-    ],
-    [
-     "Pumas Acatlán Football (Facebook)",
-     ""
-    ]
-   ]
-  },
   "Jesús Tadeo Gómez": {
    "nombre": "Jesús Humberto Tadeo Gómez",
    "bio": [
@@ -2138,5 +2124,112 @@
     ]
    ]
   }
+ },
+ "_prev": {
+  "UDL": [
+   [
+    "Luis Alberto Monroy Flores",
+    "oct.–dic. 2026",
+    "Head coach interino",
+    {
+     "nombre": "Luis Alberto Monroy Flores",
+     "corto": "Luis Alberto Monroy",
+     "desde": "octubre de 2026 (interino)",
+     "bio": [
+      "Egresado de la UDLAP que ha hecho su carrera en el programa de los Aztecas; tomó el equipo de forma interina a media temporada de 2026, tras la salida de Raúl Rivera.",
+      "El 21 de diciembre de 2026 la UDLAP nombró a Brian Guzmán como head coach para 2027 y le agradeció a Monroy haber dirigido al equipo de forma interina."
+     ],
+     "src": [
+      [
+       "UDLAP (21 dic 2026)",
+       "https://blog.udlap.mx/blog/2026/12/21/brian-guzman-nuevo-head-coach-aztecas-udlap-2027/"
+      ],
+      [
+       "Prensa Mercosur",
+       "https://prensamercosur.org/2026/10/08/raul-rivera-queda-fuera-de-los-aztecas-de-la-udlap/"
+      ],
+      [
+       "Grada",
+       "https://grada.mx/articles/universitario/2026/08/10/9185/inicio-limpia-de-garduno-en-aztecas-udlap-asi-despidio-a-raul-rivera"
+      ],
+      [
+       "Escuelas Aztecas",
+       "https://escuelasaztecas.udlap.mx/entrenadores/"
+      ],
+      [
+       "e-consulta",
+       "https://www.e-consulta.com/deportes/raul-rivera-deja-a-los-aztecas"
+      ]
+     ],
+     "carrera": [
+      [
+       "?",
+       "Escuelas Aztecas UDLAP",
+       "Coordinador ofensivo y head coach de la categoría juvenil"
+      ],
+      [
+       "?",
+       "Aztecas UDLAP (flag football)",
+       "Coach"
+      ],
+      [
+       "2023–2026",
+       "Aztecas UDLAP (Liga Mayor)",
+       "Coach de línea defensiva y coordinador de reclutamiento"
+      ],
+      [
+       "2026",
+       "Aztecas UDLAP",
+       "Head coach interino (octubre a diciembre)"
+      ]
+     ],
+     "palmares": [],
+     "jugador": []
+    }
+   ],
+   [
+    "Raúl Rivera",
+    "2024–2026",
+    "Head coach",
+    null
+   ],
+   [
+    "Robert Peay",
+    "2022–2023",
+    "Head coach",
+    null
+   ],
+   [
+    "Eric Fisher",
+    "2009–2021",
+    "Head coach",
+    null
+   ]
+  ],
+  "_src": {
+   "UDL": [
+    [
+     "UDLAP (21 dic 2026)",
+     "https://blog.udlap.mx/blog/2026/12/21/brian-guzman-nuevo-head-coach-aztecas-udlap-2027/"
+    ],
+    [
+     "Prensa Mercosur (oct 2026)",
+     "https://prensamercosur.org/2026/10/08/raul-rivera-queda-fuera-de-los-aztecas-de-la-udlap/"
+    ],
+    [
+     "Claro Sports (2024)",
+     "https://www.clarosports.com/futbol-americano/raul-rivera-entrenador-aztecas-udlap-2024"
+    ]
+   ]
+  }
+ },
+ "_vacante": {
+  "CCM": [
+   [
+    "Coord. ofensivo",
+    "Brian Guzmán",
+    "se fue a Aztecas UDLAP como head coach (dic. 2026)"
+   ]
+  ]
  }
 }

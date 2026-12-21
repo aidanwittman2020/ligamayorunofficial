@@ -191,31 +191,36 @@ def mov_lado(x):
     return e(x or '—')
 
 
-def movs_html(M, k=None):
-    """Tabla de movimientos (todos, o solo los de un equipo)."""
+def movs_html(M, k=None, lado=None, colors=None, head='Jugador', fuente=False):
+    """Tabla de movimientos (todos, o solo los de un equipo). La usan la LFA y /movimientos/ de la ONEFA:
+    lado(clave) dibuja el equipo; colors, el color de cada tipo; fuente=True agrega «Fuente» con link debajo del nombre."""
+    lado = lado or mov_lado
+    colors = colors or MOV_COLOR
     M = [m for m in M if not k or k in (m.get('de', '').upper(), m.get('a', '').upper())]
     if not M:
         return ''
     rows = ''
     for m in M:
         t = m.get('tipo', '')
-        tag = (f'<b style="background:{MOV_COLOR.get(G.norm(t), "#555")};color:#fff;font-size:var(--fs-11);letter-spacing:.06em;padding:1px 5px;border-radius:3px">{e(t.upper())}</b>' if t else '')
+        tag = (f'<b style="background:{colors.get(G.norm(t), "#555")};color:#fff;font-size:var(--fs-11);letter-spacing:.06em;padding:1px 5px;border-radius:3px">{e(t.upper())}</b>' if t else '')
         med = ' · '.join(x for x in (m.get('estatura', ''), m.get('peso', '')) if x)
         sub = ' · '.join(e(x) for x in (m.get('procedencia', ''), m.get('detalle', '')) if x)
-        sub2 = ' · '.join(x for x in (sub, e(med)) if x)
+        src_ = (f'Fuente: <a href="{e(m["link"])}" rel="noopener" style="color:inherit">{e(m.get("fuente") or "link")}</a>' if m.get('link') else e(m.get('fuente', ''))) if fuente else ''
+        sub2 = ' · '.join(x for x in (sub, e(med), src_) if x)
         rows += (f'<tr><td class="mvd">{mov_fecha(m.get("fecha"))}</td><td class="mvk">{tag}</td>'
                  f'<td class="mvj"><b>{f'<a href="{m["url"]}" style="color:inherit">{e(m["jugador"])}</a>' if m.get("url") else e(m["jugador"])}</b> <small style="color:var(--muted)">{e(m.get("posicion", ""))}</small>'
                  + (f'<div class="mvs">{sub2}</div>' if sub2 else '') + '</td>'
-                 f'<td class="mvm"><span>{mov_lado(m.get("de"))}</span><span class="mva" aria-label="a">→</span><span>{mov_lado(m.get("a"))}</span></td></tr>')
+                 f'<td class="mvm"><span>{lado(m.get("de"))}</span><span class="mva" aria-label="a">→</span><span>{lado(m.get("a"))}</span></td></tr>')
     cards = ''
     for m in M:
         t = m.get('tipo', '')
-        tag = (f'<b style="background:{MOV_COLOR.get(G.norm(t), "#555")};color:#fff;font-size:var(--fs-11);letter-spacing:.06em;padding:1px 5px;border-radius:3px">{e(t.upper())}</b>' if t else '')
+        tag = (f'<b style="background:{colors.get(G.norm(t), "#555")};color:#fff;font-size:var(--fs-11);letter-spacing:.06em;padding:1px 5px;border-radius:3px">{e(t.upper())}</b>' if t else '')
         sub = ' · '.join(e(x) for x in (m.get('procedencia', ''), m.get('detalle', '')) if x)
         nm = f'<a href="{m["url"]}" style="color:inherit">{e(m["jugador"])}</a>' if m.get('url') else e(m['jugador'])
-        cards += (f'<li><div class="mvc-1"><b>{nm}</b> <small>{e(m.get("posicion", ""))}</small> <span aria-hidden="true">→</span> {mov_lado(m.get("a"))}</div>'
-                  f'<div class="mvc-2">{tag} {mov_fecha(m.get("fecha"))}' + (f' · de {mov_lado(m.get("de"))}' if (m.get('de') or '').strip().upper() in SHORT else '') + '</div>'
-                  + (f'<div class="mvc-3">{sub}</div>' if sub else '') + '</li>')
+        cards += (f'<li><div class="mvc-1"><b>{nm}</b> <small>{e(m.get("posicion", ""))}</small> <span aria-hidden="true">→</span> {lado(m.get("a"))}</div>'
+                  f'<div class="mvc-2">{tag} {mov_fecha(m.get("fecha"))}' + (f' · de {lado(m.get("de"))}' if (m.get('de') or '').strip() and (fuente or (m.get('de') or '').strip().upper() in SHORT) else '') + '</div>'
+                  + (f'<div class="mvc-3">{sub}</div>' if sub else '')
+                  + (f'<div class="mvc-3">Fuente: <a href="{e(m["link"])}" rel="noopener" style="color:inherit">{e(m.get("fuente") or "link")}</a></div>' if fuente and m.get('link') else '') + '</li>')
     css = ('<style>.mvc{display:none;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--surface)}'
            '.mvc li{padding:10px 12px;border-top:1px solid var(--line);display:grid;gap:4px}.mvc li:first-child{border-top:0}'
            '.mvc-1{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:var(--fs-16)}.mvc-1 small{color:var(--muted)}.mvc-1 img{width:22px;height:22px}'
@@ -227,7 +232,7 @@ def movs_html(M, k=None):
            '.mvt .mvj{font-size:var(--fs-14)}.mvt .mvs{font-size:var(--fs-12);font-weight:400;color:var(--muted);white-space:normal;margin-top:2px}'
            '.mvt .mvm{white-space:nowrap}.mvt .mvm>span{display:inline-flex;align-items:center;vertical-align:middle}.mvt .mva{margin:0 8px;color:var(--muted)}'
            '.mvt .lch{width:24px;height:24px}</style>')
-    return (css + f'<ul class="mvc">{cards}</ul><div class="tbl-box mvt"><table class="lt"><thead><tr><th>Fecha</th><th>Tipo</th><th>Jugador</th><th>De → A</th></tr></thead>'
+    return (css + f'<ul class="mvc">{cards}</ul><div class="tbl-box mvt"><table class="lt"><thead><tr><th>Fecha</th><th>Tipo</th><th>{head}</th><th>De → A</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
 
 
@@ -1918,6 +1923,19 @@ def draft_resultados(TN):
     off_block(rows)
 
 
+def onefa_movs_line(n=3):
+    """Resumen de los últimos movimientos de la ONEFA (build/data/movimientos_onefa.json) para la tarjeta de «Temporada baja»."""
+    try:
+        M = sorted(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'movimientos_onefa.json'), encoding='utf-8')).get('movs', []),
+                   key=lambda m: m.get('fecha', ''), reverse=True)[:n]
+    except Exception:
+        return ''
+    def eq(m):
+        k = m.get('a', '')
+        return G.TEAMS[k]['n'] if k in G.TEAMS else (G.NTEAMS[k]['n'] if hasattr(G, 'NTEAMS') and k in getattr(G, 'NTEAMS', {}) else k)
+    return ', '.join(f'{m["nombre"]} ({m["tipo"].lower()}, {eq(m)})' for m in M)
+
+
 def off_block(rows):
     """Inicio de la Liga Mayor y de la Nacional en temporada baja: el Draft, los últimos movimientos y la temporada que viene (mismas tarjetas .cta2)."""
     on = [r for r in rows if r['onefa_url'] or 'ya no compite' in r['onefa']]
@@ -1929,7 +1947,8 @@ def off_block(rows):
     mvs = ', '.join(m['jugador'] + ' (' + SHORT.get(m.get('a', '').upper(), m.get('a', '')) + ')' for m in mv)
     h = ('<section class="hb hb-off" style="margin-bottom:14px"><div class="hb-h"><h3>Temporada baja</h3><a href="/2027/">Qué cambia en 2027 →</a></div><div class="cta2" style="margin:8px 0 0">'
          f'<a href="/lfa/draft/"><b>{len(on)} jugadores de la ONEFA al Draft LFA {SEASON}</b><span>' + (f'{e(top[0][0])}, el que más aportó ({len(top[0][1])}) · ' if top else '') + 'quién se fue a qué equipo</span></a>'
-         f'<a href="/lfa/movimientos/"><b>Últimos movimientos</b><span>{e(mvs)}</span></a>'
+         + (f'<a href="/movimientos/"><b>Últimos movimientos ONEFA</b><span>{e(onefa_movs_line())}</span></a>' if onefa_movs_line() else '')
+         + f'<a href="/lfa/movimientos/"><b>Últimos movimientos LFA</b><span>{e(mvs)}</span></a>'
          f'<a href="/2027/"><b>Temporada {SEASON} de la Liga Mayor</b><span>Fecha por anunciar · la LFA arranca el {SEASON_START}</span></a></div></section>')
     tag = '<script id="off-data">const OFF=' + json.dumps(h, ensure_ascii=False) + ',OFF_HASTA=' + str(int(datetime.datetime(SEASON, 8, 1).timestamp() * 1000)) + ';</script>'
     for f in ('index.html', os.path.join('nacional', 'index.html')):
