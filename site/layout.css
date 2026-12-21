@@ -715,3 +715,7 @@ html[data-theme="dark"] .tsc i.top{color:#E9BE3F!important}
 .lgmenu{max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3A4540 transparent}.lgmenu::-webkit-scrollbar{width:8px}.lgmenu::-webkit-scrollbar-thumb{background:#3A4540;border-radius:4px}
 /* «Síguenos en redes»: tarjetas .cta2 al final de cada página */
 .follow{margin:20px 0 8px}.follow .follow-h{font-family:var(--display);font-weight:800;font-size:var(--fs-20);letter-spacing:.04em;text-transform:uppercase;margin:0;color:var(--ink)}.follow .cta2{margin:8px 0 4px}
+/* inicio (pie con .wrap-f): el bloque de redes y los enlaces del pie con los mismos márgenes que el resto del pie */
+footer.seo:has(>.wrap-f)>.follow,footer.seo:has(>.wrap-f)>.flinks{max-width:640px;margin-left:auto;margin-right:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box}
+@media (min-width:769px){footer.seo:has(>.wrap-f)>.follow,footer.seo:has(>.wrap-f)>.flinks{max-width:1280px;padding-left:32px;padding-right:32px}}
+footer.seo:has(>.wrap-f)>.flinks{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}@media (min-width:769px){footer.seo:has(>.wrap-f)>.flinks{padding-bottom:24px}}
