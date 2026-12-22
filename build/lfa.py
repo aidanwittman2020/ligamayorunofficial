@@ -1931,7 +1931,7 @@ def onefa_movs_line(n=3):
     except Exception:
         return ''
     def eq(m):
-        k = m.get('a', '')
+        k = m.get('a', '') or m.get('de', '')
         return G.TEAMS[k]['n'] if k in G.TEAMS else (G.NTEAMS[k]['n'] if hasattr(G, 'NTEAMS') and k in getattr(G, 'NTEAMS', {}) else k)
     return ', '.join(f'{m["nombre"]} ({m["tipo"].lower()}, {eq(m)})' for m in M)
 

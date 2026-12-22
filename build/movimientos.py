@@ -13,7 +13,7 @@ import lfa as L
 
 e = html.escape
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
-COLORS = {'head coach': '#1F7A4D', 'coordinador': '#2563eb', 'transferencia': '#7a5af8'}   # Liga Mayor en verde
+COLORS = {'head coach': '#1F7A4D', 'coordinador': '#2563eb', 'transferencia': '#7a5af8', 'compromiso': '#c2410c', 'salida': '#b91c1c'}   # Liga Mayor en verde
 
 
 def load():
@@ -22,6 +22,8 @@ def load():
 
 
 def team(liga, k):
+    if liga not in ('14G', 'NAC'):
+        return None   # texto libre (p. ej. «Prepa · clase 2027»): sin escudo
     try:
         return J.team(liga, k) if k else None
     except Exception:
@@ -44,7 +46,7 @@ def rows(M):
     U = coach_urls()
     R = []
     for m in M:
-        R.append({'fecha': m['fecha'], 'tipo': m['tipo'].lower(), 'jugador': m['nombre'], 'url': m.get('url') or U.get(m['nombre']),
+        R.append({'fecha': m['fecha'], 'tipo': m['tipo'].lower(), 'jugador': m['nombre'], 'url': None if m.get('sin_perfil') else (m.get('url') or U.get(m['nombre'])),
                   'posicion': m.get('cargo', ''), 'de': m.get('liga_de', '14G') + ':' + m.get('de', ''), 'a': m.get('liga_a', '14G') + ':' + m.get('a', ''),
                   'procedencia': ' → '.join(x for x in (m.get('de_cargo', '').capitalize(), m.get('a_cargo', '').capitalize()) if x),
                   'detalle': m.get('detalle', ''), 'fuente': m.get('fuente', ''), 'link': m.get('link', '')})
@@ -94,14 +96,14 @@ def og(m):
 def page(M):
     nav, ld = G.crumbs([('Inicio', '/'), ('Movimientos', None)])
     body = nav + (f'<h1>Movimientos Liga Mayor {G.YEAR + 1}</h1>'
-                  '<p class="gm-meta">Cambios de head coaches, coordinadores y jugadores de los 14 Grandes y la Conferencia Nacional rumbo a la temporada '
+                  '<p class="gm-meta">Cambios de head coaches, coordinadores, transferencias y compromisos de prospectos de los 14 Grandes y la Conferencia Nacional rumbo a la temporada '
                   f'{G.YEAR + 1}, del más reciente al más viejo. Cada movimiento lleva su fuente; usamos el anuncio oficial cuando existe.</p>')
     body += L.movs_html(rows(M), lado=lado, colors=COLORS, head='Nombre', fuente=True) if M else '<p class="gm-meta">Todavía no hay movimientos.</p>'
     body += ('<div class="cta2" style="margin-top:14px"><a href="/coaches/"><b>Coaches de la Liga Mayor</b><span>Head coaches y coordinadores de cada equipo</span></a>'
              '<a href="/lfa/movimientos/"><b>Movimientos LFA</b><span>Firmas, trades y bajas de la liga profesional</span></a></div>'
              '<p class="cnote" style="font-size:var(--fs-12);color:var(--muted);margin-top:10px">¿Falta un movimiento o ves un dato equivocado? <a href="/contacto/">Avísanos</a>.</p>')
     ogi = og(M[0]) if M and M[0].get('og') else None
-    desc = (f'Movimientos de la Liga Mayor ONEFA rumbo a {G.YEAR + 1}: head coaches, coordinadores y transferencias de los 14 Grandes y la Conferencia Nacional, con fuente.'
+    desc = (f'Movimientos de la Liga Mayor ONEFA rumbo a {G.YEAR + 1}: head coaches, coordinadores, transferencias y compromisos de prospectos de los 14 Grandes y la Conferencia Nacional, con fuente.'
             + (f' Último: {M[0]["nombre"]}, {M[0]["tipo"].lower()} de {(team(M[0].get("liga_a", "14G"), M[0].get("a")) or {}).get("n", M[0].get("a", ""))}.' if M else ''))
     return J.liga_meta(G.page(f'Movimientos Liga Mayor {G.YEAR + 1}: head coaches, coordinadores y transferencias | Liga Mayor Unofficial',
                               desc.replace(', ).', ').'), '/movimientos/', body, [ld], og_img=ogi), None)
