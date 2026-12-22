@@ -2393,6 +2393,13 @@
 "2026": "DIN"
 }
 },
+"nick-andrews-mov2027": {
+"url": "/jugadores/nick-andrews/",
+"name": "Nick Andrews",
+"equipos": {
+"2027": "MAK"
+}
+},
 "octavio-garcia-lara": {
 "url": "/jugadores/octavio-garcia-lara/",
 "name": "Octavio García Lara",
@@ -2545,6 +2552,13 @@
 "name": "Raniera Euquan Dillworth",
 "equipos": {
 "2026": "MEX"
+}
+},
+"rashad-still-mov2027": {
+"url": "/jugadores/rashad-still/",
+"name": "Rashad Still",
+"equipos": {
+"2027": "CAU"
 }
 },
 "raul-espinoza-recinos": {
