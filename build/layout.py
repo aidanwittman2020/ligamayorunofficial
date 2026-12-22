@@ -42,7 +42,7 @@ def icon_links(lg):
     d = MARCA[lg][0]
     return (f'<link rel="icon" type="image/png" sizes="32x32" href="/img/marca/{d}/favicon-32.png?v={MARCA_V}">'
             f'<link rel="icon" type="image/png" sizes="48x48" href="/img/marca/{d}/favicon-48.png?v={MARCA_V}">'
-            f'<link rel="apple-touch-icon" href="/img/marca/{d}/icono-256.png?v={MARCA_V}">')
+            f'<link rel="apple-touch-icon" sizes="180x180" href="/img/marca/{d}/apple-touch-180.png?v=1">')   # build/marca/apple_icon.py: a sangre completa para la máscara de iOS
 
 
 def marca(h, lg):

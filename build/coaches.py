@@ -69,6 +69,10 @@ def collect():
         for name, yrs, role, bio in L:
             if bio and not any(c['name'] == name for c in C):
                 C.append({'liga': '14G', 'team': k, 'name': name, 'role': role, 'yrs': yrs, 'hc': False, 'prev': True, 'bio': bio})
+    # ex head coaches de la Liga Mayor que hoy dirigen fuera de la ONEFA (p. ej. en la LFA): perfil propio, sin tocar el staff del equipo
+    for x in BIO.get('_ext', []):
+        if x['team'] in G.TEAMS and not any(c['name'] == x['name'] for c in C):
+            C.append({'liga': '14G', 'team': x['team'], 'name': x['name'], 'role': x['role'], 'yrs': x['yrs'], 'hc': False, 'prev': True, 'ahora': x.get('ahora'), 'bio': x['bio']})
     for k in G.NSLUG:
         if k in NSTAFF and NSTAFF[k][0]:
             C.append({'liga': 'NAC', 'team': k, 'name': NSTAFF[k][0], 'role': 'Head coach', 'hc': True, 'bio': BIO.get('_nac', {}).get(k)})
@@ -102,9 +106,9 @@ def coach_page(c, C):
     full = B.get('nombre') or c['name']
     head = (f'<div class="ph"><div class="av">{avatar(c)}</div><div>'
             f'<h1{" class=lng" if max(len(x) for x in full.split()) >= 9 else ""}>{e(full)}</h1><div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24">{e(T["n"])}</a>'
-            f'<span>{e(c["role"] + (" · " + c["yrs"] if c.get("yrs") else ""))} · {T["conf"]}</span></div></div></div>')
+            f'<span>{e(c["role"] + (" · " + c["yrs"] if c.get("yrs") else ""))}{"" if c.get("ahora") else " · " + T["conf"]}</span></div></div></div>')
     if c.get('prev'):
-        tiles = [(e('Ex head coach'), e(c['role'])), (e(c['yrs']), 'Periodo'), (e(T['conf']), 'Conferencia')]
+        tiles = [(e('Ex head coach'), e(c['role'])), (e(c['yrs']), 'Periodo'), (e(c['ahora'][0]), e(c['ahora'][1])) if c.get('ahora') else (e(T['conf']), 'Conferencia')]
     else:
         tiles = [(e(role_short(c['role'])), f'Cargo {B.get("cargo_anio") or 2026}')] 
         tiles += ([(e(B['desde']), 'En el puesto desde')] if B.get('desde') else []) + [(e(T['conf']), 'Conferencia')]
@@ -138,6 +142,8 @@ def coach_page(c, C):
     body += f'<div class="cta2 one" style="margin-top:14px"><a href="{T["url"]}"><b>Página de {e(T["n"])}</b><span>Calendario, roster, estadísticas e historia</span></a></div>'
     body += '<p class="cnote">El muñequito es un diseño provisional del sitio, no una foto. ¿Ves un dato equivocado? <a href="/contacto/">Avísanos</a>.</p>'
     desc = f'{full}, {c["role"].lower()} de {T["n"]} ({T["conf"]}): trayectoria, cuerpo técnico y equipo en la Liga Mayor ONEFA 2026.'
+    if c.get('ahora'):
+        desc = f'{full}: ex head coach de {T["n"]} ({c["yrs"]}) y {c["ahora"][1].lower()} de {c["ahora"][0]}. Trayectoria y campeonatos.'
     ld = {'@context': 'https://schema.org', '@type': 'Person', 'name': full, 'jobTitle': c['role'], 'worksFor': {'@type': 'SportsTeam', 'name': T['n']}}
     # imagen para compartir: plantilla JUGADOR simple (nombre, equipo, cargo y récord del equipo si es head coach)
     import ogcards as O

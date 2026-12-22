@@ -75,7 +75,7 @@ def needs_html(k, short=False):
     return ''.join(f'<div style="margin:2px 0"><b>{t}:</b> {e(pos)} <span style="color:var(--muted)">({e(area[:1].lower() + area[1:])})</span></div>' for t, (area, pos) in zip(NEED_T, n))
 SEASON_START = '27 de febrero de 2027'
 COACH_NAMES = {'/coaches/jorge-arechiga/': ('Jorge Jiménez Aréchiga', 'Jorge Aréchiga'), '/coaches/jorge-valdez/': ('Jorge Valdez',), '/coaches/federico-landeros/': ('Federico Landeros',), '/coaches/horacio-garcia/': ('Horacio García',)}
-COACH = {'MAK': '/coaches/jorge-arechiga/', 'OSO': '/coaches/jorge-valdez/', 'CAU': '/coaches/federico-landeros/', 'RAP': '/coaches/horacio-garcia/'}
+COACH = {'MAK': '/coaches/jorge-arechiga/', 'OSO': '/coaches/jorge-valdez/', 'CAU': '/coaches/federico-landeros/', 'RAP': '/coaches/horacio-garcia/', 'TOR': '/coaches/simon-hernandez-palacios/'}
 PREV = {'season': 2026, 'note': 'Temporada regular 2026 (7 equipos). Desempate: duelo directo.',
         'table': [['CAU', 5, 1, 187, 91], ['OSO', 5, 1, 169, 102], ['DIN', 4, 2, 159, 127], ['RAP', 3, 3, 145, 158],
                   ['REY', 2, 4, 117, 119], ['GAL', 1, 5, 89, 158], ['MEX', 1, 5, 76, 187]],

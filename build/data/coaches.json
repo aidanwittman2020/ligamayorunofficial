@@ -2231,5 +2231,63 @@
     "se fue a Aztecas UDLAP como head coach (dic. 2026)"
    ]
   ]
- }
+ },
+ "_ext": [
+  {
+   "name": "Simón Hernández Palacios",
+   "team": "CEM",
+   "role": "Head coach",
+   "yrs": "2017–2021",
+   "ahora": [
+    "Toros Edomex (LFA)",
+    "Head coach 2027"
+   ],
+   "bio": {
+    "nombre": "Sergio Simón Hernández Palacios",
+    "corto": "Coach Simón",
+    "bio": [
+     "Sergio Simón Hernández Palacios, conocido como Coach Simón, será el head coach de los Toros Edomex, equipo de expansión de la LFA, en la temporada 2027.",
+     "Fue head coach de Borregos CEM entre 2017 y 2021. Antes ganó tres campeonatos con los Aztecas de la UDLAP (2010, 2013 y 2014).",
+     "Ha representado a México con la Selección Nacional, como jugador y como entrenador."
+    ],
+    "src": [
+     [
+      "Toros Edomex (Instagram, dic 2026)",
+      "https://www.instagram.com/toros_edomex/"
+     ]
+    ],
+    "carrera": [
+     [
+      "2017–2021",
+      "Borregos CEM",
+      "Head coach"
+     ],
+     [
+      "2017 y 2020",
+      "PREPATEC",
+      "Dos campeonatos nacionales de CONADEIP"
+     ],
+     [
+      "?",
+      "Selección Mexicana",
+      "Entrenador"
+     ],
+     [
+      "2027",
+      "Toros Edomex (LFA)",
+      "Head coach"
+     ]
+    ],
+    "palmares": [
+     "Coach del Año de CONADEIP (2017)",
+     "Campeón nacional de CONADEIP con PREPATEC (2017 y 2020)",
+     "Clasificación a playoffs de Liga Mayor (2018)",
+     "Tres campeonatos con los Aztecas de la UDLAP (2010, 2013 y 2014)"
+    ],
+    "jugador": [
+     "Jugó con la Selección Mexicana"
+    ]
+   }
+  }
+ ]
 }
