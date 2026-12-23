@@ -18,6 +18,10 @@ IG_CORTE = 104                            # se recorta la franja del encabezado;
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'redes')
 
 
+# Las imágenes para redes ya no llevan la línea «Fuente: …» (pedido dic 2026); la fuente se sigue pasando por si se quiere volver a mostrar.
+MOSTRAR_FUENTE = os.environ.get('REDES_FUENTE') == '1'
+
+
 class Post(O.Card):
     def __init__(self, liga, rel, label='', title='', sub='', fuente='', marca=None):
         O.W, O.H, O.M = W, H, M
@@ -37,7 +41,7 @@ class Post(O.Card):
             self.text((M, 176), title.upper(), 64, 800, 75, max_w=W - 2 * M)
         if sub:
             self.text((M, 252), sub, 28, 600, 100, fill=O.MUTED, max_w=W - 2 * M)
-        if fuente:
+        if fuente and MOSTRAR_FUENTE:
             self.text((M, 1176), 'Fuente: ' + fuente, 24, 600, 100, fill=O.MUTED, max_w=W - 2 * M, min_size=18)
         self.d.line([M, 1232, W - M, 1232], fill=LINE, width=2)
         self.text((M, 1256), HANDLE, 26, 800, 100, fill=O.GRAY, max_w=460)
@@ -47,21 +51,25 @@ class Post(O.Card):
     # ---- piezas comunes ----
     def bars(self, y, rows, title='', hi=None, row_h=None, fmt='{:,}', bottom=1140):
         """Barras horizontales: (escudo, etiqueta, valor[, sufijo]). hi = índice que va en el color de la liga."""
+        if not MOSTRAR_FUENTE:
+            bottom += 50
         if title:
             self.text((M, y), title.upper(), 26, 800, 100, fill=O.GRAY)
             y += 50
         row_h = row_h or min(104, (bottom - y) // len(rows))
         sz = 34 if row_h >= 88 else 30
+        md = min(MD, row_h - 10)            # con muchos renglones el escudo se achica para no encimarse
+        bh = min(16, row_h // 2 - 9)
         vmax = max(r[2] for r in rows) or 1
         x_lab, x_bar, x_end = M + MD + 18, M + MD + 18 + 300, W - M - 110
         for i, r in enumerate(rows):
             badge, lab, v = r[0], r[1], r[2]
-            self.img(badge, (M, y + (row_h - MD) // 2, MD))
+            self.img(badge, (M + (MD - md) // 2, y + (row_h - md) // 2, md))
             self.text((x_lab, y + row_h // 2 - sz // 2 - 2), lab, sz, 800 if i == hi else 700, 75, fill=O.INK if i == hi else O.GRAY, max_w=290, min_size=20)
             w = round((x_end - x_bar) * v / vmax) if v else 0
             if w and w < 6: w = 6
             if w:
-                self.d.rectangle([x_bar, y + row_h // 2 - 16, x_bar + w, y + row_h // 2 + 16], fill=self.acc if i == hi else BAR0)
+                self.d.rectangle([x_bar, y + row_h // 2 - bh, x_bar + w, y + row_h // 2 + bh], fill=self.acc if i == hi else BAR0)
             else:
                 self.d.rectangle([x_bar, y + row_h // 2 - 20, x_bar + 4, y + row_h // 2 + 20], fill=O.MUTED)
             self.text((W - M, y + row_h // 2 - 17), fmt.format(v) + (r[3] if len(r) > 3 else ''), 32, 800, 75, fill=O.INK if i == hi else O.GRAY, anchor='ra')
@@ -74,16 +82,19 @@ class Post(O.Card):
             self.text((W // 2, y), title.upper(), 26, 800, 100, fill=O.GRAY, anchor='ma')
             self.text((W // 2, y + 36), 'En color, el mejor de cada renglón (en castigos y balones perdidos, menos es mejor)', 20, 600, 100, fill=O.MUTED, anchor='ma', max_w=W - 2 * M)
             y += 78
+        if not MOSTRAR_FUENTE:
+            bottom += 50          # sin la línea de fuente hay más espacio entre renglones
         row_h = row_h or min(104, (bottom - y) // len(rows))
         cx, half = W // 2, (W - 2 * M) // 2 - 90
         for lab, a, b, low in rows:
             tot = (a + b) or 1
             best_a = (a < b) if low else (a > b)
             best_b = (b < a) if low else (b > a)
-            self.text((M, y + 2), f'{a:,}', 36, 800, 75, fill=O.INK if best_a else O.MUTED)
-            self.text((W - M, y + 2), f'{b:,}', 36, 800, 75, fill=O.INK if best_b else O.MUTED, anchor='ra')
-            self.text((cx, y + 4), lab.upper(), 24, 700, 100, fill=O.GRAY, anchor='ma')
             by = y + 48
+            # el número va a la altura de su barra (centrado con ella), la etiqueta arriba
+            self.text((M, by + 9), f'{a:,}', 36, 800, 75, fill=O.INK if best_a else O.MUTED, anchor='lm')
+            self.text((W - M, by + 9), f'{b:,}', 36, 800, 75, fill=O.INK if best_b else O.MUTED, anchor='rm')
+            self.text((cx, y + 4), lab.upper(), 24, 700, 100, fill=O.GRAY, anchor='ma')
             wa, wb = round(half * a / tot), round(half * b / tot)
             self.d.rectangle([cx - 4 - half, by, cx + 4 + half, by + 18], fill=TRACK)
             for side, w_, best in ((-1, wa, best_a), (1, wb, best_b)):
@@ -144,9 +155,13 @@ def dato(rel, liga, label, tag, big, text, badge, bars=(), bars_title='', hi=0, 
     p = Post(liga, rel, label, fuente=fuente)
     p.chip(W // 2, 172, tag, size=28)
     if badge:
-        p.img(badge, (M, 250, L))
-        p.text((M + L + 40, 236), big, 200, max_w=W - 2 * M - L - 40)
-        p.lines((M + L + 40, 462), text, 34, W - 2 * M - L - 40, 3, 800, min_size=24)
+        # escudo + número como un bloque centrado; el texto, centrado debajo
+        E, gap = 192, 44
+        tw = p.d.textlength(str(big), font=O.font(200, 800, 75))
+        x0 = round((W - (E + gap + tw)) / 2)
+        p.img(badge, (x0, 236, E))
+        p.text((x0 + E + gap, 236 + E // 2), big, 200, anchor='lm')
+        p.lines((W // 2, 466), text, 38, W - 2 * M, 2, 800, anchor='ma', min_size=26)
         y0 = 600
     else:
         p.text((W // 2, 236), big, 220, anchor='ma')

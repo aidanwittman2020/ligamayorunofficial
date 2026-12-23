@@ -114,6 +114,10 @@ class Card:
             sz -= 2
         if sz < min_size:
             AVISOS.append(f'{self.rel}: «{s}» bajó a {sz}px para caber en {max_lines} líneas')
+        if len(ls) == 2:   # dos renglones parejos: que no quede una palabra sola abajo
+            ws = ' '.join(ls).split()
+            mejor = min(range(1, len(ws)), key=lambda i: max(self.d.textlength(' '.join(ws[:i]), font=f), self.d.textlength(' '.join(ws[i:]), font=f)))
+            ls = [' '.join(ws[:mejor]), ' '.join(ws[mejor:])]
         x, y = xy
         for l_ in ls:
             self.d.text((x, y), l_, font=f, fill=fill, anchor=anchor)
@@ -161,10 +165,25 @@ class Card:
             p = os.path.join(SITE, path.split('?')[0].lstrip('/'))
             b = self.Image.open(p).convert('RGBA')
             if re.match(r'^/?img/(lfa/|int/|otros/)?[A-Z]+_?[A-Z0-9]*\.png$', path.split('?')[0]) and b.getbbox():
-                b = b.crop(b.getbbox())   # escudo: sin el margen transparente, para que todos se vean del mismo tamaño (Mayas y Condors traen más margen)
                 x, y, s = box
-                k = s / max(b.width, b.height)   # y llena la caja (lado mayor = s), igual para todos
-                b = b.resize((max(1, round(b.width * k)), max(1, round(b.height * k))), self.Image.NEAREST)
+                if b.size == (192, 192):
+                    # pixel art de 64 px guardado a x3: recorte alineado a su retícula y escala entera (nítido);
+                    # en tamaños chicos (< 1 pixel por pixel) se reduce con suavizado, que se ve mejor que vecino irregular
+                    x0, y0, x1, y1 = b.getbbox()
+                    x0, y0 = x0 // 3 * 3, y0 // 3 * 3
+                    x1, y1 = -(-x1 // 3) * 3, -(-y1 // 3) * 3
+                    g = b.crop((x0, y0, x1, y1))
+                    g = g.resize((g.width // 3, g.height // 3), self.Image.NEAREST)
+                    k = s // max(g.width, g.height)
+                    if k >= 1:
+                        b = g.resize((g.width * k, g.height * k), self.Image.NEAREST)
+                    else:
+                        f = s / max(g.width, g.height)
+                        b = b.crop((x0, y0, x1, y1)).resize((max(1, round(g.width * f)), max(1, round(g.height * f))), self.Image.LANCZOS)
+                else:
+                    b = b.crop(b.getbbox())   # escudo: sin el margen transparente, para que todos se vean del mismo tamaño
+                    k = s / max(b.width, b.height)
+                    b = b.resize((max(1, round(b.width * k)), max(1, round(b.height * k))), self.Image.NEAREST)
                 self.im.paste(b, (int(x + (s - b.width) // 2), int(y + (s - b.height) // 2)), b)
                 return True
             x, y, s = box
