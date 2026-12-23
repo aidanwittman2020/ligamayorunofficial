@@ -48,14 +48,14 @@ UNI_NAC = {
 }
 
 # LFA: colores de los escudos del sitio (diseños propios)
-UNI_LFA = {
-    'CAU': dict(h='#DCBC6F', hd='#05263D', hm='#05263D', j='#05263D', s='#05263D', ss='#DCBC6F', n='#DCBC6F', no=None, deco='stripe', p='#DCBC6F', g='#05263D'),
-    'DIN': dict(h='#151515', hd='#33CBCC', hm='#151515', j='#5B2C83', s='#5B2C83', ss='#33CBCC', n='#F4F4F2', no=None, deco='stripe', p='#151515', g='#5B2C83'),
-    'GAL': dict(h='#151515', hd='#1F4FC1', hm='#151515', j='#1F4FC1', s='#1F4FC1', ss='#151515', n='#F4F4F2', no='#151515', deco='stripe', p='#151515', g='#1F4FC1'),
-    'MEX': dict(h='#C9A646', hd='#B3202A', hm='#151515', j='#B3202A', s='#B3202A', ss='#C9A646', n='#C9A646', no=None, deco='stripe', p='#151515', g='#B3202A'),
-    'OSO': dict(h='#151515', hd='#FF4000', hm='#151515', j='#FF4000', s='#FF4000', ss='#151515', n='#151515', no='#F4F4F2', deco='stripe', p='#151515', g='#FF4000'),
-    'RAP': dict(h='#E0B43A', hd='#2E7D32', hm='#151515', j='#2E7D32', s='#2E7D32', ss='#E0B43A', n='#F4F4F2', no=None, deco='stripe', p='#F4F4F2', g='#2E7D32'),
-    'REY': dict(h='#E0B43A', hd='#1565C0', hm='#1565C0', j='#1565C0', s='#1565C0', ss='#E0B43A', n='#E0B43A', no=None, deco='stripe', p='#F4F4F2', g='#1565C0'),
+UNI_LFA = {   # colores revisados con fotos de los uniformes 2026 (dic 2026): DIN, MEX, OSO, RAP, REY, GAL y CAU
+    'CAU': dict(h='#C9CED6', hd='#B8963E', hm='#F4F4F2', j='#2F3EA8', s='#2F3EA8', ss='#B8963E', n='#DCE8F7', no='#B8963E', deco='stripe', p='#DCBC6F', g='#2F3EA8'),
+    'DIN': dict(h='#5B3FA0', hd='#F4F4F2', hm='#151515', j='#151515', s='#151515', ss='#5B3FA0', n='#F4F4F2', no='#5B3FA0', deco='stripe', p='#151515', g='#151515'),
+    'GAL': dict(h='#2A2D33', hd='#3BA9E8', hm='#151515', j='#151515', s='#3BA9E8', ss='#B8BEC6', n='#F4F4F2', no='#151515', deco='stripe', p='#8A8F96', g='#151515'),
+    'MEX': dict(h='#8E1A22', hd='#151515', hm='#151515', j='#C8202C', s='#C8202C', ss='#151515', n='#F4F4F2', no='#151515', deco='stripe', p='#7A7D82', g='#151515'),
+    'OSO': dict(h='#151515', hd='#FF4000', hm='#D9DCE0', j='#151515', s='#151515', ss='#FF4000', n='#8A9098', no='#FF4000', deco='stripe', p='#6B7078', g='#151515'),
+    'RAP': dict(h='#0F5A33', hd='#F4F4F2', hm='#F4F4F2', j='#0F5A33', s='#0F5A33', ss='#F2C21A', n='#F2C21A', no='#151515', deco='stripe', p='#F4F4F2', g='#0F5A33'),
+    'REY': dict(h='#1F4FC1', hd='#E8B21E', hm='#F4F4F2', j='#1F4FC1', s='#1F4FC1', ss='#E8B21E', n='#E8B21E', no='#F4F4F2', deco='stripe', p='#E8B21E', g='#1F4FC1'),
     'TOR': dict(h='#151515', hd='#A31F24', hm='#151515', j='#A31F24', s='#A31F24', ss='#151515', n='#F4F4F2', no=None, deco='stripe', p='#151515', g='#A31F24'),
     'PAN': dict(h='#151515', hd='#A6D12B', hm='#151515', j='#151515', s='#151515', ss='#A6D12B', n='#A6D12B', no=None, deco='stripe', p='#151515', g='#151515'),
     'MAK': dict(h='#4FA3E0', hd='#0E3B66', hm='#0E3B66', j='#0E3B66', s='#0E3B66', ss='#4FA3E0', n='#F4F4F2', no=None, deco='stripe', p='#F4F4F2', g='#0E3B66'),
