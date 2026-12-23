@@ -162,6 +162,11 @@ class Card:
             b = self.Image.open(p).convert('RGBA')
             if re.match(r'^/?img/(lfa/|int/|otros/)?[A-Z]+_?[A-Z0-9]*\.png$', path.split('?')[0]) and b.getbbox():
                 b = b.crop(b.getbbox())   # escudo: sin el margen transparente, para que todos se vean del mismo tamaño (Mayas y Condors traen más margen)
+                x, y, s = box
+                k = s / max(b.width, b.height)   # y llena la caja (lado mayor = s), igual para todos
+                b = b.resize((max(1, round(b.width * k)), max(1, round(b.height * k))), self.Image.NEAREST)
+                self.im.paste(b, (int(x + (s - b.width) // 2), int(y + (s - b.height) // 2)), b)
+                return True
             x, y, s = box
             r = max(1, s // max(b.width, b.height))
             b = b.resize((b.width * r, b.height * r), self.Image.NEAREST) if r >= 1 and b.width * r <= s else b
