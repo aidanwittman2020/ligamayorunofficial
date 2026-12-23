@@ -160,6 +160,8 @@ class Card:
         try:
             p = os.path.join(SITE, path.split('?')[0].lstrip('/'))
             b = self.Image.open(p).convert('RGBA')
+            if re.match(r'^/?img/(lfa/|int/|otros/)?[A-Z]+_?[A-Z0-9]*\.png$', path.split('?')[0]) and b.getbbox():
+                b = b.crop(b.getbbox())   # escudo: sin el margen transparente, para que todos se vean del mismo tamaño (Mayas y Condors traen más margen)
             x, y, s = box
             r = max(1, s // max(b.width, b.height))
             b = b.resize((b.width * r, b.height * r), self.Image.NEAREST) if r >= 1 and b.width * r <= s else b

@@ -2631,12 +2631,18 @@ def build(local):
           f'<h2 style="font-size:var(--fs-28);margin-top:24px">La liga hoy</h2><div class="tbl-box"><table class="lt lh"><tbody>{hoy}</tbody></table></div></section>')
     tz = ''.join(f'<tr><td class="pos num">{y}</td><td class="team">{tm(c)}<div class="nt">Tazón {n} · {e(H.TAZON_COACH.get(y, ""))}</div></td><td class="r num"><b>{s_ or "—"}</b></td>'
                  f'<td class="team hm">{tm(r)}</td><td class="ru hm">{e(H.MVP.get(y, "—"))}</td></tr>' for n, y, c, s_, r, ci in reversed(TAZON))
-    rank = sorted(wins.items(), key=lambda kv: (-kv[1], kv[0]))
-    rk = ''.join(f'<tr><td class="team">{tm(k_)}</td><td class="r num"><b>{v}</b></td></tr>' for k_, v in rank)
+    # títulos por franquicia: Fundidores y Osos son el mismo equipo (cambió de nombre); Condors no es Gallos Negros (la LFA cuenta a Gallos como franquicia nueva desde 2022)
+    fw = {}
+    for k_, v in wins.items():
+        fw['Osos' if k_ == 'Fundidores' else k_] = fw.get('Osos' if k_ == 'Fundidores' else k_, 0) + v
+    rank = sorted(fw.items(), key=lambda kv: (-kv[1], kv[0]))
+    rk = ''.join(f'<tr><td class="team">{tm(k_)}' + ('<div style="font-size:var(--fs-12);color:var(--muted)">Como Fundidores (2022)</div>' if k_ == 'Osos' and 'Fundidores' in wins else '')
+                 + f'</td><td class="r num"><b>{v}</b></td></tr>' for k_, v in rank)
     b += ('<section class="hsec" id="h-campeones" aria-label="Campeones" hidden><h2 style="font-size:var(--fs-28);margin-top:18px">Campeones del Tazón México</h2>'
           f'<div class="tbl-box"><table class="hist"><thead><tr><th>Año</th><th class="tl-l">Campeón</th><th>Final</th><th class="tl-l hm">Rival</th><th class="tl-l hm">MVP del Tazón</th></tr></thead><tbody>{tz}</tbody></table></div>'
           '<p class="note">2020: temporada suspendida tras cinco semanas por la pandemia. 2021: no se jugó. Debajo del campeón: número de Tazón y head coach.</p>'
-          f'<h2 style="font-size:var(--fs-28);margin-top:22px">Títulos por equipo</h2><div class="tbl-box"><table class="hist"><thead><tr><th class="tl-l">Equipo</th><th>Títulos</th></tr></thead><tbody>{rk}</tbody></table></div></section>')
+          f'<h2 style="font-size:var(--fs-28);margin-top:22px">Títulos por equipo</h2><div class="tbl-box"><table class="hist"><thead><tr><th class="tl-l">Equipo</th><th>Títulos</th></tr></thead><tbody>{rk}</tbody></table></div>'
+          '<p class="note">Osos de Monterrey es la misma franquicia que Fundidores, solo cambió de nombre. Condors se mudó a Querétaro en 2022 como Gallos Negros, pero la LFA cuenta a Gallos Negros como un equipo nuevo, así que el título de 2019 sigue siendo de Condors.</p></section>')
     rec = ''.join(f'<tr><td class="tm"><b>{a_}</b></td><td class="tm">{e(v)}</td></tr>' for a_, v in H.RECORDS)
     b += (f'<section class="hsec" id="h-records" aria-label="Récords" hidden><h2 style="font-size:var(--fs-28);margin-top:18px">Récords de la LFA</h2>'
           f'<div class="tbl-box"><table class="lt lh"><tbody>{rec}</tbody></table></div><p class="sub" style="margin-top:8px"><a href="/lfa/records/">Récords de equipo con todos los resultados desde 2017 →</a></p></section>')
