@@ -1574,6 +1574,13 @@
 "2027": "DIN"
 }
 },
+"jj-jones-mov2027": {
+"url": "/jugadores/jj-jones/",
+"name": "JJ Jones",
+"equipos": {
+"2027": "MAK"
+}
+},
 "joan-alejandro-medina-tabitas": {
 "url": "/jugadores/joan-alejandro-medina-tabitas/",
 "name": "Joan Alejandro Medina Tábitas",
@@ -2580,6 +2587,13 @@
 "name": "Raúl Uriel Silva Figueroa",
 "equipos": {
 "2026": "RAP"
+}
+},
+"raymundo-mora-mov2027": {
+"url": "/jugadores/raymundo-mora/",
+"name": "Raymundo Mora",
+"equipos": {
+"2027": "CAU"
 }
 },
 "reynaldo-adolfo-blanco-palomo": {
