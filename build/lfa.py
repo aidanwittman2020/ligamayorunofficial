@@ -179,6 +179,16 @@ MOV_COLOR = {'trade': '#C2342B', 'firma': '#2563eb', 'baja': '#6B7280', 'renovac
 MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 
 
+def fuente_corta(f):
+    """Nota de fuentes del perfil: la fuente principal y, si hay más, «rosters» en general."""
+    seg = [x.strip() for x in (f or '').split(';') if x.strip()]
+    if not seg:
+        return 'Fuente: anuncio del equipo.'
+    pri = re.sub(r'\s*\((?:Instagram|redes sociales)\)', '', seg[0]).strip()
+    pri = pri if re.search(r'MexFBA|Draft|Presentación|comunicado', pri) else f'cuenta oficial de {pri} en Instagram'
+    return 'Fuente: ' + e(pri) + ('; medidas y trayectoria: rosters universitarios y profesionales' if any(re.search(r'medidas|trayectoria|procedencia', x) for x in seg[1:]) else '') + '.'
+
+
 def mov_fecha(f):
     m_ = re.match(r'(\d{4})-(\d{2})-(\d{2})', f or '')
     return f'{int(m_.group(3))} {MESES[int(m_.group(2)) - 1]} {m_.group(1)}' if m_ else e(f or '')
@@ -819,7 +829,8 @@ def assign_lfa(R, TN, D=()):
             mv['url'] = oc[0][1]['url']
             if k in TSLUG:
                 auto.setdefault(oc[0][0], []).append({'year': SEASON, 'team_n': tname(TN, k), 'url': team_path(k), 'img': f'/img/lfa/{k}.png',
-                                                      'nota': f'{mv.get("tipo", "Firma")} · {mov_fecha(mv.get("fecha"))}'})
+                                                      'nota': f'{mv.get("tipo", "Firma")} · {mov_fecha(mv.get("fecha"))}',
+                                                      'perfil': ' '.join(punto(x) for x in (mv.get('detalle', ''), mv.get('perfil', '')) if x)})
             continue
         dp = [d for d in D if d.get('url') and fz(t, _toks(d['jugador']))]
         if len(dp) == 1:
@@ -1432,12 +1443,17 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
             txt = f'Firmó con {e(T["n"])} ({cuando})' + (' como agente libre' if G.norm(mov.get('de', '')) == 'agente libre' else '') + '.'
         if mov.get('detalle'):
             txt += ' ' + punto(e(mov['detalle']))
+        if mov.get('perfil'):   # notas largas: solo en el perfil, no en la lista de movimientos
+            txt += ' ' + punto(e(mov['perfil']))
         body += (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Temporada {SEASON}</h2><p class="gm-meta">{txt} Sus estadísticas de la LFA aparecerán aquí cuando arranque la temporada. '
                  f'<a href="/lfa/movimientos/">Todos los movimientos →</a></p>')
     elif draft:
         body += (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Draft {SEASON}</h2><p class="gm-meta">{e(T["n"])} lo eligió en la {draft["ronda"]}.ª ronda, selección {draft["pick"]}, del '
                  f'<a href="/lfa/draft/">Draft LFA {SEASON}</a>{" (draft de expansión)" if str(draft["ronda"]).isdigit() and int(draft["ronda"]) >= 7 else ""}. Sus estadísticas de la LFA aparecerán aquí cuando arranque la temporada.</p>')
     else:
+        mvt_ = ' '.join(punto(e(x)) for m_ in p.get('movs', []) for x in (m_.get('detalle', ''), m_.get('perfil', '')) if x)
+        if mvt_:
+            body += f'<h2 style="font-size:var(--fs-28);margin-top:22px">Temporada {SEASON}</h2><p class="gm-meta">{mvt_} <a href="/lfa/movimientos/">Todos los movimientos →</a></p>'
         body += (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Temporada {PREV["season"]}</h2><p class="gm-meta">Roster de {e(T["n"])} en la LFA {PREV["season"]}.'
                  + ('' if SPURL.get(p.get('url')) else ' Las estadísticas individuales de la LFA aparecerán aquí.') + '</p>')
     body += lfa_stats_section(p, TN)
@@ -1481,7 +1497,7 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
         body += f'<h2 style="font-size:var(--fs-28);margin-top:22px">Otros {e(p["pos"])} de {e(T["n"])}</h2><div class="pl2">' + ''.join(
             f'<a href="{q["url"]}"><span class="n">{e(q["n"])}</span><span>{e(q["name"])}</span><small>{e(q["pos"])}</small></a>' for q in mates) + '</div>'
     body += f'<div class="more" style="margin-top:14px"><a href="{T["url"]}#roster">Roster completo de {e(T["n"])} →</a><a href="/lfa/de-la-onefa/">Jugadores de la ONEFA en la LFA →</a></div>'
-    body += ('<p class="note">Movimiento, posición, medidas y procedencia: ' + punto(e(mov.get('fuente') or 'anuncio del equipo')) if mov else '<p class="note">Selección, posición y procedencia: Draft LFA ' + str(SEASON) + '; estatura y peso, cuando los hay: publicación del equipo.' if draft else '<p class="note">Nombre, número, posición, estatura, peso y procedencia: roster oficial de la LFA (stats.lfa.mx).') + ' ¿Ves un dato equivocado? <a href="/contacto/">Avísanos</a>. Sitio no oficial; no está afiliado a la LFA.</p>'
+    body += ('<p class="note">' + fuente_corta(mov.get('fuente')) if mov else '<p class="note">Selección, posición y procedencia: Draft LFA ' + str(SEASON) + '; estatura y peso, cuando los hay: publicación del equipo.' if draft else '<p class="note">Nombre, número, posición, estatura, peso y procedencia: roster oficial de la LFA (stats.lfa.mx).') + ' ¿Ves un dato equivocado? <a href="/contacto/">Avísanos</a>. Sitio no oficial; no está afiliado a la LFA.</p>'
     person = {'@context': 'https://schema.org', '@type': 'Person', 'name': p['name'], 'url': G.URL + p['url'], 'memberOf': {'@type': 'SportsTeam', 'name': T['n'], 'sport': 'Fútbol americano'}}
     title = f"{p['name']} · {pos} de {T['n']} (LFA) | LFA Unofficial"
     desc = f"{p['name']}: {pos} de {T['n']} en la LFA" + (f', #{num}' if num is not None else '') + (f', {h_} m' if h_ else '') + (f', {w_} kg' if w_ else '') + '. Perfil y trayectoria.'
@@ -2587,8 +2603,9 @@ def build(local):
     bm = navm + (f'<h1 class="gm-h1">Movimientos LFA {SEASON}</h1><p class="gm-meta">Firmas de agentes libres, trades y bajas de los 10 equipos rumbo a la temporada {SEASON}, del más reciente al más viejo. '
                  'Las selecciones del Draft están en <a href="/lfa/draft/">Draft</a>.</p>')
     bm += movs_html(MOVS) or '<p class="gm-meta">Todavía no hay movimientos registrados.</p>'
-    fu = sorted({m.get('fuente') for m in MOVS if m.get('fuente')})
-    bm += f'<p class="note">Fuentes: {e("; ".join(fu)) or "comunicados de los equipos"}. Sitio no oficial; no está afiliado a la LFA.</p>'
+    bm += ('<p class="note">Fuentes: las cuentas oficiales de Instagram de los equipos (están todas en <a href="/lfa/seguidores/">Más seguidos en Instagram</a>, para que las sigas), '
+           'MexFBA y la transmisión del Draft; medidas y trayectoria, de los rosters universitarios y profesionales. '
+           'El detalle completo de cada jugador está en su perfil. Sitio no oficial; no está afiliado a la LFA.</p>')
     out.append(G.write('/lfa/movimientos/', page(f'Movimientos LFA {SEASON}: firmas, trades y bajas', f'Firmas, trades y bajas de los equipos de la LFA rumbo a {SEASON}: de qué equipo viene cada jugador, a dónde va, posición y medidas.', '/lfa/movimientos/', bm, [ldm])))
     if seguidores():
         navs_, lds_ = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Más', '/lfa/mas/'), ('Seguidores', None)])

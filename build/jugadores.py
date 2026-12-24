@@ -839,6 +839,10 @@ def _player_page(p, P):
         p['draft'] = [('Declarado al ' + EX.DRAFT + ' · no fue seleccionado') if x.startswith('Declarado elegible') else x for x in p['draft']]
     if p.get('draft') and not dp:
         body += '<div class="card draftc" style="margin-top:10px"><b>' + EX.DRAFT + '</b><ul class="pv">' + ''.join(f'<li>{e(x.strip())}</li>' for x in p['draft']) + f'</ul><p class="sub" style="margin:6px 0 0"><a href="/prospectos-{YEAR}/">Ver todos los prospectos →</a>' + ('' if p['draft'][0].endswith(' ') else ' Fuente: ' + ('Liga Mayor Unofficial' if 'by Liga Mayor Unofficial' in p['draft'][0] else 'Cover Cero' if 'Cover Cero' in p['draft'][0] else 'LFA' if 'la LFA)' in p['draft'][0] else 'e-consulta' if '(e-consulta)' in p['draft'][0] else 'MEXFBA, con ajustes de Liga Mayor Unofficial') + '.') + '</p></div>'
+    for x in LFAJ.get(p['id'], []):
+        if x.get('perfil'):
+            body += (f'<div class="card" style="margin-top:10px"><b>LFA {x["year"]} · <a href="{x["url"]}" style="color:inherit">{e(x["team_n"])}</a></b>'
+                     f'<p class="sub" style="margin:6px 0 0">{e(x["perfil"])} <a href="/lfa/movimientos/">Todos los movimientos →</a></p></div>')
     cur = p['seasons'].get(str(YEAR))
     body += f'<h2 style="font-size:var(--fs-28);margin-top:22px">Temporada {YEAR}</h2>'
     if cur and cur['cats']:
