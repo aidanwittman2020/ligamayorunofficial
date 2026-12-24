@@ -1451,7 +1451,18 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
         body += (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Draft {SEASON}</h2><p class="gm-meta">{e(T["n"])} lo eligió en la {draft["ronda"]}.ª ronda, selección {draft["pick"]}, del '
                  f'<a href="/lfa/draft/">Draft LFA {SEASON}</a>{" (draft de expansión)" if str(draft["ronda"]).isdigit() and int(draft["ronda"]) >= 7 else ""}. Sus estadísticas de la LFA aparecerán aquí cuando arranque la temporada.</p>')
     else:
-        mvt_ = ' '.join(punto(e(x)) for m_ in p.get('movs', []) for x in (m_.get('detalle', ''), m_.get('perfil', '')) if x)
+        def _mv_txt(m_):
+            a_, de_ = m_.get('a', '').upper(), m_.get('de', '').upper()
+            if a_ not in SHORT:
+                return ''
+            if G.norm(m_.get('tipo', '')) == 'trade':
+                t_ = f'Llegó a {e(tname(TN, a_))} en un trade' + (f' con {e(tname(TN, de_))}' if de_ in SHORT else '') + f' ({mov_fecha(m_.get("fecha"))}).'
+            elif a_ == de_:
+                t_ = f'{e(m_.get("tipo", "Renovación"))} con {e(tname(TN, a_))} ({mov_fecha(m_.get("fecha"))}).'
+            else:
+                t_ = f'Firmó con {e(tname(TN, a_))} ({mov_fecha(m_.get("fecha"))}).'
+            return ' '.join([t_] + [punto(e(x)) for x in (m_.get('detalle', ''), m_.get('perfil', '')) if x])
+        mvt_ = ' '.join(x for x in (_mv_txt(m_) for m_ in p.get('movs', [])) if x)
         if mvt_:
             body += f'<h2 style="font-size:var(--fs-28);margin-top:22px">Temporada {SEASON}</h2><p class="gm-meta">{mvt_} <a href="/lfa/movimientos/">Todos los movimientos →</a></p>'
         body += (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Temporada {PREV["season"]}</h2><p class="gm-meta">Roster de {e(T["n"])} en la LFA {PREV["season"]}.'
