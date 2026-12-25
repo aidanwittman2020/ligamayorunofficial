@@ -681,7 +681,7 @@ def game_page(g, G, PL, S):
         desc = f"Resultado final: {A['n']} {g['as']}, {H['n']} {g['hs']}. Ganó {win}. {wl} de la Liga Mayor ONEFA {YEAR} (14 Grandes), {long_date(g['d']).lower()} en {stadium or 'casa de ' + H['n']}."
         status = 'Final'
         if g['w'] == 'F':
-            title = f"{win} campeón {YEAR}: {A['n']} {g['as']}-{g['hs']} {H['n']} · Final Liga Mayor ONEFA"
+            title = f"Final ONEFA {YEAR}: {A['n']} {g['as']}-{g['hs']} {H['n']} · {win} campeón de la Liga Mayor"
             desc = f"{win} es campeón de la Liga Mayor ONEFA {YEAR}. Final: {A['n']} {g['as']}, {H['n']} {g['hs']}" + (f" ({g['det'][:1].lower() + g['det'][1:]})" if g.get('det') else '') + '.'
     else:
         title = f"{A['n']} vs {H['n']}: horario y dónde ver · {wl} Liga Mayor ONEFA {YEAR}"
