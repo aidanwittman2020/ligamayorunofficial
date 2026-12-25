@@ -969,7 +969,7 @@ def _player_page(p, P):
             f'<a href="{q["url"]}"><span class="n">{q["n"] if q["n"] is not None else ""}</span><span>{e(q["name"])}</span><small>{e(q["pos"])}</small></a>' for q in mates) + '</div>'
     sim = parecidos(p, P, h, w)
     if sim:   # misma posición en otros equipos, con estatura y peso más cercanos: para seguir navegando
-        body += (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Jugadores parecidos</h2><p class="gm-meta" style="margin:-4px 0 8px">{e(pos or p["pos"])} de otros equipos con estatura y peso similares.</p><div class="pl2">'
+        body += (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Jugadores parecidos</h2><div class="pl2">'
                  + ''.join(f'<a href="{q["url"]}">' + (f'<img src="{q["T"]["img"]}" alt="" width="32" height="32" style="image-rendering:pixelated;justify-self:center">' if q['T'].get('img') else '<span></span>')
                            + f'<span>{e(q["name"])}<small>{e(q["T"]["n"])}</small></span><small>{qh} m · {qw} kg</small></a>' for q, qh, qw in sim) + '</div>')
     if p.get('ex'):
