@@ -1454,7 +1454,10 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
         def _mv_txt(m_):
             a_, de_ = m_.get('a', '').upper(), m_.get('de', '').upper()
             if a_ not in SHORT:
-                return ''
+                if de_ not in SHORT:
+                    return ''
+                t_ = f'Sale de {e(tname(TN, de_))} ({mov_fecha(m_.get("fecha"))})' + (f' rumbo a {e(m_["a"].strip())}.' if (m_.get('a') or '').strip() else '.')
+                return ' '.join([t_] + [punto(e(x)) for x in (m_.get('detalle', ''), m_.get('perfil', '')) if x])
             if G.norm(m_.get('tipo', '')) == 'trade':
                 t_ = f'Llegó a {e(tname(TN, a_))} en un trade' + (f' con {e(tname(TN, de_))}' if de_ in SHORT else '') + f' ({mov_fecha(m_.get("fecha"))}).'
             elif a_ == de_:
