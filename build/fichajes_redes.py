@@ -64,11 +64,11 @@ def fila(p, y, m, av, rh, big=False):
     W = p.im.width
     sz = 140 if big else 120
     p.d.rectangle([M - 12, y, W - M + 12, y + rh - 14], fill='#121A15')
-    # muñequito de medio cuerpo (avatar2, sin piernas) con el uniforme del equipo al que llega y su número
+    # muñequito de medio cuerpo (avatar2, sin piernas) con el uniforme del equipo al que llega y su número (00 si no se conoce)
     k_ = (m.get('de') if m.get('tipo', '').strip().lower() == 'baja' else m.get('a') or '').upper()
     try:
         u = AV.uniform('LFA', k_)
-        im = A2.png(pose(m.get('posición') or m.get('posicion') or ''), u, (m.get('número') or m.get('numero') or '').strip(), AV.SKIN[zlib.crc32(m['jugador'].encode()) % len(AV.SKIN)])
+        im = A2.png(pose(m.get('posición') or m.get('posicion') or ''), u, ((m.get('número') or m.get('numero') or '').strip() or '00'), AV.SKIN[zlib.crc32(m['jugador'].encode()) % len(AV.SKIN)])
         im = im.resize((sz, sz), Image.NEAREST)
         p.im.paste(im, (M, y + (rh - 14 - sz)), im)
     except Exception:
