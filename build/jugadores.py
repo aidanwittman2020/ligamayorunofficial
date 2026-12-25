@@ -805,6 +805,31 @@ def liga_meta(h, lg):
     return h
 
 
+_PHYS = {}
+
+
+def parecidos(p, P, h, w, n=6):
+    """Hasta n jugadores de exactamente la misma posición en otros equipos, ordenados por cercanía de estatura y peso."""
+    if not (h and w and p.get('pos')) or p.get('ex'):
+        return []
+    out = []
+    for q in P:
+        if q is p or q.get('ex') or q['team'] == p['team'] or not q.get('url') or q.get('pos') != p['pos']:   # exactamente la misma posición
+            continue
+        if id(q) not in _PHYS:
+            _PHYS[id(q)] = phys(q)
+        _, qh, qw = _PHYS[id(q)]
+        if not (qh and qw):
+            continue
+        try:
+            d = abs(float(qh) - float(h)) * 100 / 4 + abs(float(qw) - float(w)) / 5
+        except ValueError:
+            continue
+        out.append((d, q['name'], q, qh, qw))
+    out.sort(key=lambda x: (x[0], x[1]))
+    return [(q, qh, qw) for _, _, q, qh, qw in out[:n]]
+
+
 def _player_page(p, P):
     T = p['T']
     age, h, w = phys(p)
@@ -942,6 +967,11 @@ def _player_page(p, P):
     if mates:
         body += f'<h2 style="font-size:var(--fs-28);margin-top:22px">Otros {e(G.pos_cat(p["pos"]))} de {e(T["n"])}</h2><div class="pl2">' + ''.join(
             f'<a href="{q["url"]}"><span class="n">{q["n"] if q["n"] is not None else ""}</span><span>{e(q["name"])}</span><small>{e(q["pos"])}</small></a>' for q in mates) + '</div>'
+    sim = parecidos(p, P, h, w)
+    if sim:   # misma posición en otros equipos, con estatura y peso más cercanos: para seguir navegando
+        body += (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Jugadores parecidos</h2><p class="gm-meta" style="margin:-4px 0 8px">{e(pos or p["pos"])} de otros equipos con estatura y peso similares.</p><div class="pl2">'
+                 + ''.join(f'<a href="{q["url"]}">' + (f'<img src="{q["T"]["img"]}" alt="" width="32" height="32" style="image-rendering:pixelated;justify-self:center">' if q['T'].get('img') else '<span></span>')
+                           + f'<span>{e(q["name"])}<small>{e(q["T"]["n"])}</small></span><small>{qh} m · {qw} kg</small></a>' for q, qh, qw in sim) + '</div>')
     if p.get('ex'):
         if p.get('bio'):
             body += f'<p class="gm-meta" style="margin-top:10px">{e(p["bio"])}</p>'
