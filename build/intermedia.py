@@ -293,9 +293,9 @@ def tabla(J, conf):
                 T[k]['w' if me > ot else 'l'] += 1
     rows = sorted(T.values(), key=lambda r: (-r['w'], r['l'], -(r['pf'] - r['pa']), G.norm(TEAMS[r['k']][0])))
     trs = ''.join(f'<tr><td>{i + 1}</td><td class="tm"><div>{chip(r["k"])}<a href="{path_t(r["k"])}" style="color:inherit">{e(TEAMS[r["k"]][0])}</a></div></td><td>{r["w"]}-{r["l"]}</td>'
-                  f'<td>{r["pf"]}</td><td>{r["pa"]}</td><td class="hm">{"+" if r["pf"] - r["pa"] > 0 else ""}{r["pf"] - r["pa"]}</td></tr>' for i, r in enumerate(rows))
+                  f'<td class="hm">{r["pf"]}</td><td class="hm">{r["pa"]}</td><td>{"+" if r["pf"] - r["pa"] > 0 else ""}{r["pf"] - r["pa"]}</td></tr>' for i, r in enumerate(rows))
     return (f'<h3 style="font-size:var(--fs-20);margin:16px 0 6px">{CONF[conf]}</h3><div class="tbl-box"><table class="lt"><thead><tr><th>#</th><th class="tm">Equipo</th><th>G-P</th>'
-            f'<th>PF</th><th>PC</th><th class="hm">Dif</th></tr></thead><tbody>{trs}</tbody></table></div>')
+            f'<th class="hm">PF</th><th class="hm">PC</th><th>Dif</th></tr></thead><tbody>{trs}</tbody></table></div>')
 
 
 def home_side(J):
