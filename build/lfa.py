@@ -1985,6 +1985,8 @@ def off_block(rows):
         fp = os.path.join(G.SITE, f)
         x = open(fp, encoding='utf-8').read()
         y = re.sub(r'<script id="off-data">.*?</script>', '', x, flags=re.S).replace('</head>', tag + '</head>', 1)
+        # la misma tarjeta, ya escrita en el HTML (antes de que corra el JavaScript, que la vuelve a pintar igual)
+        y = re.sub(r'<!--OFF-->.*?<!--/OFF-->', '', y, flags=re.S).replace('<!--PRE--><div class="pre">', '<!--PRE--><div class="pre"><!--OFF-->' + h + '<!--/OFF-->', 1)
         if y != x:
             open(fp, 'w', encoding='utf-8').write(y)
 

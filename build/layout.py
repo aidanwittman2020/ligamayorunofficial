@@ -611,10 +611,35 @@ def revisa_repetidas():
         sys.exit(f'layout: {len(malas)} oraciones repetidas dentro de un mismo párrafo; no se publica.')
 
 
+def check_plantillas(site=SITE):
+    """Falla si alguna página trae restos de plantilla sin interpolar: {e(, ${, {{ o T[ como texto visible, o un href/src que empiece con /{."""
+    malas = []
+    for dp, _, fs in os.walk(site):
+        for f in fs:
+            if not f.endswith('.html'):
+                continue
+            fp = os.path.join(dp, f)
+            h = open(fp, encoding='utf-8').read()
+            vis = re.sub(r'<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->', ' ', h, flags=re.S)
+            for m in re.finditer(r'\s(?:href|src)="(/?\{[^"]*)"', vis):
+                malas.append((fp, 'enlace ' + m.group(1)))
+            txt = re.sub(r'<[^>]+>', ' ', vis)
+            for pat in ('{e(', '${', '{{', 'T['):
+                i = txt.find(pat)
+                if i >= 0:
+                    malas.append((fp, 'texto «' + re.sub(r'\s+', ' ', txt[max(0, i - 40):i + 40]).strip() + '»'))
+    for fp, x in malas[:30]:
+        print('ERROR plantilla en', os.path.relpath(fp, site) + ':', x)
+    return malas
+
+
 if __name__ == '__main__':
     main()
     import buscador   # índice del buscador desde el sitemap, con el sitio ya completo
     buscador.main()
+    if check_plantillas():
+        sys.exit('layout: hay restos de plantilla sin interpolar en páginas publicadas; no se publica.')
     import draft_res   # cada «Nombre (#N, Equipo)» del Draft debe coincidir con el pick N de Draft_2027
     if draft_res.check_site(SITE):
         sys.exit('layout: nombres del Draft que no coinciden con Draft_2027; no se publica.')
+
