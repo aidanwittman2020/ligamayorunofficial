@@ -1030,12 +1030,13 @@ def index_page(P, teams):
     PAGES += [[f"Roster {T['n']}", f"Jugadores · {T['conf']}", 'roster jugadores plantel ' + T['n'], T['roster']] for T in teams]
     body += ('<script>const J=' + json.dumps(idx, ensure_ascii=False) + ';const PG=' + json.dumps(PAGES, ensure_ascii=False) + ''';
 const nz=s=>String(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
-const q=document.getElementById('q'),res=document.getElementById('res');
-const Q0=new URLSearchParams(location.search);if(Q0.has('q')){q.value=Q0.get('q');setTimeout(()=>q.dispatchEvent(new Event('input')))}if(Q0.has('q')||Q0.has('buscar')){q.focus();q.scrollIntoView({block:'center'})}
-q.addEventListener('input',()=>{const t=nz(q.value.trim());if(t.length<2){res.innerHTML='';return}
+const q=document.getElementById('q'),res=document.getElementById('res');let SM=null;const ldSM=()=>SM||(SM=fetch('/buscar.json').then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{PG.push(...d);q.dispatchEvent(new Event('input'))}));
+const Q0=new URLSearchParams(location.search);if(Q0.has('q')||Q0.has('buscar'))ldSM();if(Q0.has('q')){q.value=Q0.get('q');setTimeout(()=>q.dispatchEvent(new Event('input')))}if(Q0.has('q')||Q0.has('buscar')){q.focus();q.scrollIntoView({block:'center'})}
+q.addEventListener('input',()=>{const t=nz(q.value.trim());if(t.length<2){res.innerHTML='';return}ldSM();
 const ws=t.split(/\\s+/);const m=J.filter(j=>{const s=nz(j[0]+' '+j[1]+' '+j[2]+' #'+j[3]);return ws.every(w=>s.includes(w))}).slice(0,30);
-const seen=new Set(),pg=PG.filter(x=>{const s=nz(x[0]+' '+x[1]+' '+x[2]);if(!ws.every(w=>s.includes(w))||seen.has(x[3]))return false;seen.add(x[3]);return true}).slice(0,6);
-const soon=/intermedia|juvenil/.test(t)?'<p class="gm-meta" style="margin:6px 0">Intermedia y Juvenil: próximamente en el sitio.</p>':'';
+const rk=x=>(ws.every(w=>nz(x[0]).includes(w))?0:1)+(/\/juegos\/|\/historia\/\d/.test(x[3])?2:0);
+const seen=new Set(),pg=PG.filter(x=>{const s=nz(x[0]+' '+x[1]+' '+x[2]);if(!ws.every(w=>s.includes(w))||seen.has(x[3]))return false;seen.add(x[3]);return true}).map((x,i)=>[rk(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(z=>z[2]).slice(0,8);
+const soon=/juvenil/.test(t)?'<p class="gm-meta" style="margin:6px 0">Juvenil: próximamente en el sitio.</p>':'';
 res.innerHTML=soon+pg.map(x=>`<a href="${x[3]}" class="pgr"><span class="n">→</span><span>${x[0]}<small>${x[1]}</small></span><small>Sección</small></a>`).join('')+m.map(j=>`<a href="${j[4]}"><span class="n">${j[3]}</span><span>${j[0].replace(/</g,'&lt;')}<small>${j[1]}</small></span><small>${j[2]}</small></a>`).join('')||'<p class="gm-meta">Sin resultados.</p>'});</script>''')
     return '/jugadores/', G.page(f'Jugadores de la Liga Mayor ONEFA {YEAR}: perfiles, estatura, peso y estadísticas | Liga Mayor Unofficial',
                                  f'Busca a cualquier jugador de los 14 Grandes y la Conferencia Nacional {YEAR}: número, posición, edad, estatura, peso y estadísticas.', '/jugadores/', CSS + body, [ld_b])

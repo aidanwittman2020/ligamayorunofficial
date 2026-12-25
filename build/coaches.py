@@ -103,9 +103,11 @@ def coach_page(c, C):
     T = c['T']
     nav, ld_b = G.crumbs([('Inicio', '/'), ('Coaches', '/coaches/'), (c['name'], None)])
     B = c.get('bio') or {}
-    full = B.get('nombre') or c['name']
+    full = B.get('corto') or B.get('nombre') or c['name']   # nombre visible: el corto (el de Movimientos y la página del equipo); el completo va de subtítulo
+    largo = B.get('nombre') if B.get('corto') and B.get('nombre') and B['nombre'] != full else ''
     head = (f'<div class="ph"><div class="av">{avatar(c)}</div><div>'
-            f'<h1{" class=lng" if max(len(x) for x in full.split()) >= 9 else ""}>{e(full)}</h1><div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24">{e(T["n"])}</a>'
+            f'<h1{" class=lng" if max(len(x) for x in full.split()) >= 9 else ""}>{e(full)}</h1>'
+            + (f'<p class="sub" style="margin:2px 0 4px">{e(largo)}</p>' if largo else '') + '<div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24">{e(T["n"])}</a>'
             f'<span>{e(c["role"] + (" · " + c["yrs"] if c.get("yrs") else ""))}{"" if c.get("ahora") else " · " + T["conf"]}</span></div></div></div>')
     if c.get('prev'):
         tiles = [(e('Ex head coach'), e(c['role'])), (e(c['yrs']), 'Periodo'), (e(c['ahora'][0]), e(c['ahora'][1])) if c.get('ahora') else (e(T['conf']), 'Conferencia')]
@@ -144,7 +146,7 @@ def coach_page(c, C):
     desc = f'{full}, {c["role"].lower()} de {T["n"]} ({T["conf"]}): trayectoria, cuerpo técnico y equipo en la Liga Mayor ONEFA 2026.'
     if c.get('ahora'):
         desc = f'{full}: ex head coach de {T["n"]} ({c["yrs"]}) y {c["ahora"][1].lower()} de {c["ahora"][0]}. Trayectoria y campeonatos.'
-    ld = {'@context': 'https://schema.org', '@type': 'Person', 'name': full, 'jobTitle': c['role'], 'worksFor': {'@type': 'SportsTeam', 'name': T['n']}}
+    ld = {'@context': 'https://schema.org', '@type': 'Person', 'name': full, **({'alternateName': largo} if largo else {}), 'jobTitle': c['role'], 'worksFor': {'@type': 'SportsTeam', 'name': T['n']}}
     # imagen para compartir: plantilla JUGADOR simple (nombre, equipo, cargo y récord del equipo si es head coach)
     import ogcards as O
     _av = re.search(r'src="([^"]+\.png)"', avatar(c))

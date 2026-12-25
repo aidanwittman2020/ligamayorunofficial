@@ -641,7 +641,8 @@ def y2027_page(J):
         bl = (G.INFO.get(k) or [''] * 6)[5]
         cards.append((v['n'], f'<a class="t27" href="/equipos/{G.SLUG[k]}/"><img src="/img/{k}.png" alt="" width="40" height="40"><div><b>{e(v["n"])}</b><p>{e(bl)}</p></div></a>'))
     cards.append(('Leones Anáhuac Querétaro', '<a class="t27 new" href="/nacional/equipos/leones-queretaro/"><img src="/img/N_LQR.png" alt="" width="40" height="40"><div><b>Leones Anáhuac Querétaro <span class="xp">Nuevo</span></b>'
-                  '<p>Campeones invictos de la Conferencia Nacional 2026: 8-0 en la temporada regular y 24-21 en tiempo extra a Águilas UACH en la final. Debutan en los 14 Grandes en 2027.</p></div></a>'))
+                  '<p>Campeones invictos de la Conferencia Nacional 2026: 8-0 en la temporada regular y 24-21 en tiempo extra a Águilas UACH en la final. Debutan en los 14 Grandes en 2027. '
+                  + e(G.DR.sentence('/nacional/equipos/leones-queretaro/', pos=True)) + '</p></div></a>'))
     cards.sort(key=lambda c: G.norm(c[0]))
     body += ('<style>.t27g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}@media (max-width:640px){.t27g{grid-template-columns:1fr}}'
              '.t27{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:12px;text-decoration:none;color:var(--ink)}'

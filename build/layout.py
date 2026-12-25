@@ -613,3 +613,8 @@ def revisa_repetidas():
 
 if __name__ == '__main__':
     main()
+    import buscador   # índice del buscador desde el sitemap, con el sitio ya completo
+    buscador.main()
+    import draft_res   # cada «Nombre (#N, Equipo)» del Draft debe coincidir con el pick N de Draft_2027
+    if draft_res.check_site(SITE):
+        sys.exit('layout: nombres del Draft que no coinciden con Draft_2027; no se publica.')

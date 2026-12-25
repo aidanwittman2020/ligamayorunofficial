@@ -478,6 +478,9 @@ def play_text(p):
     return e(p['k']), J
 
 
+QS_INCOMPLETO = '<p class="gm-meta">Marcador por cuarto incompleto en las fuentes.</p>'
+
+
 def detail_html(g, P, bfn=None, nm=None, Qd=None):
     bfn = bfn or badge
     nm0 = nm
@@ -493,9 +496,10 @@ def detail_html(g, P, bfn=None, nm=None, Qd=None):
     cols = range(1, nQ + 1)
     full_ = nm if nm0 else (lambda k: TEAMS[k]['n'] if k in TEAMS else nm(k))
     row = lambda k: qs_row(g, k, [Q[k][q] for q in cols], tot[k], bfn, full_)
-    h = '<h2 style="font-size:var(--fs-28);margin-top:22px">Marcador por cuarto</h2><table class="qs"><thead><tr><th>Equipo</th>' + ''.join(f'<th>{"TE" if q == 5 else str(q) + "º"}</th>' for q in cols) + f'<th>Total</th></tr></thead><tbody>{row(g["a"])}{row(g["h"])}</tbody></table>'
-    if any(p['q'] == 9 for p in P):
-        h += '<p class="sub" style="margin-top:6px">Algunas anotaciones no tienen cuarto confirmado en las crónicas, así que los cuartos no suman el marcador final.</p>'
+    if g['fin'] and any(sum(Q[k][q] for q in cols) != tot[k] for k in Q):   # la tabla solo sale si cada fila suma el marcador final
+        h = '<h2 style="font-size:var(--fs-28);margin-top:22px">Marcador por cuarto</h2>' + QS_INCOMPLETO
+    else:
+        h = '<h2 style="font-size:var(--fs-28);margin-top:22px">Marcador por cuarto</h2><table class="qs"><thead><tr><th>Equipo</th>' + ''.join(f'<th>{"TE" if q == 5 else str(q) + "º"}</th>' for q in cols) + f'<th>Total</th></tr></thead><tbody>{row(g["a"])}{row(g["h"])}</tbody></table>'
     h += '<h2 style="font-size:var(--fs-28);margin-top:22px">Anotaciones</h2><div class="plays">'
     ra = rh = 0
     last = 0
@@ -1124,7 +1128,9 @@ def partido_html(g, P, D, na, nh, ca, ch, src, bfn=None, nm=None):
     qk = ['1c', '2c', '3c', '4c', 'te']
     qa = [num(D.get(f'{q} visitante', '')) for q in qk]
     qh = [num(D.get(f'{q} local', '')) for q in qk]
-    if any(x is not None for x in qa[:4] + qh[:4]):
+    if any(x is not None for x in qa[:4] + qh[:4]) and (sum(x or 0 for x in qa) != g['as'] or sum(x or 0 for x in qh) != g['hs']):
+        h += '<h2 style="font-size:var(--fs-28);margin-top:22px">Marcador por cuarto</h2>' + QS_INCOMPLETO
+    elif any(x is not None for x in qa[:4] + qh[:4]):
         nQ = 5 if (qa[4] is not None or qh[4] is not None) else 4
         full_ = nm0 or (lambda k: TEAMS[k]['n'])
         row = lambda k, L, tot: qs_row(g, k, ['' if L[i] is None else L[i] for i in range(nQ)], tot, bfn or badge, full_)

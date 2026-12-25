@@ -257,7 +257,7 @@ def onefa(G, SITE, YEAR, JCSS):
         if not os.path.exists(fp):
             continue
         h = _strip_marks(open(fp, encoding='utf-8').read())
-        hist = _section(h, '<h2 id="historia"', ('<h2 style="font-size:var(--fs-28);margin-top:22px">Otros equipos', '<h2 id="', '</main>'))
+        hist = _section(h, ('re', r'(?:<!--HIST-->)?<h2 id="historia"|<!--HIST--><h2[^>]*>Historia</h2>'), ('<h2 style="font-size:var(--fs-28);margin-top:22px">Otros equipos', '<h2 id="', '</main>'))
         hist = re.sub(r'^<h2 id="historia"[^>]*>Historia</h2>', '', hist).replace('<!--HIST-->', '').replace('<!--/HIST-->', '')
         hist = re.sub(r'^<h2[^>]*>Historia</h2>', '', hist)
         path = f'{t["base"]}historia/'
@@ -267,7 +267,14 @@ def onefa(G, SITE, YEAR, JCSS):
         b = nav + (f'<div style="display:flex;gap:14px;align-items:center;margin:6px 0"><img src="{t["img"]}" alt="Escudo de {e(t["n"])}" width="64" height="64">'
                    f'<div><h1 class="gm-h1" style="margin:0">Historia de {e(t["n"])}</h1><p class="gm-meta" style="margin:2px 0 0">Liga Mayor ONEFA · campeonatos, temporada por temporada y líderes históricos</p></div></div>')
         b += _chips(t['base'], yrs, YEAR, hist=False, nodata=nod.get(code, ()))
-        b += '<h2 style="font-size:var(--fs-28);margin-top:22px">Campeonatos y el programa</h2>' + hist
+        if not re.sub(r'<[^>]+>|\s', '', hist):   # la página del equipo no trae historia (Nacional): se arma con los títulos que hay en el registro
+            _c1 = sorted(f['y'] for f in HI.FINALS if HI.SLUGOF.get(f['c']) == slug)
+            _c2 = sorted(y_ for (sl_, y_), v_ in finals.items() if sl_ == slug and v_[0] == 'Campeón Nacional')
+            lk = lambda ys, u: ', '.join(f'<a href="{u(y)}">{y}</a>' for y in ys)
+            hist = ''.join(f'<div class="card" style="margin-top:6px"><b>{n_}:</b> {len(ys)} · {lk(ys, u_)}</div>' for n_, ys, u_ in (
+                ('Títulos de Liga Mayor (ONEFA)', _c1, lambda y: f'/historia/finales/{y}/'), ('Títulos de la Conferencia Nacional', _c2, lambda y: '/historia/#nacional')) if ys)
+        if re.sub(r'<[^>]+>|\s', '', hist):
+            b += '<h2 style="font-size:var(--fs-28);margin-top:22px">Campeonatos y el programa</h2>' + hist
         # temporada por temporada
         fy = finals.get((slug, YEAR))
         trs = (f'<tr><td><a href="{t["base"]}">{YEAR}</a></td><td>{"14 Grandes" if t["liga"] == "14G" else "Conferencia Nacional"}</td><td colspan="2"><a href="{t["base"]}">Temporada actual →</a></td>'

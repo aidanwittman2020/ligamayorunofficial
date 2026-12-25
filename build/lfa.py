@@ -1963,7 +1963,7 @@ def onefa_movs_line(n=3):
     def eq(m):
         k = m.get('a', '') or m.get('de', '')
         return G.TEAMS[k]['n'] if k in G.TEAMS else (G.NTEAMS[k]['n'] if hasattr(G, 'NTEAMS') and k in getattr(G, 'NTEAMS', {}) else k)
-    return ', '.join(f'{m["nombre"]} ({m["tipo"].lower()}, {eq(m)})' for m in M)
+    return ', '.join(f'{m["nombre"]} ({eq(m)})' for m in M)
 
 
 def off_block(rows):
@@ -1977,7 +1977,7 @@ def off_block(rows):
     mvs = ', '.join(m['jugador'] + ' (' + SHORT.get(m.get('a', '').upper(), m.get('a', '')) + ')' for m in mv)
     h = ('<section class="hb hb-off" style="margin-bottom:14px"><div class="hb-h"><h3>Temporada baja</h3><a href="/2027/">Qué cambia en 2027 →</a></div><div class="cta2" style="margin:8px 0 0">'
          f'<a href="/lfa/draft/"><b>{len(on)} jugadores de la ONEFA al Draft LFA {SEASON}</b><span>' + (f'{e(top[0][0])}, el que más aportó ({len(top[0][1])}) · ' if top else '') + 'quién se fue a qué equipo</span></a>'
-         + (f'<a href="/movimientos/"><b>Últimos movimientos ONEFA</b><span>{e(onefa_movs_line())}</span></a>' if onefa_movs_line() else '')
+         + (f'<a href="/movimientos/"><b>Movimientos ONEFA {SEASON}</b><span>{e(onefa_movs_line())}</span></a>' if onefa_movs_line() else '')
          + f'<a href="/lfa/movimientos/"><b>Últimos movimientos LFA</b><span>{e(mvs)}</span></a>'
          f'<a href="/2027/"><b>Temporada {SEASON} de la Liga Mayor</b><span>Fecha por anunciar · la LFA arranca el {SEASON_START}</span></a></div></section>')
     tag = '<script id="off-data">const OFF=' + json.dumps(h, ensure_ascii=False) + ',OFF_HASTA=' + str(int(datetime.datetime(SEASON, 8, 1).timestamp() * 1000)) + ';</script>'
