@@ -8,7 +8,7 @@ import sys, os, json
 import re
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-CSS_V = '40'
+CSS_V = '41'
 LINK = f'<link rel="stylesheet" href="/layout.css?v={CSS_V}" id="lay">'
 
 import datetime
@@ -287,6 +287,10 @@ def fit_js():
             'const t=lg===\'int\'?(ki&&T.int[ki]):lg===\'lfa\'?(kl&&T.lfa[kl]):lg===\'nac\'?(kn&&T.nac[kn])||(k14&&T[\'14\'][k14]):(k14&&T[\'14\'][k14])||(kn&&T.nac[kn]);if(!t)return;const c=h.querySelector(\'.confs\');if(!c||c.querySelector(\'.myt\'))return;'
             'const a=document.createElement(\'a\');a.className=\'hsrch myt\';a.href=t[0];a.title=\'Mi equipo: \'+t[2];a.setAttribute(\'aria-label\',\'Mi equipo: \'+t[2]);'
             'a.innerHTML=\'<img src="\'+t[1]+\'" alt="" width="24" height="24"><span>Mi equipo</span>\';c.insertBefore(a,c.firstChild)})();'
+            '(function(){function up(b){const m=b.scrollWidth-b.clientWidth;b.classList.toggle(\'sx-r\',m>2&&b.scrollLeft<m-2)}'
+            'function all(){document.querySelectorAll(\'.tbl-box,.mvt\').forEach(b=>{up(b);if(!b.dataset.sx){b.dataset.sx=1;b.addEventListener(\'scroll\',()=>up(b),{passive:true})}})}'
+            'let q=0;const sch=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;all()})}};addEventListener(\'load\',sch);addEventListener(\'resize\',sch);'
+            'document.addEventListener(\'DOMContentLoaded\',()=>{sch();new MutationObserver(sch).observe(document.body,{childList:true,subtree:true})})})();'
             '[\'pageswap\',\'pagereveal\'].forEach(t=>addEventListener(t,e=>{const v=e.viewTransition;if(v){v.ready.catch(()=>{});v.finished.catch(()=>{});v.updateCallbackDone&&v.updateCallbackDone.catch(()=>{})}}));</script>')
 
 

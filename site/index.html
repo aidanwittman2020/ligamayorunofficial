@@ -1214,7 +1214,8 @@ function heroHTML(g,rk,R){
     return`<div class="cmp-r"><b>${fm(a)}</b><span>${l}</span><b>${fm(h)}</b><div class="cmp-bar"><i style="width:${pa}%;background:${TCOL[g.a]||'var(--accent)'}"></i><i style="width:${100-pa}%;background:${TCOL[g.h]||'var(--muted)'}"></i></div></div>`}).join('');
   const DEF=new Set(['QB','RB','WR','TE','OL','K','P','FB','HB','PB','LS']);
   const pick=(k,f)=>{const L=(INFO[k]&&INFO[k][4])||[];return L.find(f)};
-  const pl=(k,p)=>p?`${pLink(k,p[2],p[0])}${injB(k,p[2])}<small>#${p[2]} · ${p[3]}</small>`:'<small>—</small>';
+  const sn=n=>{const w=String(n).split(/\s+/);return w.length>=4?w[0]+' '+w[w.length-2]:w.length===3?w[0]+' '+w[1]:n};
+  const pl=(k,p)=>p?`<span title="${p[0]}">${(L=>L===p[0]?sn(p[0]):L.replace('>'+p[0]+'<','>'+sn(p[0])+'<'))(pLink(k,p[2],p[0]))}</span>${injB(k,p[2])}<small>#${p[2]}\u00a0· ${p[3]}</small>`:'<small>—</small>';
   const kp=[['Pase',p=>p[4]?p[4]==='pase':p[1]==='QB'],['Tierra',p=>p[4]?p[4]==='tierra':p[1]==='RB'],['Recep.',p=>p[4]==='aire'],['Defensa',p=>p[4]?p[4]==='defensa':!DEF.has(p[1])]].map(([l,f])=>`<div class="kp-r"><div>${pl(g.a,pick(g.a,f))}</div><span>${l}</span><div>${pl(g.h,pick(g.h,f))}</div></div>`).join('');
   let road='';
   if(po){const path=k=>PO_GAMES.filter(x=>x!==g&&isPlayed(x)&&(x.a===k||x.h===k)&&PO_W.indexOf(x.w)<PO_W.indexOf(g.w)).map(x=>{const me=x.a===k?x.as:x.hs,op=x.a===k?x.hs:x.as,o=x.a===k?x.h:x.a;return`${me}-${op} ${o}`});

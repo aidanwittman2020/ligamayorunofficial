@@ -725,3 +725,12 @@ footer.seo:has(>.wrap-f)>.flinks{margin-left:auto!important;margin-right:auto!im
 table.qs td.team .org{display:inline-flex;gap:6px;align-items:center;color:inherit;font-weight:inherit}table.qs td.team .org img{width:22px!important;height:22px!important;flex:none;margin:0;vertical-align:middle;image-rendering:pixelated}table.qs td{vertical-align:middle}
 /* Trayectoria: el encabezado «Equipo» alineado con los nombres de los equipos (en todos los perfiles) */
 table.qs:has(td.team) th:nth-child(2),table.qs.tray th.team,table.qs:has(td.team) td.team{text-align:left!important}
+
+/* portada (compu): «Jugadores clave» a 2/3 de la fila y la encuesta a 1/3; cara a cara / estadísticas arriba a todo lo ancho */
+@media (min-width:1024px){
+  .home .hero-b{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+  .home .hero-b>section:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}
+  .home .hero-b>section.hk{border-left:0}
+}
+/* tablas que no caben: el borde derecho se desvanece mientras quede algo por deslizar */
+.tbl-box.sx-r,.mvt.sx-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),rgba(0,0,0,.15));mask-image:linear-gradient(to right,#000 calc(100% - 40px),rgba(0,0,0,.15))}
