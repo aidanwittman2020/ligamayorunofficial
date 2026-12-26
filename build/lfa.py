@@ -2241,7 +2241,7 @@ def build(local):
         b += f'<p class="sub" style="margin-top:14px"><a href="/lfa/juegos/{PREV["season"]}/">Resultados de la temporada {PREV["season"]} →</a></p>'
     else:
         b += duelos_html(TN, [t['clave'] for t in teams])
-    out.append(G.write('/lfa/juegos/', page(f'Juegos y resultados LFA {SEASON}', (f'Calendario de la LFA {SEASON}: fechas, horarios y estadios de los {len(games)} partidos de la temporada regular.' if games else f'Juegos de la LFA {SEASON}: el calendario aún no está confirmado; los duelos a seguir y los cruces posibles entre los 10 equipos.'), '/lfa/juegos/', b, [ldt], og_img=O.section('/lfa/juegos/og.png', 'lfa', f'Temporada {SEASON}', 'Calendario, horarios y estadios', feature=('/img/marca/lfa/icono-256.png', f'Arranca el {SEASON_START}', f'{len(TN)} equipos', f'{len({g['r'] for g in games})} semanas de temporada regular', str(len(games)), 'partidos') if games else None, rows=[]))))
+    out.append(G.write('/lfa/juegos/', page(f'Calendario LFA {SEASON}: fechas, horarios, estadios y resultados', (f'Calendario de la LFA {SEASON}: fechas, horarios y estadios de los {len(games)} partidos de la temporada regular.' if games else f'Juegos de la LFA {SEASON}: el calendario aún no está confirmado; los duelos a seguir y los cruces posibles entre los 10 equipos.'), '/lfa/juegos/', b, [ldt], og_img=O.section('/lfa/juegos/og.png', 'lfa', f'Temporada {SEASON}', 'Calendario, horarios y estadios', feature=('/img/marca/lfa/icono-256.png', f'Arranca el {SEASON_START}', f'{len(TN)} equipos', f'{len({g['r'] for g in games})} semanas de temporada regular', str(len(games)), 'partidos') if games else None, rows=[]))))
     # /lfa/playoffs/: mismo patrón que /playoffs/ y /nacional/playoffs/; la LFA aún no publica el formato de {SEASON}, así que va la postemporada 2026
     nav, ldt = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Playoffs', None)])
     po = [g for g in lfa_2026.RES if g[0] in ('SF', 'F')]
@@ -2622,7 +2622,7 @@ def build(local):
     bm += ('<p class="note">Fuentes: las cuentas oficiales de Instagram de los equipos (están todas en <a href="/lfa/seguidores/">Más seguidos en Instagram</a>, para que las sigas), '
            'MexFBA y la transmisión del Draft; medidas y trayectoria, de los rosters universitarios y profesionales. '
            'El detalle completo de cada jugador está en su perfil. Sitio no oficial; no está afiliado a la LFA.</p>')
-    out.append(G.write('/lfa/movimientos/', page(f'Movimientos LFA {SEASON}: firmas, trades y bajas', f'Firmas, trades y bajas de los equipos de la LFA rumbo a {SEASON}: de qué equipo viene cada jugador, a dónde va, posición y medidas.', '/lfa/movimientos/', bm, [ldm])))
+    out.append(G.write('/lfa/movimientos/', page(f'Fichajes LFA {SEASON}: firmas, renovaciones, trades y bajas', f'Todos los fichajes de la LFA rumbo a {SEASON}: firmas, renovaciones, trades y bajas de cada equipo, de qué equipo viene cada jugador, a dónde va, posición y medidas.', '/lfa/movimientos/', bm, [ldm])))
     if seguidores():
         navs_, lds_ = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Más', '/lfa/mas/'), ('Seguidores', None)])
         cu_, C_ = seguidores()

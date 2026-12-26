@@ -105,7 +105,7 @@ def page(M):
     ogi = og(M[0]) if M and M[0].get('og') else None
     desc = (f'Movimientos de la Liga Mayor ONEFA rumbo a {G.YEAR + 1}: head coaches, coordinadores, transferencias y compromisos de prospectos de los 14 Grandes y la Conferencia Nacional, con fuente.'
             + (f' Último: {M[0]["nombre"]}, {M[0]["tipo"].lower()} de {(team(M[0].get("liga_a", "14G"), M[0].get("a")) or {}).get("n", M[0].get("a", ""))}.' if M else ''))
-    return J.liga_meta(G.page(f'Movimientos Liga Mayor {G.YEAR + 1}: head coaches, coordinadores y transferencias | Liga Mayor Unofficial',
+    return J.liga_meta(G.page(f'Movimientos y fichajes Liga Mayor ONEFA {G.YEAR + 1}: head coaches, transferencias y compromisos | Liga Mayor Unofficial',
                               desc.replace(', ).', ').'), '/movimientos/', body, [ld], og_img=ogi), None)
 
 
