@@ -289,13 +289,13 @@ def load(local):
     return teams, games
 
 
-MESES = {'ene': 1, 'feb': 2, 'mar': 3, 'abr': 4, 'may': 5, 'jun': 6, 'jul': 7, 'ago': 8, 'sep': 9, 'oct': 10, 'nov': 11, 'dic': 12}
+MES_N = {'ene': 1, 'feb': 2, 'mar': 3, 'abr': 4, 'may': 5, 'jun': 6, 'jul': 7, 'ago': 8, 'sep': 9, 'oct': 10, 'nov': 11, 'dic': 12}
 API_RES = {}   # 'VIS-LOC-mes-día' -> [pts visita, pts local, estado] de stats.lfa.mx, para el JS del navegador
 
 
 def api_key(a, h, fecha):
     m = re.search(r'(\d{1,2})\s+([a-z]{3})', G.norm(fecha or ''))
-    return f'{a}-{h}-{MESES.get(m.group(2), 0)}-{int(m.group(1))}' if m else f'{a}-{h}'
+    return f'{a}-{h}-{MES_N.get(m.group(2), 0)}-{int(m.group(1))}' if m else f'{a}-{h}'
 
 
 def api_fill(games):
