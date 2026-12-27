@@ -778,6 +778,13 @@ def player_og(p, av_html, age, h, w):
 # Formato: {"TIG-jorge-pedro-pina-martinez": [{"year": 2027, "team_n": "Toros Edomex", "url": "/lfa/equipos/toros-edomex/", "img": "/img/lfa/TOR.png", "nota": "Draft 2027, 1.ª ronda, #1"}]}
 LFAJ_FILE = os.path.join(DATA, 'lfa_jugadores.json')
 LFAJ = json.load(open(LFAJ_FILE, encoding='utf-8')) if os.path.exists(LFAJ_FILE) else {}
+# movimientos ONEFA (transferencias, salidas) por perfil: la trayectoria y el bloque de la próxima temporada salen de aquí
+OMOV = {}
+for _m in json.load(open(os.path.join(DATA, 'movimientos_onefa.json'), encoding='utf-8')).get('movs', []):
+    if (_m.get('url') or '').startswith('/jugadores/') and G.norm(_m.get('tipo', '')) != 'compromiso':
+        OMOV.setdefault(_m['url'], []).append(_m)
+_MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+omov_fecha = lambda f: (lambda y, m, d: f'{int(d)} {_MES[int(m) - 1]} {y}')(*f[:10].split('-')) if re.match(r'\d{4}-\d{2}-\d{2}', f or '') else (f or '')
 for _i, _L in (json.load(open(os.path.join(DATA, 'lfa_jugadores_auto.json'), encoding='utf-8')) if os.path.exists(os.path.join(DATA, 'lfa_jugadores_auto.json')) else {}).items():
     LFAJ.setdefault(_i, []).extend(x for x in _L if x not in LFAJ.get(_i, []))
 
@@ -868,6 +875,15 @@ def _player_page(p, P):
         if x.get('perfil'):
             body += (f'<div class="card" style="margin-top:10px"><b>LFA {x["year"]} · <a href="{x["url"]}" style="color:inherit">{e(x["team_n"])}</a></b>'
                      f'<p class="sub" style="margin:6px 0 0">{e(x["perfil"])} <a href="/lfa/movimientos/">Todos los movimientos →</a></p></div>')
+    for x in OMOV.get(p['url'], []):   # transferencia o salida anunciada para la próxima temporada
+        try:
+            ta = team(x.get('liga_a') or '14G', x['a']) if x.get('a') else None
+        except Exception:
+            ta = None
+        dest = (f'<a href="{ta["url"]}" style="color:inherit">{e(ta["n"])}</a>' if ta and ta.get('url') else e(ta['n']) if ta else '')
+        body += (f'<div class="card" style="margin-top:10px"><b>{YEAR + 1} · {e(x.get("tipo", "").capitalize())}' + (f' a {dest}' if dest else '') + '</b>'
+                 f'<p class="sub" style="margin:6px 0 0">{e(x.get("detalle", ""))}{"" if (x.get("detalle") or "").endswith(".") else "."} {e(omov_fecha(x.get("fecha")))} · fuente: {e(x.get("fuente", ""))}. '
+                 f'<a href="/movimientos/">Todos los movimientos →</a></p></div>')
     cur = p['seasons'].get(str(YEAR))
     body += f'<h2 style="font-size:var(--fs-28);margin-top:22px">Temporada {YEAR}</h2>'
     if cur and cur['cats']:
@@ -946,6 +962,13 @@ def _player_page(p, P):
         tray.insert(0, (str(YEAR), T, 'ONEFA' if T['conf'] == '14 Grandes' else 'ONEFA Nac.', ml or '—'))   # el mismo resumen de «Temporada» (FBA + Cover Cero)
     for x in LFAJ.get(p['id'], []):
         tray.insert(0, (str(x['year']), {'n': x['team_n'], 'url': x['url'], 'img': x['img']}, 'LFA', x.get('nota', '')))
+    for x in OMOV.get(p['url'], []):
+        if x.get('a'):
+            try:
+                ta = team(x.get('liga_a') or '14G', x['a'])
+                tray.insert(0, (str(YEAR + 1), ta, 'ONEFA' if (x.get('liga_a') or '14G') == '14G' else 'ONEFA Nac.', f'{x.get("tipo", "").capitalize()} · {omov_fecha(x.get("fecha"))}'))
+            except Exception:
+                pass
     if p.get('draft') and not LFAJ.get(p['id']):
         tray.insert(0, (str(YEAR + 1), {'n': 'Draft LFA ' + str(YEAR + 1), 'url': '/lfa/draft/', 'img': ''}, 'LFA', ('Declarado · no fue seleccionado' if EX.DRAFT_DONE else 'Declarado al Draft') if any(x.startswith('Declarado') for x in p['draft']) else 'Prospecto al Draft'))
     if p.get('ex'):   # prospecto que ya no está en un roster: sin temporada actual; trayectoria solo con lo que se sabe
@@ -1041,13 +1064,13 @@ def index_page(P, teams):
     body += '<p class="note">De la Conferencia Nacional solo hay perfil de los líderes estadísticos y de Águilas UACH, porque los demás equipos no publican roster.</p>'
     PAGES = [['Calendario y resultados 2026', '14 Grandes', 'calendario juegos resultados partidos marcadores semanas donde ver transmision tv canal', f'/juegos/{YEAR}/'],
              ['Calendario y resultados · Nacional', 'Conferencia Nacional', 'calendario juegos resultados partidos marcadores nacional donde ver transmision tv canal', f'/nacional/juegos/{YEAR}/'],
-             ['Juegos LFA', 'Duelos 2027 y resultados 2026', 'calendario juegos resultados partidos marcadores lfa profesional donde ver transmision tv canal', '/lfa/juegos/'],
+             ['Calendario LFA 2027', 'Fechas, horarios, estadios y resultados', 'calendario juegos resultados partidos marcadores lfa profesional donde ver transmision tv canal', '/lfa/juegos/'],
              ['Tabla de posiciones', '14 Grandes', 'tabla posiciones standings clasificacion', '/tabla/'],
              ['Tabla de posiciones · Nacional', 'Conferencia Nacional', 'tabla posiciones standings clasificacion nacional', '/nacional/tabla/'],
              ['Tabla de posiciones · LFA', 'Liga profesional', 'tabla posiciones standings clasificacion lfa', '/lfa/tabla/'],
              ['Estadísticas de jugadores', 'Todos los jugadores, con filtros', 'estadisticas stats yardas touchdowns tackles sacks lideres jugadores numeros', '/estadisticas/jugadores/'],
-             ['Draft LFA 2027', 'Orden de selección y candidatos', 'draft lfa seleccion selecciones picks donde ver transmision', '/lfa/draft/'],
-             ['Prospectos Draft LFA 2027', 'Los jugadores de la ONEFA rumbo al Draft', 'prospectos draft lfa profesional veteranos', f'/prospectos-{YEAR}/'],
+             ['Draft LFA 2027', 'Resultados: todas las selecciones', 'draft lfa seleccion selecciones picks resultados elegidos', '/lfa/draft/'],
+             ['Resultados del Draft para la ONEFA', 'Quién de la Liga Mayor fue elegido en el Draft LFA 2027', 'prospectos draft lfa elegidos seleccionados onefa', f'/prospectos-{YEAR}/'],
              ['Historia y campeones', 'Liga Mayor desde 1978', 'historia campeones finales titulos', '/historia/'],
              ['Historia de la LFA', 'Campeones del Tazón México', 'historia campeones finales titulos tazon lfa', '/lfa/historia/'],
              ['Contacto', 'Reportar un dato o escribirnos', 'contacto error reportar dato correo comentario', '/contacto/'],

@@ -56,6 +56,23 @@ STYLE = re.search(r'<style>.*?</style>', TPL, re.S).group(0)
 HEADER = re.search(r'<header class="top">.*?</header>', TPL, re.S).group(0)
 FOOT = re.search(r'<footer.*?</footer>', TPL, re.S)
 FOOT = FOOT.group(0) if FOOT else ''
+# Crédito del pie de página según la liga: una sola definición para todo el sitio (antes decía FBA Stats también en la LFA)
+_CRED_ONEFA = 'Resultados y estadísticas: @statistics_football_mx y Uriel González (FBA Stats). <a href="/historia/">Historia y campeones de la Liga Mayor</a>.'
+CREDITO = {
+    'onefa': ('no está afiliado a la ONEFA ni a ninguna universidad', _CRED_ONEFA),
+    'lfa': ('no está afiliado a la LFA ni a la ONEFA', 'Resultados y estadísticas: LFA (stats.lfa.mx). <a href="/lfa/historia/">Historia y campeones de la LFA</a>.'),
+    'int': ('no está afiliado a la ONEFA ni a ninguna universidad', 'Fuentes: las que se indican en cada página de la Intermedia. <a href="/intermedia/historia/">Historia de la Intermedia</a>.'),
+}
+
+
+def foot_for(liga):
+    """Pie de página con el crédito de la liga (onefa, lfa o int)."""
+    a_, c_ = CREDITO.get(liga, CREDITO['onefa'])
+    return FOOT.replace(CREDITO['onefa'][0], a_).replace(_CRED_ONEFA, c_)
+
+
+def liga_of(path):
+    return 'lfa' if path.startswith('/lfa/') else 'int' if path.startswith('/intermedia/') else 'onefa'
 
 EXTRA_CSS = '''<style>
 .gm-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 12px;margin-top:6px}
@@ -312,7 +329,7 @@ def page(title, desc, path, body, ld_list, og_type='website', og_img=None):
 <main class="wrap">
 {body}
 </main>
-{FOOT}
+{foot_for(liga_of(path))}
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{{}}));</script>
 </body></html>
 '''

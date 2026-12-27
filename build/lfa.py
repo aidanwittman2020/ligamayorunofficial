@@ -465,7 +465,8 @@ def lideres_2026_html(TN):
     """Top 5 de la temporada 2026 por categoría, con la tabla de siempre (.lt)."""
     h = '<div class="lg" style="grid-template-columns:repeat(auto-fill,minmax(290px,1fr))">'
     for cat, un, L in lfa_2026.LIDERES:
-        rows = ''.join(f'<tr><td>{i + 1}</td><td class="tm"><div>{chip(k)}<span>{e(n)}<small style="display:block;color:var(--muted);font-weight:500">{e(tname(TN, k))}</small></span></div></td><td><b>{v:,}</b></td></tr>'
+        lk = lambda n, k: (lambda u: f'<a href="{u}">{e(n)}</a>' if u else e(n))(lfa_purl(k, n))
+        rows = ''.join(f'<tr><td>{i + 1}</td><td class="tm"><div>{chip(k)}<span>{lk(n, k)}<small style="display:block;color:var(--muted);font-weight:500">{e(tname(TN, k))}</small></span></div></td><td><b>{v:,}</b></td></tr>'
                        for i, (n, k, v) in enumerate(L))
         h += f'<div class="tbl-box"><table class="lt"><thead><tr><th>#</th><th class="tm">{e(cat)}</th><th>{e(un)}</th></tr></thead><tbody>{rows}</tbody></table></div>'
     return h + '</div><p class="sub" style="margin-top:8px">Temporada 2026 completa, con playoffs. Fuente: estadísticas oficiales de la LFA (stats.lfa.mx).</p>'
@@ -526,12 +527,21 @@ def lideres_og():
 
 
 def lfa_purl(k, name):
-    """Perfil de un jugador de la LFA por equipo y nombre (para los bloques de líderes)."""
-    nn = G.norm(name)
-    for q in R_ALL.get(k, []):
-        if q.get('url') and G.norm(q.get('name', '')) == nn:
-            return q['url']
-    return None
+    """Perfil de un jugador de la LFA por equipo y nombre (líderes, rankings): el nombre se compara sin acentos, puntos
+    ni sufijos (Jr., Sr., III), primero en su equipo y luego en toda la liga si hay uno solo."""
+    tk = _toks(name)
+    if not tk:
+        return None
+    for pool in (R_ALL.get(k, []), [q for L in R_ALL.values() for q in L]):
+        hit = [q['url'] for q in pool if q.get('url') and _toks(q.get('name', '')) == tk]
+        if len(set(hit)) == 1:
+            return hit[0]
+    hit = [q['url'] for q in R_ALL.get(k, []) if q.get('url') and len(tk) >= 2 and tk <= _toks(q.get('name', ''))]   # «Keyon Lesane» dentro de «Keyon Jacobe Lesane»
+    if len(set(hit)) == 1:
+        return hit[0]
+    # un apellido escrito distinto en el roster («Rubio» / «Ribio»): todos los demás tokens iguales, en el mismo equipo
+    hit = [q['url'] for q in R_ALL.get(k, []) if q.get('url') and len(tk) >= 3 and len(tk & _toks(q.get('name', ''))) >= len(tk) - 1]
+    return hit[0] if len(set(hit)) == 1 else None
 
 
 def lideres_top3(TN, n=3):
@@ -660,7 +670,7 @@ def top10_html(n=10, intro=True):
     if not intro:
         return f'<ol class="t10">{li}</ol>', src
     srcl = f'<a href="{e(src[1])}" rel="noopener">{e(src[0])}</a>' if src[1] else e(src[0])
-    return (f'<p class="gm-meta">Top 10 rumbo al Draft {SEASON} según {srcl}. Toca a un jugador para ver su perfil y sus números en la Liga Mayor.</p>'
+    return (f'<p class="gm-meta">{"Así estaba el top 10 de la ONEFA antes del Draft" if DPICKS else "Top 10 rumbo al Draft"} {SEASON} según {srcl}. Toca a un jugador para ver su perfil y sus números en la Liga Mayor.</p>'
             f'<ol class="t10">{li}</ol>')
 
 
@@ -959,7 +969,7 @@ def load_stats(R):
             m = cand[0]
         name = m['name'] if m else ' '.join(w.capitalize() for w in f[1].lower().split()) or f'#{f[3]} (sin nombre en el roster)'
         P.append({'id': f[0], 'name': name, 'short': short_api(name, f[1]), 'k': k, 'n': f[3], 'pos': (m['pos'] if m and m.get('pos') else f[4].split(',')[0]), 'g': int(f[5]), 's': s,
-                  'url': (m.get('url') if m else None)})   # sin perfil: sin enlace (antes caía a la página del equipo)
+                  'url': (m.get('url') if m else None) or lfa_purl(k, name)})   # sin perfil: sin enlace (antes caía a la página del equipo)
     return P, GM
 
 
@@ -1256,7 +1266,13 @@ def lfa_game_page(TN, g, D, tv, byid, HC, rec):
 PBUILD = {'OL': 'big', 'DL': 'big', 'QB': 'skill', 'WR': 'skill', 'DB': 'skill', 'CB': 'skill', 'S': 'skill', 'K': 'skill', 'P': 'skill', 'LS': 'skill'}
 POSN = {'QB': 'Quarterback', 'RB': 'Corredor', 'FB': 'Fullback', 'WR': 'Receptor', 'TE': 'Ala cerrada', 'OL': 'Línea ofensiva', 'DL': 'Línea defensiva',
         'LB': 'Linebacker', 'DB': 'Back defensivo', 'CB': 'Esquinero', 'S': 'Safety', 'K': 'Pateador', 'P': 'Despejador', 'LS': 'Long snapper', 'PB': 'H-back'}
-NATN = {'usa': 'Estados Unidos', 'can': 'Canadá', 'mex': 'México'}
+NATN = {'usa': 'Estados Unidos', 'can': 'Canadá', 'mex': 'México', 'mexico': 'México', 'estados unidos': 'Estados Unidos', 'eua': 'Estados Unidos', 'eu': 'Estados Unidos', 'canada': 'Canadá'}
+
+
+def nat_key(x):
+    """Clave única de nacionalidad (usa/can/mex) sin importar cómo venga escrita en la hoja o en el roster."""
+    k = G.norm(x or '').strip()
+    return {'mexico': 'mex', 'estados unidos': 'usa', 'eua': 'usa', 'eu': 'usa', 'canada': 'can'}.get(k, k)
 
 
 AGES = {}
@@ -1467,9 +1483,18 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
     nav, ld_b = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Equipos', '/lfa/equipos/'), (T['n'], T['url']), (p['name'], None)])
     h_ = p['h'] if p['h'] not in ('', '-') else ''
     w_ = p['w'] if p['w'] not in ('', '-') else ''
+    for m_ in ([mov] if mov else []) + list(p.get('movs', [])):   # el roster no las tiene: las de Movimientos
+        h_ = h_ or (m_.get('estatura') or '').replace('m', '').strip()
+        w_ = w_ or (m_.get('peso') or '').lower().replace('kg', '').strip()
+        if not p.get('nat') and m_.get('nacionalidad'):
+            p['nat'] = m_['nacionalidad']
+    p['nat'] = nat_key(p.get('nat'))
     oh, og = origin(p['u'])
-    head = (f'<div class="ph"><div class="av">{av}</div><div>' + (f'<div class="num">#{num}</div>' if num is not None else '')
-            + f'<h1{" class=lng" if max(len(x) for x in p["name"].split()) >= 10 else ""}>{e(p["name"])}</h1><div class="sub2"><a class="tl" href="{T["url"]}"><img src="{T["img"]}" alt="" width="24" height="24" style="image-rendering:pixelated">{e(T["n"])}</a><span>{e(pos)}{" · " + e(NATN.get(p["nat"], "")) if p["nat"] in ("usa", "can") else ""}</span></div></div></div>')
+    _u = sorted(p.get('movs', []), key=lambda m_: m_.get('fecha') or '')[-1:] if not (mov or draft) else []
+    _ua = (_u[0].get('a') or '').strip().upper() if _u else ''
+    TH = {'n': tname(TN, _ua), 'url': team_path(_ua), 'img': f'/img/lfa/{_ua}.png'} if _ua in SHORT and _ua != k else T   # equipo de hoy en el encabezado
+    head = (f'<div class="ph"><div class="av">{av}</div><div>' + (f'<div class="num">#{num}</div>' if num is not None and TH is T else '')
+            + f'<h1{" class=lng" if max(len(x) for x in p["name"].split()) >= 10 else ""}>{e(p["name"])}</h1><div class="sub2"><a class="tl" href="{TH["url"]}"><img src="{TH["img"]}" alt="" width="24" height="24" style="image-rendering:pixelated">{e(TH["n"])}</a><span>{e(pos)}{" · " + e(NATN.get(p["nat"], "")) if p["nat"] in ("usa", "can") else ""}</span></div></div></div>')
     ftin = lambda h: (lambda i: f"{int(i // 12)}'{round(i % 12)}\"")(float(h) * 100 / 2.54)
     ag = age_of(p)
     tiles = [(ag or '—', 'Edad', 'años (2026)' if ag else ''), (h_ or '—', 'Estatura', ftin(h_) if h_ else ''), (w_ or '—', 'Peso', f'{round(float(w_) * 2.2046)} lb' if w_ else ''), (e(p['pos'] or '—'), 'Posición', ''),
@@ -1481,6 +1506,8 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
         if G.norm(mov.get('tipo', '')) == 'trade':
             de_ = mov.get('de', '').upper()
             txt = f'Llegó a {e(T["n"])} en un trade' + (f' con {e(tname(TN, de_))}' if de_ in SHORT else '') + f' ({cuando}).'
+        elif G.norm(mov.get('tipo', '')).startswith('renov'):
+            txt = f'Renovó con {e(T["n"])} ({cuando}).'
         else:
             txt = f'Firmó con {e(T["n"])} ({cuando})' + (' como agente libre' if G.norm(mov.get('de', '')) == 'agente libre' else '') + '.'
         if mov.get('detalle'):
@@ -1502,8 +1529,8 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
                 return ' '.join([t_] + [punto(e(x)) for x in (m_.get('detalle', ''), m_.get('perfil', '')) if x])
             if G.norm(m_.get('tipo', '')) == 'trade':
                 t_ = f'Llegó a {e(tname(TN, a_))} en un trade' + (f' con {e(tname(TN, de_))}' if de_ in SHORT else '') + f' ({mov_fecha(m_.get("fecha"))}).'
-            elif a_ == de_:
-                t_ = f'{e(m_.get("tipo", "Renovación"))} con {e(tname(TN, a_))} ({mov_fecha(m_.get("fecha"))}).'
+            elif a_ == de_ or G.norm(m_.get('tipo', '')).startswith('renov'):
+                t_ = f'Renovó con {e(tname(TN, a_))} ({mov_fecha(m_.get("fecha"))}).'
             else:
                 t_ = f'Firmó con {e(tname(TN, a_))} ({mov_fecha(m_.get("fecha"))}).'
             return ' '.join([t_] + [punto(e(x)) for x in (m_.get('detalle', ''), m_.get('perfil', '')) if x])
@@ -1521,9 +1548,16 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
         body += MX.section({'mx': mxs}, jteam).replace('Temporadas anteriores en la Liga Mayor', 'Sus temporadas en la Liga Mayor ONEFA')
     tl = lambda k_: f'<a href="{team_path(k_)}" style="display:inline-flex;gap:6px;align-items:center;color:inherit"><img src="/img/lfa/{k_}.png" alt="" width="22" height="22" style="image-rendering:pixelated">{e(tname(TN, k_))}</a>'
     rows = [(str(SEASON if (draft or mov) else PREV['season']), tl(k), 'LFA (Draft)' if draft else 'LFA')]
+    sub_ = lambda m_: f'<div style="font-size:var(--fs-12);color:var(--muted);margin-left:28px">{e(m_.get("tipo", ""))} · {mov_fecha(m_.get("fecha"))}</div>'
     for m_ in p.get('movs', []):
-        if m_.get('a', '').upper() in SHORT and m_.get('a', '').upper() != k:
-            rows.insert(0, (str(SEASON), tl(m_['a'].upper()) + f'<div style="font-size:var(--fs-12);color:var(--muted);margin-left:28px">{e(m_.get("tipo", ""))} · {mov_fecha(m_.get("fecha"))}</div>', 'LFA'))
+        a_ = (m_.get('a') or '').strip()
+        if a_.upper() in SHORT and (a_.upper() != k or not (draft or mov)):
+            if a_.upper() == k and rows and rows[0][0] == str(SEASON):
+                continue
+            rows.insert(0, (str(SEASON), tl(a_.upper()) + sub_(m_), 'LFA'))
+        elif a_ and a_.upper() not in SHORT:   # sale de la LFA: a otra liga o a otro país
+            lg = re.search(r'\(([^)]+)\)', a_)
+            rows.insert(0, (str(SEASON), e(re.sub(r'\s*\([^)]*\)', '', a_)) + sub_(m_), e(lg.group(1)) if lg else 'Fuera de la LFA'))
     if mov and mov.get('trayectoria'):
         for it in [x.split('|') for x in mov['trayectoria'].split(';') if x.strip()][::-1]:
             it = [y.strip() for y in it] + ['', '', '']
@@ -1554,9 +1588,20 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
             f'<a href="{q["url"]}"><span class="n">{e(q["n"])}</span><span>{e(q["name"])}</span><small>{e(q["pos"])}</small></a>' for q in mates) + '</div>'
     body += f'<div class="more" style="margin-top:14px"><a href="{T["url"]}#roster">Roster completo de {e(T["n"])} →</a><a href="/lfa/de-la-onefa/">Jugadores de la ONEFA en la LFA →</a></div>'
     body += ('<p class="note">' + fuente_corta(mov.get('fuente')) if mov else '<p class="note">Selección, posición y procedencia: Draft LFA ' + str(SEASON) + '; estatura y peso, cuando los hay: publicación del equipo.' if draft else '<p class="note">Nombre, número, posición, estatura, peso y procedencia: roster oficial de la LFA (stats.lfa.mx).') + ' ¿Ves un dato equivocado? <a href="/contacto/">Avísanos</a>. Sitio no oficial; no está afiliado a la LFA.</p>'
-    person = {'@context': 'https://schema.org', '@type': 'Person', 'name': p['name'], 'url': G.URL + p['url'], 'memberOf': {'@type': 'SportsTeam', 'name': T['n'], 'sport': 'Fútbol americano'}}
-    title = f"{p['name']} · {pos} de {T['n']} (LFA) | LFA Unofficial"
-    desc = f"{p['name']}: {pos} de {T['n']} en la LFA" + (f', #{num}' if num is not None else '') + (f', {h_} m' if h_ else '') + (f', {w_} kg' if w_ else '') + '. Perfil y trayectoria.'
+    # equipo de hoy: el del último movimiento (si se fue de la LFA, el título lo dice)
+    ult = sorted(p.get('movs', []), key=lambda m_: m_.get('fecha') or '')[-1:] if not (mov or draft) else []
+    ua = (ult[0].get('a') or '').strip() if ult else ''
+    if ua and ua.upper() in SHORT and ua.upper() != k:
+        hoy, ld_team = f'{pos} de {tname(TN, ua.upper())}', tname(TN, ua.upper())
+    elif ua and ua.upper() not in SHORT:
+        hoy, ld_team = f'{pos}, ex {T["n"]}; {SEASON} en {re.sub(r"\s*\([^)]*\)", "", ua)}', None
+    else:
+        hoy, ld_team = f'{pos} de {T["n"]}', T['n']
+    person = {'@context': 'https://schema.org', '@type': 'Person', 'name': p['name'], 'url': G.URL + p['url']}
+    if ld_team:
+        person['memberOf'] = {'@type': 'SportsTeam', 'name': ld_team, 'sport': 'Fútbol americano'}
+    title = f"{p['name']} · {hoy}" + (' (LFA)' if ld_team else '') + ' | LFA Unofficial'
+    desc = f"{p['name']}: {hoy}" + (f', #{num}' if num is not None else '') + (f', {h_} m' if h_ else '') + (f', {w_} kg' if w_ else '') + '. Perfil y trayectoria.'
     # imagen para compartir: plantilla JUGADOR (la misma de los 14 Grandes)
     import ogcards as O
     _av = re.search(r'src="(/img/av/[0-9a-f]+\.png)"', av)
@@ -1564,7 +1609,7 @@ def lfa_player_page(p, k, TN, JCSS, draft=None, mov=None):
     _st = sp_line(_sp, p.get('pos')) if _sp else ''
     _og = O.player(p['url'] + 'og.png', 'lfa', p['name'], _av.group(1) if _av else None, AV.uniform('LFA', k).get('j'), num, T['img'], T['n'], pos,
                    f'{PREV["season"]}: {_st}' if _st else '', [(ag, 'Años'), (f'{h_} m' if h_ else None, 'Estatura'), (f'{w_} kg' if w_ else None, 'Peso')])
-    html_ = G.page(title, desc, p['url'], JCSS + body, [ld_b, person], og_type='profile', og_img=_og)
+    html_ = G.page(title, desc, p['url'], JCSS + body, [ld_b, person], og_type='profile', og_img=_og).replace(G.foot_for('onefa'), G.foot_for('lfa'), 1)
     return html_.replace('</head>', '<meta name="lmu-liga" content="lfa"></head>', 1)
 
 
@@ -2568,6 +2613,7 @@ def build(local):
         for p in P_:
             if p.get('url') and not p.get('onefa'):
                 out.append(G.write(p['url'], lfa_player_page(p, k, TN, J.CSS)))
+    json.dump([{k_: v_ for k_, v_ in m_.items() if isinstance(v_, (str, int, float, bool))} for m_ in MOVS], open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'lfa_movs.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)   # copia para validar_datos.py
     for mv in MOVS:
         if mv.get('propio') and mv.get('url'):
             p_ = {'name': mv['jugador'], 'n': re.sub(r'\D', '', mv.get('numero', '')), 'pos': mv.get('posicion', ''), 'h': mv.get('estatura', '').replace('m', '').strip(), 'w': mv.get('peso', '').lower().replace('kg', '').strip(),

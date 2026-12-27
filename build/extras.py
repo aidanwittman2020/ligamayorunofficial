@@ -1171,7 +1171,7 @@ def hub_pages(P, J, local=None):
             '.cform input,.cform select,.cform textarea{font:inherit;font-weight:400;font-size:var(--fs-16);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;padding:9px 10px;width:100%;box-sizing:border-box}'
             '.cform textarea{resize:vertical}.cf-send{width:100%;border:0;border-radius:4px;background:var(--accent);color:#fff;font-family:var(--display);font-weight:800;font-size:var(--fs-16);letter-spacing:.06em;text-transform:uppercase;padding:12px;cursor:pointer}'
             '.cf-send:disabled{opacity:.6}.cf-ok{color:var(--good,#1a7f37);font-weight:700;margin:4px 0 0}</style>'
-            '<form class="cform card" id="cform"><label>Liga<select name="liga"><option>14 Grandes</option><option>Conferencia Nacional</option><option>LFA</option><option>Otra / el sitio</option></select></label>'
+            '<form class="cform card" id="cform"><label>Liga<select name="liga"><option>14 Grandes</option><option>Conferencia Nacional</option><option>LFA</option><option>Intermedia</option><option>Otra / el sitio</option></select></label>'
             '<label>Tipo<select name="tipo"><option>Dato o corrección</option><option>Comentario</option><option>Duda</option><option>Sugerencia</option></select></label>'
             '<label>Mensaje<textarea name="msg" required rows="5" maxlength="2000" placeholder="Por ejemplo: en la página de Borregos CEM el marcador de la semana 3 fue 27-24"></textarea></label>'
             '<label><span>Nombre <small>(opcional)</small></span><input name="nom" maxlength="80" autocomplete="name"></label>'

@@ -21,6 +21,8 @@ INFO = json.loads(re.search(r'(?:const|let) INFO=(\{.*?\});', G.MAIN, re.S).grou
 NAC_HTML = open(os.path.join(G.SITE, 'nacional', 'index.html'), encoding='utf-8').read()
 m = re.search(r'const STAFF=\{(.*?)\};', NAC_HTML, re.S)
 NSTAFF = {k: (a, b) for k, a, b in re.findall(r"(\w{3}):\['([^']*)','([^']*)'\]", m.group(1))} if m else {}
+SALIDAS = [x for x in json.load(open(os.path.join(DATA, 'movimientos_onefa.json'), encoding='utf-8')).get('movs', [])
+           if G.norm(x.get('tipo', '')) == 'salida' and G.norm(x.get('cargo', '')).startswith('head coach')]
 
 CSS = '''<style>
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
@@ -76,6 +78,13 @@ def collect():
     for k in G.NSLUG:
         if k in NSTAFF and NSTAFF[k][0]:
             C.append({'liga': 'NAC', 'team': k, 'name': NSTAFF[k][0], 'role': 'Head coach', 'hc': True, 'bio': BIO.get('_nac', {}).get(k)})
+    # salidas de head coach anunciadas (build/data/movimientos_onefa.json): el perfil pasa a «ex head coach» solo, sin editar a mano cada página
+    for m_ in SALIDAS:
+        for c in C:
+            if c['team'] == m_.get('de') and c.get('hc') and (J.slug(c['name']) in m_.get('url', '') or G.norm(c['name']) in G.norm(m_.get('nombre', ''))):
+                B_ = c.get('bio') or {}
+                c.update({'hc': False, 'prev': True, 'role': 'Head coach', 'salida': m_,
+                          'yrs': f'{B_["desde"]}–{m_["fecha"][:4]}' if B_.get('desde') else f'hasta {m_["fecha"][:4]}'})
     seen = {}
     for c in C:
         s = J.slug(c['name'])
@@ -238,6 +247,15 @@ def link_team_pages(C):
         h = open(fp, encoding='utf-8').read()
         a = f'<a href="{c["url"]}" style="color:inherit">{e(c["name"])}</a>'
         new = h.replace(f'<b>{e(c["name"])}</b><span class="res"', f'<b>{a}</b><span class="res"')
+        if c.get('salida'):   # head coach que ya salió: se marca en la ficha y en el cuerpo técnico
+            y_, m_, d_ = c['salida']['fecha'][:10].split('-')
+            cuando = f'{int(d_)} {["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"][int(m_) - 1]} {y_}'
+            new = new.replace(f'<b>{a}</b><span class="res" style="color:var(--muted);font-weight:500">Head coach</span>',
+                              f'<b>{a}</b><span class="res" style="color:var(--muted);font-weight:500">Head coach 2026 · salió el {cuando}</span>')
+            nota = f' <small style="color:var(--muted)">(salió el {cuando})</small>'
+            if nota not in new:
+                new = new.replace(f'<dt>Head coach</dt><dd>{a}</dd>', f'<dt>Head coach</dt><dd>{a}{nota}</dd>')
+            a += nota
         new = new.replace(f'<dt>Head coach</dt><dd>{e(c["name"])}</dd>', f'<dt>Head coach</dt><dd>{a}</dd>')
         if new != h:
             open(fp, 'w', encoding='utf-8').write(new)
