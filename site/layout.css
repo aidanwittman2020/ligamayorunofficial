@@ -734,3 +734,4 @@ table.qs:has(td.team) th:nth-child(2),table.qs.tray th.team,table.qs:has(td.team
 }
 /* tablas que no caben: el borde derecho se desvanece mientras quede algo por deslizar */
 .tbl-box.sx-r,.mvt.sx-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),rgba(0,0,0,.15));mask-image:linear-gradient(to right,#000 calc(100% - 40px),rgba(0,0,0,.15))}
+@media (max-width:480px){.tbl-box .hm{display:none}}
