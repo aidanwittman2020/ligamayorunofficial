@@ -17,6 +17,8 @@ import calendario_bocetos as B
 import calendario_redes as C
 import lfa_hist as H
 import fichajes_redes as F
+import json, unicodedata, zlib
+import avatar2 as A2
 
 SLUG = {'CAU': 'caudillos-chihuahua', 'DIN': 'dinos-saltillo', 'GAL': 'gallos-negros-queretaro', 'MEX': 'mexicas-cdmx', 'OSO': 'osos-monterrey',
         'RAP': 'raptors-valle-de-mexico', 'REY': 'reyes-jalisco', 'TOR': 'toros-edomex', 'MAK': 'makos-cancun', 'PAN': 'panteras-cdmx'}
@@ -128,12 +130,90 @@ def refuerzos(k, movs, av, rel):
     return p.save()
 
 
+STK = {'GAL': 'GAN'}   # clave de Gallos Negros en las estadísticas de 2026
+NZ = lambda x: unicodedata.normalize('NFD', x.lower()).encode('ascii', 'ignore').decode()
+
+
+def nombres():
+    D = json.load(open(os.path.join(os.path.dirname(__file__), 'data', 'ids_lfa.json'), encoding='utf-8'))
+    return [(NZ(v['name']).split(), v['name']) for v in D.values()]
+
+
+SUF = {'Iii': 'III', 'Ii': 'II', 'Iv': 'IV', 'Jr': 'Jr.', 'Sr': 'Sr.'}
+
+
+def bonito(nm, NOM):
+    n = _bonito(nm, NOM)
+    return ' '.join(SUF.get(x, x) for x in n.split())
+
+
+def _bonito(nm, NOM):
+    """Nombre del perfil del sitio para el nombre en mayúsculas de stats.lfa.mx (si no hay, en tipo título)."""
+    w = NZ(nm).split()
+    for pw, full in NOM:
+        if w and all(x in pw for x in w):
+            return full
+    return ' '.join(x for x in nm.title().split() if len(x) > 1)   # sin iniciales sueltas al final («... D»)
+
+
+def lideres(k, movs, NOM):
+    """Líder de su equipo en 2026 en pase, tierra, recepción, tackles y sacks, sin los que ya se fueron (trade, baja o firma en otro equipo)."""
+    sk = STK.get(k, k)
+    fuera = [set(NZ(m['jugador']).replace('«', ' ').replace('»', ' ').split()) for m in movs if (m.get('de') or '').upper() == k and (m.get('a') or '').upper() != k]
+    se_fue = lambda n: any(f and f <= set(NZ(n).split()) for f in fuera)   # todas las palabras del movimiento están en su nombre
+    J = []
+    for ln in open(os.path.join(os.path.dirname(__file__), 'data', 'lfa_stats_2026.txt'), encoding='utf-8'):
+        if ln.startswith('#') or not ln.strip():
+            continue
+        c = ln.rstrip('\n').split('|')
+        if len(c) < 7 or c[2] != sk:
+            continue
+        st = {x[0]: [int(float(v or 0)) for v in x[2:].split(',')] for x in c[6:] if len(x) > 2 and x[1] == ':'}
+        J.append(dict(nm=c[1], num=c[3], pos=c[4], st=st))
+    out = []
+    usados = set()
+    for cat, key, f, txt in (('PASE', 'P', lambda s: s[2], lambda s: f'{s[2]:,} yds de pase · {s[3]} TD'),
+                             ('TIERRA', 'R', lambda s: s[1], lambda s: f'{s[1]:,} yds por tierra · {s[2]} TD'),
+                             ('RECEPCIÓN', 'C', lambda s: s[2], lambda s: f'{s[1]} recepciones · {s[2]:,} yds · {s[3]} TD'),
+                             ('TACKLES', 'D', lambda s: s[0] + s[1], lambda s: f'{s[0] + s[1]} tackles' + (f' · {s[2]} sacks' if s[2] else '')),
+                             ('SACKS', 'D', lambda s: s[2], lambda s: f'{s[2]} sacks · {s[0] + s[1]} tackles')):
+        minimo = {'PASE': 500, 'TIERRA': 150, 'RECEPCIÓN': 150}.get(cat, 1)   # un suplente con 117 yds no es «a seguir»
+        cand = [j for j in J if key in j['st'] and f(j['st'][key]) >= minimo and bonito(j['nm'], NOM) not in usados
+                and not se_fue(bonito(j['nm'], NOM)) and not se_fue(j['nm'])]
+        if not cand:
+            continue
+        j = max(cand, key=lambda j: f(j['st'][key]))
+        n = bonito(j['nm'], NOM)
+        usados.add(n)
+        out.append(dict(cat=cat, nombre=n, num=j['num'], pos=j['pos'], txt=txt(j['st'][key])))
+    return out[:5]
+
+
+def a_seguir(k, L, rel):
+    if not L:
+        return None
+    p = R.Post('lfa', rel, 'Jugadores a seguir · LFA', 'Jugadores a seguir', f'Los líderes de {CORTO[k].title()} en 2026', marca='lfa')
+    y, rh = 316, min(196, (1190 - 316) // len(L))
+    u = AV.uniform('LFA', k)
+    for x in L:
+        p.d.rectangle([R.M - 12, y, W - R.M + 12, y + rh - 14], fill='#121A15')
+        im = A2.png(F.pose(x['pos']), u, x['num'] or '00', AV.SKIN[zlib.crc32(x['nombre'].encode()) % len(AV.SKIN)]).resize((120, 120), Image.NEAREST)
+        p.im.paste(im, (R.M, y + (rh - 14 - 120)), im)
+        xx = R.M + 142
+        p.text((xx, y + (rh - 14) // 2 - 44), x['nombre'], 34, 800, 75, max_w=W - R.M - xx - 170)
+        p.text((xx, y + (rh - 14) // 2 + 4), f"{x['pos']} · {x['txt']}", 24, 600, 100, fill=O.MUTED, max_w=W - R.M - xx - 20)
+        p.text((W - R.M - 4, y + 18), x['cat'], 20, 800, 100, fill=ACC, anchor='ra')
+        y += rh
+    return p.save()
+
+
 def main(out, claves, movs_json):
     os.makedirs(out, exist_ok=True)
     V = F.json.load(open(movs_json))['values']
     h = [x.strip().lower() for x in V[0]]
     movs = [dict(zip(h, r + [''] * (len(h) - len(r)))) for r in V[1:]]
     av = F.avatares()
+    NOM = nombres()
     for k in claves:
         D = datos(k)
         assert D['cal'] and D['estadio'], f'{k}: faltan datos en la página del equipo'
@@ -142,7 +222,9 @@ def main(out, claves, movs_json):
         portada(D, os.path.join(sub, '1-portada.png'))
         R.OUT = sub; R.IG = False
         calendario(D, sub, '2-calendario.png')
-        refuerzos(k, movs, av, '3-refuerzos.png')
+        L = lideres(k, movs, NOM)
+        a_seguir(k, L, '3-a-seguir.png')
+        refuerzos(k, movs, av, '4-llegadas.png' if L else '3-llegadas.png')
         print('ok', k, D['nombre'], D['ciudad'], D['estadio'], D['fund'], D['titulos'], D['rec'], len(D['cal']))
 
 

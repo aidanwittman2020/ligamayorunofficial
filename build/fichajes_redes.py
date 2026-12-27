@@ -78,7 +78,8 @@ def fila(p, y, m, av, rh, big=False):
     tp, col = TIPO.get(m.get('tipo', '').strip().lower(), (m.get('tipo', '').upper(), '#3DBE73'))
     p.text((x, y + (rh - 14) // 2 - 44), m['jugador'].strip(), 40 if big else 34, 800, 75, max_w=W - M - x - 190)
     pos = m.get('posición') or m.get('posicion') or ''
-    pr = m.get('procedencia', '')
+    pr = [x.strip() for x in (m.get('procedencia') or '').split(';') if x.strip()]
+    pr = pr[-1] if pr else ''   # estándar: solo la procedencia más reciente (la trayectoria completa va en el perfil)
     if m.get('tipo', '').strip().lower() == 'baja' and m.get('a') and not team_img(m['a']):
         pr = 'Rumbo a ' + m['a']
     sub = ' · '.join(x_ for x_ in (pos, pr) if x_)
