@@ -2202,7 +2202,7 @@ def build(local):
                  + '<p class="sub" style="margin-top:4px"><a href="/lfa/seguidores/">Los 10 equipos y dónde seguirlos →</a></p>')
     dr = ''.join(f'<tr><td class="hm">{p}</td><td class="tm"><div>{chip(k, SHORT[k])}<span class="hm">{e(SHORT[k])}</span></div></td><td class="tm"><b>{e(n)}</b><div style="font-size:var(--fs-12);color:var(--muted)">{pos} · <a href="/equipos/{s}/">{e(sc)}</a></div></td></tr>' for p, k, n, pos, sc, s in DRAFT)
     body += (f'<h2 id="draft" style="font-size:var(--fs-28);margin-top:22px">De la ONEFA a la LFA</h2><p class="gm-meta">La LFA arma sus equipos con jugadores que terminaron su elegibilidad en la Liga Mayor.</p>'
-             f'<div class="cta2 one"><a href="/lfa/de-la-onefa/"><b>Jugadores de la ONEFA en la LFA</b><span>De qué equipo de la Liga Mayor viene cada jugador de la LFA y la primera ronda del Draft 2026</span></a></div>')
+             f'<div class="cta2 one"><a href="/lfa/de-la-onefa/"><b>Jugadores de la ONEFA en la LFA</b><span>De qué equipo de la Liga Mayor viene cada jugador de la LFA y quién llega en el Draft {SEASON}</span></a></div>')
     tz = ''.join(f'<tr><td class="hm">{n}</td><td>{y}</td><td class="tm"><b>{e(c)}</b></td><td>{s or "—"}</td><td class="tm">{e(r)}</td><td class="tm hm">{e(ci)}</td></tr>' for n, y, c, s, r, ci in reversed(TAZON))
     body += (f'<h2 id="historia" style="font-size:var(--fs-28);margin-top:22px">Campeones del Tazón México</h2><p class="gm-meta">Caudillos de Chihuahua es el equipo con más títulos (3). Fundidores es hoy Osos de Monterrey. No hubo temporada en 2020 ni 2021. <a href="/lfa/historia/">Historia de la LFA y récords</a>.</p>'
              f'<div class="tbl-box"><table class="lt"><thead><tr><th class="hm">Tazón</th><th>Año</th><th class="tm">Campeón</th><th>Final</th><th class="tm">Rival</th><th class="tm hm">Sede</th></tr></thead><tbody>{tz}</tbody></table></div>')
@@ -2737,11 +2737,25 @@ def build(local):
         items = ''.join(f'<li><a href="{team_path(a)}"><img src="/img/lfa/{a}.png" alt="" width="22" height="22" style="image-rendering:pixelated;vertical-align:middle"> {e(SHORT[a])}</a> · <b>{e(p["name"])}</b> <span style="color:var(--muted)">{e(p["pos"])}</span></li>' for a, p in L)
         b += (f'<h2 id="{lg_.lower()}-{k2.lower()}" style="font-size:var(--fs-20);margin-top:20px;scroll-margin-top:70px"><a class="org" href="{T["url"]}" style="font-size:inherit"><img src="{T["img"]}" alt="" width="28" height="28">{e(T["n"])}</a> <span class="ox" style="font-size:var(--fs-16)">{len(L)}</span></h2>'
               f'<div class="card"><ul style="margin:0;padding-left:18px;line-height:1.7;columns:2 260px">{items}</ul></div>')
+    # Draft del año: quién llega de la ONEFA (mismo formato que la tabla de la primera ronda)
+    D7 = [d for d in sorted(DPICKS, key=lambda d: d['pick']) if d.get('jugador') and not G.norm(d['jugador']).startswith('seleccion anulada') and d.get('onefa_url')]
+    if D7:
+        by7 = {}
+        for d in D7:
+            by7.setdefault((d['onefa'], d['onefa_url']), []).append(d)
+        g7 = sorted(by7.items(), key=lambda kv: (-len(kv[1]), G.norm(kv[0][0])))
+        rk7 = ''.join(f'<tr><td>{i + 1}</td><td class="tm"><a href="{u_}">{e(n_)}</a></td><td><b>{len(L)}</b></td></tr>' for i, ((n_, u_), L) in enumerate(g7))
+        dr7 = ''.join(f'<tr><td class="hm">{d["pick"]}</td><td class="tm"><div>{chip(d["k"], SHORT.get(d["k"], d["k"]))}<span class="hm">{e(SHORT.get(d["k"], d["k"]))}</span></div></td>'
+                      f'<td class="tm"><b>' + (f'<a href="{d["url"]}">{e(d["jugador"])}</a>' if d.get('url') else e(d['jugador'])) + f'</b><div style="font-size:var(--fs-12);color:var(--muted)">{e(d.get("pos", ""))} · <a href="{d["onefa_url"]}">{e(d["onefa"])}</a></div></td></tr>' for d in D7)
+        b += (f'<h2 id="draft-{SEASON}" style="font-size:var(--fs-28);margin-top:22px">Draft {SEASON}: los que llegan de la ONEFA</h2>'
+              f'<p class="gm-meta">{len(D7)} jugadores de equipos de la Liga Mayor fueron elegidos en el <a href="/lfa/draft/">Draft LFA {SEASON}</a>. Llegan a los rosters de la temporada {SEASON}.</p>'
+              f'<div class="tbl-box"><table class="lt"><thead><tr><th>#</th><th class="tm">Equipo ONEFA</th><th>Elegidos</th></tr></thead><tbody>{rk7}</tbody></table></div>'
+              f'<div class="tbl-box" style="margin-top:12px"><table class="lt"><thead><tr><th class="hm">Pick</th><th class="tm">Equipo</th><th class="tm">Jugador · posición · equipo ONEFA</th></tr></thead><tbody>{dr7}</tbody></table></div>')
     dr = ''.join(f'<tr><td class="hm">{p_}</td><td class="tm"><div>{chip(k3, SHORT[k3])}<span class="hm">{e(SHORT[k3])}</span></div></td><td class="tm"><b>{e(n_)}</b><div style="font-size:var(--fs-12);color:var(--muted)">{pos} · <a href="/equipos/{s_}/">{e(sc)}</a></div></td></tr>' for p_, k3, n_, pos, sc, s_ in DRAFT)
-    b += (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Primera ronda del Draft 2026</h2><p class="gm-meta">Todos salieron de equipos de los 14 Grandes. Los declarados al Draft {SEASON} están en <a href="/lfa/draft/">Draft {SEASON}</a> y en <a href="/prospectos-2026/">Prospectos</a>.</p>'
+    b += (f'<h2 style="font-size:var(--fs-28);margin-top:22px">Primera ronda del Draft 2026</h2><p class="gm-meta">Todos salieron de equipos de los 14 Grandes. El Draft {SEASON} completo está en <a href="/lfa/draft/">Draft {SEASON}</a>.</p>'
           f'<div class="tbl-box"><table class="lt"><thead><tr><th class="hm">#</th><th class="tm">Equipo</th><th class="tm">Jugador · posición · equipo ONEFA</th></tr></thead><tbody>{dr}</tbody></table></div>')
     b += '<p class="note">Rosters oficiales de la LFA (stats.lfa.mx). Solo cuentan los jugadores cuya universidad tiene hoy equipo en la Liga Mayor. Sitio no oficial; no está afiliado a la LFA.</p>'
-    out.append(G.write('/lfa/de-la-onefa/', page('Jugadores de la ONEFA en la LFA', f'De qué equipo de la Liga Mayor de la ONEFA viene cada jugador de la LFA: {n_on} jugadores de {len(alum)} equipos, y la primera ronda del Draft 2026.', '/lfa/de-la-onefa/', b, [ld_b])))
+    out.append(G.write('/lfa/de-la-onefa/', page('Jugadores de la ONEFA en la LFA', f'De qué equipo de la Liga Mayor de la ONEFA viene cada jugador de la LFA: {n_on} jugadores de {len(alum)} equipos, y los elegidos de la ONEFA en el Draft {SEASON}.', '/lfa/de-la-onefa/', b, [ld_b])))
     import temporadas as TPS   # temporada anterior e historia de cada equipo (con las secciones de la ficha ya escrita)
     tps = TPS.lfa(G, G.SITE, sys.modules[__name__])
     tps += TPS.lfa_records(G, G.SITE, sys.modules[__name__])
