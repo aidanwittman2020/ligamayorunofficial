@@ -8,7 +8,8 @@ correrlo cada pocos minutos en día de partido es barato. Si la API no responde,
 import json, os, sys, time, urllib.request, urllib.error
 
 BASE = 'https://stats.lfa.mx/wp-json/lfa/v1/'
-BOX = ['game-team-stats', 'game-passing', 'game-rushing', 'game-receiving', 'game-defense', 'game-kicking', 'game-returns']
+BOX = ['game-team-stats', 'game-passing', 'game-rushing', 'game-receiving', 'game-defense', 'game-kicking']
+OPC = ['game-returns']   # la LFA a veces responde error 500 aquí: si falla, se omite
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -55,13 +56,19 @@ def main(season, out=None):
         try:
             for ep in BOX:
                 b[ep] = get(f'{ep}?game_id={gid}')
+            for ep in OPC:
+                try:
+                    b[ep] = get(f'{ep}?game_id={gid}', tries=1)
+                except RuntimeError:
+                    pass
         except RuntimeError as ex:
             print('partido', gid, 'sin estadísticas:', ex)
             continue
         box[gid] = b
         pedidos += 1
     data = {'season': season, 'fuente': 'stats.lfa.mx', 'actualizado': int(time.time()), 'games': games, 'standings': standings, 'box': box}
-    os.makedirs(os.path.dirname(out), exist_ok=True)
+    if os.path.dirname(out):
+        os.makedirs(os.path.dirname(out), exist_ok=True)
     tmp = out + '.tmp'
     json.dump(data, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     os.replace(tmp, out)
