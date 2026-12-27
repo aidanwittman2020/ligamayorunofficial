@@ -1452,9 +1452,10 @@ def pre_nac(local):
     h = [f'<div class="pre"><h2>Tabla de posiciones</h2><p class="sub">Conferencia Nacional · Liga Mayor ONEFA {YEAR}{" · " + e(cut.lower()) if cut else ""}</p>']
     for grp in [x for x in dict.fromkeys(t['g'] for t in T) if x]:
         rows = tie_sort([t for t in T if t['g'] == grp], games)
-        h.append(f'<h4 class="br-round">Grupo {e(grp)}</h4><div class="tbl-box" style="margin-bottom:12px"><table><thead><tr><th>#</th><th>Equipo</th><th>G-P</th><th>PF</th><th>PC</th></tr></thead><tbody>')
+        h.append(f'<h4 class="br-round">Grupo {e(grp)}</h4><div class="tbl-box" style="margin-bottom:12px"><table><thead><tr><th>#</th><th>Equipo</th><th>G-P</th><th class="hm">PF</th><th class="hm">PC</th><th>Dif</th></tr></thead><tbody>')
         for i, t in enumerate(rows):
-            h.append(f'<tr class="row"><td class="pos">{i + 1}</td><td class="team"><div class="tname"><img src="/img/N_{t["k"]}.png" alt="{e(t["n"])}" width="30" height="30"><span>{e(t["n"])}</span></div></td><td class="rec">{t["w"]}-{t["l"]}</td><td>{t["pf"]}</td><td>{t["pa"]}</td></tr>')
+            d_ = t['pf'] - t['pa']
+            h.append(f'<tr class="row"><td class="pos">{i + 1}</td><td class="team"><div class="tname"><img src="/img/N_{t["k"]}.png" alt="{e(t["n"])}" width="30" height="30"><span>{e(t["n"])}</span></div></td><td class="rec">{t["w"]}-{t["l"]}</td><td class="hm">{t["pf"]}</td><td class="hm">{t["pa"]}</td><td>{"+" if d_ > 0 else ""}{d_}</td></tr>')
         h.append('</tbody></table></div>')
     if po:
         RN = {'CF': 'Cuartos de final', 'SF': 'Semifinal', 'F': 'Final'}
