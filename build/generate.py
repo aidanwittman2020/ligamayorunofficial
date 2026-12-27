@@ -534,17 +534,19 @@ POLL_JS = """<style>.poll{display:grid;gap:8px}.poll-q{font-weight:800;font-size
 .poll-r{display:flex;justify-content:space-between;font-size:var(--fs-14)}.poll-bar{display:flex;height:8px;border-radius:2px;overflow:hidden;background:var(--line)}.poll-bar i:first-child{background:#3DBE73}.poll-bar i:last-child{background:#8A939B}.poll-n{font-size:var(--fs-14);color:var(--muted)}</style>
 <script>(function(){const POST='https://docs.google.com/forms/d/1kA7h-L9z0Lgt-Fkn5NOM3oef0m5Hq4NjxcTR78WUbmk/formResponse',E=['entry.276666447','entry.1627804977'],
 CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQNVclYf7g5WHDSejO-E_1xVXBF-KC__RWAbeSLafpfFK-5fxjCE2JegKDDBVnqalEEV97cBnF1PMzU/pub?gid=931332467&single=true&output=csv';
-let V={},MY={};try{MY=JSON.parse(localStorage.getItem('lmu-votes')||'{}')}catch(e){}
+let V={},MY={},OK=null;try{MY=JSON.parse(localStorage.getItem('lmu-votes')||'{}')}catch(e){}
 const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function draw(){document.querySelectorAll('[data-poll]').forEach(el=>{const id=el.dataset.poll,a=el.dataset.a,h=el.dataset.h,na=el.dataset.na,nh=el.dataset.nh,v=V[id]||{},my=MY[id];
  if(!my){el.innerHTML=`<span class="poll-q">${esc(el.dataset.q||'¿Quién crees que gana?')}</span><div class="poll-b"><button type="button" data-vote="${a}">${esc(na)}</button><button type="button" data-vote="${h}">${esc(nh)}</button></div><span class="poll-n">Vota para ver qué piensa la afición</span>`;return}
+ if(OK!==true){el.innerHTML=`<span class="poll-q">Así va la afición</span><span class="poll-n">${OK===false?'Resultados no disponibles':'Cargando resultados…'}</span><span class="poll-n">Tu voto: ${esc(my===a?na:nh)}</span>`;return}
  const x=v[a]||0,y=v[h]||0,T=x+y||1,pa=Math.round(x/T*100);
  el.innerHTML=`<span class="poll-q">Así va la afición</span><div class="poll-r"><span>${esc(na)} <b>${pa}%</b></span><span><b>${100-pa}%</b> ${esc(nh)}</span></div><div class="poll-bar"><i style="width:${pa}%"></i><i style="width:${100-pa}%"></i></div><span class="poll-n">Tu voto: ${esc(my===a?na:nh)}</span>`})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vote]');if(!b)return;const p=b.closest('[data-poll]'),id=p.dataset.poll,k=b.dataset.vote;if(MY[id])return;MY[id]=k;
- try{localStorage.setItem('lmu-votes',JSON.stringify(MY))}catch(_){}(V[id]=V[id]||{})[k]=(V[id][k]||0)+1;draw();
+ try{localStorage.setItem('lmu-votes',JSON.stringify(MY))}catch(_){}if(OK)(V[id]=V[id]||{})[k]=(V[id][k]||0)+1;draw();
  try{fetch(POST,{method:'POST',mode:'no-cors',body:new URLSearchParams({[E[0]]:id,[E[1]]:k})})}catch(_){}});
-fetch(CSV+'&t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t.split(/\\r?\\n/).slice(1).forEach(l=>{const c=l.split(',');const id=(c[0]||'').trim(),k=(c[1]||'').trim();if(id&&k)(V[id]=V[id]||{})[k]=+c[2]||0});
- Object.keys(MY).forEach(id=>{const k=MY[id];if(k&&!(V[id]&&V[id][k]))(V[id]=V[id]||{})[k]=1});draw()}).catch(()=>{});draw()})();</script>"""
+fetch(CSV+'&t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const L=t.split(/\\r?\\n/);let ok=/partido/i.test(L[0]||'')&&!/#(REF|N\\/A|VALUE|ERROR|NAME)/i.test(t);const W={};
+ L.slice(1).forEach(l=>{const c=l.split(',');const id=(c[0]||'').trim(),k=(c[1]||'').trim();if(id&&k){if(!/^\\d+$/.test((c[2]||'').trim()))ok=false;else(W[id]=W[id]||{})[k]=+c[2]}});
+ OK=ok;V=ok?W:{};draw()}).catch(()=>{OK=false;V={};draw()});draw()})();</script>"""
 
 
 def og_image(g, A, H, tv, nac=None):
@@ -1395,10 +1397,10 @@ def pre_main(G):
     regdone = all(g['fin'] for g in G if g['w'].isdigit() or g['w'] == 'P')
     when = f'tabla final de temporada regular {YEAR}' if regdone and lw else f'tras la semana {lw}'
     h = [f'<div class="pre"><h2>Tabla de posiciones</h2><p class="sub">Liga Mayor ONEFA {YEAR} · Conferencia de los 14 Grandes · {when}</p>',
-         '<div class="tbl-box"><table><thead><tr><th>#</th><th>Equipo</th><th>G-P</th><th>PF</th><th>PC</th><th>Dif</th></tr></thead><tbody>']
+         '<div class="tbl-box"><table><thead><tr><th>#</th><th>Equipo</th><th>G-P</th><th class="hm">PF</th><th class="hm">PC</th><th>Dif</th></tr></thead><tbody>']
     for i, r in enumerate(rows):
         d = r['pf'] - r['pa']
-        h.append(f'<tr class="row"><td class="pos">{i + 1}</td><td class="team"><div class="tname">{badge(r["k"], 30)}<span><a href="/equipos/{SLUG[r["k"]]}/" style="color:inherit;text-decoration:none">{e(TEAMS[r["k"]]["n"])}</a></span></div></td><td class="rec">{r["w"]}-{r["l"]}</td><td>{r["pf"]}</td><td>{r["pa"]}</td><td>{"+" if d > 0 else ""}{d}</td></tr>')
+        h.append(f'<tr class="row"><td class="pos">{i + 1}</td><td class="team"><div class="tname">{badge(r["k"], 30)}<span><a href="/equipos/{SLUG[r["k"]]}/" style="color:inherit;text-decoration:none">{e(TEAMS[r["k"]]["n"])}</a></span></div></td><td class="rec">{r["w"]}-{r["l"]}</td><td class="hm">{r["pf"]}</td><td class="hm">{r["pa"]}</td><td>{"+" if d > 0 else ""}{d}</td></tr>')
         if i == 7:
             h.append('<tr class="cut"><td colspan="6"><div class="cutline"><b>Línea de corte · cuartos de final</b></div></td></tr>')
     h.append('</tbody></table></div>')

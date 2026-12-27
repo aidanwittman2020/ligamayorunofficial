@@ -12,6 +12,7 @@
 .hfav-g{border:1px solid var(--line);border-radius:4px;padding:8px 10px;display:grid;gap:2px}.hfav-g[data-game]{cursor:pointer}.hfav-g b{font-size:var(--fs-16)}.hfav-g span:last-child{font-size:var(--fs-14);color:var(--muted)}
 .hfav-l{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:var(--fs-14)}.hfav-l a{color:var(--ink);font-weight:600}
 .hfav-l button{font:inherit;font-size:var(--fs-14);margin-left:auto;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+@media (max-width:480px){.c-pc,.c-po{display:none}.tbl-box .hm{display:none}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script>addEventListener('load',()=>setTimeout(()=>{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-VFD5Y2D5PC';document.head.appendChild(s)},1200))</script>
@@ -99,7 +100,7 @@ th,td{white-space:nowrap}
 @media (max-width:520px){
   th,td{padding:9px 4px;font-size:var(--fs-14)}
   th{font-size:var(--fs-11);letter-spacing:.04em}
-  .c-dif,.c-st{display:none}
+  .c-st{display:none}
   .tname{gap:6px}
   .tname .badge{width:28px;height:28px}
   .pill{font-size:var(--fs-11);padding:2px 5px}
@@ -828,11 +829,11 @@ function statusText(st,k){const ps=poStat(k);if(ps)return ps.t;return st.clinche
 function viewTabla(){
   const rows=standings({});
   let h=favCard(rows)+`<h2>Tabla de posiciones</h2><p class="sub">Conferencia de los 14 Grandes · ${lastWeek()>=10?'tabla final de temporada regular':lastWeek()?'tras la semana '+lastWeek():'pretemporada'} · toca un equipo para ver su detalle</p>
-  <div class="tbl-box"><table><thead><tr><th>#</th><th>Equipo</th><th>G-P</th><th class="c-pc" title="Puntos en contra">PC</th><th class="c-dif">Dif</th><th class="c-st">Racha</th><th>Playoffs</th></tr></thead><tbody>`;
+  <div class="tbl-box"><table><thead><tr><th>#</th><th>Equipo</th><th>G-P</th><th class="c-pc" title="Puntos en contra">PC</th><th class="c-dif">Dif</th><th class="c-st">Racha</th><th class="c-po">Playoffs</th></tr></thead><tbody>`;
   rows.forEach((r,i)=>{
     const d=r.pf-r.pa;
     h+=`<tr class="row${r.k===FAV?' favrow':''}" data-team="${r.k}"><td class="pos">${i+1}</td><td class="team"><div class="tname">${abbr(r.k)}<span>${TEAMS[r.k].n}</span></div></td>
-    <td class="rec">${r.w}-${r.l}</td><td class="c-pc">${r.pa}</td><td class="c-dif">${d>0?'+':''}${d}</td><td class="c-st streak ${r.streak[0]}">${r.streak}</td><td>${statusHTML(BASE_SC.teams[r.k],r.k)}</td></tr>`;
+    <td class="rec">${r.w}-${r.l}</td><td class="c-pc">${r.pa}</td><td class="c-dif">${d>0?'+':''}${d}</td><td class="c-st streak ${r.streak[0]}">${r.streak}</td><td class="c-po">${statusHTML(BASE_SC.teams[r.k],r.k)}</td></tr>`;
     if(i===7)h+=`<tr class="cut"><td colspan="7"><div class="cutline"><b>Línea de corte · cuartos de final</b></div></td></tr>`;
     if(i===12)h+=`<tr class="cut"><td colspan="7"><div class="cutline rel"><b>Descenso</b></div></td></tr>`;
   });
@@ -1430,17 +1431,21 @@ const CMT_POST='https://docs.google.com/forms/d/e/1FAIpQLSd11nrsvIp35EkxxWk5X6vF
 let VOTES={},MYV={};try{MYV=JSON.parse(localStorage.getItem('lmu-votes')||'{}')}catch(e){}
 const pEsc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function pCSV(t){return t.split(/\r?\n/).filter(l=>l.trim()).map(l=>{const o=[];let f='',q=false;for(let i=0;i<l.length;i++){const c=l[i];if(q){if(c=='"'){if(l[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){o.push(f);f=''}else f+=c}o.push(f);return o})}
-function loadVotes(){return fetch(VOTES_CSV+'&t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{if(!t)return;const R=pCSV(t);R.shift();const m={};R.forEach(r=>{const id=(r[0]||'').trim(),k=(r[1]||'').trim(),n=+r[2]||0;if(id&&k)(m[id]=m[id]||{})[k]=n});
-  Object.keys(MYV).forEach(id=>{const k=MYV[id];if(k&&!(m[id]&&m[id][k]))(m[id]=m[id]||{})[k]=1});VOTES=m;refreshPolls()}).catch(()=>{})}
+// el conteo sale SOLO de la hoja (pestaña Votos); si no responde o trae errores, no hay porcentajes
+let VOK=null;
+function loadVotes(){return fetch(VOTES_CSV+'&t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const R=t?pCSV(t):[];const hd=(R.shift()||[]).join(',').toLowerCase();const m={};let ok=hd.includes('partido')&&!/#(ref|n\/a|value|error|name)/i.test(t);
+  R.forEach(r=>{const id=(r[0]||'').trim(),k=(r[1]||'').trim(),n=r[2];if(id&&k){if(!/^\d+$/.test((n||'').trim()))ok=false;else(m[id]=m[id]||{})[k]=+n}});
+  VOK=ok;VOTES=ok?m:{};refreshPolls()}).catch(()=>{VOK=false;VOTES={};refreshPolls()})}
 function pollHTML(id,a,h,open,res){res=res||'';const v=VOTES[id]||{},na=v[a]||0,nh=v[h]||0,T=na+nh,my=MYV[id],at=`data-poll="${pEsc(id)}" data-a="${a}" data-h="${h}" data-open="${open?1:0}" data-res="${pEsc(res)}"`;
   if(open&&!my)return`<div class="poll" ${at}><span class="poll-q">¿Quién crees que gana?</span><div class="poll-b"><button type="button" data-vote="${a}">${pEsc(PNAME(a))}</button><button type="button" data-vote="${h}">${pEsc(PNAME(h))}</button></div><span class="poll-n">Vota para ver qué piensa la afición</span></div>`;
+  if(VOK===false)return`<div class="poll" ${at}><span class="poll-q">${open?'¿Quién crees que gana?':'Así votó la afición'}</span><span class="poll-n">Resultados no disponibles</span>${my?`<span class="poll-n">Tu voto: ${pEsc(PNAME(my))}</span>`:''}</div>`;
   if(!T)return`<div class="poll" ${at} hidden></div>`;
   const pa=Math.round(na/T*100),ph=100-pa;
   return`<div class="poll" ${at}><span class="poll-q">${open?'¿Quién crees que gana?':'Así votó la afición'}</span><div class="poll-r"><span>${pEsc(PNAME(a))} <b>${pa}%</b></span><span><b>${ph}%</b> ${pEsc(PNAME(h))}</span></div><div class="poll-bar"><i style="width:${pa}%"></i><i style="width:${ph}%"></i></div>${!open&&res?`<span class="poll-n"><b>El ${Math.max(pa,ph)}% eligió a ${pEsc(PNAME(pa>=ph?a:h))} · ${pEsc(res)}</b></span>`:''}${my?`<span class="poll-n">Tu voto: ${pEsc(PNAME(my))}</span>`:''}</div>`}
 function pollRes(a,h,as,hs){return as==null||hs==null||as===hs?'':`ganó ${PNAME(as>hs?a:h)} ${Math.max(as,hs)}-${Math.min(as,hs)}`}
 function refreshPolls(){document.querySelectorAll('[data-poll]').forEach(el=>{const t=document.createElement('div');t.innerHTML=pollHTML(el.dataset.poll,el.dataset.a,el.dataset.h,el.dataset.open==='1',el.dataset.res);el.replaceWith(t.firstElementChild)})}
 function vote(id,k){if(!id||!k||MYV[id])return;MYV[id]=k;try{localStorage.setItem('lmu-votes',JSON.stringify(MYV))}catch(e){}
-  (VOTES[id]=VOTES[id]||{})[k]=(VOTES[id][k]||0)+1;refreshPolls();
+  if(VOK)(VOTES[id]=VOTES[id]||{})[k]=(VOTES[id][k]||0)+1;refreshPolls();
   try{fetch(VOTE_POST,{method:'POST',mode:'no-cors',body:new URLSearchParams({[VOTE_E[0]]:id,[VOTE_E[1]]:k})}).catch(()=>{})}catch(e){}
   try{gtag('event','votar',{partido:id,equipo:k})}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vote]');if(!b)return;e.stopPropagation();e.preventDefault();const p=b.closest('[data-poll]');if(p)vote(p.dataset.poll,b.dataset.vote)},true);
