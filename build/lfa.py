@@ -285,12 +285,54 @@ def load(local):
             continue
         games.append({'r': r.get('ronda', '').upper().replace('SEMANA', '').strip(), 'd': r.get('fecha', ''), 't': r.get('hora', ''), 'a': a, 'h': h,
                       'as': G.num(r.get('pts visitante')), 'hs': G.num(r.get('pts local')), 'e': G.norm(r.get('estado')), 'det': r.get('detalle', '')})
+    api_fill(games)
     return teams, games
+
+
+MESES = {'ene': 1, 'feb': 2, 'mar': 3, 'abr': 4, 'may': 5, 'jun': 6, 'jul': 7, 'ago': 8, 'sep': 9, 'oct': 10, 'nov': 11, 'dic': 12}
+API_RES = {}   # 'VIS-LOC-mes-día' -> [pts visita, pts local, estado] de stats.lfa.mx, para el JS del navegador
+
+
+def api_key(a, h, fecha):
+    m = re.search(r'(\d{1,2})\s+([a-z]{3})', G.norm(fecha or ''))
+    return f'{a}-{h}-{MESES.get(m.group(2), 0)}-{int(m.group(1))}' if m else f'{a}-{h}'
+
+
+def api_fill(games):
+    """Marcadores de stats.lfa.mx (data/lfa_api_<temporada>.json, lo baja lfa_api.py) para los juegos que la hoja
+    todavía no tiene. Lo que esté escrito en la hoja manda: aquí solo se llenan juegos sin marcador."""
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', f'lfa_api_{SEASON}.json')
+    if not os.path.exists(p):
+        return
+    try:
+        d = json.load(open(p, encoding='utf-8'))
+    except ValueError:
+        return
+    ab = lambda x: {'GAN': 'GAL'}.get((x or '').upper(), (x or '').upper())
+    for x in d.get('games', []):
+        st = (x.get('status') or '').upper()
+        if not st or x.get('away_score') in (None, '') or x.get('home_score') in (None, ''):
+            continue
+        dt = (x.get('game_date') or '')[:10]
+        k = f'{ab(x.get("away_team_abbr"))}-{ab(x.get("home_team_abbr"))}-{int(dt[5:7])}-{int(dt[8:10])}' if len(dt) == 10 else ''
+        if k:
+            API_RES[k] = [int(x['away_score']), int(x['home_score']), 'final' if st == 'FINAL' else 'en vivo']
+    n = 0
+    for g in games:
+        k = api_key(g['a'], g['h'], g['d'])
+        if k in API_RES and (g['as'] is None or g['hs'] is None) and g['e'] != 'final':
+            g['as'], g['hs'], g['e'] = API_RES[k]
+            n += 1
+    if n:
+        print(f'LFA: {n} marcadores tomados de stats.lfa.mx')
 
 
 JS = r'''<script>
 const LFA_B='https://docs.google.com/spreadsheets/d/e/2PACX-1vQNVclYf7g5WHDSejO-E_1xVXBF-KC__RWAbeSLafpfFK-5fxjCE2JegKDDBVnqalEEV97cBnF1PMzU/pub?single=true&output=csv&gid=';
-const COLOR=__COLOR__,PREV=__PREV__;let TEAMS=__TEAMS__,GAMES=__GAMES__;
+const COLOR=__COLOR__,PREV=__PREV__,API_RES=__APIRES__;let TEAMS=__TEAMS__,GAMES=__GAMES__;
+const MES={ene:1,feb:2,mar:3,abr:4,may:5,jun:6,jul:7,ago:8,sep:9,oct:10,nov:11,dic:12};
+function apiFill(G){G.forEach(g=>{const m=(g.d||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/(\d{1,2})\s+([a-z]{3})/);const v=m&&API_RES[g.a+'-'+g.h+'-'+(MES[m[2]]||0)+'-'+(+m[1])];
+  if(v&&(g.as===null||g.hs===null)&&g.e!=='final'){g.as=v[0];g.hs=v[1];g.e=v[2]}});return G}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase();
 const tn=k=>(TEAMS.find(t=>t.clave===k)||{equipo:k}).equipo;
@@ -317,7 +359,7 @@ function renderJuegos(){const el=document.getElementById('l-juegos');if(!el)retu
 async function loadLFA(){try{const [j,t]=await Promise.all([702700001,702700002].map(g=>fetch(LFA_B+g+'&t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'')));
   if(t){const R=csv(t),H=R.shift().map(nm);const ts=R.map(r=>Object.fromEntries(H.map((h,i)=>[h,(r[i]||'').trim()]))).filter(x=>x.clave);if(ts.length)TEAMS=ts}
   if(j){const R=csv(j),H=R.shift().map(nm),c=n=>H.indexOf(n),n2=x=>{x=String(x||'').trim();return x===''||isNaN(+x)?null:+x};
-    GAMES=R.map(r=>({r:(r[c('ronda')]||'').trim().toUpperCase().replace(/^S(EMANA)?\s*(?=\d)/,''),d:(r[c('fecha')]||'').trim(),t:(r[c('hora')]||'').trim(),a:(r[c('visitante')]||'').trim().toUpperCase(),h:(r[c('local')]||'').trim().toUpperCase(),as:n2(r[c('pts visitante')]),hs:n2(r[c('pts local')]),e:nm(r[c('estado')]),det:(r[c('detalle')]||'').trim()})).filter(g=>g.a&&g.h)}
+    GAMES=R.map(r=>({r:(r[c('ronda')]||'').trim().toUpperCase().replace(/^S(EMANA)?\s*(?=\d)/,''),d:(r[c('fecha')]||'').trim(),t:(r[c('hora')]||'').trim(),a:(r[c('visitante')]||'').trim().toUpperCase(),h:(r[c('local')]||'').trim().toUpperCase(),as:n2(r[c('pts visitante')]),hs:n2(r[c('pts local')]),e:nm(r[c('estado')]),det:(r[c('detalle')]||'').trim()})).filter(g=>g.a&&g.h);apiFill(GAMES)}
   }catch(e){}renderTabla();renderJuegos()}
 renderTabla();renderJuegos();loadLFA();(function tick(){setTimeout(()=>loadLFA().finally(tick),GAMES.some(live)?20000:60000)})();
 </script>'''
@@ -2209,7 +2251,7 @@ def build(local):
     body += '<p class="note">Sitio no oficial hecho por aficionados; no está afiliado a la LFA. Fuentes: LFA, Wikipedia, Récord, ESPN, ClaroSports, Infobae y Por Esto. ¿Ves un dato equivocado? <a href="/contacto/">Avísanos</a>.</p>'
     body = body[:_h0] + f'<div class="home lhome"><div class="hlay"><div class="hmain">{body[_h0:]}</div><aside class="hside">{home_side(TN, games)}</aside></div></div>'
     js = (JS.replace('__COLOR__', json.dumps(COLOR)).replace('__PREV__', json.dumps(PREV, ensure_ascii=False))
-          .replace('__TEAMS__', json.dumps(teams, ensure_ascii=False)).replace('__GAMES__', json.dumps(games, ensure_ascii=False)).replace('__SEASON__', str(SEASON)).replace('__LOGO__', json.dumps(list(lfa_logos.LOGOS))))
+          .replace('__APIRES__', json.dumps(API_RES)).replace('__TEAMS__', json.dumps(teams, ensure_ascii=False)).replace('__GAMES__', json.dumps(games, ensure_ascii=False)).replace('__SEASON__', str(SEASON)).replace('__LOGO__', json.dumps(list(lfa_logos.LOGOS))))
     desc = f'LFA {SEASON}: tabla, calendario, resultados y marcadores en vivo de la Liga de Fútbol Americano Profesional de México. Los 10 equipos, el Draft {SEASON} y los campeones del Tazón México.'
     ld = {'@context': 'https://schema.org', '@type': 'SportsOrganization', 'name': 'Liga de Fútbol Americano Profesional (LFA)', 'sport': 'Fútbol americano',
           'member': [{'@type': 'SportsTeam', 'name': t['equipo']} for t in teams]}

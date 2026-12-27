@@ -64,9 +64,16 @@ def main(season, out=None):
         except RuntimeError as ex:
             print('partido', gid, 'sin estadísticas:', ex)
             continue
+        prev = box.get(gid)
+        if prev and {k: v for k, v in prev.items() if k != '_t'} == {k: v for k, v in b.items() if k != '_t'}:
+            continue
         box[gid] = b
         pedidos += 1
     data = {'season': season, 'fuente': 'stats.lfa.mx', 'actualizado': int(time.time()), 'games': games, 'standings': standings, 'box': box}
+    sin_t = lambda x: {k: v for k, v in x.items() if k != 'actualizado'}
+    if old and sin_t(old) == sin_t(data):
+        print(f'LFA API {season}: sin cambios ({len(games)} partidos)')
+        return 0
     if os.path.dirname(out):
         os.makedirs(os.path.dirname(out), exist_ok=True)
     tmp = out + '.tmp'
