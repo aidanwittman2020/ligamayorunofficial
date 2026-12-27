@@ -1,0 +1,22 @@
+name: Probar conector LFA (no publica nada)
+on:
+  workflow_dispatch:
+    inputs:
+      temporada:
+        description: Temporada a descargar
+        default: '2026'
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Descargar de stats.lfa.mx
+        run: python build/lfa_api.py "${{ github.event.inputs.temporada }}" "lfa_api_${{ github.event.inputs.temporada }}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lfa-api
+          path: lfa_api_*.json
+          retention-days: 7
