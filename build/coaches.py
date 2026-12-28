@@ -77,13 +77,28 @@ def collect():
             C.append({'liga': '14G', 'team': x['team'], 'name': x['name'], 'role': x['role'], 'yrs': x['yrs'], 'hc': False, 'prev': True, 'ahora': x.get('ahora'), 'bio': x['bio']})
     for k in G.NSLUG:
         if k in NSTAFF and NSTAFF[k][0]:
-            C.append({'liga': 'NAC', 'team': k, 'name': NSTAFF[k][0], 'role': 'Head coach', 'hc': True, 'bio': BIO.get('_nac', {}).get(k)})
+            b_ = BIO.get('_nac', {}).get(k)
+            tk_ = lambda x: set(re.findall(r'[a-z]{3,}', G.norm(x or '')))
+            nb_ = [x for x in ((b_ or {}).get('corto'), (b_ or {}).get('nombre')) if x]
+            if nb_ and not any(len(tk_(NSTAFF[k][0]) & tk_(x)) >= 2 for x in nb_):
+                b_ = None   # la bio guardada es de otro coach (el anterior): no se le pega al nuevo
+            C.append({'liga': 'NAC', 'team': k, 'name': NSTAFF[k][0], 'role': 'Head coach', 'hc': True, 'bio': b_})
     # salidas de head coach anunciadas (build/data/movimientos_onefa.json): el perfil pasa a «ex head coach» solo, sin editar a mano cada página
     for m_ in SALIDAS:
+        hit = False
         for c in C:
             if c['team'] == m_.get('de') and c.get('hc') and (J.slug(c['name']) in m_.get('url', '') or G.norm(c['name']) in G.norm(m_.get('nombre', ''))):
                 B_ = c.get('bio') or {}
                 c.update({'hc': False, 'prev': True, 'role': 'Head coach', 'salida': m_,
+                          'yrs': f'{B_["desde"]}–{m_["fecha"][:4]}' if B_.get('desde') else f'hasta {m_["fecha"][:4]}'})
+                hit = True
+        if not hit and (m_.get('url') or '').startswith('/coaches/'):
+            # ya hay otro head coach en la pestaña Staff: la ficha del que salió se queda, como ex head coach
+            lg = 'NAC' if (m_.get('liga_de') or '').upper() == 'NAC' else '14G'
+            B_ = (BIO.get('_nac', {}) if lg == 'NAC' else {}).get(m_.get('de')) or {}
+            nm = B_.get('corto') or m_.get('nombre', '')
+            if J.slug(nm) in m_['url'] and not any(J.slug(c['name']) == J.slug(nm) for c in C):
+                C.append({'liga': lg, 'team': m_.get('de'), 'name': nm, 'role': 'Head coach', 'hc': False, 'prev': True, 'salida': m_, 'bio': B_,
                           'yrs': f'{B_["desde"]}–{m_["fecha"][:4]}' if B_.get('desde') else f'hasta {m_["fecha"][:4]}'})
     seen = {}
     for c in C:

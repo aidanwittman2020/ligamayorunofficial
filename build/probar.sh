@@ -6,6 +6,8 @@ set -e
 cd "$(dirname "$0")/.."
 H=build/data/hoja
 [ -d "$H" ] || { echo "Falta $H: se crea en la primera publicación (build/snapshot.py)."; exit 1; }
+python3 build/staff.py --local "$H" || true
+python3 build/movs_onefa.py --local "$H" || true
 python3 build/validar.py --local "$H" || true
 python3 build/generate.py --local "$H"
 python3 build/jugadores.py --local "$H"

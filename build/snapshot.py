@@ -17,7 +17,8 @@ import generate as G   # noqa: E402
 
 PUB_TABS = dict(G.GID)
 PUB_TABS.update({'lideres': 1908116186, 'estrellas': 1355832789, 'nlideres': 1049818250,   # jugadores.py
-                 'lfa_juegos': 702700001, 'lfa_equipos': 702700002})                       # lfa.py (respaldo)
+                 'lfa_juegos': 702700001, 'lfa_equipos': 702700002,
+                 'staff': 1700000002, 'omovs': 1700000001})                                         # staff.py, movs_onefa.py                       # lfa.py (respaldo)
 LFA_SHEET = '1NbdADvPx9mehvk-lrPc8s0jgdBpNHnpQispG9oXSX7g'
 LFA_TABS = {'lfa_equipos': 'Equipos', 'lfa_juegos': 'Juegos', 'lfa_draft': 'Draft_2027', 'lfa_movs': 'Movimientos'}
 

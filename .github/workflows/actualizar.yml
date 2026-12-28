@@ -34,6 +34,10 @@ jobs:
         run: pip install --quiet pillow numpy scipy
       - name: Copia de la hoja (build/data/hoja; para probar cambios sin publicar)
         run: python3 build/snapshot.py || true
+      - name: Staff y movimientos de la ONEFA desde la hoja (si no responde, se queda lo anterior)
+        run: |
+          python3 build/staff.py || true
+          python3 build/movs_onefa.py || true
       - name: Revisar la hoja (reporte, no detiene nada)
         run: python3 build/validar.py || true
       - name: Generar páginas de partidos

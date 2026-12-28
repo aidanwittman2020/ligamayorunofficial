@@ -21,7 +21,6 @@
    "fecha": "2026-12-19",
    "tipo": "TRANSFERENCIA",
    "nombre": "Ricardo del Bosque",
-   "url": "/jugadores/jesus-ricardo-del-bosque-gonzalez/",
    "cargo": "LB",
    "liga_de": "14G",
    "de": "UDL",
@@ -29,133 +28,124 @@
    "a": "LAC",
    "detalle": "Deja a los Aztecas UDLAP y se va a Leones Anáhuac Cancún",
    "fuente": "Cover Cero (Instagram)",
-   "link": "https://www.instagram.com/covercero/"
+   "link": "https://www.instagram.com/covercero/",
+   "url": "/jugadores/jesus-ricardo-del-bosque-gonzalez/"
   },
   {
    "fecha": "2026-12-18",
    "tipo": "COMPROMISO",
    "nombre": "Jonathan Ramírez",
    "cargo": "WR",
-   "liga_de": "",
    "de": "Prepa · clase 2027",
    "liga_a": "14G",
    "a": "MTY",
-   "sin_perfil": true,
    "detalle": "Se comprometió para jugar a partir de 2027",
    "fuente": "Cover Cero (Instagram)",
-   "link": "https://www.instagram.com/covercero/"
+   "link": "https://www.instagram.com/covercero/",
+   "sin_perfil": true
   },
   {
    "fecha": "2026-12-18",
    "tipo": "COMPROMISO",
    "nombre": "Erick Olvera",
    "cargo": "WR",
-   "liga_de": "",
    "de": "Prepa · clase 2027",
    "liga_a": "14G",
    "a": "MTY",
-   "sin_perfil": true,
    "detalle": "Se comprometió para jugar a partir de 2027",
    "fuente": "Cover Cero (Instagram)",
-   "link": "https://www.instagram.com/covercero/"
+   "link": "https://www.instagram.com/covercero/",
+   "sin_perfil": true
   },
   {
    "fecha": "2026-12-18",
    "tipo": "COMPROMISO",
    "nombre": "Sergio Camacho",
    "cargo": "WR",
-   "liga_de": "",
    "de": "Prepa · clase 2027",
    "liga_a": "14G",
    "a": "MTY",
-   "sin_perfil": true,
    "detalle": "Se comprometió para jugar a partir de 2027",
    "fuente": "Cover Cero (Instagram)",
-   "link": "https://www.instagram.com/covercero/"
+   "link": "https://www.instagram.com/covercero/",
+   "sin_perfil": true
   },
   {
    "fecha": "2026-12-18",
    "tipo": "COMPROMISO",
    "nombre": "Diego Culebro",
    "cargo": "CB",
-   "liga_de": "",
    "de": "Prepa · clase 2027",
    "liga_a": "14G",
    "a": "MTY",
-   "sin_perfil": true,
    "detalle": "Se comprometió para jugar a partir de 2027",
    "fuente": "Cover Cero (Instagram)",
-   "link": "https://www.instagram.com/covercero/"
+   "link": "https://www.instagram.com/covercero/",
+   "sin_perfil": true
   },
   {
    "fecha": "2026-12-18",
    "tipo": "COMPROMISO",
    "nombre": "Manuel Gaxiola",
    "cargo": "EDGE",
-   "liga_de": "",
    "de": "Prepa · clase 2027",
    "liga_a": "14G",
    "a": "UDL",
-   "sin_perfil": true,
    "detalle": "Se comprometió para jugar a partir de 2027",
    "fuente": "Cover Cero (Instagram)",
-   "link": "https://www.instagram.com/covercero/"
+   "link": "https://www.instagram.com/covercero/",
+   "sin_perfil": true
   },
   {
    "fecha": "2026-12-15",
    "tipo": "SALIDA",
    "nombre": "Miguel Ángel Estrada",
-   "url": "/coaches/miguel-estrada/",
    "cargo": "Head coach",
    "liga_de": "NAC",
    "de": "LQR",
-   "liga_a": "",
-   "a": "",
    "detalle": "Leones Anáhuac Querétaro dejó de contar con él como head coach; no se dieron a conocer los motivos. Dirigió 8 temporadas (42-11 según Cover Cero) y ganó el campeonato de la Conferencia Nacional 2026",
    "fuente": "Cover Cero (Instagram)",
-   "link": "https://www.instagram.com/covercero/"
+   "link": "https://www.instagram.com/covercero/",
+   "url": "/coaches/miguel-estrada/"
   },
   {
    "fecha": "2026-12-15",
    "tipo": "COMPROMISO",
    "nombre": "Dereck Jiménez",
    "cargo": "ATH",
-   "liga_de": "",
    "de": "Prepa · clase 2027",
    "liga_a": "14G",
    "a": "GDL",
-   "sin_perfil": true,
-   "detalle": "Se comprometió para jugar a partir de 2027",
-   "fuente": "Cover Cero (Instagram)",
-   "link": "https://www.instagram.com/covercero/"
-  },
-  {
-   "tipo": "COMPROMISO",
-   "liga_de": "",
-   "de": "Prepa · clase 2027",
-   "liga_a": "14G",
-   "a": "UDL",
-   "sin_perfil": true,
    "detalle": "Se comprometió para jugar a partir de 2027",
    "fuente": "Cover Cero (Instagram)",
    "link": "https://www.instagram.com/covercero/",
+   "sin_perfil": true
+  },
+  {
    "fecha": "2026-12-23",
-   "nombre": "Cristóbal Ruiz",
-   "cargo": "S"
-  },
-  {
    "tipo": "COMPROMISO",
-   "liga_de": "",
+   "nombre": "Cristóbal Ruiz",
+   "cargo": "S",
    "de": "Prepa · clase 2027",
    "liga_a": "14G",
    "a": "UDL",
-   "sin_perfil": true,
    "detalle": "Se comprometió para jugar a partir de 2027",
    "fuente": "Cover Cero (Instagram)",
    "link": "https://www.instagram.com/covercero/",
+   "sin_perfil": true
+  },
+  {
    "fecha": "2026-12-24",
+   "tipo": "COMPROMISO",
    "nombre": "Santiago Díaz",
-   "cargo": "CB"
+   "cargo": "CB",
+   "de": "Prepa · clase 2027",
+   "liga_a": "14G",
+   "a": "UDL",
+   "detalle": "Se comprometió para jugar a partir de 2027",
+   "fuente": "Cover Cero (Instagram)",
+   "link": "https://www.instagram.com/covercero/",
+   "sin_perfil": true
   }
  ]
 }
