@@ -1,0 +1,97 @@
+Semana,Visitante,Local,Cuarto,Equipo,Tipo,Jugador,Pase de,Yardas,Extra,ID jugador
+9,GDL,TIG,1,TIG,TD carrera,Ángel Alvarado,,1,PAT bueno,TIG-angel-gabriel-alvarado-nevarez
+9,GDL,TIG,1,GDL,TD pase,Ramiro Ochoa,E. Villareal,23,PAT fallado,GDL-ramiro-ochoa-loaiza
+9,GDL,TIG,2,TIG,TD carrera,Jorge Chaib,,2,PAT bueno,TIG-jorge-luis-chaib-de-leon
+9,GDL,TIG,2,TIG,TD pase,Cristian Espinosa,M. Martos,5,PAT bueno,TIG-christian-espinosa-vazquez
+9,GDL,TIG,2,TIG,TD pase,Cristian Espinosa,M. Martos,53,PAT bueno,TIG-christian-espinosa-vazquez
+9,GDL,TIG,2,TIG,TD carrera,Ramón Cobas,,2,PAT bueno,TIG-jose-ramon-cobas-sanchez
+10,CCM,GDL,1,GDL,TD pase,Andrik Velasco,C. Sánchez,8,PAT bueno,GDL-andrik-velasco-lozano
+10,CCM,GDL,2,CCM,TD carrera,J. Gonzales,,5,PAT bueno,CCM-jorge-emilio-gonzalez-guzman
+10,CCM,GDL,2,GDL,TD carrera,Diego Valencia,,15,PAT bueno,GDL-diego-valencia-blanco
+10,CCM,GDL,2,GDL,TD carrera,Braulio Ayala,,1,PAT bueno,GDL-braulio-jabib-ayala-espinoza
+10,CCM,GDL,2,CCM,TD carrera,J. Gonzales,,20,PAT fallado,CCM-jorge-emilio-gonzalez-guzman
+10,CCM,GDL,2,CCM,TD pase,Liam López,J. Gonzales,20,2 pts fallado,CCM-liam-lopez-ferrer
+10,CCM,GDL,3,CCM,TD carrera,Sergio Camacho,,7,PAT bueno,CCM-sergio-arturo-camacho-garcia
+10,CCM,GDL,4,GDL,TD pase,Pablo Velázquez,C. Sánchez,4,2 pts bueno,GDL-pablo-velazquez-vargas
+SF,PUE,TIG,2,TIG,TD carrera,Ángel Alvarado,,3,PAT bueno,TIG-angel-gabriel-alvarado-nevarez
+SF,PUE,TIG,2,PUE,FG,Evan Albarrán,,,,PUE-evan-albarran-moreno
+SF,PUE,TIG,3,TIG,TD carrera,Joel Ramírez,,16,PAT bueno,TIG-joel-ramirez-barrientos
+SF,PUE,TIG,3,PUE,TD pase,Evan Albarrán,Edson Rincón,46,PAT bueno,PUE-evan-albarran-moreno
+SF,PUE,TIG,4,TIG,TD pase,Christian Espinosa,Mirko Martos,,PAT bueno,TIG-christian-espinosa-vazquez
+SF,PUE,TIG,4,PUE,TD carrera,Edson Rincón,,1,2 pts bueno,PUE-edson-rincon-funez
+SF,PUE,TIG,4,TIG,TD carrera,Ángel Alvarado,,73+,PAT bueno,TIG-angel-gabriel-alvarado-nevarez
+SF,PUM,MTY,1,PUM,TD pase,Jahdiel Ponce,Leonardo Garza,61,PAT bueno,PUM-jahdiel-alejandro-ponce-hernandez
+SF,PUM,MTY,1,MTY,FG,Roberto Medina,,51,,MTY-roberto-medina-letayf
+SF,PUM,MTY,1,PUM,FG,Emiliano Zamora,,42,,PUM-emiliano-zamora-jeronimo
+SF,PUM,MTY,2,MTY,TD pase,Daniel Santos,Fernando Sarabia,5,PAT bueno,MTY-daniel-santos-guerra
+SF,PUM,MTY,2,MTY,TD carrera,Fernando Sarabia,,2,PAT bueno,MTY-fernando-sarabia-rodriguez
+SF,PUM,MTY,,MTY,TD pase,Mauricio Santos,Fernando Sarabia,8,PAT bueno,MTY-mauricio-santos-guerra
+SF,PUM,MTY,,MTY,TD pase,Daniel Santos,Fernando Sarabia,53,PAT bueno,MTY-daniel-santos-guerra
+SF,PUM,MTY,,MTY,TD pase,Fernando Tonda,Fernando Sarabia,99,PAT bueno,MTY-fernando-tonda-urias
+SF,PUM,MTY,4,MTY,FG,Roberto Medina,,25,,MTY-roberto-medina-letayf
+SF,PUM,MTY,4,PUM,TD pase,Julio César Hernández,Emiliano Sánchez,7,PAT fallado,PUM-julio-cesar-hernandez-hernandez
+CF,BUR,PUM,1,PUM,TD pase,Ángel Reyes,Leonardo Garza,,PAT bueno,PUM-angel-santiago-reyes-perez
+CF,BUR,PUM,2,BUR,FG,Mixel Franco,,25,,BUR-mixel-franco-cortes
+CF,BUR,PUM,2,PUM,TD regreso,Alonso Báez,,99,PAT fallado,PUM-alonso-baez-jimarez
+CF,BUR,PUM,2,PUM,TD pase,Alonso Báez,Emiliano Sánchez,2,PAT bueno,PUM-alonso-baez-jimarez
+CF,BUR,PUM,2,PUM,TD pase,Hussein Santillán,Emiliano Sánchez,28,2 pts bueno,PUM-hussein-manzur-santillan-rios
+CF,BUR,PUM,3,BUR,TD pase,José Luis Esteva,Aldo Herrera,25,PAT bueno,BUR-jose-luis-esteva-contreras
+CF,BUR,PUM,3,PUM,TD regreso,Jahdiel Ponce,,101,PAT bueno,PUM-jahdiel-alejandro-ponce-hernandez
+CF,BUR,PUM,4,PUM,TD pase,Xin Xanhun Villafuerte,Emiliano Sánchez,21,PAT bueno,PUM-kin-xanhun-villafuerte-rodriguez
+CF,BUR,PUM,4,BUR,TD carrera,Orlando Vega,,3,2 pts bueno,BUR-orlando-felipe-vladimir-vega-rosas
+CF,LAN,PUE,1,PUE,TD carrera,Iker Reyes,,35,PAT bueno,PUE-iker-reyes-martinez
+CF,LAN,PUE,1,LAN,FG,Carlos Jaime,,49,,LAN-carlos-jaime
+CF,LAN,PUE,1,LAN,TD carrera,Manuel Rodríguez,,7,PAT bueno,LAN-manuel-rodriguez-carvallo
+CF,LAN,PUE,2,PUE,TD pase,Emilio Lozada,Edson Rincón,64,PAT bueno,PUE-emilio-lozada-del-olmo
+CF,LAN,PUE,2,PUE,TD pase,Emilio Lozada,Edson Rincón,15,PAT bueno,PUE-emilio-lozada-del-olmo
+CF,LAN,PUE,,PUE,FG,Benjamín Lax,,36,,PUE-benjamin-michael-lax
+CF,LAN,PUE,,LAN,FG,Carlos Jaime,,53,,LAN-carlos-jaime
+CF,LAN,PUE,,LAN,TD pase,Eduardo Moreno,Gerardo Reyes,6,2 pts bueno,LAN-eduardo-moreno
+CF,LAN,PUE,4,PUE,TD pase,Emilio Lozada,Edson Rincón,3,PAT bueno,PUE-emilio-lozada-del-olmo
+CF,LAN,PUE,4,PUE,TD pase,Emilio Lozada,Edson Rincón,80,PAT bueno,PUE-emilio-lozada-del-olmo
+CF,CEM,MTY,1,MTY,TD carrera,Miguel Ángel Lozano,,,PAT bueno,MTY-miguel-angel-lozano-ortiz
+CF,CEM,MTY,2,CEM,FG,Carlos Arturo Hernández,,41,,CEM-carlos-arturo-hernandez-marin
+CF,CEM,MTY,2,MTY,TD pase,Miguel Ángel Lozano,,,PAT bueno,MTY-miguel-angel-lozano-ortiz
+CF,CEM,MTY,2,MTY,TD carrera,Fernando Sarabia,,,PAT bueno,MTY-fernando-sarabia-rodriguez
+CF,CEM,MTY,2,CEM,TD pase,Jan Ali Casafont,,,PAT bueno,CEM-jan-ali-casafont-zahuna
+CF,CEM,MTY,3,MTY,TD pase,Víctor Hugo Palacios,Fernando Sarabia,16,PAT bueno,MTY-victor-hugo-palacios-martinez
+CF,CEM,MTY,4,MTY,TD,Miguel Ángel Lozano,,,PAT bueno,MTY-miguel-angel-lozano-ortiz
+CF,CEM,MTY,4,MTY,TD carrera,Andrés García,,2,PAT fallado,MTY-andres-garcia-villareal
+F,UCH,LQR,1,UCH,TD carrera,Jacobo Méndez,,2,PAT bueno,UCH-luis-jacobo-mendez-ontiveros
+F,UCH,LQR,2,LQR,TD pase,Emilio Montalvo,Claudio René Bautista,11,PAT bueno,LQR-emilio-montalvo
+F,UCH,LQR,,UCH,TD pase,Santiago Nájera,Andrés Jiménez,66,PAT bueno,UCH-santiago-najera-lara
+F,UCH,LQR,,LQR,TD carrera,Axel Fernández,,0.5,PAT bueno,LQR-axel-fernandez
+F,UCH,LQR,4,LQR,TD carrera,Santiago Romero,,11,PAT bueno,LQR-santiago-romero
+F,UCH,LQR,4,UCH,TD pase,Víctor Luis Pérez,Andrés Jiménez,1.5,PAT bueno,UCH-victor-luis-perez-rios
+F,UCH,LQR,TE,LQR,FG,Manuel Farfán,,34,,LQR-manuel-farfan
+SF,ITS,LQR,1,LQR,TD carrera,Axel Fernández,,14,PAT bueno,LQR-axel-fernandez
+SF,ITS,LQR,1,LQR,TD carrera,Claudio René Bautista,,1,PAT bueno,LQR-claudio-bautista
+SF,ITS,LQR,2,ITS,TD carrera,Joel Antonio Osuna,,7,PAT bueno,ITS-joel-antonio-osuna
+SF,ITS,LQR,2,LQR,TD carrera,Claudio René Bautista,,5,PAT bueno,LQR-claudio-bautista
+SF,ITS,LQR,,ITS,TD carrera,Joel Antonio Osuna,,12,PAT bueno,ITS-joel-antonio-osuna
+SF,ITS,LQR,,LQR,TD pase,Emilio Montalvo,Claudio René Bautista,8,PAT bueno,LQR-emilio-montalvo
+SF,ITS,LQR,4,ITS,TD carrera,Jesús Ernesto Gutiérrez,,1,PAT bueno,ITS-jesus-gutierrez
+SF,ITS,LQR,4,ITS,TD pase,Daniel Iván Leyva,Jesús Ernesto Gutiérrez,12,PAT bueno,ITS-daniel-ivan-leyva
+SF,ITS,LQR,TE,LQR,TD pase,Emilio Montalvo,Claudio René Bautista,9,PAT bueno,LQR-emilio-montalvo
+SF,ITS,LQR,TE,ITS,TD carrera,Jesús Ernesto Gutiérrez,,1,PAT bueno,ITS-jesus-gutierrez
+SF,ITS,LQR,TE,ITS,TD carrera,Zaid Hernández,,25,PAT bueno,ITS-zaid-hernandez
+SF,ITS,LQR,TE,LQR,TD carrera,Axel Fernández,,21,2 pts bueno,LQR-axel-fernandez
+CF,GDL,TIG,1,TIG,TD defensivo,Fernando Ramírez,,,PAT bueno,TIG-fernando-ramirez-salado
+CF,GDL,TIG,1,TIG,TD regreso,Aldo Herrera,,90,PAT bueno,TIG-aldo-herrera-montoya
+CF,GDL,TIG,2,GDL,TD pase,Andrik Velasco,Carlos Santiago Sánchez,,PAT bueno,GDL-andrik-velasco-lozano
+CF,GDL,TIG,2,TIG,TD carrera,Ángel Alvarado,,64,PAT bueno,TIG-angel-gabriel-alvarado-nevarez
+CF,GDL,TIG,2,TIG,TD pase,Christian Espinosa,Joel Ramírez,45,PAT bueno,TIG-christian-espinosa-vazquez
+CF,GDL,TIG,2,GDL,TD pase,Josué Navarro,Carlos Sánchez,10,PAT bueno,GDL-josue-emiliano-navarro-ramirez
+CF,GDL,TIG,3,GDL,TD pase,Ramón Franco,Carlos Santiago Sánchez,25,PAT bueno,GDL-ramon-franco-vaca
+CF,GDL,TIG,3,TIG,FG,José Fernando Álvarez,,,,TIG-jose-fernando-alvarez-amaro
+CF,GDL,TIG,3,TIG,TD carrera,Joel Ramírez,,,PAT bueno,TIG-joel-ramirez-barrientos
+CF,GDL,TIG,3,TIG,TD defensivo,Salvador Luna,,36,PAT bueno,TIG-salvador-agustin-luna-nava
+CF,GDL,TIG,4,GDL,TD carrera,Alfredo Lira,,20,2 pts bueno,GDL-alfredo-lira-leano
+CF,GDL,TIG,4,TIG,TD regreso,Miguel Ángel Rosales,,100,PAT bueno,TIG-miguel-angel-rosales-estrada
+F,MTY,TIG,1,MTY,TD carrera,Fernando Sarabia,,10,PAT bueno,MTY-fernando-sarabia-rodriguez
+F,MTY,TIG,1,TIG,TD pase,Miguel Rosales ,M.Martos,38,PAT bueno,TIG-miguel-angel-rosales-estrada
+F,MTY,TIG,2,MTY,FG,Roberto Medina,,29,,MTY-roberto-medina-letayf
+F,MTY,TIG,3,MTY,TD pase,Miguel Lozano,Fernando Sarabia,8,PAT bueno,MTY-miguel-angel-lozano-ortiz
+F,MTY,TIG,3,TIG,TD carrera,Angel Alvarado ,,3,PAT bueno,TIG-angel-gabriel-alvarado-nevarez
+F,MTY,TIG,4,MTY,TD pase,Fernando Tonda ,Fernando Sarabia,8,PAT bueno,MTY-fernando-tonda-urias
+F,MTY,TIG,4,MTY,FG,Roberto Medina,,45,,MTY-roberto-medina-letayf

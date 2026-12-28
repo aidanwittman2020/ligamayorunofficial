@@ -1,0 +1,4 @@
+ID,Jugador,Nombre corto,Nota
+TIG-daniel-alejandro-de-hoyos,Daniel Alejandro De Hoyos,D. De Hoyos,La regla automática daría «D. Alejandro» (un solo apellido)
+PUM-leonardo-garza-pena-villamil,Leonardo Garza Peña Villamil,L. Garza,La regla automática daría «L. Peña» (apellido compuesto)
+UDL-rodrigo-garza-pena-villamil,Rodrigo Garza Peña Villamil,R. Garza,La regla automática daría «R. Peña» (apellido compuesto)
