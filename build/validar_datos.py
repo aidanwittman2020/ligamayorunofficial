@@ -11,6 +11,8 @@ No detiene la publicación: escribe build/data/validacion.txt y lo resume en el 
   5. texto vencido       frases que ya no aplican (p. ej. «rumbo al Draft» con el Draft hecho)
   6. formato             nacionalidad escrita distinto al estándar («mexico»)
   7. créditos            páginas de la LFA con el crédito de la ONEFA en el pie
+  8. récord              el récord G-P de cada equipo es el mismo en la tabla y en su página
+  9. roster              número y nombre del roster coinciden con el perfil del jugador
 
 Uso: python3 build/validar_datos.py
 """
@@ -130,6 +132,36 @@ def main():
             P.append(('formato', rel, 'nacionalidad en minúsculas o abreviada'))
         if (rel.startswith('/lfa/') or 'content="lfa"' in h) and 'FBA Stats). <a href="/historia/">' in h:
             P.append(('créditos', rel, 'página de la LFA con el crédito de la ONEFA en el pie'))
+
+    # 8. récord: tabla de posiciones contra la página de cada equipo (14 Grandes, Nacional y LFA)
+    for tabla in ('/tabla/', '/nacional/tabla/', '/lfa/tabla/'):
+        h = page(tabla)
+        if not h:
+            continue
+        for row in re.findall(r'<tr[^>]*>(.*?)</tr>', h, re.S):
+            a_ = re.search(r'href="(/(?:nacional/|lfa/)?equipos/[^"/]+/)"', row)
+            rec = re.search(r'class="rec">(\d+-\d+)', row)
+            if not (a_ and rec):
+                continue
+            t = page(a_.group(1))
+            got = re.search(r'<b>(\d+-\d+)</b><span>Récord', t or '')
+            if t and got and got.group(1) != rec.group(1):
+                P.append(('récord', a_.group(1), f'la tabla dice {rec.group(1)} y la página del equipo {got.group(1)}'))
+
+    # 9. roster contra perfil (número y nombre)
+    for fp in glob.glob(os.path.join(SITE, 'equipos', '*', 'roster', 'index.html')) + glob.glob(os.path.join(SITE, 'nacional', 'equipos', '*', 'roster', 'index.html')):
+        h = open(fp, encoding='utf-8').read()
+        rel = '/' + os.path.relpath(os.path.dirname(fp), SITE).replace(os.sep, '/') + '/'
+        for num, u, name in re.findall(r'<tr><td class="pos num">([^<]*)</td><td class="team"><a href="([^"]+)">([^<]*)</a>', h):
+            ph = page(u)
+            if not ph:
+                P.append(('roster', rel, f'{html.unescape(name)}: el enlace {u} no tiene perfil'))
+                continue
+            mn = re.search(r'<div class="num">#(\d+)</div>', ph)
+            if num and (not mn or mn.group(1) != num):
+                P.append(('roster', u, f'{html.unescape(name)}: el roster dice #{num} y el perfil {"#" + mn.group(1) if mn else "sin número"}'))
+            if html.unescape(name) not in html.unescape(ph):
+                P.append(('roster', u, f'el roster dice «{html.unescape(name)}» y el perfil usa otro nombre'))
 
     P.sort()
     por = {}

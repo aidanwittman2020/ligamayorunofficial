@@ -23,7 +23,8 @@ import lfa as L
 import lfa_logos
 
 e = html.escape
-SEASON = 2027
+import temporada as _TEMP
+SEASON = _TEMP.INTERMEDIA   # build/data/temporada.json
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', f'intermedia_{SEASON}.txt')
 FUENTE = ('Tercer Cuarto', 'https://www.instagram.com/p/DgK6IFCEeP8/')
 CONF = {'JL': 'Conferencia Jacinto Licea', 'MB': 'Conferencia Mario Borges'}

@@ -32,6 +32,8 @@ jobs:
           python-version: '3.12'
       - name: Instalar Pillow (imágenes para compartir)
         run: pip install --quiet pillow numpy scipy
+      - name: Copia de la hoja (build/data/hoja; para probar cambios sin publicar)
+        run: python3 build/snapshot.py || true
       - name: Revisar la hoja (reporte, no detiene nada)
         run: python3 build/validar.py || true
       - name: Generar páginas de partidos
@@ -49,8 +51,8 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
       - name: Estadísticas oficiales de la LFA (stats.lfa.mx; si no responde, se queda lo guardado)
         run: |
-          python3 build/lfa_api.py 2027 || true
-          python3 build/lfa_api_txt.py 2027 || true
+          python3 build/lfa_api.py "$(python3 build/temporada.py lfa)" || true
+          python3 build/lfa_api_txt.py "$(python3 build/temporada.py lfa)" || true
       - name: LFA Unofficial
         run: python3 build/lfa.py
       - name: Intermedia

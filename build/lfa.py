@@ -22,7 +22,8 @@ import avatar as AV
 import zlib, unicodedata
 
 e = html.escape
-SEASON = 2027
+import temporada as _TEMP
+SEASON = _TEMP.LFA   # build/data/temporada.json
 G.GID.update({'lfa_juegos': 702700001, 'lfa_equipos': 702700002})
 G.HEADER = G.HEADER.replace('<a class="on" href="/#tabla">', '<a href="/#tabla">').replace('<a href="/lfa/">', '<a class="on" href="/lfa/">', 1)
 
@@ -73,7 +74,7 @@ def needs_html(k, short=False):
     if not n:
         return ''
     return ''.join(f'<div style="margin:2px 0"><b>{t}:</b> {e(pos)} <span style="color:var(--muted)">({e(area[:1].lower() + area[1:])})</span></div>' for t, (area, pos) in zip(NEED_T, n))
-SEASON_START = '27 de febrero de 2027'
+SEASON_START = _TEMP.LFA_INICIO
 COACH_NAMES = {'/coaches/jorge-arechiga/': ('Jorge Jiménez Aréchiga', 'Jorge Aréchiga'), '/coaches/jorge-valdez/': ('Jorge Valdez',), '/coaches/federico-landeros/': ('Federico Landeros',), '/coaches/horacio-garcia/': ('Horacio García',)}
 COACH = {'MAK': '/coaches/jorge-arechiga/', 'OSO': '/coaches/jorge-valdez/', 'CAU': '/coaches/federico-landeros/', 'RAP': '/coaches/horacio-garcia/', 'TOR': '/coaches/simon-hernandez-palacios/'}
 PREV = {'season': 2026, 'note': 'Temporada regular 2026 (7 equipos). Desempate: duelo directo.',
