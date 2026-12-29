@@ -1315,6 +1315,13 @@
 "2026": "GAL"
 }
 },
+"igor-beker-mov2027": {
+"url": "/jugadores/igor-beker/",
+"name": "Igor Beker",
+"equipos": {
+"2027": "DIN"
+}
+},
 "inaki-colin-guazo": {
 "url": "/jugadores/inaki-colin-guazo/",
 "name": "Iñaki Colin Guazo",
@@ -2944,6 +2951,13 @@
 "name": "Tre’Quan Kendell Dorsey",
 "equipos": {
 "2026": "OSO"
+}
+},
+"tristen-wallace-mov2027": {
+"url": "/jugadores/tristen-wallace/",
+"name": "Tristen Wallace",
+"equipos": {
+"2027": "OSO"
 }
 },
 "tykee-desean-ogle-kellogg": {
