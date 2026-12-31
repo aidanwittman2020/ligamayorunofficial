@@ -1,0 +1,5 @@
+Ajuste,Valor,Qué hace
+Semana actual,F,"La semana que sale en la barra de marcadores, en 'Esta semana' de la Tabla y al abrir Juegos. Cámbiala a 9 cuando quieras. Si la dejas vacía, cambia sola en cuanto ya no queden partidos pendientes de la semana anterior."
+Semana actual Nacional,F,"Lo mismo, pero para la Conferencia Nacional (su temporada va de la semana 0 a la 9, luego CF, SF y F). Si la dejas vacía, cambia sola a la primera semana que tenga partidos sin resultado."
+Playoffs,,"En la pestaña Juegos, pon en la columna Semana: CF = cuartos de final, SF = semifinales, F = final. Captura visitante, local y marcador igual que siempre."
+,,"Cuando empiecen, en Semana actual elige CF, SF o F (o déjala vacía y cambia sola)."

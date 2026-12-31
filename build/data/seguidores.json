@@ -243,6 +243,24 @@
     "MAK": 2946,
     "LFA": 109740
    }
+  },
+  {
+   "fecha": "2026-12-31",
+   "fuente": "Instagram (API oficial)",
+   "auto": true,
+   "v": {
+    "OSO": 36598,
+    "CAU": 36192,
+    "RAP": 25856,
+    "MEX": 25532,
+    "DIN": 21042,
+    "GAL": 19872,
+    "REY": 14377,
+    "TOR": 7023,
+    "PAN": 3335,
+    "MAK": 2955,
+    "LFA": 109752
+   }
   }
  ],
  "liga": "lfa_mex",
