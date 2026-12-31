@@ -41,6 +41,13 @@
 "2026": "GAL"
 }
 },
+"agustin-palacios-mov2027": {
+"url": "/jugadores/agustin-palacios/",
+"name": "Agustín Palacios",
+"equipos": {
+"2027": "TOR"
+}
+},
 "alan-claverie-murra": {
 "url": "/jugadores/alan-claverie-murra/",
 "name": "Alan Claverie Murra",
@@ -74,6 +81,13 @@
 "name": "Alan Reyes Grande",
 "equipos": {
 "2026": "OSO"
+}
+},
+"aldo-galvan-mov2027": {
+"url": "/jugadores/aldo-galvan/",
+"name": "Aldo Galván",
+"equipos": {
+"2027": "TOR"
 }
 },
 "aldo-lefurare-valdez": {
@@ -2377,6 +2391,13 @@
 "name": "Montez Dominic Wilson",
 "equipos": {
 "2026": "CAU"
+}
+},
+"monty-montgomery-mov2027": {
+"url": "/jugadores/monty-montgomery/",
+"name": "Monty Montgomery",
+"equipos": {
+"2027": "MAK"
 }
 },
 "naddir-jhazzel-hidalgo-gonzalez": {
