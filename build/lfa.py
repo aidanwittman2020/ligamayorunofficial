@@ -349,7 +349,7 @@ function table(){const reg=GAMES.filter(g=>/^\d+$/.test(g.r)&&fin(g));if(!reg.le
   rows.sort((a,b)=>b.w-a.w||a.l-b.l);const out=[];for(let i=0;i<rows.length;){let j=i;while(j<rows.length&&rows[j].w===rows[i].w&&rows[j].l===rows[i].l)j++;const grp=rows.slice(i,j).map(r=>r.k);out.push(...rows.slice(i,j).sort((a,b)=>h2h(b.k,grp)-h2h(a.k,grp)||a.pa-b.pa));i=j}return out}
 function renderTabla(){const el=document.getElementById('l-tabla');if(!el)return;const t=table();
   const rows=t?t.map(r=>[r.k,r.w,r.l,r.pf,r.pa]):PREV.table;
-  el.innerHTML=`<p class="gm-meta">${t?'Temporada '+__SEASON__+' · pasan los 4 primeros a semifinales.':esc(PREV.note)+' La tabla '+__SEASON__+' aparece aquí con el primer resultado.'}</p><div class="tbl-box"><table class="lt"><thead><tr><th>#</th><th class="tm">Equipo</th><th>G-P</th><th class="hm">PF</th><th class="hm">PC</th><th>Dif</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i<4?'q':''}"><td>${i+1}</td><td class="tm"><div>${chip(r[0])}${esc(tn(r[0]))}</div></td><td>${r[1]}-${r[2]}</td><td class="hm">${r[3]}</td><td class="hm">${r[4]}</td><td>${r[3]-r[4]>0?'+':''}${r[3]-r[4]}</td></tr>`).join('')}</tbody></table></div>`}
+  el.innerHTML=`<p class="gm-meta">${t?'Temporada '+__SEASON__+' · playoffs: __PO_TXT__.':esc(PREV.note)+' La tabla '+__SEASON__+' aparece aquí con el primer resultado.'}</p><div class="tbl-box"><table class="lt"><thead><tr><th>#</th><th class="tm">Equipo</th><th>G-P</th><th class="hm">PF</th><th class="hm">PC</th><th>Dif</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td class="tm"><div>${chip(r[0])}${esc(tn(r[0]))}</div></td><td>${r[1]}-${r[2]}</td><td class="hm">${r[3]}</td><td class="hm">${r[4]}</td><td>${r[3]-r[4]>0?'+':''}${r[3]-r[4]}</td></tr>`).join('')}</tbody></table></div>`}
 function gm(g){const f=fin(g),lv=live(g),p=f||lv,aw=f&&g.as>g.hs,hw=f&&g.hs>g.as;
   return`<div class="lgm"><div class="m"><span>${RN[g.r]||'Semana '+esc(g.r)}${g.d?' · '+esc(g.d):''}</span><span class="${lv?'live':''}">${lv?'● En vivo'+(g.det?' · '+esc(g.det):''):f?'Final':esc((g.t?g.t+' h':'')+(g.det?(g.t?' · ':'')+g.det:''))}</span></div>
   <div class="r ${f&&!aw?'l':''}">${chip(g.a)}${esc(tn(g.a))}</div><div class="s ${f&&!aw?'l':''}">${p?(g.as??0):''}</div><div class="r ${f&&!hw?'l':''}">${chip(g.h)}${esc(tn(g.h))}</div><div class="s ${f&&!hw?'l':''}">${p?(g.hs??0):''}</div></div>`}
@@ -382,6 +382,12 @@ img.lch{background:none!important;object-fit:contain}
 .t10{counter-reset:none;list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.t10 li{display:grid;grid-template-columns:30px 28px 1fr;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 10px}.t10 .n{font-family:var(--display);font-weight:800;font-size:var(--fs-20);text-align:right}.t10 img{width:28px;height:28px;object-fit:contain}.t10 a{color:var(--ink);font-weight:700}.t10 small{display:block;color:var(--muted);font-size:var(--fs-12)}
 .dord li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.dord{list-style:none;padding:0;margin:8px 0 0}.dord .n{font-family:var(--display);font-weight:800;font-size:var(--fs-20);width:28px;text-align:right}
 </style>"""
+
+
+# Fechas de playoffs 2027: póster del calendario de Caudillos de Chihuahua (26 dic 2026); la LFA aún no publica cuántos equipos califican
+PO_FECHAS = [('Comodines', '15 may'), ('Semifinales', '23 may'), ('Tazón México', '5 jun')]
+PO_TXT = ', '.join(f'{r.lower() if r != "Tazón México" else r} el {d}' for r, d in PO_FECHAS)
+PO_FUENTE = 'según el calendario que publicó Caudillos de Chihuahua'
 
 
 # Cruces destacados mientras no hay calendario 2027 (motivo de cada uno, con datos ya publicados en el sitio)
@@ -2297,7 +2303,7 @@ def build(local):
     body += '<p class="note">Sitio no oficial hecho por aficionados; no está afiliado a la LFA. Fuentes: LFA, Wikipedia, Récord, ESPN, ClaroSports, Infobae y Por Esto. ¿Ves un dato equivocado? <a href="/contacto/">Avísanos</a>.</p>'
     body = body[:_h0] + f'<div class="home lhome"><div class="hlay"><div class="hmain">{body[_h0:]}</div><aside class="hside">{home_side(TN, games)}</aside></div></div>'
     js = (JS.replace('__COLOR__', json.dumps(COLOR)).replace('__PREV__', json.dumps(PREV, ensure_ascii=False))
-          .replace('__APIRES__', json.dumps(API_RES)).replace('__TEAMS__', json.dumps(teams, ensure_ascii=False)).replace('__GAMES__', json.dumps(games, ensure_ascii=False)).replace('__SEASON__', str(SEASON)).replace('__LOGO__', json.dumps(list(lfa_logos.LOGOS))))
+          .replace('__APIRES__', json.dumps(API_RES)).replace('__TEAMS__', json.dumps(teams, ensure_ascii=False)).replace('__GAMES__', json.dumps(games, ensure_ascii=False)).replace('__SEASON__', str(SEASON)).replace('__PO_TXT__', PO_TXT).replace('__LOGO__', json.dumps(list(lfa_logos.LOGOS))))
     desc = f'LFA {SEASON}: tabla, calendario, resultados y marcadores en vivo de la Liga de Fútbol Americano Profesional de México. Los 10 equipos, el Draft {SEASON} y los campeones del Tazón México.'
     ld = {'@context': 'https://schema.org', '@type': 'SportsOrganization', 'name': 'Liga de Fútbol Americano Profesional (LFA)', 'sport': 'Fútbol americano',
           'member': [{'@type': 'SportsTeam', 'name': t['equipo']} for t in teams]}
@@ -2323,7 +2329,7 @@ def build(local):
         for g in games:
             if g['r'] not in wk:
                 wk.append(g['r'])
-        b += f'<p class="gm-meta">{len(games)} partidos en {len(wk)} semanas de temporada regular. Arranca el {SEASON_START}. Hora del centro de México.</p>'
+        b += f'<p class="gm-meta">{len(games)} partidos en {len(wk)} semanas de temporada regular. Arranca el {SEASON_START}. Hora del centro de México. Playoffs: {PO_TXT} ({PO_FUENTE}).</p>'
         for w in wk:
             b += f'<h2 style="font-size:var(--fs-28);margin-top:20px">{e(w if not w.isdigit() else "Semana " + w)}</h2><div class="wlist">' + ''.join(lcard(g) for g in games if g['r'] == w) + '</div>'
         b += f'<p class="sub" style="margin-top:14px"><a href="/lfa/juegos/{PREV["season"]}/">Resultados de la temporada {PREV["season"]} →</a></p>'
@@ -2338,8 +2344,10 @@ def build(local):
     if fin:
         g = fin[0]
         b += f'<div class="champb"><span>Campeón 2026 · {e(lfa_2026.RONDA["F"])}</span><b>{e(tname(TN, g[2] if g[3] > g[4] else g[5]))}</b></div>'
-    b += (f'<h1 class="gm-h1">Playoffs LFA</h1><p class="gm-meta">Semifinales y Tazón México. La LFA todavía no publica el formato de playoffs de {SEASON}, la primera temporada con 10 equipos; '
-          'en cuanto lo confirme, aquí aparece la llave.</p>')
+    b += (f'<h1 class="gm-h1">Playoffs LFA</h1><p class="gm-meta">Playoffs {SEASON}, la primera temporada con 10 equipos: {PO_TXT}, {PO_FUENTE}. '
+          'La LFA todavía no publica cuántos equipos califican; en cuanto lo confirme, aquí aparece la llave.</p>'
+          '<div class="lg" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin:10px 0 18px">'
+          + ''.join(f'<div class="lgm"><div class="m"><span>{e(r)} {SEASON}</span></div><div class="r" style="font-weight:700">{e(d)}</div></div>' for r, d in PO_FECHAS) + '</div>')
     # llave con el mismo componente que /playoffs/: los locales de semifinales son la siembra 1 y 2 (por la tabla 2026) y su rival, 5 menos
     St = lfa_2026.standings()
     regl = [{'a': g[2], 'h': g[5], 'as': g[3], 'hs': g[4], 'fin': True} for g in lfa_2026.RES if g[0].isdigit()]
@@ -2364,7 +2372,7 @@ def build(local):
             b += f'<h2 style="font-size:var(--fs-28);margin-top:20px">{e(lfa_2026.RONDA.get(r, r))} 2026</h2><div class="lg" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">' + ''.join(res_card(TN, g) for g in gs) + '</div>'
     b += '<p class="sub" style="margin-top:14px"><a href="/lfa/juegos/2026/">Juegos y resultados 2026 →</a> · <a href="/lfa/historia/">Campeones del Tazón México →</a> · <a href="/playoffs/">Playoffs de los 14 Grandes →</a> · <a href="/nacional/playoffs/">Playoffs de la Nacional →</a></p>'
     b += '<p class="note">Resultados: estadísticas oficiales de la LFA (stats.lfa.mx).</p>'
-    out.append(G.write('/lfa/playoffs/', page(f'Playoffs LFA: semifinales y Tazón México', f'Playoffs de la LFA: resultados de las semifinales y el Tazón México IX de 2026 ({tname(TN, fin[0][2] if fin[0][3] > fin[0][4] else fin[0][5])} campeón) y el formato de {SEASON} cuando se confirme.', '/lfa/playoffs/', b, [ldt])))
+    out.append(G.write('/lfa/playoffs/', page(f'Playoffs LFA: semifinales y Tazón México', f'Playoffs de la LFA: resultados de las semifinales y el Tazón México IX de 2026 ({tname(TN, fin[0][2] if fin[0][3] > fin[0][4] else fin[0][5])} campeón) y las fechas de {SEASON}: comodines 15 may, semifinales 23 may y Tazón México 5 jun.', '/lfa/playoffs/', b, [ldt])))
     nav, ldt = G.crumbs([('Inicio', '/'), ('LFA', '/lfa/'), ('Equipos', None)])
     b = (nav + f'<h1 class="gm-h1">Equipos de la LFA {SEASON}</h1><p class="gm-meta">Los 10 equipos de la temporada {SEASON}, con los de expansión Toros Edomex, Makos de Cancún y Panteras CDMX.</p>'
          f'<div class="tcs">{team_cards(teams, TN)}</div><p class="note">Toca un equipo para ver su página. Estadios y head coaches de 2026 salvo los cambios ya anunciados para {SEASON}. Los escudos son diseños propios del sitio, no los logos oficiales.</p>')
