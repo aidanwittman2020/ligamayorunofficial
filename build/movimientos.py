@@ -100,7 +100,7 @@ def page(M):
                   f'{G.YEAR + 1}, del más reciente al más viejo. Cada movimiento lleva su fuente; usamos el anuncio oficial cuando existe.</p>')
     body += L.movs_html(rows(M), lado=lado, colors=COLORS, head='Nombre', fuente=True) if M else '<p class="gm-meta">Todavía no hay movimientos.</p>'
     body += ('<div class="cta2" style="margin-top:14px"><a href="/coaches/"><b>Coaches de la Liga Mayor</b><span>Head coaches y coordinadores de cada equipo</span></a>'
-             '<a href="/lfa/movimientos/"><b>Movimientos LFA</b><span>Firmas, trades y bajas de la liga profesional</span></a></div>'
+             '<a href="/lfa/movimientos/"><b>Movimientos LFA</b><span>Firmas, renovaciones, trades y bajas de la liga profesional</span></a></div>'
              '<p class="cnote" style="font-size:var(--fs-12);color:var(--muted);margin-top:10px">¿Falta un movimiento o ves un dato equivocado? <a href="/contacto/">Avísanos</a>.</p>')
     ogi = og(M[0]) if M and M[0].get('og') else None
     desc = (f'Movimientos de la Liga Mayor ONEFA rumbo a {G.YEAR + 1}: head coaches, coordinadores, transferencias y compromisos de prospectos de los 14 Grandes y la Conferencia Nacional, con fuente.'

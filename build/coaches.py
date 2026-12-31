@@ -186,14 +186,14 @@ def coach_page(c, C):
 
 def index_page(C):
     nav, ld_b = G.crumbs([('Inicio', '/'), ('Coaches', None)])
-    body = nav + '<h1 class="gm-h1">Coaches de la Liga Mayor 2026</h1>'
+    body = nav + '<h1 class="gm-h1">Coaches de la Liga Mayor rumbo a 2027</h1>'
     body += '<p class="gm-meta">Head coaches y coordinadores de los 14 Grandes, y head coaches de la Conferencia Nacional. Toca a cualquiera para ver su perfil.</p>'
     body += '<h2 style="font-size:var(--fs-28);margin-top:18px">14 Grandes · head coaches</h2><div class="cgrid">' + ''.join(card(c) for c in C if c['liga'] == '14G' and c['hc']) + '</div>'
     body += '<h2 style="font-size:var(--fs-28);margin-top:22px">14 Grandes · coordinadores</h2><div class="cgrid">' + ''.join(card(c) for c in C if c['liga'] == '14G' and not c['hc'] and not c.get('prev')) + '</div>'
     body += '<h2 style="font-size:var(--fs-28);margin-top:22px">Conferencia Nacional · head coaches</h2><div class="cgrid">' + ''.join(card(c) for c in C if c['liga'] == 'NAC') + '</div>'
-    body += '<p class="cnote">Los muñequitos son un diseño provisional del sitio. Cuerpos técnicos de la temporada 2026.</p>'
-    return G.page('Coaches de la Liga Mayor 2026: head coaches y coordinadores | Liga Mayor Unofficial',
-                  'Head coaches y coordinadores ofensivos y defensivos de los 14 Grandes y la Conferencia Nacional de la Liga Mayor ONEFA 2026, con su trayectoria.',
+    body += '<p class="cnote">Los muñequitos son un diseño provisional del sitio. Cuerpos técnicos de la temporada 2026 con los cambios ya anunciados para 2027 (por ejemplo, nuevos head coaches); lo que no se ha anunciado sigue como en 2026.</p>'
+    return G.page('Coaches de la Liga Mayor rumbo a 2027: head coaches y coordinadores | Liga Mayor Unofficial',
+                  'Head coaches y coordinadores ofensivos y defensivos de los 14 Grandes y la Conferencia Nacional de la Liga Mayor ONEFA: los de 2026 y los cambios anunciados para 2027, con su trayectoria.',
                   '/coaches/', J.CSS + CSS + body, [ld_b])
 
 

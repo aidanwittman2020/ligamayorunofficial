@@ -13,6 +13,7 @@ No detiene la publicación: escribe build/data/validacion.txt y lo resume en el 
   7. créditos            páginas de la LFA con el crédito de la ONEFA en el pie
   8. récord              el récord G-P de cada equipo es el mismo en la tabla y en su página
   9. roster              número y nombre del roster coinciden con el perfil del jugador
+ 10. dorsal/medidas      si el movimiento y el roster oficial no coinciden, el perfil muestra los dos con su fuente
 
 Uso: python3 build/validar_datos.py
 """
@@ -67,6 +68,17 @@ def main():
         by_name.setdefault(frozenset(toks(v.get('name', ''))), set()).add(v['url'])
 
     # 1-2. movimientos LFA contra el perfil
+    # roster oficial de la LFA (temporada pasada): número y estatura por perfil y por nombre
+    ROSTER = {}
+    _rp = os.path.join(DATA, 'lfa_rosters_%s.txt' % (json.load(open(os.path.join(DATA, 'temporada.json'))).get('lfa', 2027) - 1))
+    if os.path.exists(_rp):
+        for l in open(_rp, encoding='utf-8'):
+            c = l.rstrip('\n').split('|')
+            if len(c) >= 5 and c[1] and not c[0].startswith('#'):
+                r = {'n': re.sub(r'\D', '', c[0]), 'h': c[3] if re.fullmatch(r'\d\.\d+', c[3] or '') else ''}
+                ROSTER[frozenset(toks(c[1]))] = r
+                for u in by_name.get(frozenset(toks(c[1]))) or ():
+                    ROSTER[u] = r
     for mv in load('lfa_movs.json', []):
         url = mv.get('url')
         if not url:
@@ -85,6 +97,15 @@ def main():
             P.append(('movimiento LFA', url, f'{mv.get("jugador")}: salió de la LFA ({mv.get("a")}) y el título no lo dice'))
         if (mv.get('estatura') or '').strip() and re.search(r'— Estatura', t):
             P.append(('medidas', url, f'{mv.get("jugador")}: Movimientos tiene {mv.get("estatura")} y el perfil no'))
+        # estatura o dorsal distinto entre el movimiento y el roster oficial: el perfil tiene que mostrar los dos con su fuente
+        ro = ROSTER.get(url) or ROSTER.get(frozenset(toks(mv.get('jugador', ''))))
+        if ro:
+            hm = (mv.get('estatura') or '').replace('m', '').strip()
+            if hm and ro['h'] and abs(float(hm) - float(ro['h'])) >= 0.01 and not (hm + ' m' in t and ro['h'] + ' m' in t):
+                P.append(('medidas', url, f'{mv.get("jugador")}: Movimientos dice {hm} m y el roster oficial {ro["h"]} m; el perfil no muestra las dos'))
+            nm = re.sub(r'\D', '', mv.get('numero') or '')
+            if nm and ro['n'] and nm != ro['n'] and not ('#' + nm in t and '#' + ro['n'] in t):
+                P.append(('dorsal', url, f'{mv.get("jugador")}: Movimientos dice #{nm} y el roster oficial #{ro["n"]}; el perfil no muestra los dos'))
 
     # 3. movimientos ONEFA
     for mv in load('movimientos_onefa.json', {}).get('movs', []):

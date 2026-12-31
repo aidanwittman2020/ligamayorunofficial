@@ -835,7 +835,7 @@ def suggestions(P, local):
 def compare_page(J, P=None, local=None):
     path = '/jugadores/comparar/'
     nav, ld_b = G.crumbs([('Inicio', '/'), ('Jugadores', '/jugadores/'), ('Comparar', None)])
-    body = nav + f'<h1 class="gm-h1">Compara a dos jugadores</h1><p class="gm-meta">Escribe dos nombres de los 14 Grandes o de la Conferencia Nacional y ve sus números {YEAR} lado a lado: temporada regular, sin playoffs. De la Nacional solo hay números de los líderes de cada categoría.</p>'
+    body = nav + f'<h1 class="gm-h1">Compara a dos jugadores</h1><p class="gm-meta">Escribe dos nombres de los 14 Grandes o de la Conferencia Nacional y ve sus números {YEAR} lado a lado: temporada regular, sin playoffs. De la Nacional hay números de los líderes de cada categoría (FBA) y, para el resto, de MexFBA (ftblscore.com); no todos los jugadores tienen estadísticas.</p>'
     body += ('<div class="cmpp"><div><input id="q0" class="srch" type="search" placeholder="Jugador 1" aria-label="Jugador 1" autocomplete="off"><div id="r0" class="cres"></div></div>'
              '<div><input id="q1" class="srch" type="search" placeholder="Jugador 2" aria-label="Jugador 2" autocomplete="off"><div id="r1" class="cres"></div></div></div>' + suggestions(P or [], local) + '<div id="cmp"></div>')
     body += '<p class="note">Estadísticas: Uriel González (FBA Stats). Edad, estatura y peso: rosters publicados por los equipos.</p>' + COMPARE_JS
@@ -897,7 +897,7 @@ function draw(){
  $('stn').textContent=`${R.length} jugador${R.length===1?'':'es'} · ordenados por ${col[1].toLowerCase()}`+(min?` · mínimo ${min[2]}${out?` (${out} con menos no aparecen)`:''}`:'')+(S.liga==='NAC'?' · de la Nacional: líderes de FBA y, para el resto, MexFBA'+(S.cat==='pateo'?'; «Puntos» son los puntos totales que publica la Nacional (pateo y touchdowns), sin desglose de goles de campo':''):'');
  chips($('stl'),S.liga);chips($('stc'),S.cat);
  const u=new URLSearchParams();if(S.liga==='NAC')u.set('liga','nac');if(S.cat!=='pase')u.set('cat',S.cat);if(S.col!==C.d)u.set('orden',S.col);if(S.team)u.set('equipo',S.team);
- history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''))}
+ {const nb=document.getElementById('stnac');if(nb)nb.hidden=S.liga!=='NAC';const L=S.liga==='NAC'?'Conferencia Nacional':'14 Grandes';if(!window.__t0)window.__t0=document.title;document.title=S.liga==='NAC'?window.__t0.replace(/14 Grandes/g,L).replace(/^([^|]*?)(\s*\|)/,(m,a,b)=>a.includes(L)?m:a+' · '+L+b):window.__t0;const md=document.querySelector('meta[name=description]');if(md){if(!md.dataset.t0)md.dataset.t0=md.content;md.content=S.liga==='NAC'?'Estadísticas de jugadores de la Conferencia Nacional de la Liga Mayor ONEFA: líderes de FBA y el resto de MexFBA (cobertura parcial).':md.dataset.t0}} history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''))}
 $('stl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.liga=b.dataset.v;S.team='';teams();draw()});
 $('stc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cat=b.dataset.v;S.col='';S.dir=-1;draw()});
 $('stt').addEventListener('click',e=>{const b=e.target.closest('th button');if(!b)return;if(S.col===b.dataset.c)S.dir=-S.dir;else{S.col=b.dataset.c;S.dir=-1}draw()});
@@ -923,6 +923,8 @@ def stats_table_page(ssr=None):
     nav, ld = G.crumbs([('Inicio', '/'), ('Estadísticas', '/estadisticas/'), ('Jugadores', None)])
     cats = [('pase', 'Pase'), ('tierra', 'Tierra'), ('recepcion', 'Recepción'), ('defensa', 'Defensa'), ('td', 'Anotaciones'), ('total', 'Yardas totales'), ('pateo', 'Pateo')]
     body = nav + f'<h1 class="gm-h1">Estadísticas de jugadores {YEAR}</h1><p class="gm-meta">Todos los jugadores de la temporada regular, no solo los líderes. Elige la categoría, filtra por equipo o busca un nombre, y toca cualquier columna para ordenar.</p>'
+    body += ('<p class="note" id="stnac" hidden style="margin:0 0 10px">Conferencia Nacional: cobertura parcial. La Nacional solo publica a sus líderes (FBA); el resto viene de MexFBA (ftblscore.com) '
+             'y no incluye a todos los jugadores ni todos los partidos.</p>')
     body += ('<div class="drf" id="stl"><button type="button" data-v="14G" aria-pressed="true">14 Grandes</button><button type="button" data-v="NAC" aria-pressed="false">Conferencia Nacional</button></div>'
              '<div class="drf" id="sts"><button type="button" aria-pressed="true" disabled>Temporada regular</button>'
              '<span class="sub" style="align-self:center;font-size:var(--fs-12)">Sin playoffs: FBA Stats publica solo la temporada regular.</span></div>'
@@ -1166,7 +1168,7 @@ def hub_pages(P, J, local=None):
     nav, ld = G.crumbs([('Inicio', '/'), ('Contacto', None)])
     FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd11nrsvIp35EkxxWk5X6vFYmnvsgFvLHU2iaB7ZTXnxWKbTA/'
     body = (nav + '<h1 class="gm-h1">Reportar un dato o escribirnos</h1><p class="gm-meta">¿Viste un error, tienes un dato o una sugerencia para el sitio? Escríbenos, lo leemos todo. '
-            'Sirve para los 14 Grandes, la Conferencia Nacional y la LFA.</p>'
+            'Sirve para los 14 Grandes, la Conferencia Nacional, la LFA e Intermedia.</p>'
             '<style>.cform{display:grid;gap:10px;max-width:640px}.cform label{display:grid;gap:4px;font-size:var(--fs-14);font-weight:600}.cform small{font-weight:400;color:var(--muted)}'
             '.cform input,.cform select,.cform textarea{font:inherit;font-weight:400;font-size:var(--fs-16);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;padding:9px 10px;width:100%;box-sizing:border-box}'
             '.cform textarea{resize:vertical}.cf-send{width:100%;border:0;border-radius:4px;background:var(--accent);color:#fff;font-family:var(--display);font-weight:800;font-size:var(--fs-16);letter-spacing:.06em;text-transform:uppercase;padding:12px;cursor:pointer}'

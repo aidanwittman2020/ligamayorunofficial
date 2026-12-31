@@ -4,7 +4,7 @@
 /* ---------- Encabezado único ---------- */
 header.top .brand{text-decoration:none;white-space:nowrap;flex-shrink:0}
 .confs{display:flex;gap:8px;flex-shrink:0}
-.confs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #2A302C;border-radius:999px;color:#F1F3F2;text-decoration:none;font-family:"Roboto",system-ui,sans-serif;font-size:var(--fs-14);font-weight:500;letter-spacing:0;text-transform:none;white-space:nowrap}
+.confs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #2A302C;border-radius:999px;color:#F1F3F2;text-decoration:none;font-family:"Roboto","Roboto Fallback",system-ui,sans-serif;font-size:var(--fs-14);font-weight:500;letter-spacing:0;text-transform:none;white-space:nowrap}
 .confs a.on{background:var(--lg,#3DBE73);border-color:var(--lg,#3DBE73);color:var(--lg-ink,#06130B);font-weight:700}
 .topnav a{color:#F1F3F2;text-decoration:none;white-space:nowrap}
 .topnav a.on{color:var(--lg,#3DBE73)}
@@ -13,7 +13,7 @@ header.top .brand{text-decoration:none;white-space:nowrap;flex-shrink:0}
   header.top{position:static}
   header.top .in{flex-wrap:wrap!important;row-gap:10px}
   .confs{order:2;width:100%}
-  header.top .topnav{order:3;display:flex;width:100%;gap:18px;overflow-x:auto;scrollbar-width:none;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:var(--fs-16);letter-spacing:.04em;text-transform:uppercase;padding:2px 0 4px}
+  header.top .topnav{order:3;display:flex;width:100%;gap:18px;overflow-x:auto;scrollbar-width:none;font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-weight:700;font-size:var(--fs-16);letter-spacing:.04em;text-transform:uppercase;padding:2px 0 4px}
   header.top .topnav::-webkit-scrollbar{display:none}
   header.top .topnav a{display:inline-flex;align-items:center;min-height:36px;opacity:.85}
   header.top .topnav a.on{opacity:1;box-shadow:inset 0 -3px 0 var(--lg,#3DBE73)}
@@ -27,7 +27,7 @@ header.top .brand{text-decoration:none;white-space:nowrap;flex-shrink:0}
   header.top{position:sticky;top:0}
   header.top .in,header.top .in:has(.topnav){display:flex;flex-wrap:nowrap!important;align-items:center;gap:32px;padding-block:0!important}
   header.top .brand{font-size:var(--fs-20)}
-  header.top .topnav{display:flex;flex:1;min-width:0;justify-content:center;gap:28px;overflow-x:auto;scrollbar-width:none;width:auto;padding:0;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:var(--fs-16);letter-spacing:.05em;text-transform:uppercase}
+  header.top .topnav{display:flex;flex:1;min-width:0;justify-content:center;gap:28px;overflow-x:auto;scrollbar-width:none;width:auto;padding:0;font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-weight:700;font-size:var(--fs-16);letter-spacing:.05em;text-transform:uppercase}
   header.top .topnav::-webkit-scrollbar{display:none}
   header.top .topnav{justify-content:flex-start!important}
   header.top .topnav>a:first-child{margin-left:auto}header.top .topnav>a:last-child{margin-right:auto}
@@ -66,13 +66,13 @@ h3{border-bottom-width:1px}
 .ht small{letter-spacing:.02em}
 .cd-n{gap:2px!important}
 .cd-n div{background:none!important;border:0!important;min-width:58px!important;padding:0 4px!important;position:relative}
-.cd-n div+div::before{content:":";position:absolute;left:-4px;top:2px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:var(--fs-40);color:var(--muted);line-height:1}
+.cd-n div+div::before{content:":";position:absolute;left:-4px;top:2px;font-family:"Barlow Condensed","BC Fallback",sans-serif;font-weight:700;font-size:var(--fs-40);color:var(--muted);line-height:1}
 .cd-n b{font-size:var(--fs-40)!important;letter-spacing:.01em}
 .cd-n span{text-transform:uppercase;letter-spacing:.1em;font-size:var(--fs-11)!important}
 .cd-l{font-size:var(--fs-12)!important}
-.h-tv{border-radius:2px!important;text-transform:uppercase;letter-spacing:.06em;font-family:"Barlow Condensed",sans-serif;font-size:var(--fs-16)!important}
+.h-tv{border-radius:2px!important;text-transform:uppercase;letter-spacing:.06em;font-family:"Barlow Condensed","BC Fallback",sans-serif;font-size:var(--fs-16)!important}
 .hero-b>section{padding-top:18px!important}
-.hero-b h4,.hb-h h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;letter-spacing:.08em!important;text-transform:uppercase}
+.hero-b h4,.hb-h h3{font-family:"Barlow Condensed","BC Fallback",sans-serif;font-weight:800;letter-spacing:.08em!important;text-transform:uppercase}
 .cmp-bar{height:4px!important}
 .cmp-bar i{border-radius:0!important}
 
@@ -82,10 +82,10 @@ h3{border-bottom-width:1px}
   .hb-h{padding-top:10px}
 }
 .hb-h h3{font-size:var(--fs-20)!important}
-.hb-h a{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:var(--fs-14)!important;letter-spacing:.06em;text-transform:uppercase}
+.hb-h a{font-family:"Barlow Condensed","BC Fallback",sans-serif;font-weight:700;font-size:var(--fs-14)!important;letter-spacing:.06em;text-transform:uppercase}
 .ml-g{border-radius:2px!important}
 .ml-g.nx{border-color:var(--line)!important;background:var(--surface)!important;box-shadow:inset 3px 0 0 var(--accent)}
-.mt th{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.mt th{font-family:"Barlow Condensed","BC Fallback",sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .mt td:nth-child(2){font-weight:500}
 .cutnote{color:var(--muted)!important}
 .mt tr.cut8 td{border-bottom-color:var(--cut)!important}
@@ -200,17 +200,17 @@ h3{border-bottom-width:1px}
 
 /* Campeón (Nacional) */
 .champ2{display:grid;justify-items:center;text-align:center;gap:6px;padding:22px 16px;margin:8px 0 14px;background:var(--head);color:#F1F3F2;border-top:3px solid #E2AE0B;border-radius:2px}
-.champ2>span{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:var(--fs-14);letter-spacing:.14em;text-transform:uppercase;color:#E2AE0B}
+.champ2>span{font-family:"Barlow Condensed","BC Fallback",sans-serif;font-weight:700;font-size:var(--fs-14);letter-spacing:.14em;text-transform:uppercase;color:#E2AE0B}
 .champ2 div{display:flex;align-items:center;gap:12px}
 .champ2 .badge{width:64px;height:64px}
-.champ2 b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:var(--fs-40);line-height:1;text-transform:uppercase}
+.champ2 b{font-family:"Barlow Condensed","BC Fallback",sans-serif;font-weight:800;font-size:var(--fs-40);line-height:1;text-transform:uppercase}
 .champ2 p{margin:0;font-size:var(--fs-14);opacity:.8}
 .road+.road{margin-top:6px}
 @media (min-width:769px){.res2{grid-template-columns:repeat(2,1fr)}}
 
 /* Botones 14 Grandes / Nacional: control segmentado compacto */
 .confs{gap:0!important;flex-shrink:0}
-.confs a{min-height:32px!important;padding:0 12px!important;border-radius:0!important;border:1px solid #3A413D!important;background:none!important;color:#C9D1CC!important;font-family:"Barlow Condensed","Arial Narrow",sans-serif!important;font-weight:700!important;font-size:var(--fs-14)!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+.confs a{min-height:32px!important;padding:0 12px!important;border-radius:0!important;border:1px solid #3A413D!important;background:none!important;color:#C9D1CC!important;font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif!important;font-weight:700!important;font-size:var(--fs-14)!important;letter-spacing:.06em!important;text-transform:uppercase!important}
 .confs a+a{border-left:0!important}
 .confs a:first-child{border-radius:3px 0 0 3px!important}.confs a:last-child{border-radius:0 3px 3px 0!important}
 .confs a.on{background:var(--lg,#3DBE73)!important;border-color:var(--lg,#3DBE73)!important;color:var(--lg-ink,#06130B)!important}
@@ -231,14 +231,14 @@ h3{border-bottom-width:1px}
 
 .mas{display:grid;gap:8px;margin:8px 0 22px}
 .mas a{display:grid;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:48px}
-.mas b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:var(--fs-20);text-transform:uppercase;letter-spacing:.04em}
+.mas b{font-family:"Barlow Condensed","BC Fallback",sans-serif;font-weight:800;font-size:var(--fs-20);text-transform:uppercase;letter-spacing:.04em}
 .mas span{font-size:var(--fs-14);color:var(--muted)}
 nav.tabs .in{grid-template-columns:repeat(6,1fr)!important}
 /* búsqueda en el encabezado */
 .confs a.hsrch{padding:0;width:44px;justify-content:center;flex-shrink:0}
 @media (max-width:768px){.confs a.hsrch{width:40px}}
 /* estatus de lesión */
-.inj{display:inline-block;background:#F2C230;color:#1E1600;font:700 var(--fs-11)/1.5 "Roboto",system-ui,sans-serif;padding:0 6px;border-radius:2px;text-transform:uppercase;letter-spacing:.04em;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.inj{display:inline-block;background:#F2C230;color:#1E1600;font:700 var(--fs-11)/1.5 "Roboto","Roboto Fallback",system-ui,sans-serif;padding:0 6px;border-radius:2px;text-transform:uppercase;letter-spacing:.04em;margin-left:6px;vertical-align:middle;white-space:nowrap}
 .injc{border-left:4px solid #F2C230}
 .ph .inj{font-size:var(--fs-12);margin:6px 0 0}
 /* agregar al calendario */
@@ -255,7 +255,7 @@ nav.tabs .in{grid-template-columns:repeat(6,1fr)!important}
 .xi{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:8px;text-decoration:none;color:var(--ink)}
 .xi .xa{background:linear-gradient(#DDE7DF,#C7D8CB);border-radius:2px;display:grid;place-items:end center;height:96px;overflow:hidden}
 .xi b{display:inline;font-size:var(--fs-16)}.xi small{display:block;color:var(--muted);font-size:var(--fs-14)}.xi em{display:block;font-style:normal;font-size:var(--fs-14);margin-top:3px}
-.xp{display:inline-block;font:800 var(--fs-12)/1.6 "Barlow Condensed",sans-serif;letter-spacing:.06em;background:var(--accent,var(--lg,#3DBE73));color:var(--lg-ink,#06130B);padding:0 6px;border-radius:2px;margin-bottom:3px}
+.xp{display:inline-block;font:800 var(--fs-12)/1.6 "Barlow Condensed","BC Fallback",sans-serif;letter-spacing:.06em;background:var(--accent,var(--lg,#3DBE73));color:var(--lg-ink,#06130B);padding:0 6px;border-radius:2px;margin-bottom:3px}
 .xp.dn{background:#C8463C;color:#fff}
 .xig2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
 .tchip{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:2px;background:var(--surface)}
@@ -272,21 +272,21 @@ nav.tabs .in{grid-template-columns:repeat(6,1fr)!important}
 .cmpx tbody th{font-weight:500;color:var(--muted);font-size:var(--fs-14);border-bottom:1px solid var(--line)}
 .cmpx tbody th{white-space:normal;line-height:1.25}@media (max-width:520px){.cmpx tbody th{font-size:var(--fs-11);letter-spacing:.02em;padding:6px 4px}.cmpx td{padding:6px 4px;font-size:var(--fs-14)}}
 .cmpx td.w{color:var(--lg2,#1F8F4E);font-weight:800}
-.cmpx tr.g td{text-align:left;font:800 var(--fs-16) "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;padding-top:16px;border-bottom:2px solid var(--ink)}
+.cmpx tr.g td{text-align:left;font:800 var(--fs-16) "Barlow Condensed","BC Fallback",sans-serif;text-transform:uppercase;letter-spacing:.05em;padding-top:16px;border-bottom:2px solid var(--ink)}
 @media (min-width:769px){header.top .topnav a[href$="#inicio"]{display:none}}
 /* el logo ya lleva al inicio; el script fit-nav achica el espacio si aún no cabe */
 
 header.top h1.brand a{color:inherit;text-decoration:none}
 @media (max-width:768px){header.top .brand a>span:first-of-type{display:block}}
 .cswitch{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;margin:4px 0 10px}
-.cswitch a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;text-decoration:none;color:var(--ink);font:700 var(--fs-14) "Roboto",system-ui,sans-serif;background:var(--surface)}
+.cswitch a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;text-decoration:none;color:var(--ink);font:700 var(--fs-14) "Roboto","Roboto Fallback",system-ui,sans-serif;background:var(--surface)}
 .cswitch a.on{background:var(--lg,#3DBE73);color:var(--lg-ink,#06130B)}
 .draftc{border-left:4px solid var(--lg,#3DBE73)}
 /* barra inferior del celular en páginas interiores (igual que la portada) */
 nav.btm{display:none}
 @media (max-width:768px){
   nav.btm{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);background:var(--surface,#fff);border-top:1px solid var(--line,#ddd);padding-bottom:env(safe-area-inset-bottom,0px)}
-  nav.btm a{display:grid;justify-items:center;gap:4px;padding:10px 2px 12px;color:var(--muted,#666);text-decoration:none;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:var(--fs-11);text-transform:uppercase}
+  nav.btm a{display:grid;justify-items:center;gap:4px;padding:10px 2px 12px;color:var(--muted,#666);text-decoration:none;font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-size:var(--fs-11);text-transform:uppercase}
   nav.btm a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
   nav.btm a[aria-current="page"]{color:var(--accent,var(--lg2,#1F8F4E))}
   body:has(nav.btm){padding-bottom:72px}
@@ -295,19 +295,19 @@ nav.btm{display:none}
 .kpt th:nth-child(2){text-align:center;color:var(--muted);font-weight:700;font-size:var(--fs-12);text-transform:uppercase;white-space:nowrap}.kpt td{vertical-align:top;width:45%}
 .sugg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;font-size:var(--fs-14)}.sugg>span{color:var(--muted)}.sugg a{display:inline-flex;gap:6px;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}.sugg small{color:var(--muted);font-weight:400}
 .nchamp{display:grid;gap:2px;margin:12px 0;padding:12px 16px;background:linear-gradient(90deg,#E8642A 0 6px,var(--surface,#fff) 6px);border:1px solid var(--line,#ddd);border-radius:2px;text-decoration:none;color:var(--ink,#111)}
-.nchamp span{font:800 var(--fs-12) "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#C2501D}
-.nchamp b{font:800 var(--fs-20) "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.nchamp span{font:800 var(--fs-12) "Barlow Condensed","BC Fallback",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#C2501D}
+.nchamp b{font:800 var(--fs-20) "Barlow Condensed","BC Fallback",sans-serif;text-transform:uppercase;letter-spacing:.02em}
 .nchamp small{color:var(--muted,#666);font-size:var(--fs-14)}.nchamp em{font-style:normal;font-weight:700;font-size:var(--fs-14);color:var(--accent,var(--lg2,#1F8F4E))}
 .kpg-r{display:grid;grid-template-columns:1fr 78px 1fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line,#ddd);font-size:var(--fs-14)}
 .kpg-r:last-of-type{border-bottom:0}.kpg-r>div:last-child,.kpg-h b:last-child{text-align:right}
-.kpg-r>span{text-align:center;font:800 var(--fs-12) "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent,var(--lg2,#1F8F4E))}
+.kpg-r>span{text-align:center;font:800 var(--fs-12) "Barlow Condensed","BC Fallback",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent,var(--lg2,#1F8F4E))}
 .kpg-r a{color:inherit;font-weight:600}.kpg-r small{display:block;color:var(--muted,#666);font-size:var(--fs-12)}.kpg-r .inj{margin:2px 0 0}
-.kpg-h b{font:800 var(--fs-14) "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.kpg-h b{font:800 var(--fs-14) "Barlow Condensed","BC Fallback",sans-serif;text-transform:uppercase;letter-spacing:.04em}
 @media (max-width:480px){.kpg-r{grid-template-columns:1fr 56px 1fr;font-size:var(--fs-14)}}
-.tag-q.out{background:#E6E8EA;color:#5B636B;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:var(--fs-11);letter-spacing:.06em;text-transform:uppercase;border-radius:2px;padding:2px 5px}
+.tag-q.out{background:#E6E8EA;color:#5B636B;font-family:"Barlow Condensed","BC Fallback",sans-serif;font-weight:700;font-size:var(--fs-11);letter-spacing:.06em;text-transform:uppercase;border-radius:2px;padding:2px 5px}
 .champb{display:grid;gap:2px;margin:10px 0 4px;padding:14px 18px;background:#0E1511;color:#F1F3F2;border-left:6px solid #F2C230;border-radius:2px}
-.champb span{font:800 var(--fs-14) "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#F2C230}.champb b{font:800 var(--fs-28) "Barlow Condensed",sans-serif;text-transform:uppercase}
-.h-champ{font:800 var(--fs-20) "Barlow Condensed",sans-serif;text-transform:uppercase;text-align:center;margin-bottom:6px}.h-champ small{display:block;font-size:var(--fs-14);letter-spacing:.1em;color:#B8860B}
+.champb span{font:800 var(--fs-14) "Barlow Condensed","BC Fallback",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#F2C230}.champb b{font:800 var(--fs-28) "Barlow Condensed","BC Fallback",sans-serif;text-transform:uppercase}
+.h-champ{font:800 var(--fs-20) "Barlow Condensed","BC Fallback",sans-serif;text-transform:uppercase;text-align:center;margin-bottom:6px}.h-champ small{display:block;font-size:var(--fs-14);letter-spacing:.1em;color:#B8860B}
 .y26{border-left:3px solid var(--lg,#3DBE73);padding-left:10px;margin-bottom:8px}
 .yhist{display:grid;gap:2px;margin-top:6px;font-size:var(--fs-14);color:var(--muted,#555)}.yhist b{color:var(--ink,#111)}
 
@@ -319,7 +319,7 @@ nav.btm{display:none}
 footer.sitefoot{max-width:640px;margin-left:auto;margin-right:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:24px;box-sizing:border-box}
 @media (min-width:769px){footer.sitefoot{max-width:1180px;padding-left:32px;padding-right:32px}}
 /* Pestañita Liga Mayor / LFA junto al logo */
-.lgsw{display:inline-flex;align-items:center;flex-shrink:0;min-height:26px;padding:0 9px;border:1px solid var(--lg,#3DBE73);border-radius:3px;color:var(--lg,#3DBE73);text-decoration:none;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:var(--fs-14);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.lgsw{display:inline-flex;align-items:center;flex-shrink:0;min-height:26px;padding:0 9px;border:1px solid var(--lg,#3DBE73);border-radius:3px;color:var(--lg,#3DBE73);text-decoration:none;font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-weight:800;font-size:var(--fs-14);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .lgsw::after{content:"›";margin-left:5px;font-size:var(--fs-16);line-height:1}
 .lgsw:hover{background:var(--lg,#3DBE73);color:var(--lg-ink,#06130B)}
 @media (min-width:769px){header.top .lgsw{margin-left:-18px;padding:0 7px;font-size:var(--fs-12)}header.top .lgsw::after{display:none}}
@@ -373,7 +373,7 @@ details.lgdd[open]>summary svg{transform:rotate(180deg)}
 /* Fase 1: selector único de liga y «Más» desplegable (mismo componente que el menú de la flechita) */
 header.top .confs>a:not(.hsrch){display:none!important}
 details.lgsel{display:block!important;position:relative;flex-shrink:0}
-details.lgsel>summary{width:auto!important;height:auto;min-height:30px;padding:0 6px 0 9px;gap:4px;border:1px solid var(--lg,#3DBE73);border-radius:3px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:var(--fs-14);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+details.lgsel>summary{width:auto!important;height:auto;min-height:30px;padding:0 6px 0 9px;gap:4px;border:1px solid var(--lg,#3DBE73);border-radius:3px;font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-weight:800;font-size:var(--fs-14);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 @media (min-width:769px){details.lgsel{margin-left:-18px}header.top .in{gap:28px!important}}
 @media (min-width:769px) and (max-width:1180px){details.lgsel{margin-left:-14px}}
 header.top .topnav{overflow:visible!important}
@@ -382,10 +382,10 @@ header.top .topnav details.mdd>summary{width:auto;height:auto;border:0;border-ra
 header.top .topnav details.mdd>summary.on{opacity:1;border-bottom-color:var(--lg,#3DBE73)}
 header.top .topnav details.mdd[open]>summary{background:none;color:var(--lg,#3DBE73);opacity:1}
 header.top .topnav details.mdd .lgmenu{left:auto;right:0;min-width:300px;text-transform:none;letter-spacing:normal}
-.lgmenu .lgh{margin:8px 12px 2px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:var(--fs-12);letter-spacing:.1em;text-transform:uppercase;color:#9AA49E}
+.lgmenu .lgh{margin:8px 12px 2px;font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-weight:700;font-size:var(--fs-12);letter-spacing:.1em;text-transform:uppercase;color:#9AA49E}
 .lgmenu .lgh:first-child{margin-top:4px}
 .lgmenu b{font-size:var(--fs-14)}
-header.top .confs a.myt{width:auto!important;padding:0 10px 0 6px!important;gap:6px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:var(--fs-14);letter-spacing:.06em;text-transform:uppercase;color:#F1F3F2;text-decoration:none}
+header.top .confs a.myt{width:auto!important;padding:0 10px 0 6px!important;gap:6px;font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-weight:700;font-size:var(--fs-14);letter-spacing:.06em;text-transform:uppercase;color:#F1F3F2;text-decoration:none}
 header.top .confs a.myt img{width:24px;height:24px;image-rendering:pixelated}
 header.top .confs{gap:8px!important}
 @media (max-width:768px){
@@ -413,7 +413,7 @@ header.top .topnav .lgmenu a:hover{background:#1A221D}
 header.top{z-index:30}
 @media (max-width:768px){header.top:has(details[open]){position:relative;z-index:100}}
 /* Opciones de los menús desplegables con la letra del menú (la pixelada no se leía bien en «14 Grandes») */
-.lgmenu b,header.top .topnav .lgmenu b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:var(--fs-16);letter-spacing:.05em;text-transform:uppercase;line-height:1.15}
+.lgmenu b,header.top .topnav .lgmenu b{font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-weight:800;font-size:var(--fs-16);letter-spacing:.05em;text-transform:uppercase;line-height:1.15}
 /* Comparar jugadores en celular: nombres largos se acomodan en dos líneas y la tabla cabe en la pantalla (antes el 2.º jugador quedaba fuera) */
 .cmpx{table-layout:fixed}
 .cmpx thead th{width:38%;white-space:normal;overflow-wrap:anywhere;line-height:1.15}
@@ -422,7 +422,7 @@ header.top{z-index:30}
 
 /* Cuadros de comparación (Cara a cara / Temporada regular): siglas y escudo arriba de cada columna */
 .cmp-r.cmp-hd{align-items:center;border-bottom:1px solid var(--line,#ddd);padding-bottom:6px}
-.cmp-r.cmp-hd b{display:inline-flex;align-items:center;gap:6px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:var(--fs-14);letter-spacing:.05em}
+.cmp-r.cmp-hd b{display:inline-flex;align-items:center;gap:6px;font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-weight:800;font-size:var(--fs-14);letter-spacing:.05em}
 .cmp-r.cmp-hd b:last-child{flex-direction:row-reverse}
 .cmp-r.cmp-hd img,.cmp-r.cmp-hd .nb{width:22px!important;height:22px!important;image-rendering:pixelated}
 
@@ -477,7 +477,7 @@ header.top .brpic{display:block;line-height:0}
 }
 
 /* ---------- Barra inferior del celular: la misma letra condensada del menú en todas las páginas (la pixel queda solo para los logos) ---------- */
-@media (max-width:768px){nav.btm a,nav.btm a span{font-family:"Barlow Condensed","Arial Narrow",sans-serif!important;font-size:var(--fs-11)!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:uppercase}}
+@media (max-width:768px){nav.btm a,nav.btm a span{font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif!important;font-size:var(--fs-11)!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:uppercase}}
 
 /* ---------- Acento por liga: en la LFA todos los acentos son rojos, como en la Liga Mayor son verdes ----------
    --lg: rojo de marca para rellenos, barras y bordes (#E0433A). --accent: rojo para texto y enlaces, con contraste suficiente
@@ -532,7 +532,7 @@ h3{border-bottom:1px solid var(--line)!important}
 
 /* 5) Estadísticas y líderes del partido: línea de 3 px con el color del equipo, barra comparativa, negritas al mejor valor */
 table.gst{border-collapse:separate;border-spacing:0;background:var(--surface)}
-table.gst thead th{background:none!important;color:var(--ink)!important;border-top:3px solid var(--tc,var(--line));border-bottom:1px solid var(--line);font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:var(--fs-14);letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;white-space:nowrap}
+table.gst thead th{background:none!important;color:var(--ink)!important;border-top:3px solid var(--tc,var(--line));border-bottom:1px solid var(--line);font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-weight:700;font-size:var(--fs-14);letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;white-space:nowrap}
 table.gst thead th.m{color:var(--muted)!important;border-top-color:var(--line);background:none!important}
 table.gst thead th img{width:20px;height:20px;vertical-align:-4px;image-rendering:pixelated}
 table.gst tbody tr{background:none!important}
@@ -545,7 +545,7 @@ table.gst td.w{font-weight:700}
 .hero-b table.gst td.m{font-size:var(--fs-14)}
 
 /* 5) Etiqueta «Campeón 2026» dentro del marcador */
-.gm-champ{display:inline-block;justify-self:center;background:#F2C230;color:#1E1600;font:800 var(--fs-12)/1.6 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:1px 10px;border-radius:2px}
+.gm-champ{display:inline-block;justify-self:center;background:#F2C230;color:#1E1600;font:800 var(--fs-12)/1.6 "Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:1px 10px;border-radius:2px}
 .champb.gm-old{display:none}
 
 /* 5) Marcador por cuarto: escudo y ganador en negritas */
@@ -570,7 +570,7 @@ div.hero[style*="--tc"] .badge{background:none}
 .tsc i.top::before{content:"●";margin-right:4px;font-size:.8em}
 
 /* 10) Tarjetas de la semana: toda la tarjeta es link, con «Resumen →» */
-a.wg .wg-r{grid-column:1/-1;justify-self:end;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:var(--fs-12);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:2px}
+a.wg .wg-r{grid-column:1/-1;justify-self:end;font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-weight:700;font-size:var(--fs-12);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:2px}
 a.wg:hover{border-color:var(--accent)}
 
 /* 10) Escudo de 16 px en el ticker y en la llave */
@@ -579,7 +579,7 @@ a.wg:hover{border-color:var(--accent)}
 
 /* 7) Barra inferior única: misma letra y marca en todas las páginas */
 @media (max-width:768px){
-  nav.tabs button{font-family:"Barlow Condensed","Arial Narrow",sans-serif!important;font-size:var(--fs-11)!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:uppercase}
+  nav.tabs button{font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif!important;font-size:var(--fs-11)!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:uppercase}
   nav.tabs button[aria-current="page"],nav.btm a[aria-current="page"]{box-shadow:inset 0 2px 0 currentColor}
 }
 
@@ -610,11 +610,11 @@ a.wg:hover{border-color:var(--accent)}
 .mt td.tq img{width:20px;height:20px;flex:none;image-rendering:pixelated}
 .ldr2{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .ldr2>img{width:28px;height:28px;image-rendering:pixelated}
-.ldr2 span{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:var(--fs-11);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ldr2 span{display:block;font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-weight:700;font-size:var(--fs-11);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .ldr2 b{display:block;font-weight:600;font-size:var(--fs-14);line-height:1.25}
 .ldr2 b a{color:inherit}
 .ldr2 small{display:block;color:var(--muted);font-size:var(--fs-11)}
-.ldr2 em{font-style:normal;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:var(--fs-20);font-variant-numeric:tabular-nums}
+.ldr2 em{font-style:normal;font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-weight:800;font-size:var(--fs-20);font-variant-numeric:tabular-nums}
 
 /* 6) Portada en el celular: marcador escudo – marcador – escudo arriba */
 .hero-sb{display:none}
@@ -623,12 +623,12 @@ a.wg:hover{border-color:var(--accent)}
   .sb-r{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;width:100%}
   .sb-t{display:grid;justify-items:center;text-align:center;gap:4px;cursor:pointer}
   .sb-t img{width:56px;height:56px;image-rendering:pixelated}
-  .sb-t b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:var(--fs-16);line-height:1.05;text-transform:uppercase}
+  .sb-t b{font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-weight:800;font-size:var(--fs-16);line-height:1.05;text-transform:uppercase}
   .sb-t small{color:var(--muted);font-size:var(--fs-12)}
   .sb-t.lose{opacity:.55}
-  .sb-sc{display:flex;align-items:center;gap:6px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:var(--fs-40);line-height:1;font-variant-numeric:tabular-nums}
+  .sb-sc{display:flex;align-items:center;gap:6px;font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-weight:800;font-size:var(--fs-40);line-height:1;font-variant-numeric:tabular-nums}
   .sb-sc i{font-style:normal;color:var(--muted);font-size:var(--fs-28)}
-  .sb-l{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:var(--fs-14);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .sb-l{font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-weight:700;font-size:var(--fs-14);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .sb-l.lv{color:var(--bad)}
   .hero.hsc .hero-m .ht,.hero.hsc .hero-m .cd,.hero.hsc .hero-m .h-champ{display:none}
   .hero:not(.hsc) .hero-sb{display:none}
@@ -687,7 +687,7 @@ table.gst td.m{white-space:normal!important;overflow:visible!important;text-over
 .mt td:first-child{color:var(--muted);width:26px}
 .mt td.pos{color:var(--good)}.mt td.neg{color:var(--bad)}
 .mt tbody tr:hover td{background:var(--chip)}
-.mt tr.mt-g th{text-align:left!important;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding-top:14px}
+.mt tr.mt-g th{text-align:left!important;font-family:"Barlow Condensed","BC Fallback","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding-top:14px}
 .mt thead+tbody tr.mt-g th{padding-top:6px}
 .mt a{color:inherit;text-decoration:none}
 .hb-res{margin-bottom:22px}
@@ -735,3 +735,6 @@ table.qs:has(td.team) th:nth-child(2),table.qs.tray th.team,table.qs:has(td.team
 /* tablas que no caben: el borde derecho se desvanece mientras quede algo por deslizar */
 .tbl-box.sx-r,.mvt.sx-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),rgba(0,0,0,.15));mask-image:linear-gradient(to right,#000 calc(100% - 40px),rgba(0,0,0,.15))}
 @media (max-width:480px){.tbl-box .hm{display:none}}
+
+/* portada: el contenido se arma con los datos; el pie arranca fuera de la pantalla para que no brinque (CLS) */
+main#app{min-height:100vh}

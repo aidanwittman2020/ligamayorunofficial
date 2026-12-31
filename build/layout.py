@@ -8,8 +8,40 @@ import sys, os, json
 import re
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-CSS_V = '43'
+CSS_V = '44'
 LINK = f'<link rel="stylesheet" href="/layout.css?v={CSS_V}" id="lay">'
+
+# Fuentes servidas desde el sitio (/fonts/, de Fontsource, licencia OFL): mismas letras que Google Fonts, sin la conexión externa
+# que bloqueaba el primer dibujo, y con caras de respaldo ajustadas a la medida para que el texto no brinque al cambiar de fuente.
+FONT_FILES = [('Roboto', 'roboto', (400, 500, 700)), ('Barlow Condensed', 'barlow-condensed', (500, 600, 700, 800)), ('Silkscreen', 'silkscreen', (700,))]
+_RANGES = {'latin': 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
+           'latin-ext': 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'}
+FONTS = ('<link rel="preload" href="/fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
+         '<link rel="preload" href="/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>'
+         '<link rel="preload" href="/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>'
+         '<style id="lmu-fonts">' + ''.join(f'@font-face{{font-family:"{fam}";font-style:normal;font-weight:{w};font-display:swap;src:url(/fonts/{slug}-{sub}-{w}-normal.woff2) format("woff2");unicode-range:{rng}}}'
+                                            for fam, slug, ws in FONT_FILES for w in ws for sub, rng in _RANGES.items())
+         + '@font-face{font-family:"Roboto Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Helvetica"),local("Roboto");size-adjust:99.1%;ascent-override:93.62%;descent-override:24.64%;line-gap-override:0%}'
+         '@font-face{font-family:"BC Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold"),local("Roboto Bold");font-weight:100 900;size-adjust:73.95%;ascent-override:135.23%;descent-override:27.05%;line-gap-override:0%}'
+         '</style>')
+_GF = re.compile(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">|<link rel="preconnect" href="https://fonts\.gstatic\.com" crossorigin>|<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2\?[^"]*">')
+
+HOJA_JS = (r'<script id="lmu-hoja">(()=>{const M={1243915347:"juegos",1258472465:"anotaciones",777000001:"lesiones",485698180:"config",1908116186:"lideres",1868069815:"canales",910175980:"njuegos",1541467341:"ntabla"};'
+           r'const F=window.fetch.bind(window);window.fetch=(u,o)=>{const s=typeof u==="string"?u:"";const m=s.match(/docs\.google\.com\/spreadsheets\/d\/e\/[^/]+\/pub\?gid=(\d+)/);const n=m&&M[m[1]];'
+           r'if(!n||(o&&o.method&&o.method!=="GET"))return F(u,o);const loc=()=>F("/data/hoja/"+n+".csv?t="+Math.floor(Date.now()/6e5));'
+           r'return new Promise((ok,ko)=>{let d=0;const fin=(f,x)=>{if(!d){d=1;f(x)}};const t=setTimeout(()=>loc().then(r=>{if(r.ok)fin(ok,r)}).catch(()=>{}),1500);'
+           r'F(u,o).then(r=>{if(!r.ok)throw new Error("hoja");clearTimeout(t);fin(ok,r)}).catch(e=>{clearTimeout(t);loc().then(r=>r.ok?fin(ok,r):fin(ko,e)).catch(()=>fin(ko,e))})})}})();</script>')
+
+
+def fonts_local(h):
+    """Cambia Google Fonts por /fonts/ y agrega la cara de respaldo medida a cada pila de fuentes (idempotente)."""
+    h = re.sub(r'<link rel="preload" href="/fonts/[^"]*" as="font" type="font/woff2" crossorigin>|<style id="lmu-fonts">.*?</style>', '', h, flags=re.S)
+    if not _GF.search(h) and '/fonts/' not in h and 'Barlow Condensed' not in h:
+        return h
+    h = _GF.sub('', h)
+    h = re.sub(r'(["\'])Barlow Condensed\1(?!,\s*"BC Fallback")', r'\1Barlow Condensed\1,"BC Fallback"', h)
+    h = re.sub(r'(["\'])Roboto\1(?!,\s*"Roboto Fallback")', r'\1Roboto\1,"Roboto Fallback"', h)
+    return h.replace('</head>', FONTS + '</head>', 1) if '</head>' in h else h
 
 import datetime
 from generate import sing   # singular cuando el número es 1
@@ -114,7 +146,7 @@ def mas_groups(lg):
                 ('Otras ligas', [('Liga Mayor', '14 Grandes y Conferencia Nacional', '/'), ('LFA', 'Liga profesional', '/lfa/')]),
                 ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', '/#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')] + SIGUENOS)]
     if lg == 'lfa':
-        return [('Temporada', [('Movimientos', 'Firmas, trades y bajas rumbo a 2027', '/lfa/movimientos/'), ('Draft 2027', 'Las selecciones de cada equipo', '/lfa/draft/'), ('Playoffs', 'Semifinales y Tazón México', '/lfa/playoffs/')]),
+        return [('Temporada', [('Movimientos', 'Firmas, renovaciones, trades y bajas rumbo a 2027', '/lfa/movimientos/'), ('Draft 2027', 'Las selecciones de cada equipo', '/lfa/draft/'), ('Playoffs', 'Semifinales y Tazón México', '/lfa/playoffs/')]),
                 ('Historia', [('Historia de la LFA', 'Récords y equipos que ya no están', '/lfa/historia/'), ('Tazón México', 'Todos los campeones', '/lfa/historia/#campeones')]),
                 ('Jugadores', [('De la ONEFA', 'De qué equipo viene cada jugador', '/lfa/de-la-onefa/'), ('Draft y la ONEFA', 'Quién fue elegido y por qué equipo', '/prospectos-2026/')]),
                 ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', '/#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')] + SIGUENOS)]
@@ -122,7 +154,7 @@ def mas_groups(lg):
     return [('Temporada', [('Movimientos', 'Coaches y jugadores de la ONEFA rumbo a 2027', '/movimientos/'), ('Playoffs 2026', 'Cuartos, semifinales y final', b + 'playoffs/'), ('Qué cambia en 2027', 'Quién sube y quién baja', '/2027/')]),
             ('Equipos', [('Coaches', 'Head coaches y coordinadores de cada equipo', '/coaches/')]),
             ('Historia', [('Temporada 2026', 'Archivo: campeón, tabla final y equipos', '/2026/'), ('Temporada 2025', 'Campeón y tabla final', '/2025/'), ('Campeones desde 1978', 'Todas las finales', '/historia/'), ('Récords', 'Lo mejor desde 2021: jugadores y equipos', b + 'records/')]),
-            ('LFA', [('Draft LFA 2027', 'Quién de la ONEFA fue elegido y por qué equipo', '/prospectos-2026/'), ('Movimientos LFA', 'Firmas y trades rumbo a 2027', '/lfa/movimientos/')]),
+            ('LFA', [('Draft LFA 2027', 'Quién de la ONEFA fue elegido y por qué equipo', '/prospectos-2026/'), ('Movimientos LFA', 'Firmas, renovaciones y trades rumbo a 2027', '/lfa/movimientos/')]),
             ('El sitio', [('Acerca de y fuentes', 'De dónde salen los datos', b + '#info'), ('Reportar un dato', 'Avísanos si ves algo mal', '/contacto/')] + SIGUENOS)]
 
 
@@ -478,10 +510,13 @@ def main():
             new = new.replace('<script async src="https://www.googletagmanager.com/gtag/js?id=G-VFD5Y2D5PC"></script>',
                               '<script>addEventListener(\'load\',()=>setTimeout(()=>{const s=document.createElement(\'script\');s.async=true;s.src=\'https://www.googletagmanager.com/gtag/js?id=G-VFD5Y2D5PC\';document.head.appendChild(s)},1200))</script>')
             new = new.replace('</head>', LINK + '</head>', 1)
+            new = fonts_local(new)
             if re.match(r'(2026/)?(nacional/|lfa/)?equipos/[a-z0-9-]+/index\.html$', rel) and not re.match(r'(2026/)?(nacional/|lfa/)?equipos/(comparar|estadisticas)/', rel):
                 new = team_tabs(new)
             if rel in ('index.html', 'nacional/index.html'):
                 new = home_header(new, rel)
+                new = re.sub(r'<script id="lmu-hoja">.*?</script>', '', new, flags=re.S)
+                new = re.sub(r'(<head[^>]*>)', lambda m_: m_.group(1) + HOJA_JS, new, count=1)
             else:
                 hp_ = LPRE.get((re.search(r'<meta name="lmu-liga" content="(\w+)">', new) or [None, ''])[1], '') + rel
                 new = re.sub(r'<header class="top".*?</header>', lambda m: header(hp_), new, count=1, flags=re.S)

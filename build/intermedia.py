@@ -70,7 +70,7 @@ yyyyyyyyyyyyyyyy..
 # Historia de cada equipo en la Intermedia: solo lo que dicen las fuentes (texto, [(fuente, url)])
 HIST = {
     'TIG': ('El equipo más ganador de la Intermedia en la última década. Ganó siete títulos seguidos hasta 2019 (14-7 a Potros Salvajes en la final de ese año), '
-            'volvió a coronarse en 2023 (48-11 a Pumas CU), 2024 (31-13 a Cheyennes) y 2025 (28-20 a Pumas CU) para el tricampeonato: su décimo título en 11 años. '
+            'volvió a coronarse en 2023 (48-11 a Pumas CU), 2024 (31-13 a Cheyennes) y 2025 (28-20 a Pumas CU) para el tricampeonato: diez títulos entre 2013 y 2025. '
             'En 2026 perdió la final 7-6 ante Águilas Blancas.',
             [('Receptor', 'https://receptor.com.mx/2019/05/10/autenticos-tigres-continua-con-la-hegemonia-logra-el-heptacampeonato-en-intermedia/'),
              ('ABC Noticias', 'https://abcnoticias.mx/deportes/2025/5/2/onefa-autenticos-tigres-conquista-el-tricampeonato-en-la-categoria-intermedia-244866.html')]),
@@ -468,7 +468,7 @@ def build():
           'Faltan años: si tienes los que no están, <a href="/contacto/">avísanos</a>.</p>'
           f'<div class="tbl-box"><table class="lt"><thead><tr><th>Año</th><th class="tm">Jacinto Licea (1.ª)</th><th class="tm">Segunda división</th></tr></thead><tbody>{trs}</tbody></table></div>'
           '<p class="sub" style="margin-top:6px">Auténticos Tigres ganó siete títulos seguidos, de 2013 a 2019 (el último, con el coach Rolando Piña); el campeón anterior a esa racha fue Pumas CU en 2012. '
-          'El de 2023 fue su noveno título de Intermedia y con el tricampeonato de 2025 llegó a diez en 11 años. '
+          'El de 2023 fue su noveno título de Intermedia y con el tricampeonato de 2025 llegó a diez títulos entre 2013 y 2025. '
           'La segunda división se llamó Conferencia II (en 2018, con un grupo II B Roja) y la categoría, Liga Intermedia «Enrique Estañol Lira»; hoy la segunda división es la Conferencia Mario Borges. '
           'De 2013 a 2018 solo pudimos confirmar el campeón de la primera división, sin el marcador de la final.</p>'
           '<h2 style="font-size:var(--fs-28);margin-top:22px">Antes: las vocacionales del Politécnico</h2><div class="card"><p style="margin:0;line-height:1.65">'

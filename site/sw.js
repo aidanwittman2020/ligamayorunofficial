@@ -2,7 +2,8 @@
 // Pages: network first (always fresh), saved copy only when there is no connection.
 // Google Sheet data: network first, last copy as backup offline.
 // Images, icons and fonts: served from the saved copy, refreshed in background.
-const V = 'lmu-v5';  // subir este número si cambia la lógica de caché; los escudos ya se piden con ?v=<huella> (build/layout.py)
+// Copy of the sheet on this site (/data/hoja/): network first like the pages.
+const V = 'lmu-v6';  // subir este número si cambia la lógica de caché; los escudos ya se piden con ?v=<huella> (build/layout.py)
 const SHELL = ['/', '/historia/', '/manifest.webmanifest', '/img/marca/liga-mayor/icono-256.png?v=1', '/img/marca/liga-mayor/favicon-32.png?v=1'];
 
 self.addEventListener('install', e => {
@@ -47,7 +48,9 @@ self.addEventListener('fetch', e => {
   if (/google-analytics\.com|googletagmanager\.com/.test(u.host)) return; // analytics: never cache
   if (req.mode === 'navigate') return e.respondWith(networkFirst(req));
   if (u.host === 'docs.google.com' || u.host.endsWith('googleusercontent.com')) return e.respondWith(networkFirst(req));
+  if (u.origin === location.origin && u.pathname.startsWith('/data/hoja/')) return e.respondWith(networkFirst(req));
   if (u.origin === location.origin && /\.(png|webmanifest)$/.test(u.pathname)) return e.respondWith(cacheFirst(req));
   if (u.origin === location.origin && u.pathname.startsWith('/assets/')) return e.respondWith(cacheFirst(req)); // código y estilos con nombre por contenido
+  if (u.origin === location.origin && u.pathname.startsWith('/fonts/')) return e.respondWith(cacheFirst(req)); // fuentes propias: el nombre no cambia
   if (/fonts\.(googleapis|gstatic)\.com/.test(u.host)) return e.respondWith(cacheFirst(req));
 });
