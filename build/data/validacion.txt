@@ -1,2 +1,3 @@
-# Validación de datos: 0 avisos
-# sin avisos
+# Validación de datos: 1 avisos
+# movimiento LFA: 1
+movimiento LFA | /jugadores/angel-diego-abrego-paz/ | Diego Paz: Firma a Makos de Cancún, pero el título dice «Ángel Diego Abrego Paz: estatura, edad y estadísticas · Apoyador de Linces UVM | Liga Mayor Unofficial»

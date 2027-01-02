@@ -286,6 +286,13 @@
 "2026": "REY"
 }
 },
+"artemio-banos-mov2027": {
+"url": "/jugadores/artemio-banos/",
+"name": "Artemio Baños",
+"equipos": {
+"2027": "TOR"
+}
+},
 "artie-c-henry-iii": {
 "url": "/jugadores/artie-c-henry-iii/",
 "name": "Artie C Henry Iii",
@@ -1110,6 +1117,13 @@
 "name": "Esteban Hidekel Solares Orozco",
 "equipos": {
 "2026": "RAP"
+}
+},
+"esteban-pena-mov2027": {
+"url": "/jugadores/esteban-pena/",
+"name": "Esteban Peña",
+"equipos": {
+"2027": "TOR"
 }
 },
 "ethan-ramses-gomez-jardon": {
